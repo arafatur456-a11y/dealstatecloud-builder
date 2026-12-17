@@ -1,0 +1,11 @@
+{
+  "name": "@dsb/runtime",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Vanilla JS runtime shipped with every published site",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {}
+}

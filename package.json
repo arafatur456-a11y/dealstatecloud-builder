@@ -1,0 +1,35 @@
+{
+  "name": "dealstatecloud-builder",
+  "private": true,
+  "description": "DealState Cloud: real estate website builder with ERP sync (see docs/ARCHITECTURE.md)",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc -b",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint:php": "node scripts/lint-php.mjs",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run test && npm run lint:php"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^22.20.8",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.0",
+    "happy-dom": "^21.0.4",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^3.2.7"
+  }
+}

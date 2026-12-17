@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+.next/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.DS_Store
+# generated exports and local bridge storage
+/out/
+packages/bridge-php/src/storage/*
+!packages/bridge-php/src/storage/.htaccess

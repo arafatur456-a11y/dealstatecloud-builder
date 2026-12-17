@@ -1,0 +1,9 @@
+{
+  "name": "@dsb/templates",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The 10 designs: manifests, Mustache sections, CSS and i18n strings (data only)",
+  "files": [
+    "*/"
+  ]
+}

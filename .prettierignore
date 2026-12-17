@@ -1,0 +1,8 @@
+node_modules
+dist
+coverage
+.next
+package-lock.json
+*.php
+docs
+*.md

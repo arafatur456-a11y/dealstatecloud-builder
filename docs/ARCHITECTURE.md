@@ -1,6 +1,6 @@
 # DealState Cloud Builder: Architecture Proposal (Phase 1)
 
-Status: **proposal, waiting for confirmation**. Nothing gets built until the open decisions in §6 are settled.
+Status: **accepted 2026-12-17** with the recommended option for every decision in §6. Decision 5 is still open.
 
 This proposal is based on the code in `livix-crm-frontend` (the ERP), not just the route names. The ERP findings that shape the design are in §2.1.
 
@@ -318,11 +318,11 @@ Phase 2 (after M10): `wordpress/dealstate-theme` with the property post type mat
 
 ---
 
-## 6. Open decisions (please confirm)
+## 6. Decisions (accepted 2026-12-17)
 
-1. **Platform hosting:** a Hostinger **VPS** (recommended, for FTP/SFTP outbound, cron and long publish jobs) or a Hostinger Business/Cloud Node.js app?
-2. **Where listings live in Phase 1:** in the **platform**, pushed to the ERP (recommended; works today with no ERP changes), or **managed in the ERP** and pulled by sites? The second option needs a new signed read endpoint in the ERP, because `/api/properties` today proxies to a WordPress site.
-3. **Platform accounts:** our own accounts with an optional "link ERP account" (recommended), or sign in only through ERP `auth/*`?
-4. **Language switch:** prerendered `/en` + `/ar` pages with a seamless transition (recommended for SEO), or one page that swaps text in place?
-5. **Which ERP environment** do we test M3 and M4 against, and what is the ERP base URL that published bridges should push to?
-6. **Version string reported by the bridge:** the ERP *does* gate on the `livix-saas` version (`lib/wordpress-check.ts:110` needs `1.19.0` or later), and its Websites page prints "livix-saas {version}". Recommended: the bridge reports a compatible version (for example `1.24.0`) plus an extra `client: "dsb-bridge/1.0.0"` field that the ERP ignores today. Later, a one-line ERP change can label these sites correctly in its UI.
+1. **Platform hosting:** Hostinger **VPS** (needed for FTP/SFTP outbound connections, cron and long publish jobs).
+2. **Where listings live in Phase 1:** in the **platform**, pushed to the ERP as `property` events. No ERP change is needed. Managing listings in the ERP would need a new signed read endpoint there, because `/api/properties` today proxies to a WordPress site.
+3. **Platform accounts:** our own accounts, with an optional "link ERP account" through ERP `auth/*`.
+4. **Language switch:** prerendered `/en` + `/ar` pages with `hreflang`, switched with a seamless View Transition.
+5. **ERP environment and base URL: still open.** The bridge reads the ERP base URL from its config, so this is needed by the end of M3 at the latest.
+6. **Version string reported by the bridge:** a `livix-saas`-compatible `plugin_version` (for example `1.24.0`) plus `client: "dsb-bridge/x.y.z"`. Reason: the ERP gates features on the `livix-saas` version (`lib/wordpress-check.ts:110` needs `1.19.0` or later) and its Websites page prints "livix-saas {version}". A one-line ERP change can label these sites correctly later.

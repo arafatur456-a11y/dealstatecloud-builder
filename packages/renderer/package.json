@@ -1,0 +1,13 @@
+{
+  "name": "@dsb/renderer",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Renders a SiteConfig and a template into static EN/AR files",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@dsb/schema": "0.0.0"
+  }
+}
