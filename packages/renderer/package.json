@@ -13,6 +13,10 @@
     "@dsb/templates": "0.0.0",
     "mustache": "^4.2.0"
   },
+  "devDependencies": {
+    "@dsb/bridge": "0.0.0",
+    "@dsb/mock-erp": "0.0.0"
+  },
   "scripts": {
     "preview": "tsx scripts/preview.ts"
   }

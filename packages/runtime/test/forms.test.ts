@@ -1,3 +1,4 @@
+import { t } from '../src/core';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { buildPayload, captureUtm } from '../src/index';
 import { initForms } from '../src/modules/forms';
@@ -62,6 +63,23 @@ describe('lead forms', () => {
     await flush();
     expect(fetch).not.toHaveBeenCalled();
     expect(document.querySelector('[data-error-for="name"]')!.textContent).toBe('مطلوب');
+  });
+
+  it('shows the field errors the bridge returns', async () => {
+    document.body.innerHTML = formHtml;
+    const body = JSON.stringify({ success: false, code: 'livix_invalid', errors: { phone: 'phone' } });
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(body, { status: 422 })));
+    initForms(ctx);
+    const form = document.querySelector('form')!;
+    form.querySelector<HTMLInputElement>('[name="name"]')!.value = 'Sara';
+    form.querySelector<HTMLInputElement>('[name="phone"]')!.value = '+966 1234 5678';
+    form.querySelector<HTMLInputElement>('[name="consent"]')!.checked = true;
+    form.requestSubmit();
+    await flush();
+    await flush();
+    expect(form.dataset.state).toBe('error');
+    expect(document.querySelector('[data-error-for="phone"]')!.textContent).toBe(t(ctx, 'form.phone'));
+    expect(form.querySelector('[name="phone"]')!.getAttribute('aria-invalid')).toBe('true');
   });
 
   it('sends a valid form, shows success and reveals a gated download', async () => {

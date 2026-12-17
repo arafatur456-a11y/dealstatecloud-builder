@@ -1,0 +1,236 @@
+/**
+ * Writes the ERP bridge into a site export: the PHP files from ./php, plus two generated files:
+ *   erp-bridge/config.php   site id, secret, ERP address (server-side only, never served)
+ *   erp-bridge/forms.json   the site's lead forms, so the bridge validates exactly what the pages ask for
+ * and the root .htaccess rule that maps the ERP's WordPress-style calls to the bridge.
+ */
+import { randomBytes, randomUUID } from 'node:crypto';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { dirname, join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import type { LocalizedText, SiteConfig, SiteContent } from '@dsb/schema';
+
+export function bridgeRoot(): string {
+  return join(dirname(fileURLToPath(import.meta.url)), '..');
+}
+
+const phpDir = () => join(bridgeRoot(), 'php');
+
+function phpConstant(name: string): string {
+  const source = readFileSync(join(phpDir(), 'lib', 'version.php'), 'utf8');
+  const match = new RegExp(`const ${name} = '([^']+)';`).exec(source);
+  if (!match) throw new Error(`${name} not found in php/lib/version.php`);
+  return match[1]!;
+}
+
+/** Version of the bridge, and the livix-saas version it reports to the ERP. */
+export const BRIDGE_VERSION = phpConstant('DSB_BRIDGE_VERSION');
+export const PLUGIN_COMPAT_VERSION = phpConstant('DSB_BRIDGE_PLUGIN_VERSION');
+
+/** The ERP's site id rule (lib/site-registry.ts) and minimum key length. */
+export const SITE_ID_PATTERN = /^[a-z0-9][a-z0-9-]{0,31}$/;
+export const MIN_SECRET_LENGTH = 24;
+
+export interface BridgeConfig {
+  siteId: string;
+  secret: string;
+  /** Generated once per site and kept: the ERP refuses a second site with the same uid. */
+  siteUid: string;
+  name: string;
+  /** The site's origin, e.g. https://aurum.example */
+  url: string;
+  /** The ERP's origin; empty keeps leads queued until it is set. */
+  erpUrl: string;
+  storage?: 'auto' | 'sqlite' | 'json';
+  storageDir?: string;
+  clientIpHeader?: string;
+  allowedOrigins?: string[];
+  minElapsedMs?: number;
+}
+
+/** 48 characters from [A-Za-z0-9], as livix-saas generates (wp_generate_password(48, false, false)). */
+export function newSecret(): string {
+  const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+  let secret = '';
+  while (secret.length < 48) {
+    for (const byte of randomBytes(64)) {
+      // 248 = 4 × 62: rejecting higher bytes keeps every character equally likely.
+      if (byte < 248 && secret.length < 48) secret += alphabet[byte % 62];
+    }
+  }
+  return secret;
+}
+
+export function newSiteUid(): string {
+  return randomUUID();
+}
+
+export class BridgeConfigError extends Error {}
+
+function check(config: BridgeConfig): void {
+  const problems: string[] = [];
+  if (!SITE_ID_PATTERN.test(config.siteId)) problems.push('siteId must match ^[a-z0-9][a-z0-9-]{0,31}$');
+  if (config.secret.length < MIN_SECRET_LENGTH || /\s/.test(config.secret))
+    problems.push(`secret needs at least ${MIN_SECRET_LENGTH} characters and no spaces`);
+  if (!/^[a-f0-9-]{8,64}$/i.test(config.siteUid))
+    problems.push('siteUid must be a UUID (the ERP checks ^[a-f0-9-]{8,64}$)');
+  if (!/^https?:\/\/[^\s/]+$/.test(config.url)) problems.push('url must be an origin such as https://example.com');
+  if (config.erpUrl && !/^https?:\/\/[^\s]+$/.test(config.erpUrl)) problems.push('erpUrl must start with https://');
+  if (problems.length) throw new BridgeConfigError(problems.join('; '));
+}
+
+/** A PHP single-quoted string literal: only \ and ' need escaping. */
+function phpString(value: string): string {
+  return `'${value.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
+}
+
+function phpValue(value: unknown): string {
+  if (typeof value === 'string') return phpString(value);
+  if (typeof value === 'number' && Number.isFinite(value)) return String(Math.trunc(value));
+  if (typeof value === 'boolean') return value ? 'true' : 'false';
+  if (Array.isArray(value)) return `[${value.map(phpValue).join(', ')}]`;
+  throw new BridgeConfigError(`cannot write ${typeof value} into config.php`);
+}
+
+export function bridgeConfigPhp(config: BridgeConfig): string {
+  check(config);
+  const entries: [string, unknown][] = [
+    ['site_id', config.siteId],
+    ['secret', config.secret],
+    ['site_uid', config.siteUid],
+    ['name', config.name],
+    ['url', config.url],
+    ['erp_url', config.erpUrl.replace(/\/+$/, '')],
+  ];
+  if (config.storage) entries.push(['storage', config.storage]);
+  if (config.storageDir) entries.push(['storage_dir', config.storageDir]);
+  if (config.clientIpHeader) entries.push(['client_ip_header', config.clientIpHeader]);
+  if (config.allowedOrigins?.length) entries.push(['allowed_origins', config.allowedOrigins]);
+  if (config.minElapsedMs !== undefined) entries.push(['min_elapsed_ms', config.minElapsedMs]);
+  return [
+    '<?php',
+    `// Written by DealState for ${config.url.replace(/[^\w.:/-]/g, '')}. Keep it private: it holds the ERP key.`,
+    "if (!defined('DSB_BRIDGE')) {",
+    '    http_response_code(404);',
+    '    exit;',
+    '}',
+    '',
+    'return [',
+    ...entries.map(([key, value]) => `    '${key}' => ${phpValue(value)},`),
+    '];',
+    '',
+  ].join('\n');
+}
+
+export interface BridgeFormField {
+  name: string;
+  kind: string;
+  required: boolean;
+  label: LocalizedText;
+  /** Accepted values of a select; null accepts any short text. */
+  options: string[] | null;
+}
+
+export interface BridgeFormsSpec {
+  version: 1;
+  /** Language of the summary the ERP shows (internal_notes): the site's default language. */
+  notes_lang: 'en' | 'ar';
+  forms: Record<
+    string,
+    {
+      purpose: string;
+      title: LocalizedText;
+      fields: BridgeFormField[];
+      consent: boolean;
+      erp: { category: string; stage: string | null; tag: string | null };
+    }
+  >;
+  catalog: { projects: Record<string, LocalizedText>; unitTypes: Record<string, LocalizedText> };
+}
+
+function optionValues(source: string | undefined, content: SiteContent): string[] | null {
+  switch (source) {
+    case 'projects':
+      return content.projects.map((p) => p.slug);
+    case 'units.types':
+      return [...new Set(content.projects.flatMap((p) => p.unitTypes.map((t) => t.id)))];
+    case 'properties.types':
+      return [...new Set(content.properties.map((p) => p.type))];
+    case 'properties.cities':
+      return [...new Set(content.properties.map((p) => p.city.en))];
+    default:
+      return null;
+  }
+}
+
+export function bridgeFormsSpec(site: SiteConfig, content: SiteContent): BridgeFormsSpec {
+  const forms: BridgeFormsSpec['forms'] = {};
+  for (const [key, form] of Object.entries(site.forms)) {
+    forms[key] = {
+      purpose: form.purpose,
+      title: form.title,
+      fields: form.fields.map((field) => ({
+        name: field.name,
+        kind: field.kind,
+        required: field.required,
+        label: field.label,
+        options:
+          field.kind === 'select'
+            ? field.options?.length
+              ? field.options.map((o) => o.value)
+              : optionValues(field.optionsFrom, content)
+            : null,
+      })),
+      consent: Boolean(form.consent),
+      erp: { category: form.erp.category, stage: form.erp.opportunity_stage ?? null, tag: form.erp.tag ?? null },
+    };
+  }
+  const unitTypes: Record<string, LocalizedText> = {};
+  for (const type of content.projects.flatMap((p) => p.unitTypes)) unitTypes[type.id] ??= type.label;
+  return {
+    version: 1,
+    notes_lang: site.site.languages.default,
+    forms,
+    catalog: { projects: Object.fromEntries(content.projects.map((p) => [p.slug, p.name])), unitTypes },
+  };
+}
+
+/** Lines for the site's root .htaccess: the ERP calls WordPress-style addresses. */
+export const HTACCESS_RULES = [
+  '# ERP bridge: the ERP calls the WordPress plugin addresses (/wp-json/livix-saas/v1/...).',
+  '<IfModule mod_rewrite.c>',
+  '  RewriteEngine On',
+  '  RewriteRule ^wp-json/livix-saas/v1/?(.*)$ erp-bridge/index.php?route=$1 [QSA,L]',
+  '</IfModule>',
+].join('\n');
+
+export interface BridgeFile {
+  /** Path inside the site, e.g. erp-bridge/index.php */
+  path: string;
+  content: string | Buffer;
+}
+
+function listFiles(dir: string): string[] {
+  return readdirSync(dir).flatMap((name) => {
+    const path = join(dir, name);
+    return statSync(path).isDirectory() ? listFiles(path) : [path];
+  });
+}
+
+/** Every file of erp-bridge/ for one site. The sample config is left out. */
+export function bridgeFiles(options: { config: BridgeConfig; site: SiteConfig; content: SiteContent }): BridgeFile[] {
+  const files: BridgeFile[] = listFiles(phpDir())
+    .filter((path) => !path.endsWith('config.sample.php'))
+    .map((path) => ({
+      path: `erp-bridge/${relative(phpDir(), path).split('\\').join('/')}`,
+      content: readFileSync(path),
+    }));
+  files.push(
+    { path: 'erp-bridge/config.php', content: bridgeConfigPhp(options.config) },
+    {
+      path: 'erp-bridge/forms.json',
+      content: JSON.stringify(bridgeFormsSpec(options.site, options.content), null, 2) + '\n',
+    },
+  );
+  return files;
+}

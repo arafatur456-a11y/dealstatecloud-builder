@@ -56,6 +56,7 @@ dealstatecloud-builder/
 │  │                            #   scroll reveal, search/filters, calculators, masterplan, floor plans, lead forms
 │  ├─ renderer/                 # SiteConfig + template → static files for /en and /ar (used by preview and export)
 │  ├─ bridge-php/               # the ERP bridge included in every export (handshake, leads, signed push, queue)
+│  │                            #   php/ is shipped as erp-bridge/; src/ writes it into an export (@dsb/bridge)
 │  └─ publisher/                # ZIP build (fflate), FTP (basic-ftp), SFTP (ssh2-sftp-client), incremental upload
 ├─ wordpress/                   # Phase 2
 │  └─ dealstate-theme/          # theme + Elementor widgets + demo importer (requires livix-saas)
@@ -71,10 +72,12 @@ public_html/
 ├─ en/ …  ar/ …                 # both languages prerendered: index, listings, property/<slug>, projects/<slug>
 ├─ assets/ (css, js, fonts, img)
 ├─ data/properties.json         # listings for client-side search and filters
-├─ erp-bridge/
-│  ├─ index.php                 # router: handshake, lead, viewing, health
-│  ├─ lib/ (hmac, queue, validate)
+├─ erp-bridge/                  # written by @dsb/bridge from packages/bridge-php/php
+│  ├─ index.php                 # router: handshake, lead, sync pulls, flush, health
+│  ├─ lib/ (http, store, lead, push, version)
 │  ├─ storage/  (.htaccess: deny all)   # SQLite queue (falls back to a JSON file)
+│  ├─ forms.json                # the site's lead forms, for server-side validation
+│  ├─ .htaccess                 # only index.php is reachable
 │  └─ config.php                # site_id + secret; never served (.htaccess deny + PHP guard)
 └─ .htaccess                    # pretty URLs, caching, and the wp-json rewrite (§2.2)
 ```
@@ -307,7 +310,7 @@ Field `kind`s: `text`, `richtext`, `image`, `images`, `link`, `number`, `select`
 | M0 | Scaffold | Workspaces, TypeScript, ESLint/Prettier, Vitest, CI on GitHub Actions | `npm test` and the build pass in CI |
 | M1 | `packages/schema` | zod schemas for §3, generated JSON Schema, 2 sample configs (developer, agent) | Samples validate; invalid samples fail with clear bilingual messages |
 | M2 | Runtime + `_core` + **reference design `dev-skyline`** | Language switch, effects, calculators, forms, masterplan; static pages in EN and AR | Visual review in both directions; Lighthouse ≥ 90; RTL screenshot check passes. **Done 2026-12-17:** Lighthouse mobile 97–100 on all four categories in EN and AR |
-| M3 | `bridge-php` + `tools/mock-erp` | Handshake, lead intake, SQLite queue, HMAC push, retry, health | PHP tests pass against the mock; then a **real** `sites/connect` + lead delivered on the ERP staging/production you choose |
+| M3 | `bridge-php` + `tools/mock-erp` | Handshake, lead intake, SQLite queue, HMAC push, retry, health | PHP tests pass against the mock; then a **real** `sites/connect` + lead delivered on the ERP staging/production you choose. **2026-12-17:** round trip passes against the mock (PHP 8.3 locally; CI runs 7.4 and 8.3); the real ERP test waits for decision 5 |
 | M4 | `renderer` + ZIP export | `SiteConfig` → ZIP | **Milestone:** ZIP uploaded to a Hostinger test domain connects to the ERP and leads arrive |
 | M5 | Platform shell | Auth, onboarding wizard (category → template → brand → contact), dashboard, MySQL | A new user goes from sign-up to a previewable site |
 | M6 | Visual builder | Live iframe preview, section add/reorder/toggle, side-by-side EN/AR fields, media upload, undo, autosave | Every field in the `dev-skyline` manifest is editable and previews live |

@@ -1,9 +1,23 @@
 {
   "files": [],
   "references": [
-    { "path": "packages/schema" },
-    { "path": "packages/runtime" },
-    { "path": "packages/renderer" },
-    { "path": "packages/publisher" }
+    {
+      "path": "packages/schema"
+    },
+    {
+      "path": "packages/bridge-php"
+    },
+    {
+      "path": "packages/runtime"
+    },
+    {
+      "path": "packages/renderer"
+    },
+    {
+      "path": "packages/publisher"
+    },
+    {
+      "path": "tools/mock-erp"
+    }
   ]
 }

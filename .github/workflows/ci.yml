@@ -22,6 +22,7 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '7.4'
+          extensions: curl, pdo_sqlite
           tools: none
       - run: npm ci
       - run: npm run format:check
@@ -29,6 +30,24 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run lint:php
+
+  # The check job above runs the bridge tests on PHP 7.4 (npm test); this runs them on a current PHP too.
+  bridge-php-current:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: curl, pdo_sqlite
+          tools: none
+      - run: npm ci
+      - run: npx vitest run --project bridge
 
   # Renders the reference design's demo in EN/AR and checks it in a real browser at phone and desktop widths.
   site-qa:

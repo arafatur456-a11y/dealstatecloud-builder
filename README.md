@@ -13,9 +13,10 @@ The architecture, schemas and build plan are in [`docs/ARCHITECTURE.md`](docs/AR
 | `packages/schema`      | Bilingual zod schemas + generated JSON Schema                          | M1       |
 | `packages/templates`   | The 10 designs (Mustache sections, CSS, i18n)                          | M2, M9   |
 | `packages/runtime`     | Browser JS shipped with every site                                     | M2       |
-| `packages/bridge-php`  | PHP bridge between a published site and the ERP                        | M3       |
+| `packages/bridge-php`  | `@dsb/bridge`: the PHP ERP bridge shipped in every site, and its writer | M3       |
 | `packages/renderer`    | SiteConfig + template → static EN/AR files, local preview              | M2, M4   |
 | `packages/publisher`   | ZIP export, FTP/SFTP deploy                                            | M4, M8   |
+| `tools/mock-erp`       | Local stand-in for the ERP's connect and sync endpoints                | M3       |
 | `wordpress/`           | WordPress theme + Elementor widgets (Phase 2)                          | Phase 2  |
 
 ## Requirements
@@ -47,8 +48,12 @@ npm run preview -- dev-skyline
 
 This renders the design's demo site (`packages/templates/<design>/demo/site.json`) in English and Arabic to
 `out/<design>/` and serves it at http://localhost:4173/. The server answers the lead endpoint with
-`{"success":true}`, so forms can be tried before the PHP bridge exists (M3). `--port 5000` changes the port and
-`--no-serve` only renders.
+`{"success":true}`, so forms can be tried without PHP. `--port 5000` changes the port and `--no-serve` only
+renders.
+
+With `--bridge` (needs `php`), the real ERP bridge is written next to the pages and served by PHP, a mock ERP is
+started, and the site is connected to it. A form sent on the page then reaches the mock's push endpoint; the
+printed `/__mock/state` address shows what arrived. See [`packages/bridge-php/README.md`](packages/bridge-php/README.md).
 
 With the preview running, in a second terminal:
 

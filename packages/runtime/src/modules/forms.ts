@@ -93,6 +93,32 @@ function validate(form: HTMLFormElement, ctx: PageContext): boolean {
   return first === null;
 }
 
+const SERVER_ERRORS: Record<string, string> = {
+  required: 'form.required',
+  consent: 'form.consent',
+  phone: 'form.phone',
+  email: 'form.email',
+  invalid: 'form.invalid',
+};
+
+/**
+ * The bridge's field errors (422 {errors: {field: code}}) shown like the browser-side ones. Returns false
+ * when none of the fields is on the form, so the generic error message is shown instead.
+ */
+export function showServerErrors(form: HTMLFormElement, ctx: PageContext, errors: Record<string, string>): boolean {
+  let first: HTMLElement | null = null;
+  for (const [name, code] of Object.entries(errors)) {
+    const input = form.querySelector<HTMLInputElement>(`[name="${CSS.escape(name)}"]`);
+    if (!input) continue;
+    input.setAttribute('aria-invalid', 'true');
+    const error = form.querySelector<HTMLElement>(`[data-error-for="${CSS.escape(name)}"]`);
+    if (error) error.textContent = t(ctx, SERVER_ERRORS[code] ?? 'form.invalid');
+    first ??= input;
+  }
+  first?.focus();
+  return first !== null;
+}
+
 export function initForms(ctx: PageContext, win: Window = window): void {
   const doc = win.document;
   const forms = all<HTMLFormElement>('form[data-dsb-form]', doc);
@@ -115,7 +141,14 @@ export function initForms(ctx: PageContext, win: Window = window): void {
           body: JSON.stringify(payload),
           credentials: 'same-origin',
         });
-        const body = (await response.json().catch(() => null)) as { success?: boolean } | null;
+        const body = (await response.json().catch(() => null)) as {
+          success?: boolean;
+          errors?: Record<string, string>;
+        } | null;
+        if (response.status === 422 && body?.errors && showServerErrors(form, ctx, body.errors)) {
+          setStatus(form, 'error', '');
+          return;
+        }
         if (!response.ok || body?.success === false) throw new Error(String(response.status));
         setStatus(form, 'success', form.dataset.success ?? t(ctx, 'form.success'));
         form.reset();

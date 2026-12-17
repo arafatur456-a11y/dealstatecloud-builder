@@ -1,0 +1,16 @@
+{
+  "name": "@dsb/bridge",
+  "version": "0.0.0",
+  "private": true,
+  "description": "PHP bridge between a published site and the ERP, and the helpers that write it into an export",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@dsb/schema": "0.0.0"
+  },
+  "devDependencies": {
+    "@dsb/mock-erp": "0.0.0"
+  }
+}
