@@ -5,7 +5,11 @@ import type { Locale } from './strings';
 export const LEAD_ENDPOINT = '/erp-bridge/index.php?route=lead';
 
 /** International or Saudi local mobile numbers, digits and spaces. Strict checks happen in the bridge. */
-const PHONE_PATTERN = '[+0-9 ()\\-]{8,20}';
+/**
+ * Browsers compile pattern="" with the v flag, where ( ) and - must be escaped inside [ ]. Arabic-Indic digits
+ * are allowed: the bridge converts them.
+ */
+export const PHONE_PATTERN = '[0-9\u0660-\u0669\u06F0-\u06F9+ \\(\\)\\-]{8,20}';
 
 export interface FormContext {
   /** Prefix for element ids, so the same form can appear twice on a page. */

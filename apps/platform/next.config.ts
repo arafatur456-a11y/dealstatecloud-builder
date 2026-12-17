@@ -1,0 +1,61 @@
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import type { NextConfig } from 'next';
+
+const isDev = process.env.NODE_ENV === 'development';
+const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  // Next.js and the previewed sites use inline bootstrap scripts.
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}`,
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self' data:",
+  "img-src 'self' data: blob: https:",
+  `connect-src 'self'${isDev ? ' ws: wss:' : ''}`,
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  // The builder (M6) shows the preview in a frame of its own origin.
+  "frame-ancestors 'self'",
+  ...(isDev ? [] : ['upgrade-insecure-requests']),
+].join('; ');
+
+const securityHeaders = [
+  { key: 'Content-Security-Policy', value: contentSecurityPolicy },
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+  { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=()' },
+  ...(isDev ? [] : [{ key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains' }]),
+];
+
+const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  // Previewed sites use /en/about/ addresses like the published ones; the preview route adds missing slashes.
+  skipTrailingSlashRedirect: true,
+  // Workspace packages are TypeScript source.
+  transpilePackages: ['@dsb/renderer', '@dsb/schema', '@dsb/runtime'],
+  // esbuild is a native binary; the renderer falls back to the prebuilt runtime bundle where it is missing.
+  serverExternalPackages: ['esbuild', 'mysql2'],
+  outputFileTracingRoot: repoRoot,
+  // The renderer reads designs, fonts and the prebuilt runtime from disk while it renders a preview.
+  outputFileTracingIncludes: {
+    '/preview/**': [
+      '../../packages/templates/**/*',
+      '../../packages/runtime/dist/dsb.js',
+      '../../node_modules/@fontsource/*/files/*.woff2',
+      '../../node_modules/@fontsource-variable/*/files/*.woff2',
+      '../../node_modules/@fontsource*/*/package.json',
+    ],
+    '/onboarding': ['../../packages/templates/**/*'],
+  },
+  async headers() {
+    return [
+      { source: '/:path*', headers: securityHeaders },
+      { source: '/preview/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+    ];
+  },
+};
+
+export default nextConfig;

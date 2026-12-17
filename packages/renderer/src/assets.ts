@@ -1,14 +1,8 @@
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { build } from 'esbuild';
-// @ts-expect-error plain JS build script shared with the runtime package
-import { BUILD_OPTIONS, packageDir } from '@dsb/runtime/build';
 import type { DesignTokens, SiteConfig } from '@dsb/schema';
-import { templatesRoot } from './template';
-
-const require = createRequire(import.meta.url);
+import { packageDirFrom, templatesRoot } from './template';
 
 export const hash = (content: string | Uint8Array) => createHash('sha256').update(content).digest('hex').slice(0, 10);
 
@@ -64,7 +58,7 @@ export function fonts(
   for (const [name, subsets] of wanted) {
     const family = registry.families[name];
     if (!family) continue; // Not self-hosted: falls back to the system font stack.
-    const dir = join(dirname(require.resolve(`${family.package}/package.json`)), 'files');
+    const dir = join(packageDirFrom(templatesRoot(), family.package), 'files');
     for (const subset of subsets) {
       const pattern = family.files[subset];
       if (!pattern) continue;
@@ -103,14 +97,31 @@ export function compactCss(css: string): string {
 
 let runtimeCache: string | null = null;
 
-/** The browser runtime (dsb.js), bundled once per process. */
+/**
+ * The browser runtime (dsb.js), bundled from source once per process. Where esbuild or the runtime's source is
+ * not available (a deployed platform server), the bundle prebuilt by `npm run build -w @dsb/runtime` is used.
+ */
 export async function runtimeBundle(): Promise<string> {
   if (runtimeCache) return runtimeCache;
-  const result = await build({
-    ...BUILD_OPTIONS,
-    absWorkingDir: packageDir(require.resolve('@dsb/runtime/build')),
-    write: false,
-  });
-  runtimeCache = result.outputFiles![0]!.text;
+  const runtimeDir = join(dirname(templatesRoot()), 'runtime');
+  try {
+    const { build } = await import('esbuild');
+    // Same options as packages/runtime/scripts/build.mjs.
+    const result = await build({
+      entryPoints: ['src/main.ts'],
+      bundle: true,
+      minify: true,
+      format: 'iife',
+      target: ['es2020', 'chrome90', 'safari15', 'firefox90'],
+      legalComments: 'none',
+      absWorkingDir: runtimeDir,
+      write: false,
+    });
+    runtimeCache = result.outputFiles[0]!.text;
+  } catch (error) {
+    const prebuilt = join(runtimeDir, 'dist', 'dsb.js');
+    if (!existsSync(prebuilt)) throw error;
+    runtimeCache = readFileSync(prebuilt, 'utf8');
+  }
   return runtimeCache;
 }

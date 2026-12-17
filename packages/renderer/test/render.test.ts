@@ -2,8 +2,20 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { validateSite, type SiteConfig, type SiteContent } from '@dsb/schema';
-import { loadTemplate, renderSite, templatesRoot, type LoadedTemplate, type RenderResult } from '../src/index';
+import { build } from 'esbuild';
+import {
+  loadTemplate,
+  rebaseFiles,
+  renderSite,
+  runtimeBundle,
+  templatesRoot,
+  type LoadedTemplate,
+  type RenderResult,
+} from '../src/index';
+// @ts-expect-error plain JS build script of the runtime package
+import { BUILD_OPTIONS } from '@dsb/runtime/build';
 import { displayPhone } from '../src/render';
+import { PHONE_PATTERN } from '../src/forms-vm';
 
 const TEMPLATE = 'dev-skyline';
 const demoDir = join(templatesRoot(), TEMPLATE, 'demo');
@@ -91,6 +103,33 @@ describe(`renderSite (${TEMPLATE} demo)`, () => {
     }
   });
 
+  it('moves every page, asset and form address under a preview prefix', () => {
+    const base = '/preview/site-1';
+    const moved = rebaseFiles(result.files, base);
+    const paths = new Set(moved.map((f) => `${base}/${f.path}`));
+    for (const file of moved.filter((f) => f.path.endsWith('.html'))) {
+      const content = String(file.content);
+      for (const [, url] of content.matchAll(/\s(?:href|src|action|data-[\w-]+)="(\/[^"#]*)/g)) {
+        if (url!.startsWith('//')) continue;
+        expect(url!.startsWith(`${base}/`), `${file.path} → ${url}`).toBe(true);
+        const target = url!.endsWith('/') ? `${url}index.html` : url!.split('?')[0]!;
+        expect(paths.has(target) || target.startsWith(`${base}/erp-bridge/`), `${file.path} → ${url}`).toBe(true);
+      }
+    }
+    const css = String(moved.find((f) => f.path.endsWith('.css'))!.content);
+    expect(css).toContain(`url(${base}/assets/fonts/`);
+    expect(css).not.toMatch(/url\(\/assets/);
+    expect(String(moved.find((f) => f.path === 'index.html')!.content)).toContain(`location.replace("${base}/"+l+'/'`);
+    expect(String(moved.find((f) => f.path === 'en/contact/index.html')!.content)).toContain(
+      `data-endpoint="${base}/erp-bridge/index.php?route=lead"`,
+    );
+  });
+
+  it('bundles the runtime with the same options as the runtime package', async () => {
+    const own = await build({ ...BUILD_OPTIONS, absWorkingDir: join(templatesRoot(), '..', 'runtime'), write: false });
+    expect(await runtimeBundle()).toBe(own.outputFiles![0]!.text);
+  });
+
   it('uses every section type of the template somewhere in the demo', () => {
     const used = new Set(Object.values(demo.config.pages).flatMap((page) => page?.sections.map((s) => s.type) ?? []));
     expect(template.manifest.sections.map((s) => s.type).filter((type) => !used.has(type))).toEqual([]);
@@ -154,6 +193,13 @@ describe(`renderSite (${TEMPLATE} demo)`, () => {
 });
 
 describe('displayPhone', () => {
+  it('writes a phone pattern browsers can compile (v flag) that takes Arabic digits', () => {
+    const pattern = new RegExp(`^(?:${PHONE_PATTERN})$`, 'v');
+    expect(pattern.test('٠٥٥١٢٣٤٥٦٧')).toBe(true);
+    expect(pattern.test('+966 (55) 123-4567')).toBe(true);
+    expect(pattern.test('call me')).toBe(false);
+  });
+
   it('groups Saudi numbers and leaves others alone', () => {
     expect(displayPhone('+966500000000')).toBe('+966 50 000 0000');
     expect(displayPhone('+966112345678')).toBe('+966 11 234 5678');

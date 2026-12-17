@@ -1,0 +1,25 @@
+import type { Metadata } from 'next';
+import { redirect } from 'next/navigation';
+import { dictionary } from '../../lib/i18n';
+import { getT } from '../../lib/lang';
+import { currentUser } from '../../lib/session';
+import { signUp } from '../actions';
+import { AuthForm } from '../components/auth-form';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getT();
+  return { title: t('auth.signUp.title') };
+}
+
+export default async function SignUpPage() {
+  if (await currentUser()) redirect('/dashboard');
+  const { lang, t } = await getT();
+  return (
+    <section className="mx-auto max-w-md py-8">
+      <div className="card">
+        <h1 className="mb-6 text-2xl font-semibold">{t('auth.signUp.title')}</h1>
+        <AuthForm mode="sign-up" action={signUp} t={dictionary(lang)} />
+      </div>
+    </section>
+  );
+}

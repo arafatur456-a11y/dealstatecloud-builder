@@ -4,7 +4,17 @@ import prettier from 'eslint-config-prettier';
 import globals from 'globals';
 
 export default tseslint.config(
-  { ignores: ['**/node_modules/**', '**/dist/**', '**/coverage/**', '**/.next/**', 'out/**', '.tmp/**'] },
+  {
+    ignores: [
+      '**/node_modules/**',
+      '**/dist/**',
+      '**/coverage/**',
+      '**/.next/**',
+      '**/next-env.d.ts',
+      'out/**',
+      '.tmp/**',
+    ],
+  },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
@@ -16,6 +26,8 @@ export default tseslint.config(
   },
   // The runtime ships to browsers on customers' sites: browser globals only.
   { files: ['packages/runtime/**'], languageOptions: { globals: { ...globals.browser } } },
+  // Client components of the platform run in the browser.
+  { files: ['apps/platform/app/components/**'], languageOptions: { globals: { ...globals.browser } } },
   // Browser QA scripts run code inside the page through Playwright's page.evaluate().
   { files: ['scripts/qa-*.mjs'], languageOptions: { globals: { ...globals.node, ...globals.browser } } },
   // Tests edit sample JSON in place to produce invalid inputs; typing every mutation adds nothing.

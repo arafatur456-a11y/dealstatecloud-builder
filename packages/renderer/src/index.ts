@@ -9,3 +9,5 @@ export { projectVM, propertyVM, pageUrl } from './content-vm';
 export { formVM, LEAD_ENDPOINT } from './forms-vm';
 export { sectionVM } from './section-vm';
 export { escapeHtml, richText, inlineJson } from './html';
+export { rebaseFiles } from './rebase';
+export { runtimeBundle } from './assets';

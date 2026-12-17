@@ -20,6 +20,8 @@ export interface RenderOptions {
   template: LoadedTemplate;
   /** Folder holding the site's media library ("media/…" paths are relative to its parent). */
   mediaRoot?: string;
+  /** Media from elsewhere (the platform's database); asked first, then mediaRoot. */
+  readMedia?: (ref: string) => Buffer | undefined;
   /** Year in the footer; fixed in tests. */
   year?: number;
 }
@@ -251,8 +253,10 @@ export async function renderSite(options: RenderOptions): Promise<RenderResult> 
 
   const missingMedia: string[] = [];
   for (const ref of [...media.used].sort()) {
+    const supplied = options.readMedia?.(ref);
     const source = options.mediaRoot ? join(options.mediaRoot, ref) : '';
-    if (source && existsSync(source)) files.push({ path: ref, content: readFileSync(source) });
+    if (supplied) files.push({ path: ref, content: supplied });
+    else if (source && existsSync(source)) files.push({ path: ref, content: readFileSync(source) });
     else missingMedia.push(ref);
   }
   return { files, missingMedia };

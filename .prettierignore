@@ -7,3 +7,4 @@ package-lock.json
 docs
 *.md
 .tmp
+next-env.d.ts

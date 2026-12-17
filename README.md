@@ -23,6 +23,7 @@ The architecture, schemas and build plan are in [`docs/ARCHITECTURE.md`](docs/AR
 
 - Node.js 22 (see `.nvmrc`)
 - PHP 7.4 or later, for `npm run lint:php` and the bridge tests
+- MySQL or MariaDB, for the platform and its tests (Hostinger's MySQL is MariaDB)
 
 ## Commands
 
@@ -34,8 +35,9 @@ npm install
 npm run check
 ```
 
-`check` runs, in order: `format:check`, `lint`, `typecheck` (`tsc -b`), `test` (Vitest, one project per package)
-and `lint:php`. Each can also be run on its own, for example `npm test`.
+`check` runs, in order: `format:check`, `lint`, `typecheck` (`tsc -b`, then the platform), `test` (Vitest, one
+project per package) and `lint:php`. The platform tests need a database they may wipe, by default
+`mysql://dsb:dsb@127.0.0.1:3306/dsb_test` (set `DSB_TEST_DATABASE_URL` to change it). Each can also be run on its own, for example `npm test`.
 
 Workspace packages are consumed as TypeScript source (`"exports": "./src/index.ts"`). The only build output is
 the browser bundle of `runtime`, which the renderer builds with esbuild while it renders a site.
@@ -76,6 +78,17 @@ This writes the site with its ERP bridge to `out/export/<site>-vercel/` and a ZI
 `--host apache` for Hostinger / cPanel. While the project is being tested, sites are deployed to Vercel first.
 Deploying and connecting to the ERP (`npm run connect -- <site>`) are described in
 [`packages/publisher/README.md`](packages/publisher/README.md).
+
+## The platform
+
+```bash
+npm run platform
+```
+
+Starts the platform (`apps/platform`) at http://localhost:3000: sign-up, the onboarding wizard, the dashboard and
+a preview of each site. It needs a database and an encryption key; setup and deployment are in
+[`apps/platform/README.md`](apps/platform/README.md). With the platform running, `npm run qa:platform` walks a new
+user from sign-up to a previewed site in Chromium; CI runs it in the `platform-e2e` job.
 
 ## Designs
 

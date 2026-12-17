@@ -23,8 +23,38 @@ export interface LoadedTemplate {
 
 const require = createRequire(import.meta.url);
 
+let rootCache: string | null = null;
+
+/**
+ * packages/templates. Found through the package, or, inside a bundled server (Next.js, Vercel functions) where
+ * module paths are rewritten, by DSB_TEMPLATES_DIR or by looking up from the working folder.
+ */
 export function templatesRoot(): string {
-  return dirname(require.resolve('@dsb/templates/package.json'));
+  if (rootCache) return rootCache;
+  const candidates: string[] = [];
+  if (process.env.DSB_TEMPLATES_DIR) candidates.push(process.env.DSB_TEMPLATES_DIR);
+  try {
+    candidates.push(dirname(require.resolve('@dsb/templates/package.json')));
+  } catch {
+    // Bundled: resolved below.
+  }
+  for (let dir = process.cwd(); ; dir = dirname(dir)) {
+    candidates.push(join(dir, 'packages', 'templates'), join(dir, 'node_modules', '@dsb', 'templates'));
+    if (dirname(dir) === dir) break;
+  }
+  const found = candidates.find((dir) => existsSync(join(dir, '_core', 'fonts.json')));
+  if (!found) throw new TemplateError('packages/templates not found (set DSB_TEMPLATES_DIR)');
+  rootCache = found;
+  return found;
+}
+
+/** A dependency's folder (e.g. a font package), looked up from packages/templates like Node does. */
+export function packageDirFrom(start: string, name: string): string {
+  for (let dir = start; ; dir = dirname(dir)) {
+    const candidate = join(dir, 'node_modules', name);
+    if (existsSync(join(candidate, 'package.json'))) return candidate;
+    if (dirname(dir) === dir) throw new TemplateError(`${name} is not installed`);
+  }
 }
 
 function readMustacheDir(dir: string): Record<string, string> {
@@ -46,8 +76,9 @@ export class TemplateError extends Error {}
 
 export function loadTemplate(id: string, root = templatesRoot()): LoadedTemplate {
   if (!/^[a-z0-9-]+$/.test(id) || id.startsWith('_')) throw new TemplateError(`Invalid template id "${id}"`);
-  const dir = join(root, id);
-  const coreDir = join(root, '_core');
+  // Read at run time; a deployed platform ships these files through next.config's outputFileTracingIncludes.
+  const dir = join(/*turbopackIgnore: true*/ root, id);
+  const coreDir = join(/*turbopackIgnore: true*/ root, '_core');
   const manifestFile = join(dir, 'manifest.json');
   if (!existsSync(manifestFile)) throw new TemplateError(`Template "${id}" not found in ${root}`);
   const parsed = templateManifestSchema.safeParse(JSON.parse(readFileSync(manifestFile, 'utf8')));

@@ -1,0 +1,53 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #12151c;
+  --color-panel: #1a1e27;
+  --color-raised: #232835;
+  --color-line: #313848;
+  --color-fg: #f3f4f7;
+  --color-muted: #b4bac8;
+  --color-gold: #e2b34c;
+  --color-gold-strong: #f0c463;
+  --color-danger: #f28b82;
+  --color-ok: #7fd1a8;
+  --font-sans: 'Inter Variable', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+:root:lang(ar) {
+  --font-sans: 'IBM Plex Sans Arabic', 'Inter Variable', Tahoma, sans-serif;
+}
+
+body {
+  background:
+    radial-gradient(60rem 30rem at 85% -10%, rgb(226 179 76 / 0.12), transparent 60%),
+    radial-gradient(50rem 30rem at -10% 110%, rgb(111 147 216 / 0.1), transparent 60%), var(--color-ink);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  min-height: 100dvh;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-line bg-panel/90 p-6 shadow-[0_24px_60px_rgb(0_0_0/0.35)] backdrop-blur sm:p-8;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-fg;
+  }
+  .input {
+    @apply w-full rounded-xl border border-line bg-raised px-3.5 py-2.5 text-fg outline-none transition placeholder:text-muted/60 focus:border-gold focus:ring-2 focus:ring-gold/30 aria-invalid:border-danger;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gold px-5 py-2.5 font-semibold text-ink transition hover:bg-gold-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:opacity-60;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-line px-3.5 sm:px-4 py-2.5 font-medium text-fg transition hover:border-gold hover:text-gold-strong;
+  }
+  .field-error {
+    @apply mt-1.5 text-sm text-danger;
+  }
+}

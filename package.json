@@ -15,7 +15,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "tsc -b",
+    "typecheck": "tsc -b && tsc -p apps/platform --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
     "lint:php": "node scripts/lint-php.mjs",
@@ -23,7 +23,9 @@
     "preview": "npm run preview -w @dsb/renderer --",
     "qa:site": "node scripts/qa-site.mjs && node scripts/qa-interactions.mjs",
     "export": "npm run export -w @dsb/publisher --",
-    "connect": "npm run connect -w @dsb/publisher --"
+    "connect": "npm run connect -w @dsb/publisher --",
+    "platform": "npm run dev -w @dsb/platform",
+    "qa:platform": "node scripts/qa-platform.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",

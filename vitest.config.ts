@@ -8,6 +8,15 @@ export default defineConfig({
       { test: { name: 'renderer', root: 'packages/renderer', environment: 'node' } },
       { test: { name: 'bridge', root: 'packages/bridge-php', environment: 'node', testTimeout: 20_000 } },
       { test: { name: 'publisher', root: 'packages/publisher', environment: 'node', testTimeout: 20000 } },
+      {
+        test: {
+          name: 'platform',
+          root: 'apps/platform',
+          environment: 'node',
+          testTimeout: 20000,
+          fileParallelism: false,
+        },
+      },
     ],
   },
 });
