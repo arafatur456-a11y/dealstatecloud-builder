@@ -1,0 +1,31 @@
+{{#project}}{{#masterplan}}
+<section class="section c-masterplan" id="{{uid}}">
+  <div class="container">
+    <div class="section-head">
+      {{#data.eyebrow}}<p class="eyebrow" data-reveal>{{data.eyebrow}}</p>{{/data.eyebrow}}
+      {{#data.title}}<h2 data-reveal>{{data.title}}</h2>{{/data.title}}
+      {{#data.intro}}<p class="lead" data-reveal>{{data.intro}}</p>{{/data.intro}}
+    </div>
+    <div class="c-mp" data-masterplan data-reveal="fade">
+      {{#data.showLegend}}
+      <div class="c-mp__legend" role="group" aria-label="{{t.legend}}">
+        <button type="button" data-mp-filter="all" aria-pressed="true">{{t.all}} <bdi class="num">{{availability.totalLabel}}</bdi></button>
+        <button type="button" data-mp-filter="available" data-status="available" aria-pressed="false"><span class="c-mp__swatch"></span>{{statusLabels.available}} <bdi class="num">{{availability.availableLabel}}</bdi></button>
+        <button type="button" data-mp-filter="reserved" data-status="reserved" aria-pressed="false"><span class="c-mp__swatch"></span>{{statusLabels.reserved}} <bdi class="num">{{availability.reservedLabel}}</bdi></button>
+        <button type="button" data-mp-filter="sold" data-status="sold" aria-pressed="false"><span class="c-mp__swatch"></span>{{statusLabels.sold}} <bdi class="num">{{availability.soldLabel}}</bdi></button>
+      </div>
+      {{/data.showLegend}}
+      <div class="c-mp__stage">
+        <img class="c-mp__image" src="{{image}}" alt="" loading="lazy" width="1600" height="1000">
+        <svg class="c-mp__overlay" viewBox="0 0 100 100" preserveAspectRatio="none">
+          {{#zones}}<polygon points="{{points}}" data-unit="{{unit}}" data-status="{{status}}" data-label="{{label}}"></polygon>{{/zones}}
+        </svg>
+      </div>
+      <div class="glass c-mp__panel" data-mp-panel aria-live="polite">
+        <p class="c-mp__label" data-mp-label>{{t.masterplanHint}}</p>
+        <a class="btn btn--sm" href="#register" data-mp-action hidden>{{t.registerUnit}}</a>
+      </div>
+    </div>
+  </div>
+</section>
+{{/masterplan}}{{/project}}

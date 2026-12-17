@@ -1,0 +1,115 @@
+.c-progress__grid {
+  display: grid;
+  gap: var(--space-7);
+}
+@media (min-width: 960px) {
+  .c-progress__grid {
+    grid-template-columns: 0.8fr 1.2fr;
+  }
+}
+.c-ring {
+  --p: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  inline-size: 210px;
+  aspect-ratio: 1;
+  margin-block-start: var(--space-6);
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, var(--c-surface) 86%, transparent 87%),
+    conic-gradient(var(--c-primary) calc(var(--p) * 1%), var(--card-line) 0);
+}
+.c-ring__value {
+  font-family: var(--font-heading);
+  font-size: 2.8rem;
+  line-height: 1;
+  color: var(--c-primary);
+}
+.c-ring__label {
+  max-inline-size: 70%;
+  margin-block-start: var(--space-2);
+  text-align: center;
+  font-size: var(--fs-xs);
+  color: var(--c-muted);
+}
+.c-timeline {
+  position: relative;
+  display: grid;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  padding-inline-start: var(--space-6);
+  list-style: none;
+}
+.c-timeline::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 6px;
+  inline-size: 1px;
+  background: color-mix(in srgb, var(--c-primary) 45%, transparent);
+}
+.c-timeline__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(120px, 200px) 1fr;
+  gap: var(--space-5);
+  align-items: center;
+}
+.c-timeline__item::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: calc(var(--space-6) * -1 + 1px);
+  inset-block-start: 50%;
+  inline-size: 11px;
+  block-size: 11px;
+  border-radius: 50%;
+  border: 2px solid var(--c-primary);
+  background: var(--c-surface);
+  transform: translateY(-50%);
+}
+.c-timeline__item.is-latest::before {
+  background: var(--c-primary);
+}
+.c-timeline__media {
+  display: block;
+  border-radius: var(--media-radius);
+  overflow: hidden;
+}
+.c-timeline__media img {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+.c-timeline__date {
+  margin: 0;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-primary);
+}
+.c-timeline__caption {
+  margin: var(--space-1) 0 var(--space-3);
+}
+.c-timeline__percent {
+  margin: var(--space-1) 0 0;
+  font-size: var(--fs-sm);
+  color: var(--c-muted);
+}
+.c-bar {
+  block-size: 4px;
+  border-radius: 2px;
+  background: var(--card-line);
+  overflow: hidden;
+}
+.c-bar span {
+  display: block;
+  block-size: 100%;
+  inline-size: calc(var(--p) * 1%);
+  background: var(--c-primary);
+}
+@media (max-width: 640px) {
+  .c-timeline__item {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "type": "agent-bio",
+  "label": {
+    "en": "Agent profile",
+    "ar": "نبذة الوسيط"
+  },
+  "description": {
+    "en": "Your portrait, story and numbers. Uses the profile in Brand when left empty.",
+    "ar": "صورتك وقصتك وأرقامك. تُستخدم بيانات الملف الشخصي عند تركها فارغة."
+  },
+  "pages": ["home", "about"],
+  "repeatable": false,
+  "fields": {
+    "eyebrow": {
+      "kind": "text",
+      "label": {
+        "en": "Eyebrow",
+        "ar": "العنوان الصغير"
+      },
+      "max": 60
+    },
+    "title": {
+      "kind": "text",
+      "label": {
+        "en": "Title",
+        "ar": "العنوان"
+      },
+      "max": 140
+    },
+    "name": {
+      "kind": "text",
+      "label": {
+        "en": "Name",
+        "ar": "الاسم"
+      },
+      "max": 80
+    },
+    "role": {
+      "kind": "text",
+      "label": {
+        "en": "Role",
+        "ar": "المسمى"
+      },
+      "max": 80
+    },
+    "body": {
+      "kind": "richtext",
+      "label": {
+        "en": "Story",
+        "ar": "القصة"
+      },
+      "max": 3000
+    },
+    "image": {
+      "kind": "image",
+      "label": {
+        "en": "Portrait",
+        "ar": "الصورة الشخصية"
+      }
+    },
+    "stats": {
+      "kind": "list",
+      "label": {
+        "en": "Numbers",
+        "ar": "الأرقام"
+      },
+      "max": 4,
+      "item": {
+        "value": {
+          "kind": "number",
+          "label": {
+            "en": "Number",
+            "ar": "الرقم"
+          },
+          "min": 0
+        },
+        "suffix": {
+          "kind": "text",
+          "label": {
+            "en": "Suffix",
+            "ar": "اللاحقة"
+          },
+          "max": 8,
+          "localized": false
+        },
+        "label": {
+          "kind": "text",
+          "label": {
+            "en": "Label",
+            "ar": "الوصف"
+          },
+          "max": 40
+        }
+      }
+    },
+    "cta": {
+      "kind": "link",
+      "label": {
+        "en": "Button",
+        "ar": "الزر"
+      }
+    }
+  },
+  "defaults": {
+    "title": {
+      "en": "Advice you can trust",
+      "ar": "استشارة تثق بها"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "$comment": "agent-atelier UI strings, merged over _core/i18n.json.",
+  "en": {
+    "cta.header": "Private viewing"
+  },
+  "ar": {
+    "cta.header": "معاينة خاصة"
+  }
+}

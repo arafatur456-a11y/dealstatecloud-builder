@@ -1,0 +1,26 @@
+.c-stats__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: var(--space-5);
+  margin: 0;
+}
+.c-stat {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border-block-start: 2px solid var(--c-primary);
+}
+.c-stat dt {
+  color: var(--c-muted);
+  font-size: var(--fs-sm);
+}
+.c-stat dd {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(2.4rem, 1.8rem + 2.4vw, 3.6rem);
+  line-height: 1;
+}
+.c-stat__suffix {
+  color: var(--c-primary);
+}

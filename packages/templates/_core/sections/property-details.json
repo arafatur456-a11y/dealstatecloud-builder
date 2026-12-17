@@ -1,0 +1,32 @@
+{
+  "type": "property-details",
+  "label": {
+    "en": "Property details",
+    "ar": "تفاصيل العقار"
+  },
+  "description": {
+    "en": "Description, facts, features, floor plans, map and a viewing form.",
+    "ar": "الوصف والمعلومات والمزايا والمخططات والخريطة ونموذج المعاينة."
+  },
+  "pages": ["property"],
+  "repeatable": false,
+  "fields": {
+    "form": {
+      "kind": "form",
+      "label": {
+        "en": "Viewing form",
+        "ar": "نموذج المعاينة"
+      }
+    },
+    "showMap": {
+      "kind": "toggle",
+      "label": {
+        "en": "Show map",
+        "ar": "إظهار الخريطة"
+      }
+    }
+  },
+  "defaults": {
+    "showMap": true
+  }
+}

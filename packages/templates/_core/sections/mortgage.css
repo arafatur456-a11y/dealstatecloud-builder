@@ -1,0 +1,67 @@
+.c-mortgage__grid {
+  display: grid;
+  gap: var(--space-7);
+  align-items: center;
+}
+@media (min-width: 960px) {
+  .c-mortgage__grid {
+    grid-template-columns: 0.9fr 1.1fr;
+  }
+}
+.c-mortgage__note {
+  font-size: var(--fs-sm);
+  color: var(--c-muted);
+}
+.c-mortgage__widget {
+  padding: clamp(var(--space-5), 3vw, var(--space-6));
+}
+.c-range label {
+  display: flex;
+  gap: var(--space-1);
+}
+.c-range output {
+  margin-inline-start: auto;
+  font-weight: 700;
+  color: var(--c-primary);
+}
+.c-range input[type='range'] {
+  inline-size: 100%;
+  min-block-size: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  accent-color: var(--c-primary);
+}
+.c-mortgage__result {
+  display: grid;
+  gap: var(--space-4);
+  padding-block-start: var(--space-5);
+  border-block-start: 1px solid var(--panel-line);
+}
+.c-mortgage__monthly {
+  display: grid;
+  margin: 0;
+}
+.c-mortgage__monthly small {
+  color: var(--c-muted);
+}
+.c-mortgage__monthly strong {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+  font-weight: 500;
+  color: var(--c-primary);
+}
+.c-mortgage__result dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  margin: 0;
+}
+.c-mortgage__result dt {
+  font-size: var(--fs-xs);
+  color: var(--c-muted);
+}
+.c-mortgage__result dd {
+  margin: 0;
+  font-weight: 600;
+}

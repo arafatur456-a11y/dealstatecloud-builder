@@ -1,0 +1,31 @@
+.c-page-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-block-size: max(420px, 56svh);
+  padding-block: calc(var(--header-h) + var(--space-7)) var(--space-7);
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--hero-ink);
+}
+.c-page-hero__bg {
+  position: absolute;
+  inset: -6% 0 0;
+  z-index: -2;
+  inline-size: 100%;
+  block-size: 112%;
+  object-fit: cover;
+}
+.c-page-hero__veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--veil);
+}
+.c-page-hero .lead {
+  color: inherit;
+  opacity: 0.86;
+}
+.c-page-hero h1 {
+  max-inline-size: 18ch;
+}

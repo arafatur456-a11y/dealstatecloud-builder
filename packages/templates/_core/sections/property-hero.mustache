@@ -1,0 +1,32 @@
+{{#property}}
+<section class="c-phero" id="{{uid}}">
+  <div class="container">
+    <nav class="c-crumbs" aria-label="{{t.allProperties}}" data-intro style="--i: 0"><a href="{{site.listingsUrl}}">{{t.allProperties}}</a><svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg><span>{{typeLabel}}</span></nav>
+    <div class="c-phero__head">
+      <div>
+        <p class="c-phero__tags" data-intro style="--i: 0"><span class="c-prop__tag">{{purposeLabel}}</span>{{#closed}}<span class="c-prop__tag c-prop__tag--closed">{{statusLabel}}</span>{{/closed}}</p>
+        <h1 data-intro style="--i: 1">{{title}}</h1>
+        <p class="c-phero__loc" data-intro style="--i: 2"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg>{{location}}</p>
+      </div>
+      <div class="c-phero__price" data-intro style="--i: 2">
+        <p><bdi>{{price}}</bdi>{{#priceSuffix}} <small>{{priceSuffix}}</small>{{/priceSuffix}}</p>
+        <div class="btn-row">
+          <a class="btn" href="{{#data.cta}}{{href}}{{/data.cta}}{{^data.cta}}#viewing{{/data.cta}}">{{#data.cta}}{{label}}{{/data.cta}}{{^data.cta}}{{t.bookViewing}}{{/data.cta}}</a>
+          {{#site.contact.whatsappHref}}<a class="btn btn--ghost" href="{{site.contact.whatsappHref}}?text={{property.whatsappText}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> {{t.askWhatsapp}}</a>{{/site.contact.whatsappHref}}
+        </div>
+      </div>
+    </div>
+    <ul class="c-phero__meta" data-intro style="--i: 3">
+      {{#hasRooms}}<li><svg class="icon" aria-hidden="true"><use href="#i-bed"></use></svg>{{bedroomsLabel}}</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-bath"></use></svg>{{bathroomsLabel}}</li>{{/hasRooms}}
+      <li><svg class="icon" aria-hidden="true"><use href="#i-area"></use></svg><bdi>{{area}}</bdi></li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-building"></use></svg>{{typeLabel}}</li>
+    </ul>
+    <div class="c-phero__mosaic c-phero__mosaic--{{galleryCount}}" data-intro style="--i: 3">
+      {{#cover}}<a class="c-phero__main" href="{{cover}}" data-lightbox="{{uid}}" data-caption="{{title}}"><img src="{{cover}}" alt="{{title}}" fetchpriority="high" width="1600" height="1000"></a>{{/cover}}
+      {{#galleryRest}}<a class="c-phero__thumb" href="{{src}}" data-lightbox="{{uid}}" data-caption="{{title}}"><img src="{{src}}" alt="{{t.gallery}} {{index}}" loading="lazy" width="1600" height="1000"></a>{{/galleryRest}}
+      {{#galleryCount}}<span class="c-phero__count"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg>{{galleryLabel}}</span>{{/galleryCount}}
+    </div>
+  </div>
+</section>
+{{/property}}

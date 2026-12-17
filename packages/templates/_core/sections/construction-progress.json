@@ -1,0 +1,46 @@
+{
+  "type": "construction-progress",
+  "label": {
+    "en": "Construction progress",
+    "ar": "مراحل البناء"
+  },
+  "pages": ["project"],
+  "fields": {
+    "eyebrow": {
+      "kind": "text",
+      "label": {
+        "en": "Eyebrow",
+        "ar": "العنوان الصغير"
+      },
+      "max": 60
+    },
+    "title": {
+      "kind": "text",
+      "label": {
+        "en": "Title",
+        "ar": "العنوان"
+      },
+      "required": false,
+      "max": 120
+    },
+    "intro": {
+      "kind": "text",
+      "label": {
+        "en": "Introduction",
+        "ar": "المقدمة"
+      },
+      "multiline": true,
+      "max": 400
+    }
+  },
+  "defaults": {
+    "eyebrow": {
+      "en": "Construction",
+      "ar": "الإنشاءات"
+    },
+    "title": {
+      "en": "Rising on schedule",
+      "ar": "يرتفع وفق الجدول"
+    }
+  }
+}

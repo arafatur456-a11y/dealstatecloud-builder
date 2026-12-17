@@ -1,0 +1,55 @@
+.c-reviews__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.c-review {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  block-size: 100%;
+  margin: 0;
+  padding: var(--space-6);
+  border: 1px solid var(--card-line);
+  border-radius: var(--card-radius);
+  background: var(--card-bg);
+  box-shadow: var(--card-shadow);
+}
+.c-review__mark {
+  inline-size: 2rem;
+  block-size: 2rem;
+  color: var(--c-primary);
+}
+.c-review__stars {
+  margin: 0;
+  font-size: 1.05rem;
+  letter-spacing: 0.15em;
+  background: linear-gradient(to right, var(--c-primary) calc(var(--stars) * 20%), var(--card-line) 0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  inline-size: max-content;
+}
+[dir='rtl'] .c-review__stars {
+  background-image: linear-gradient(to left, var(--c-primary) calc(var(--stars) * 20%), var(--card-line) 0);
+}
+.c-review blockquote {
+  flex: 1;
+  margin: 0;
+  font-size: var(--fs-lg);
+  line-height: 1.55;
+}
+.c-review blockquote p {
+  margin: 0;
+}
+.c-review figcaption {
+  display: grid;
+}
+.c-review figcaption span {
+  font-size: var(--fs-sm);
+  color: var(--c-muted);
+}

@@ -1,0 +1,37 @@
+{
+  "type": "project-gallery",
+  "label": {
+    "en": "Project gallery",
+    "ar": "معرض صور المشروع"
+  },
+  "pages": ["project"],
+  "fields": {
+    "eyebrow": {
+      "kind": "text",
+      "label": {
+        "en": "Eyebrow",
+        "ar": "العنوان الصغير"
+      },
+      "max": 60
+    },
+    "title": {
+      "kind": "text",
+      "label": {
+        "en": "Title",
+        "ar": "العنوان"
+      },
+      "required": false,
+      "max": 120
+    }
+  },
+  "defaults": {
+    "eyebrow": {
+      "en": "Gallery",
+      "ar": "المعرض"
+    },
+    "title": {
+      "en": "Life inside",
+      "ar": "الحياة في الداخل"
+    }
+  }
+}

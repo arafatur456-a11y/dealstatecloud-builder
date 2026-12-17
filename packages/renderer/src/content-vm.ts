@@ -171,6 +171,9 @@ export function projectVM(project: Project, locale: Locale, media: MediaRegistry
 }
 export type ProjectVM = ReturnType<typeof projectVM>;
 
+/** Property types where bedroom and bathroom counts mean nothing. */
+const NO_ROOMS = new Set(['land', 'farm', 'warehouse', 'shop', 'building']);
+
 export function propertyVM(property: Property, locale: Locale, media: MediaRegistry) {
   const lang = locale.lang;
   const cover = property.gallery[0];
@@ -197,6 +200,57 @@ export function propertyVM(property: Property, locale: Locale, media: MediaRegis
     gallery: property.gallery.map((ref, index) => ({ src: media.url(ref), index: index + 1 })),
     featured: property.featured,
     project: property.project ?? '',
+    // Raw values for the listings filter (data attributes) and structured data.
+    priceValue: property.price_sar,
+    areaValue: property.area_sqm,
+    cityKey: property.city.en,
+    city: property.city[lang],
+    purposeIs: { [property.purpose]: true },
+    statusIs: { [property.status]: true },
+    closed: property.status === 'sold' || property.status === 'rented',
+    hasRooms: !NO_ROOMS.has(property.type),
+    bathroomsLabel: locale.plural('bathrooms', property.bathrooms),
+    landArea: property.land_area_sqm ? `${locale.number(property.land_area_sqm)} ${locale.t('sqm')}` : '',
+    facts: [
+      { label: locale.t('fact.type'), value: locale.t(`type.${property.type}`) },
+      { label: locale.t('fact.purpose'), value: locale.t(`purpose.${property.purpose}`) },
+      ...(NO_ROOMS.has(property.type)
+        ? []
+        : [
+            { label: locale.t('fact.bedrooms'), value: locale.number(property.bedrooms) },
+            { label: locale.t('fact.bathrooms'), value: locale.number(property.bathrooms) },
+          ]),
+      { label: locale.t('fact.area'), value: `${locale.number(property.area_sqm)} ${locale.t('sqm')}` },
+      ...(property.land_area_sqm
+        ? [{ label: locale.t('fact.land'), value: `${locale.number(property.land_area_sqm)} ${locale.t('sqm')}` }]
+        : []),
+      ...(property.garage ? [{ label: locale.t('fact.garage'), value: locale.number(property.garage) }] : []),
+      { label: locale.t('fact.status'), value: locale.t(`unit.${property.status}`) },
+    ],
+    features: property.features.map((key) => ({ key, label: locale.strings[`feature.${key}`] ?? humanize(key) })),
+    hasFeatures: property.features.length > 0,
+    floorplans: property.floorplans.map((ref, index) => ({ src: media.url(ref), index: index + 1 })),
+    hasFloorplans: property.floorplans.length > 0,
+    galleryCount: property.gallery.length,
+    galleryLabel: locale.t('photos', { count: locale.number(property.gallery.length) }),
+    galleryRest: property.gallery.slice(1, 5).map((ref, index) => ({ src: media.url(ref), index: index + 2 })),
+    whatsappText: encodeURIComponent(
+      locale.t('whatsappAbout', { title: property.title[lang], id: String(property.property_id) }),
+    ),
+    video: property.video ?? '',
+    map: property.geo
+      ? {
+          embed: `https://www.openstreetmap.org/export/embed.html?bbox=${[
+            property.geo.lng - 0.01,
+            property.geo.lat - 0.006,
+            property.geo.lng + 0.01,
+            property.geo.lat + 0.006,
+          ]
+            .map((n) => n.toFixed(5))
+            .join('%2C')}&layer=mapnik&marker=${property.geo.lat.toFixed(5)}%2C${property.geo.lng.toFixed(5)}`,
+          link: `https://www.openstreetmap.org/?mlat=${property.geo.lat}&mlon=${property.geo.lng}#map=15/${property.geo.lat}/${property.geo.lng}`,
+        }
+      : null,
   };
 }
 export type PropertyVM = ReturnType<typeof propertyVM>;

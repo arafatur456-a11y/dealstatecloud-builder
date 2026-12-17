@@ -1,0 +1,24 @@
+<section class="md-cover" id="{{uid}}">
+  <div class="container">
+    <div class="md-cover__masthead" data-intro style="--i: 0">
+      <span>{{site.name}}</span>
+      {{#data.issue}}<span>{{data.issue}}</span>{{/data.issue}}
+    </div>
+    <h1 class="md-cover__title" data-intro style="--i: 1">{{data.title}}</h1>
+    <div class="md-cover__grid">
+      <figure class="md-cover__figure" data-parallax data-intro style="--i: 2">
+        <img src="{{data.image}}" alt="" fetchpriority="high" width="1600" height="1000" data-depth="-0.15">
+        {{#data.caption}}<figcaption>{{data.caption}}</figcaption>{{/data.caption}}
+      </figure>
+      <div class="md-cover__side" data-intro style="--i: 3">
+        {{#data.intro}}<p class="md-cover__standfirst">{{data.intro}}</p>{{/data.intro}}
+        {{#data.headlines.length}}
+        <ol class="md-cover__lines">
+          {{#data.headlines}}<li><span class="num">{{index}}</span>{{text}}</li>{{/data.headlines}}
+        </ol>
+        {{/data.headlines.length}}
+        {{#data.cta}}<a class="btn" href="{{href}}">{{label}} <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{{/data.cta}}
+      </div>
+    </div>
+  </div>
+</section>

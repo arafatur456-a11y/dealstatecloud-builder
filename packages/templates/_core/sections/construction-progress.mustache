@@ -1,0 +1,30 @@
+{{#project}}{{#hasProgress}}
+<section class="section c-progress" id="{{uid}}">
+  <div class="container c-progress__grid">
+    <div class="section-head">
+      {{#data.eyebrow}}<p class="eyebrow" data-reveal>{{data.eyebrow}}</p>{{/data.eyebrow}}
+      {{#data.title}}<h2 data-reveal>{{data.title}}</h2>{{/data.title}}
+      {{#data.intro}}<p class="lead" data-reveal>{{data.intro}}</p>{{/data.intro}}
+      {{#latestProgress}}
+      <div class="c-ring" style="--p: {{percent}}" data-reveal="zoom" role="img" aria-label="{{percentLabel}} {{t.progressComplete}}">
+        <span class="c-ring__value">{{percentLabel}}</span>
+        <span class="c-ring__label">{{t.progressComplete}} · {{date}}</span>
+      </div>
+      {{/latestProgress}}
+    </div>
+    <ol class="c-timeline">
+      {{#progress}}
+      <li class="c-timeline__item{{#latest}} is-latest{{/latest}}" data-reveal>
+        {{#cover}}<a class="c-timeline__media" href="{{cover}}" data-lightbox="progress" data-caption="{{date}} · {{caption}}"><img src="{{cover}}" alt="{{caption}}" loading="lazy" width="1600" height="1000"></a>{{/cover}}
+        <div>
+          <p class="c-timeline__date">{{date}}</p>
+          <p class="c-timeline__caption">{{caption}}</p>
+          <div class="c-bar" role="img" aria-label="{{percentLabel}}"><span style="--p: {{percent}}"></span></div>
+          <p class="c-timeline__percent">{{percentLabel}}</p>
+        </div>
+      </li>
+      {{/progress}}
+    </ol>
+  </div>
+</section>
+{{/hasProgress}}{{/project}}

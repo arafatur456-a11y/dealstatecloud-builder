@@ -1,0 +1,45 @@
+{
+  "type": "project-overview",
+  "label": {
+    "en": "Project overview",
+    "ar": "نظرة عامة على المشروع"
+  },
+  "pages": ["project"],
+  "fields": {
+    "eyebrow": {
+      "kind": "text",
+      "label": {
+        "en": "Eyebrow",
+        "ar": "العنوان الصغير"
+      },
+      "max": 60
+    },
+    "title": {
+      "kind": "text",
+      "label": {
+        "en": "Title",
+        "ar": "العنوان"
+      },
+      "required": false,
+      "max": 120
+    },
+    "showAmenities": {
+      "kind": "toggle",
+      "label": {
+        "en": "Show amenities",
+        "ar": "إظهار المرافق"
+      }
+    }
+  },
+  "defaults": {
+    "eyebrow": {
+      "en": "Overview",
+      "ar": "نظرة عامة"
+    },
+    "title": {
+      "en": "A new address in the city",
+      "ar": "عنوان جديد في المدينة"
+    },
+    "showAmenities": true
+  }
+}

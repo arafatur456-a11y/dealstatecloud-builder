@@ -1,0 +1,22 @@
+<section class="hr-hero" id="{{uid}}" data-parallax>
+  <div class="container hr-hero__grid">
+    <div class="hr-hero__text">
+      {{#data.eyebrow}}<p class="eyebrow" data-intro style="--i: 0">{{data.eyebrow}}</p>{{/data.eyebrow}}
+      <h1 data-intro style="--i: 1">{{data.title}}</h1>
+      {{#data.intro}}<p class="lead" data-intro style="--i: 2">{{data.intro}}</p>{{/data.intro}}
+      <div class="btn-row" data-intro style="--i: 3">
+        {{#data.cta}}<a class="btn" href="{{href}}">{{label}} <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{{/data.cta}}
+        {{#site.contact.whatsappHref}}<a class="btn btn--ghost" href="{{site.contact.whatsappHref}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> {{t.askWhatsapp}}</a>{{/site.contact.whatsappHref}}
+      </div>
+    </div>
+    <div class="hr-door" data-intro style="--i: 2">
+      <span class="hr-door__lintel" aria-hidden="true"></span>
+      <div class="hr-door__frame" data-tilt data-tilt-max="3">
+        <img src="{{data.image}}" alt="" fetchpriority="high" width="1200" height="1500" data-depth="-0.08">
+      </div>
+    </div>
+  </div>
+  {{#data.search}}{{#facets.has}}
+  <div class="container hr-hero__search" data-intro style="--i: 4">{{> search-form}}</div>
+  {{/facets.has}}{{/data.search}}
+</section>

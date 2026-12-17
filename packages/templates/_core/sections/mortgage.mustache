@@ -1,0 +1,33 @@
+<section class="section c-mortgage" id="{{uid}}">
+  <div class="container c-mortgage__grid">
+    <div>
+      {{> section-head}}
+      <p class="c-mortgage__note" data-reveal>{{t.mortgageNote}}</p>
+    </div>
+    <div class="c-mortgage__widget form__grid" data-mortgage data-reveal="zoom">
+      <div class="field field--full">
+        <label for="{{uid}}-price">{{t.mortgagePrice}}</label>
+        <input id="{{uid}}-price" name="price" type="number" inputmode="numeric" min="0" step="10000" value="{{#property}}{{#purposeIs.sale}}{{priceValue}}{{/purposeIs.sale}}{{^purposeIs.sale}}{{data.price}}{{/purposeIs.sale}}{{/property}}{{^property}}{{data.price}}{{/property}}">
+      </div>
+      <div class="field c-range">
+        <label for="{{uid}}-down">{{t.mortgageDown}} <output data-out-for="down"></output>%</label>
+        <input id="{{uid}}-down" name="down" type="range" min="0" max="90" step="1" value="{{data.down}}">
+      </div>
+      <div class="field c-range">
+        <label for="{{uid}}-rate">{{t.mortgageRate}} <output data-out-for="rate"></output>%</label>
+        <input id="{{uid}}-rate" name="rate" type="range" min="1" max="12" step="0.05" value="{{data.rate}}">
+      </div>
+      <div class="field c-range field--full">
+        <label for="{{uid}}-years">{{t.mortgageYears}} <output data-out-for="years"></output> {{t.mortgageYearsUnit}}</label>
+        <input id="{{uid}}-years" name="years" type="range" min="1" max="30" step="1" value="{{data.years}}">
+      </div>
+      <div class="c-mortgage__result field--full">
+        <p class="c-mortgage__monthly"><small>{{t.mortgageMonthly}}</small><strong data-out="monthly" aria-live="polite">—</strong></p>
+        <dl>
+          <div><dt>{{t.mortgageLoan}}</dt><dd data-out="loan">—</dd></div>
+          <div><dt>{{t.mortgageInterest}}</dt><dd data-out="interest">—</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>

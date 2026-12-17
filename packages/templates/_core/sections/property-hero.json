@@ -1,0 +1,23 @@
+{
+  "type": "property-hero",
+  "label": {
+    "en": "Property header",
+    "ar": "رأس صفحة العقار"
+  },
+  "description": {
+    "en": "Title, price and photo mosaic of the property.",
+    "ar": "عنوان العقار وسعره وصوره."
+  },
+  "pages": ["property"],
+  "repeatable": false,
+  "fields": {
+    "cta": {
+      "kind": "link",
+      "label": {
+        "en": "Button",
+        "ar": "الزر"
+      }
+    }
+  },
+  "defaults": {}
+}

@@ -1,0 +1,191 @@
+{
+  "$schema": "../../schema/json-schema/template-manifest.schema.json",
+  "id": "dev-meridian",
+  "version": "1.0.0",
+  "category": "developer",
+  "name": {
+    "en": "Meridian",
+    "ar": "ميريديان"
+  },
+  "description": {
+    "en": "Editorial white, oversized type and a magazine grid. For developers who tell the story behind each building.",
+    "ar": "أبيض تحريري وخطوط كبيرة وشبكة مجلة. للمطورين الذين يروون قصة كل مبنى."
+  },
+  "tokens": {
+    "colors": {
+      "primary": "#B3122E",
+      "surface": "#FAF9F6",
+      "text": "#121212",
+      "accent": "#1F3A5F"
+    },
+    "fonts": {
+      "en": {
+        "heading": "Playfair Display",
+        "body": "Inter"
+      },
+      "ar": {
+        "heading": "Reem Kufi",
+        "body": "IBM Plex Sans Arabic"
+      }
+    },
+    "radius": "none",
+    "motion": "full"
+  },
+  "pages": ["home", "projects", "project", "about", "contact"],
+  "use": [
+    "about-split",
+    "projects-grid",
+    "stats",
+    "track-record",
+    "testimonials",
+    "faq",
+    "lead-form",
+    "page-hero",
+    "cta-banner",
+    "rich-text",
+    "contact-details",
+    "project-hero",
+    "project-overview",
+    "project-gallery",
+    "masterplan",
+    "unit-types",
+    "payment-plan",
+    "construction-progress",
+    "brochures"
+  ],
+  "sections": [
+    {
+      "type": "meridian-cover",
+      "label": {
+        "en": "Magazine cover",
+        "ar": "غلاف المجلة"
+      },
+      "description": {
+        "en": "A cover-style opening: masthead headline, issue line and a large image with a caption column.",
+        "ar": "افتتاحية على شكل غلاف مجلة: عنوان رئيسي وسطر العدد وصورة كبيرة مع عمود تعليق."
+      },
+      "pages": ["home"],
+      "fields": {
+        "issue": {
+          "kind": "text",
+          "label": {
+            "en": "Issue line",
+            "ar": "سطر العدد"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Headline",
+            "ar": "العنوان"
+          },
+          "max": 100,
+          "required": true
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Standfirst",
+            "ar": "المقدمة"
+          },
+          "max": 300,
+          "multiline": true
+        },
+        "image": {
+          "kind": "image",
+          "label": {
+            "en": "Cover image",
+            "ar": "صورة الغلاف"
+          },
+          "required": true
+        },
+        "caption": {
+          "kind": "text",
+          "label": {
+            "en": "Caption",
+            "ar": "التعليق"
+          },
+          "max": 120
+        },
+        "cta": {
+          "kind": "link",
+          "label": {
+            "en": "Button",
+            "ar": "الزر"
+          }
+        },
+        "headlines": {
+          "kind": "list",
+          "label": {
+            "en": "Cover lines",
+            "ar": "عناوين الغلاف"
+          },
+          "max": 3,
+          "item": {
+            "text": {
+              "kind": "text",
+              "label": {
+                "en": "Text",
+                "ar": "النص"
+              },
+              "max": 80
+            }
+          }
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "Buildings with a point of view",
+          "ar": "مبانٍ لها رؤية"
+        }
+      }
+    },
+    {
+      "type": "meridian-index",
+      "label": {
+        "en": "Project index",
+        "ar": "فهرس المشاريع"
+      },
+      "description": {
+        "en": "A numbered, table-of-contents list of projects with an image that follows the pointer.",
+        "ar": "قائمة مرقمة للمشاريع على شكل فهرس مع صورة تظهر عند المرور."
+      },
+      "pages": ["home", "projects"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 120
+        },
+        "source": {
+          "kind": "ref",
+          "label": {
+            "en": "Projects",
+            "ar": "المشاريع"
+          },
+          "collection": "projects",
+          "maxItems": 20
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "In this issue",
+          "ar": "في هذا العدد"
+        },
+        "source": {}
+      }
+    }
+  ]
+}

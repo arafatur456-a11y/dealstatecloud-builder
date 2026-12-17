@@ -1,0 +1,53 @@
+{
+  "type": "brochures",
+  "label": {
+    "en": "Brochure downloads",
+    "ar": "تحميل الكتيّبات"
+  },
+  "pages": ["project"],
+  "fields": {
+    "eyebrow": {
+      "kind": "text",
+      "label": {
+        "en": "Eyebrow",
+        "ar": "العنوان الصغير"
+      },
+      "max": 60
+    },
+    "title": {
+      "kind": "text",
+      "label": {
+        "en": "Title",
+        "ar": "العنوان"
+      },
+      "required": false,
+      "max": 120
+    },
+    "intro": {
+      "kind": "text",
+      "label": {
+        "en": "Introduction",
+        "ar": "المقدمة"
+      },
+      "multiline": true,
+      "max": 400
+    },
+    "form": {
+      "kind": "form",
+      "label": {
+        "en": "Form before download",
+        "ar": "النموذج قبل التحميل"
+      }
+    }
+  },
+  "defaults": {
+    "eyebrow": {
+      "en": "Brochure",
+      "ar": "الكتيّب"
+    },
+    "title": {
+      "en": "Take the details with you",
+      "ar": "خذ التفاصيل معك"
+    }
+  }
+}

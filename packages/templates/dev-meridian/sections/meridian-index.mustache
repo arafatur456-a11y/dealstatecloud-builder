@@ -1,0 +1,18 @@
+<section class="section md-index" id="{{uid}}">
+  <div class="container">
+    {{> section-head}}
+    <ol class="md-index__list">
+      {{#data.source}}
+      <li class="md-index__item" data-reveal>
+        <a href="{{url}}" class="md-index__link">
+          <span class="md-index__num" aria-hidden="true"></span>
+          <span class="md-index__name">{{name}}</span>
+          <span class="md-index__meta">{{location}}</span>
+          <span class="md-index__status">{{statusLabel}}</span>
+          <img class="md-index__thumb" src="{{cover}}" alt="" loading="lazy" width="1600" height="1000">
+        </a>
+      </li>
+      {{/data.source}}
+    </ol>
+  </div>
+</section>

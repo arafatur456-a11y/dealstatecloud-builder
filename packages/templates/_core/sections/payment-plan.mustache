@@ -1,0 +1,38 @@
+{{#project}}{{#hasPaymentPlans}}
+<section class="section c-plan" id="{{uid}}">
+  <div class="container c-plan__grid">
+    <div class="section-head">
+      {{#data.eyebrow}}<p class="eyebrow" data-reveal>{{data.eyebrow}}</p>{{/data.eyebrow}}
+      {{#data.title}}<h2 data-reveal>{{data.title}}</h2>{{/data.title}}
+      {{#data.intro}}<p class="lead" data-reveal>{{data.intro}}</p>{{/data.intro}}
+      {{#data.note}}<p class="c-plan__note" data-reveal>{{data.note}}</p>{{/data.note}}
+    </div>
+    <div class="glass c-plan__widget" data-payment-plan data-reveal="zoom">
+      <script type="application/json">{{{planConfigJson}}}</script>
+      <div class="form__grid">
+        <div class="field">
+          <label for="{{uid}}-price">{{t.unitType}}</label>
+          <select id="{{uid}}-price" name="price">
+            {{#priceOptions}}<option value="{{value}}">{{label}}</option>{{/priceOptions}}
+          </select>
+        </div>
+        <div class="field">
+          <label for="{{uid}}-plan">{{t.plan}}</label>
+          <select id="{{uid}}-plan" name="plan">
+            {{#paymentPlans}}<option value="{{index}}">{{name}}</option>{{/paymentPlans}}
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap c-plan__table">
+        <table class="table">
+          <thead><tr><th scope="col">{{t.milestone}}</th><th scope="col">{{t.share}}</th><th scope="col">{{t.amount}}</th></tr></thead>
+          <tbody data-out="rows">
+            {{#paymentPlans.0.milestones}}<tr style="--share: {{percent}}"><td>{{label}}</td><td>{{percentLabel}}</td><td>—</td></tr>{{/paymentPlans.0.milestones}}
+          </tbody>
+        </table>
+      </div>
+      <p class="c-plan__total" data-out="total" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+{{/hasPaymentPlans}}{{/project}}

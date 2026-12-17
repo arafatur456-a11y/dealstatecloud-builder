@@ -1,0 +1,9 @@
+{
+  "$comment": "dev-vertex UI strings, merged over _core/i18n.json.",
+  "en": {
+    "cta.header": "Book a visit"
+  },
+  "ar": {
+    "cta.header": "احجز زيارة"
+  }
+}

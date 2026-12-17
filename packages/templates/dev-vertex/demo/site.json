@@ -1,0 +1,1311 @@
+{
+  "config": {
+    "$schema": "../../../schema/json-schema/site-config.schema.json",
+    "schemaVersion": 1,
+    "site": {
+      "id": "rakiza-demo",
+      "category": "developer",
+      "template": {
+        "id": "dev-vertex",
+        "version": "1.0.0"
+      },
+      "languages": {
+        "default": "ar",
+        "enabled": ["ar", "en"],
+        "digits": "latn"
+      },
+      "domain": null
+    },
+    "brand": {
+      "name": {
+        "en": "Rakiza Developments",
+        "ar": "ركيزة للتطوير العقاري"
+      },
+      "tagline": {
+        "en": "Built on clear lines",
+        "ar": "مبنية على خطوط واضحة"
+      },
+      "logo": {
+        "light": "media/logo-light.svg",
+        "dark": "media/logo-dark.svg"
+      },
+      "favicon": "media/favicon.svg",
+      "contact": {
+        "phone": "+966500000000",
+        "whatsapp": "+966500000000",
+        "email": "studio@rakiza.example",
+        "address": {
+          "en": "Building 12, King Fahd Road, Riyadh",
+          "ar": "مبنى 12، طريق الملك فهد، الرياض"
+        },
+        "hours": {
+          "en": "Sat–Thu, 10am–10pm",
+          "ar": "السبت–الخميس، 10 ص – 10 م"
+        },
+        "social": {
+          "instagram": "https://instagram.com/rakiza-demo.example",
+          "x": "https://x.com/rakiza_demo_example"
+        }
+      },
+      "licenses": {
+        "cr": "1010000003"
+      }
+    },
+    "seo": {
+      "title": {
+        "en": "Rakiza Developments | Architecture-led homes",
+        "ar": "ركيزة للتطوير العقاري | منازل يقودها التصميم"
+      },
+      "description": {
+        "en": "Townhouses, villas and towers in Riyadh and Dammam, designed and built by one team.",
+        "ar": "تاون هاوس وفلل وأبراج في الرياض والدمام، يصممها وينفذها فريق واحد."
+      },
+      "ogImage": "media/og.svg"
+    },
+    "forms": {
+      "register-interest": {
+        "purpose": "register-interest",
+        "title": {
+          "en": "Register your interest",
+          "ar": "سجّل اهتمامك"
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Full name",
+              "ar": "الاسم الكامل"
+            }
+          },
+          {
+            "name": "phone",
+            "kind": "phone",
+            "required": true,
+            "label": {
+              "en": "Mobile",
+              "ar": "الجوال"
+            },
+            "placeholder": {
+              "en": "+966 5x xxx xxxx",
+              "ar": "‎+966 5x xxx xxxx"
+            }
+          },
+          {
+            "name": "email",
+            "kind": "email",
+            "label": {
+              "en": "Email",
+              "ar": "البريد الإلكتروني"
+            }
+          },
+          {
+            "name": "unit_type",
+            "kind": "select",
+            "optionsFrom": "units.types",
+            "label": {
+              "en": "Home type",
+              "ar": "نوع الوحدة"
+            }
+          }
+        ],
+        "submitLabel": {
+          "en": "Register",
+          "ar": "سجّل"
+        },
+        "success": {
+          "en": "Thank you. A sales advisor will call you shortly.",
+          "ar": "شكراً لك. سيتواصل معك أحد مستشاري المبيعات قريباً."
+        },
+        "consent": {
+          "en": "I agree to be contacted about Rakiza projects.",
+          "ar": "أوافق على التواصل معي بخصوص مشاريع ركيزة."
+        },
+        "erp": {
+          "category": "buyer",
+          "opportunity_stage": "interested",
+          "tag": "website"
+        }
+      },
+      "brochure": {
+        "purpose": "brochure",
+        "title": {
+          "en": "Get the brochure",
+          "ar": "احصل على الكتيّب"
+        },
+        "intro": {
+          "en": "Leave your details and the download starts straight away.",
+          "ar": "اترك بياناتك ويبدأ التحميل مباشرة."
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Full name",
+              "ar": "الاسم الكامل"
+            }
+          },
+          {
+            "name": "phone",
+            "kind": "phone",
+            "required": true,
+            "label": {
+              "en": "Mobile",
+              "ar": "الجوال"
+            },
+            "placeholder": {
+              "en": "+966 5x xxx xxxx",
+              "ar": "‎+966 5x xxx xxxx"
+            }
+          }
+        ],
+        "submitLabel": {
+          "en": "Get the brochure",
+          "ar": "احصل على الكتيّب"
+        },
+        "success": {
+          "en": "Thank you, your brochure is ready.",
+          "ar": "شكراً لك، الكتيّب جاهز للتحميل."
+        },
+        "erp": {
+          "category": "buyer",
+          "opportunity_stage": "new",
+          "tag": "brochure"
+        }
+      },
+      "contact": {
+        "purpose": "contact",
+        "title": {
+          "en": "Send a message",
+          "ar": "أرسل رسالة"
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Full name",
+              "ar": "الاسم الكامل"
+            }
+          },
+          {
+            "name": "phone",
+            "kind": "phone",
+            "required": true,
+            "label": {
+              "en": "Mobile",
+              "ar": "الجوال"
+            },
+            "placeholder": {
+              "en": "+966 5x xxx xxxx",
+              "ar": "‎+966 5x xxx xxxx"
+            }
+          },
+          {
+            "name": "email",
+            "kind": "email",
+            "label": {
+              "en": "Email",
+              "ar": "البريد الإلكتروني"
+            }
+          },
+          {
+            "name": "project",
+            "kind": "select",
+            "optionsFrom": "projects",
+            "label": {
+              "en": "Project",
+              "ar": "المشروع"
+            }
+          },
+          {
+            "name": "message",
+            "kind": "textarea",
+            "label": {
+              "en": "Message",
+              "ar": "الرسالة"
+            }
+          }
+        ],
+        "submitLabel": {
+          "en": "Send",
+          "ar": "إرسال"
+        },
+        "success": {
+          "en": "Thanks, your message has been sent.",
+          "ar": "شكراً، تم إرسال رسالتك."
+        },
+        "erp": {
+          "category": "buyer",
+          "opportunity_stage": "new",
+          "tag": "contact"
+        }
+      }
+    },
+    "pages": {
+      "home": {
+        "sections": [
+          {
+            "uid": "hero",
+            "type": "vertex-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Rakiza Developments",
+                "ar": "ركيزة للتطوير العقاري"
+              },
+              "title": {
+                "en": "Built on clear lines",
+                "ar": "مبنية على خطوط واضحة"
+              },
+              "intro": {
+                "en": "Homes drawn with restraint and built with care: honest concrete, generous light and plans with nothing to hide.",
+                "ar": "منازل مرسومة بتأنٍ ومبنية بعناية: خرسانة صادقة وضوء وافر ومخططات لا تخفي شيئاً."
+              },
+              "image": "media/hero.svg",
+              "cta": {
+                "label": {
+                  "en": "Explore projects",
+                  "ar": "استكشف المشاريع"
+                },
+                "href": "/projects"
+              },
+              "secondaryCta": {
+                "label": {
+                  "en": "Book a visit",
+                  "ar": "احجز زيارة"
+                },
+                "href": "/contact"
+              },
+              "stats": [
+                {
+                  "value": 14,
+                  "suffix": "",
+                  "label": {
+                    "en": "Years building",
+                    "ar": "عاماً من البناء"
+                  }
+                },
+                {
+                  "value": 1200,
+                  "suffix": "+",
+                  "label": {
+                    "en": "Homes delivered",
+                    "ar": "منزل سُلّم"
+                  }
+                },
+                {
+                  "value": 6,
+                  "suffix": "",
+                  "label": {
+                    "en": "Projects",
+                    "ar": "مشاريع"
+                  }
+                },
+                {
+                  "value": 0,
+                  "suffix": "",
+                  "label": {
+                    "en": "Late handovers",
+                    "ar": "تسليم متأخر"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "projects",
+            "type": "projects-grid",
+            "data": {
+              "eyebrow": {
+                "en": "Projects",
+                "ar": "المشاريع"
+              },
+              "title": {
+                "en": "Current work",
+                "ar": "أعمالنا الحالية"
+              },
+              "source": {},
+              "layout": "featured"
+            }
+          },
+          {
+            "uid": "principles",
+            "type": "vertex-blueprint",
+            "data": {
+              "eyebrow": {
+                "en": "Design principles",
+                "ar": "مبادئ التصميم"
+              },
+              "title": {
+                "en": "Every line has a reason",
+                "ar": "لكل خط سبب"
+              },
+              "image": "media/blueprint.svg",
+              "points": [
+                {
+                  "title": {
+                    "en": "Deep overhangs",
+                    "ar": "بروزات عميقة"
+                  },
+                  "text": {
+                    "en": "Roofs reach 1.8 m past the glass to keep the summer sun off.",
+                    "ar": "تمتد الأسقف 1.8 م أمام الزجاج لتحجب شمس الصيف."
+                  },
+                  "x": 52,
+                  "y": 34
+                },
+                {
+                  "title": {
+                    "en": "Cross ventilation",
+                    "ar": "تهوية متقاطعة"
+                  },
+                  "text": {
+                    "en": "Openings on opposite walls let evening air pass through every room.",
+                    "ar": "فتحات في جدران متقابلة تمرر هواء المساء في كل غرفة."
+                  },
+                  "x": 30,
+                  "y": 60
+                },
+                {
+                  "title": {
+                    "en": "Thermal mass",
+                    "ar": "كتلة حرارية"
+                  },
+                  "text": {
+                    "en": "Thick concrete walls hold the cool of the night into the day.",
+                    "ar": "جدران خرسانية سميكة تحفظ برودة الليل خلال النهار."
+                  },
+                  "x": 72,
+                  "y": 66
+                }
+              ]
+            }
+          },
+          {
+            "uid": "story",
+            "type": "about-split",
+            "data": {
+              "eyebrow": {
+                "en": "Studio",
+                "ar": "الاستوديو"
+              },
+              "title": {
+                "en": "Architects first, developers second",
+                "ar": "معماريون أولاً ومطورون ثانياً"
+              },
+              "body": {
+                "en": "Rakiza was founded by architects who were tired of seeing good drawings value-engineered away. We keep design and construction under one roof so the building you buy is the building we drew.",
+                "ar": "أسسها معماريون سئموا رؤية التصاميم الجيدة تُختصر لخفض التكلفة. نجمع التصميم والتنفيذ تحت سقف واحد ليكون المبنى الذي تشتريه هو المبنى الذي رسمناه."
+              },
+              "image": "media/story.svg",
+              "cta": {
+                "label": {
+                  "en": "About Rakiza",
+                  "ar": "عن ركيزة"
+                },
+                "href": "/about"
+              },
+              "imageSide": "start"
+            }
+          },
+          {
+            "uid": "reviews",
+            "type": "testimonials",
+            "data": {
+              "eyebrow": {
+                "en": "Owners",
+                "ar": "الملاك"
+              },
+              "title": {
+                "en": "Lived in, not just looked at",
+                "ar": "منازل تُعاش، لا تُشاهد فقط"
+              },
+              "items": [
+                {
+                  "quote": {
+                    "en": "The house is cooler in August than our old one was in April.",
+                    "ar": "منزلنا في أغسطس أبرد من منزلنا القديم في أبريل."
+                  },
+                  "name": {
+                    "en": "Majed K.",
+                    "ar": "ماجد ك."
+                  },
+                  "role": {
+                    "en": "Plane Villas",
+                    "ar": "فلل بلين"
+                  }
+                },
+                {
+                  "quote": {
+                    "en": "They handed over the keys on the date written in the contract.",
+                    "ar": "سلّمونا المفاتيح في التاريخ المكتوب في العقد."
+                  },
+                  "name": {
+                    "en": "Reem T.",
+                    "ar": "ريم ت."
+                  },
+                  "role": {
+                    "en": "Plane Villas",
+                    "ar": "فلل بلين"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "register",
+            "type": "lead-form",
+            "data": {
+              "eyebrow": {
+                "en": "Register",
+                "ar": "سجّل"
+              },
+              "title": {
+                "en": "Hear about new launches first",
+                "ar": "اعرف بالإطلاقات الجديدة أولاً"
+              },
+              "form": "register-interest",
+              "showContact": true
+            }
+          }
+        ]
+      },
+      "projects": {
+        "sections": [
+          {
+            "uid": "projects-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Projects",
+                "ar": "المشاريع"
+              },
+              "title": {
+                "en": "Built and building",
+                "ar": "ما بنيناه وما نبنيه"
+              },
+              "image": "media/wide.svg"
+            }
+          },
+          {
+            "uid": "all-projects",
+            "type": "projects-grid",
+            "data": {
+              "title": {
+                "en": "All projects",
+                "ar": "جميع المشاريع"
+              },
+              "source": {},
+              "layout": "grid"
+            }
+          },
+          {
+            "uid": "projects-cta",
+            "type": "cta-banner",
+            "data": {
+              "title": {
+                "en": "See a finished home in person",
+                "ar": "شاهد منزلاً مكتملاً على الطبيعة"
+              },
+              "cta": {
+                "label": {
+                  "en": "Book a visit",
+                  "ar": "احجز زيارة"
+                },
+                "href": "/contact"
+              }
+            }
+          }
+        ]
+      },
+      "project": {
+        "sections": [
+          {
+            "uid": "project-hero",
+            "type": "project-hero",
+            "data": {
+              "cta": {
+                "label": {
+                  "en": "Register interest",
+                  "ar": "سجّل اهتمامك"
+                },
+                "href": "#register"
+              },
+              "showBrochure": true
+            }
+          },
+          {
+            "uid": "overview",
+            "type": "project-overview",
+            "data": {
+              "eyebrow": {
+                "en": "Overview",
+                "ar": "نظرة عامة"
+              },
+              "title": {
+                "en": "About the project",
+                "ar": "عن المشروع"
+              },
+              "showAmenities": true
+            }
+          },
+          {
+            "uid": "gallery",
+            "type": "project-gallery",
+            "data": {
+              "eyebrow": {
+                "en": "Gallery",
+                "ar": "المعرض"
+              },
+              "title": {
+                "en": "Inside the homes",
+                "ar": "من داخل المنازل"
+              }
+            }
+          },
+          {
+            "uid": "masterplan",
+            "type": "masterplan",
+            "data": {
+              "eyebrow": {
+                "en": "Masterplan",
+                "ar": "المخطط العام"
+              },
+              "title": {
+                "en": "Choose your plot",
+                "ar": "اختر قطعتك"
+              },
+              "intro": {
+                "en": "Select a plot to see its status and register interest.",
+                "ar": "اختر قطعة لترى حالتها وتسجّل اهتمامك."
+              },
+              "showLegend": true
+            }
+          },
+          {
+            "uid": "residences",
+            "type": "unit-types",
+            "data": {
+              "eyebrow": {
+                "en": "Homes",
+                "ar": "المنازل"
+              },
+              "title": {
+                "en": "Townhouses and villas",
+                "ar": "تاون هاوس وفلل"
+              },
+              "showUnitsTable": true
+            }
+          },
+          {
+            "uid": "payment",
+            "type": "payment-plan",
+            "data": {
+              "eyebrow": {
+                "en": "Payment plans",
+                "ar": "خطط الدفع"
+              },
+              "title": {
+                "en": "Pay as it rises",
+                "ar": "ادفع مع تقدم البناء"
+              },
+              "note": {
+                "en": "Escrow-protected under Wafi regulations.",
+                "ar": "محمية بحساب ضمان وفق أنظمة وافي."
+              }
+            }
+          },
+          {
+            "uid": "progress",
+            "type": "construction-progress",
+            "data": {
+              "eyebrow": {
+                "en": "Construction",
+                "ar": "الإنشاء"
+              },
+              "title": {
+                "en": "Progress on site",
+                "ar": "سير العمل في الموقع"
+              }
+            }
+          },
+          {
+            "uid": "brochure",
+            "type": "brochures",
+            "data": {
+              "eyebrow": {
+                "en": "Brochure",
+                "ar": "الكتيّب"
+              },
+              "title": {
+                "en": "Take the details home",
+                "ar": "خذ التفاصيل معك"
+              },
+              "form": "brochure"
+            }
+          },
+          {
+            "uid": "register",
+            "type": "lead-form",
+            "data": {
+              "title": {
+                "en": "Reserve your home",
+                "ar": "احجز منزلك"
+              },
+              "form": "register-interest",
+              "showContact": true
+            }
+          }
+        ]
+      },
+      "about": {
+        "sections": [
+          {
+            "uid": "about-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "About",
+                "ar": "من نحن"
+              },
+              "title": {
+                "en": "Design and build, one team",
+                "ar": "تصميم وتنفيذ بفريق واحد"
+              },
+              "image": "media/wide.svg"
+            }
+          },
+          {
+            "uid": "about-numbers",
+            "type": "stats",
+            "data": {
+              "eyebrow": {
+                "en": "Since 2012",
+                "ar": "منذ 2012"
+              },
+              "items": [
+                {
+                  "value": 14,
+                  "suffix": "",
+                  "label": {
+                    "en": "Years",
+                    "ar": "عاماً"
+                  }
+                },
+                {
+                  "value": 1200,
+                  "suffix": "+",
+                  "label": {
+                    "en": "Homes",
+                    "ar": "منزل"
+                  }
+                },
+                {
+                  "value": 38,
+                  "suffix": "",
+                  "label": {
+                    "en": "Architects and engineers",
+                    "ar": "معمارياً ومهندساً"
+                  }
+                },
+                {
+                  "value": 100,
+                  "suffix": "%",
+                  "label": {
+                    "en": "Escrow protected",
+                    "ar": "محمي بحساب ضمان"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "about-principles",
+            "type": "vertex-blueprint",
+            "data": {
+              "eyebrow": {
+                "en": "Design principles",
+                "ar": "مبادئ التصميم"
+              },
+              "title": {
+                "en": "Every line has a reason",
+                "ar": "لكل خط سبب"
+              },
+              "image": "media/blueprint.svg",
+              "points": [
+                {
+                  "title": {
+                    "en": "Deep overhangs",
+                    "ar": "بروزات عميقة"
+                  },
+                  "text": {
+                    "en": "Roofs reach 1.8 m past the glass to keep the summer sun off.",
+                    "ar": "تمتد الأسقف 1.8 م أمام الزجاج لتحجب شمس الصيف."
+                  },
+                  "x": 52,
+                  "y": 34
+                },
+                {
+                  "title": {
+                    "en": "Cross ventilation",
+                    "ar": "تهوية متقاطعة"
+                  },
+                  "text": {
+                    "en": "Openings on opposite walls let evening air pass through every room.",
+                    "ar": "فتحات في جدران متقابلة تمرر هواء المساء في كل غرفة."
+                  },
+                  "x": 30,
+                  "y": 60
+                },
+                {
+                  "title": {
+                    "en": "Thermal mass",
+                    "ar": "كتلة حرارية"
+                  },
+                  "text": {
+                    "en": "Thick concrete walls hold the cool of the night into the day.",
+                    "ar": "جدران خرسانية سميكة تحفظ برودة الليل خلال النهار."
+                  },
+                  "x": 72,
+                  "y": 66
+                }
+              ]
+            }
+          },
+          {
+            "uid": "record",
+            "type": "track-record",
+            "data": {
+              "eyebrow": {
+                "en": "Delivered",
+                "ar": "مُسلّمة"
+              },
+              "title": {
+                "en": "Finished projects",
+                "ar": "مشاريع مكتملة"
+              },
+              "items": [
+                {
+                  "name": {
+                    "en": "Plane Villas",
+                    "ar": "فلل بلين"
+                  },
+                  "place": {
+                    "en": "Dammam",
+                    "ar": "الدمام"
+                  },
+                  "year": 2024,
+                  "units": 30,
+                  "image": "media/record-1.svg"
+                },
+                {
+                  "name": {
+                    "en": "Slab House",
+                    "ar": "بيت سلاب"
+                  },
+                  "place": {
+                    "en": "Riyadh",
+                    "ar": "الرياض"
+                  },
+                  "year": 2021,
+                  "units": 220,
+                  "image": "media/record-2.svg"
+                },
+                {
+                  "name": {
+                    "en": "Column Court",
+                    "ar": "ساحة الأعمدة"
+                  },
+                  "place": {
+                    "en": "Khobar",
+                    "ar": "الخبر"
+                  },
+                  "year": 2017,
+                  "units": 96,
+                  "image": "media/record-3.svg"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "contact": {
+        "sections": [
+          {
+            "uid": "contact-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Contact",
+                "ar": "تواصل"
+              },
+              "title": {
+                "en": "Visit the studio",
+                "ar": "زر الاستوديو"
+              },
+              "image": "media/wide.svg"
+            }
+          },
+          {
+            "uid": "contact-details",
+            "type": "contact-details",
+            "data": {}
+          },
+          {
+            "uid": "contact-form",
+            "type": "lead-form",
+            "data": {
+              "eyebrow": {
+                "en": "Message",
+                "ar": "رسالة"
+              },
+              "title": {
+                "en": "Tell us what you are looking for",
+                "ar": "أخبرنا بما تبحث عنه"
+              },
+              "form": "contact"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "content": {
+    "projects": [
+      {
+        "slug": "axis-residences",
+        "name": {
+          "en": "Axis Residences",
+          "ar": "مساكن المحور"
+        },
+        "summary": {
+          "en": "Townhouses and villas on a single landscaped spine in north Riyadh",
+          "ar": "تاون هاوس وفلل على محور واحد منسّق في شمال الرياض"
+        },
+        "description": {
+          "en": "A straight, tree-lined spine runs the length of the site. Every home opens onto it; cars stay at the edges.\n\nFacades are fair-faced concrete and bronze screens, detailed to age well in the sun.",
+          "ar": "يمتد محور مستقيم تصطف عليه الأشجار على طول الموقع. تطل عليه كل المنازل، وتبقى السيارات على الأطراف.\n\nالواجهات من الخرسانة الظاهرة وشاشات البرونز، مصممة لتشيخ بجمال تحت الشمس."
+        },
+        "status": "under-construction",
+        "city": {
+          "en": "Riyadh",
+          "ar": "الرياض"
+        },
+        "district": {
+          "en": "Al Narjis",
+          "ar": "النرجس"
+        },
+        "geo": {
+          "lat": 24.8571,
+          "lng": 46.6612
+        },
+        "handover": "2027-Q4",
+        "cover": "media/axis-residences/cover.svg",
+        "gallery": [
+          "media/axis-residences/living.svg",
+          "media/axis-residences/majlis.svg",
+          "media/axis-residences/kitchen.svg",
+          "media/axis-residences/bedroom.svg",
+          "media/axis-residences/pool.svg"
+        ],
+        "starting_price_sar": 1950000,
+        "unitTypes": [
+          {
+            "id": "th",
+            "label": {
+              "en": "Townhouse",
+              "ar": "تاون هاوس"
+            },
+            "bedrooms": 4,
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "villa",
+            "label": {
+              "en": "Villa",
+              "ar": "فيلا"
+            },
+            "bedrooms": 5,
+            "floorplan": "media/plans/villa.svg"
+          }
+        ],
+        "units": [
+          {
+            "id": "TH-01",
+            "type": "th",
+            "area_sqm": 304,
+            "price_sar": 2040000,
+            "status": "available",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "TH-02",
+            "type": "th",
+            "area_sqm": 294,
+            "price_sar": 2025000,
+            "status": "available",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "TH-03",
+            "type": "th",
+            "area_sqm": 292,
+            "price_sar": 2020000,
+            "status": "sold",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "TH-04",
+            "type": "th",
+            "area_sqm": 304,
+            "price_sar": 2005000,
+            "status": "available",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "TH-05",
+            "type": "th",
+            "area_sqm": 308,
+            "price_sar": 1975000,
+            "status": "reserved",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "TH-06",
+            "type": "th",
+            "area_sqm": 306,
+            "price_sar": 2035000,
+            "status": "sold",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "TH-07",
+            "type": "th",
+            "area_sqm": 303,
+            "price_sar": 1950000,
+            "status": "available",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "TH-08",
+            "type": "th",
+            "area_sqm": 299,
+            "price_sar": 1985000,
+            "status": "available",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "TH-09",
+            "type": "th",
+            "area_sqm": 308,
+            "price_sar": 1985000,
+            "status": "available",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "TH-10",
+            "type": "th",
+            "area_sqm": 305,
+            "price_sar": 2035000,
+            "status": "sold",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "TH-11",
+            "type": "th",
+            "area_sqm": 295,
+            "price_sar": 1950000,
+            "status": "available",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "TH-12",
+            "type": "th",
+            "area_sqm": 306,
+            "price_sar": 1975000,
+            "status": "reserved",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "V-01",
+            "type": "villa",
+            "area_sqm": 425,
+            "price_sar": 3375000,
+            "status": "sold",
+            "floorplan": "media/plans/villa.svg"
+          },
+          {
+            "id": "V-02",
+            "type": "villa",
+            "area_sqm": 429,
+            "price_sar": 3550000,
+            "status": "available",
+            "floorplan": "media/plans/villa.svg"
+          },
+          {
+            "id": "V-03",
+            "type": "villa",
+            "area_sqm": 425,
+            "price_sar": 3365000,
+            "status": "available",
+            "floorplan": "media/plans/villa.svg"
+          },
+          {
+            "id": "V-04",
+            "type": "villa",
+            "area_sqm": 437,
+            "price_sar": 3415000,
+            "status": "available",
+            "floorplan": "media/plans/villa.svg"
+          }
+        ],
+        "masterplan": {
+          "image": "media/axis-residences/masterplan.svg",
+          "zones": [
+            {
+              "unit": "TH-01",
+              "polygon": "14,12 21,12 21,30 14,30"
+            },
+            {
+              "unit": "TH-02",
+              "polygon": "22.5,12 29.5,12 29.5,30 22.5,30"
+            },
+            {
+              "unit": "TH-03",
+              "polygon": "31,12 38,12 38,30 31,30"
+            },
+            {
+              "unit": "TH-04",
+              "polygon": "39.5,12 46.5,12 46.5,30 39.5,30"
+            },
+            {
+              "unit": "TH-05",
+              "polygon": "48,12 55,12 55,30 48,30"
+            },
+            {
+              "unit": "TH-06",
+              "polygon": "56.5,12 63.5,12 63.5,30 56.5,30"
+            },
+            {
+              "unit": "TH-07",
+              "polygon": "14,34 21,34 21,52 14,52"
+            },
+            {
+              "unit": "TH-08",
+              "polygon": "22.5,34 29.5,34 29.5,52 22.5,52"
+            },
+            {
+              "unit": "TH-09",
+              "polygon": "31,34 38,34 38,52 31,52"
+            },
+            {
+              "unit": "TH-10",
+              "polygon": "39.5,34 46.5,34 46.5,52 39.5,52"
+            },
+            {
+              "unit": "TH-11",
+              "polygon": "48,34 55,34 55,52 48,52"
+            },
+            {
+              "unit": "TH-12",
+              "polygon": "56.5,34 63.5,34 63.5,52 56.5,52"
+            },
+            {
+              "unit": "V-01",
+              "polygon": "14,66 26,66 26,88 14,88"
+            },
+            {
+              "unit": "V-02",
+              "polygon": "28,66 40,66 40,88 28,88"
+            },
+            {
+              "unit": "V-03",
+              "polygon": "42,66 54,66 54,88 42,88"
+            },
+            {
+              "unit": "V-04",
+              "polygon": "56,66 68,66 68,88 56,88"
+            }
+          ]
+        },
+        "paymentPlans": [
+          {
+            "name": {
+              "en": "10 / 50 / 40",
+              "ar": "10 / 50 / 40"
+            },
+            "milestones": [
+              {
+                "label": {
+                  "en": "On booking",
+                  "ar": "عند الحجز"
+                },
+                "percent": 10
+              },
+              {
+                "label": {
+                  "en": "Structure complete",
+                  "ar": "اكتمال الهيكل"
+                },
+                "percent": 25
+              },
+              {
+                "label": {
+                  "en": "Facade complete",
+                  "ar": "اكتمال الواجهات"
+                },
+                "percent": 25
+              },
+              {
+                "label": {
+                  "en": "On handover",
+                  "ar": "عند التسليم"
+                },
+                "percent": 40
+              }
+            ]
+          },
+          {
+            "name": {
+              "en": "Post-handover 30 / 70",
+              "ar": "بعد التسليم 30 / 70"
+            },
+            "milestones": [
+              {
+                "label": {
+                  "en": "On booking",
+                  "ar": "عند الحجز"
+                },
+                "percent": 10
+              },
+              {
+                "label": {
+                  "en": "During construction",
+                  "ar": "أثناء البناء"
+                },
+                "percent": 20
+              },
+              {
+                "label": {
+                  "en": "On handover",
+                  "ar": "عند التسليم"
+                },
+                "percent": 30
+              },
+              {
+                "label": {
+                  "en": "12 months after handover",
+                  "ar": "بعد 12 شهراً من التسليم"
+                },
+                "percent": 40
+              }
+            ]
+          }
+        ],
+        "progress": [
+          {
+            "date": "2026-02",
+            "percent": 14,
+            "caption": {
+              "en": "Excavation and foundations",
+              "ar": "الحفر والقواعد"
+            },
+            "media": ["media/axis-residences/progress-1.svg"]
+          },
+          {
+            "date": "2026-07",
+            "percent": 41,
+            "caption": {
+              "en": "Structures rising",
+              "ar": "ارتفاع الهياكل"
+            },
+            "media": ["media/axis-residences/progress-2.svg"]
+          },
+          {
+            "date": "2026-11",
+            "percent": 66,
+            "caption": {
+              "en": "Facades and landscaping",
+              "ar": "الواجهات وتنسيق المواقع"
+            },
+            "media": ["media/axis-residences/progress-3.svg"]
+          }
+        ],
+        "brochures": [
+          {
+            "label": {
+              "en": "Axis Residences brochure",
+              "ar": "كتيّب مساكن المحور"
+            },
+            "file": {
+              "en": "media/axis-residences/brochure-en.pdf",
+              "ar": "media/axis-residences/brochure-ar.pdf"
+            },
+            "gated": true
+          }
+        ],
+        "amenities": ["park", "pool", "gym", "mosque", "kids", "security"]
+      },
+      {
+        "slug": "monolith-towers",
+        "name": {
+          "en": "Monolith Towers",
+          "ar": "أبراج مونوليث"
+        },
+        "summary": {
+          "en": "Two residential towers joined by a sky bridge",
+          "ar": "برجان سكنيان يربطهما جسر معلّق"
+        },
+        "description": {
+          "en": "Apartments from one to four bedrooms, with a shared sky bridge of pools and gardens on level 28.",
+          "ar": "شقق من غرفة إلى أربع غرف، مع جسر معلّق مشترك من المسابح والحدائق في الدور 28."
+        },
+        "status": "launching",
+        "city": {
+          "en": "Riyadh",
+          "ar": "الرياض"
+        },
+        "district": {
+          "en": "King Abdullah Financial District",
+          "ar": "مركز الملك عبدالله المالي"
+        },
+        "handover": "2028-Q3",
+        "cover": "media/monolith-towers/cover.svg",
+        "starting_price_sar": 1250000,
+        "amenities": ["gym", "pool", "concierge"]
+      },
+      {
+        "slug": "plane-villas",
+        "name": {
+          "en": "Plane Villas",
+          "ar": "فلل بلين"
+        },
+        "summary": {
+          "en": "Thirty flat-roofed villas, delivered in 2024",
+          "ar": "ثلاثون فيلا بأسطح مستوية، سُلّمت في 2024"
+        },
+        "description": {
+          "en": "Single-storey courtyard villas with roof terraces, completed and fully occupied.",
+          "ar": "فلل من دور واحد بأفنية وأسطح مفتوحة، مكتملة ومسكونة بالكامل."
+        },
+        "status": "delivered",
+        "city": {
+          "en": "Dammam",
+          "ar": "الدمام"
+        },
+        "district": {
+          "en": "Al Shati",
+          "ar": "الشاطئ"
+        },
+        "handover": "2025-Q2",
+        "cover": "media/plane-villas/cover.svg",
+        "amenities": ["park", "parking", "security"]
+      }
+    ],
+    "properties": []
+  }
+}

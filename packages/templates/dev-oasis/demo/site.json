@@ -1,0 +1,1429 @@
+{
+  "config": {
+    "$schema": "../../../schema/json-schema/site-config.schema.json",
+    "schemaVersion": 1,
+    "site": {
+      "id": "wahat-demo",
+      "category": "developer",
+      "template": {
+        "id": "dev-oasis",
+        "version": "1.0.0"
+      },
+      "languages": {
+        "default": "ar",
+        "enabled": ["ar", "en"],
+        "digits": "latn"
+      },
+      "domain": null
+    },
+    "brand": {
+      "name": {
+        "en": "Wahat Communities",
+        "ar": "واحات للمجتمعات السكنية"
+      },
+      "tagline": {
+        "en": "Homes gathered around green courtyards",
+        "ar": "منازل تلتف حول أفنية خضراء"
+      },
+      "logo": {
+        "light": "media/logo-light.svg",
+        "dark": "media/logo-dark.svg"
+      },
+      "favicon": "media/favicon.svg",
+      "contact": {
+        "phone": "+966500000000",
+        "whatsapp": "+966500000000",
+        "email": "sales@wahat.example",
+        "address": {
+          "en": "Sales gallery, Anas Ibn Malik Road, Riyadh",
+          "ar": "صالة المبيعات، طريق أنس بن مالك، الرياض"
+        },
+        "hours": {
+          "en": "Sat–Thu, 10am–10pm",
+          "ar": "السبت–الخميس، 10 ص – 10 م"
+        },
+        "mapUrl": "https://www.google.com/maps/search/?api=1&query=24.8605,46.6573",
+        "social": {
+          "instagram": "https://instagram.com/wahat.example",
+          "x": "https://x.com/wahat_example"
+        }
+      },
+      "licenses": {
+        "cr": "1010000001"
+      }
+    },
+    "seo": {
+      "title": {
+        "en": "Wahat Communities | Courtyard homes for families",
+        "ar": "واحات للمجتمعات السكنية | منازل بأفنية للعائلات"
+      },
+      "description": {
+        "en": "Courtyard townhouses and villas in Riyadh, Jeddah and Khobar with escrow-protected payment plans.",
+        "ar": "تاون هاوس وفلل بأفنية في الرياض وجدة والخبر بخطط دفع محمية بحساب ضمان."
+      },
+      "ogImage": "media/og.svg"
+    },
+    "forms": {
+      "register-interest": {
+        "purpose": "register-interest",
+        "title": {
+          "en": "Register your interest",
+          "ar": "سجّل اهتمامك"
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Full name",
+              "ar": "الاسم الكامل"
+            }
+          },
+          {
+            "name": "phone",
+            "kind": "phone",
+            "required": true,
+            "label": {
+              "en": "Mobile",
+              "ar": "الجوال"
+            },
+            "placeholder": {
+              "en": "+966 5x xxx xxxx",
+              "ar": "‎+966 5x xxx xxxx"
+            }
+          },
+          {
+            "name": "email",
+            "kind": "email",
+            "label": {
+              "en": "Email",
+              "ar": "البريد الإلكتروني"
+            }
+          },
+          {
+            "name": "unit_type",
+            "kind": "select",
+            "optionsFrom": "units.types",
+            "label": {
+              "en": "Home type",
+              "ar": "نوع الوحدة"
+            }
+          }
+        ],
+        "submitLabel": {
+          "en": "Register",
+          "ar": "سجّل"
+        },
+        "success": {
+          "en": "Thank you. A sales advisor will call you shortly.",
+          "ar": "شكراً لك. سيتواصل معك أحد مستشاري المبيعات قريباً."
+        },
+        "consent": {
+          "en": "I agree to be contacted about Wahat projects.",
+          "ar": "أوافق على التواصل معي بخصوص مشاريع واحات."
+        },
+        "erp": {
+          "category": "buyer",
+          "opportunity_stage": "interested",
+          "tag": "website"
+        }
+      },
+      "brochure": {
+        "purpose": "brochure",
+        "title": {
+          "en": "Get the brochure",
+          "ar": "احصل على الكتيّب"
+        },
+        "intro": {
+          "en": "Leave your details and the download starts straight away.",
+          "ar": "اترك بياناتك ويبدأ التحميل مباشرة."
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Full name",
+              "ar": "الاسم الكامل"
+            }
+          },
+          {
+            "name": "phone",
+            "kind": "phone",
+            "required": true,
+            "label": {
+              "en": "Mobile",
+              "ar": "الجوال"
+            },
+            "placeholder": {
+              "en": "+966 5x xxx xxxx",
+              "ar": "‎+966 5x xxx xxxx"
+            }
+          }
+        ],
+        "submitLabel": {
+          "en": "Get the brochure",
+          "ar": "احصل على الكتيّب"
+        },
+        "success": {
+          "en": "Thank you, your brochure is ready.",
+          "ar": "شكراً لك، الكتيّب جاهز للتحميل."
+        },
+        "erp": {
+          "category": "buyer",
+          "opportunity_stage": "new",
+          "tag": "brochure"
+        }
+      },
+      "contact": {
+        "purpose": "contact",
+        "title": {
+          "en": "Send a message",
+          "ar": "أرسل رسالة"
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Full name",
+              "ar": "الاسم الكامل"
+            }
+          },
+          {
+            "name": "phone",
+            "kind": "phone",
+            "required": true,
+            "label": {
+              "en": "Mobile",
+              "ar": "الجوال"
+            },
+            "placeholder": {
+              "en": "+966 5x xxx xxxx",
+              "ar": "‎+966 5x xxx xxxx"
+            }
+          },
+          {
+            "name": "email",
+            "kind": "email",
+            "label": {
+              "en": "Email",
+              "ar": "البريد الإلكتروني"
+            }
+          },
+          {
+            "name": "project",
+            "kind": "select",
+            "optionsFrom": "projects",
+            "label": {
+              "en": "Project",
+              "ar": "المشروع"
+            }
+          },
+          {
+            "name": "message",
+            "kind": "textarea",
+            "label": {
+              "en": "Message",
+              "ar": "الرسالة"
+            }
+          }
+        ],
+        "submitLabel": {
+          "en": "Send",
+          "ar": "إرسال"
+        },
+        "success": {
+          "en": "Thanks, your message has been sent.",
+          "ar": "شكراً، تم إرسال رسالتك."
+        },
+        "erp": {
+          "category": "buyer",
+          "opportunity_stage": "new",
+          "tag": "contact"
+        }
+      }
+    },
+    "pages": {
+      "home": {
+        "sections": [
+          {
+            "uid": "hero",
+            "type": "oasis-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Family communities since 2009",
+                "ar": "مجتمعات عائلية منذ 2009"
+              },
+              "title": {
+                "en": "Homes gathered around green courtyards",
+                "ar": "منازل تلتف حول أفنية خضراء"
+              },
+              "intro": {
+                "en": "Townhouses and villas designed for Saudi family life: shaded courtyards, generous majlis and neighbours you know by name.",
+                "ar": "تاون هاوس وفلل صُممت لحياة الأسرة السعودية: أفنية مظللة ومجالس رحبة وجيران تعرفهم بالاسم."
+              },
+              "image": "media/hero-arch.svg",
+              "cta": {
+                "label": {
+                  "en": "Explore communities",
+                  "ar": "استكشف المجتمعات"
+                },
+                "href": "/projects"
+              },
+              "secondaryCta": {
+                "label": {
+                  "en": "Register interest",
+                  "ar": "سجّل اهتمامك"
+                },
+                "href": "#register"
+              },
+              "stats": [
+                {
+                  "value": 1200,
+                  "suffix": "+",
+                  "label": {
+                    "en": "families moved in",
+                    "ar": "أسرة سكنت"
+                  }
+                },
+                {
+                  "value": 7,
+                  "suffix": "",
+                  "label": {
+                    "en": "communities delivered",
+                    "ar": "مجتمعات مُسلّمة"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "story",
+            "type": "about-split",
+            "data": {
+              "eyebrow": {
+                "en": "Our approach",
+                "ar": "نهجنا"
+              },
+              "title": {
+                "en": "Built around how families gather",
+                "ar": "نبني حول طريقة اجتماع الأسرة"
+              },
+              "body": {
+                "en": "We start every plan from the courtyard outwards. Shade, privacy and a place for guests come first; everything else follows.",
+                "ar": "نبدأ كل مخطط من الفناء إلى الخارج. الظل والخصوصية ومكان للضيوف أولاً، وكل ما عدا ذلك يأتي بعدها."
+              },
+              "image": "media/about.svg",
+              "points": [
+                {
+                  "text": {
+                    "en": "Private courtyard in every home",
+                    "ar": "فناء خاص في كل منزل"
+                  }
+                },
+                {
+                  "text": {
+                    "en": "Separate family and guest entrances",
+                    "ar": "مدخل منفصل للعائلة وآخر للضيوف"
+                  }
+                },
+                {
+                  "text": {
+                    "en": "Ten-year structural warranty",
+                    "ar": "ضمان إنشائي لعشر سنوات"
+                  }
+                }
+              ],
+              "cta": {
+                "label": {
+                  "en": "About Wahat",
+                  "ar": "عن واحات"
+                },
+                "href": "/about"
+              },
+              "imageSide": "end"
+            }
+          },
+          {
+            "uid": "projects",
+            "type": "projects-grid",
+            "data": {
+              "eyebrow": {
+                "en": "Communities",
+                "ar": "المجتمعات"
+              },
+              "title": {
+                "en": "Find your courtyard",
+                "ar": "اختر فناءك"
+              },
+              "source": {},
+              "layout": "featured",
+              "cta": {
+                "label": {
+                  "en": "All communities",
+                  "ar": "جميع المجتمعات"
+                },
+                "href": "/projects"
+              }
+            }
+          },
+          {
+            "uid": "courtyard",
+            "type": "oasis-courtyard",
+            "data": {
+              "eyebrow": {
+                "en": "Shared spaces",
+                "ar": "مساحات مشتركة"
+              },
+              "title": {
+                "en": "Life around the courtyard",
+                "ar": "حياة حول الفناء"
+              },
+              "intro": {
+                "en": "Every community is planned around one green heart that everyone can walk to.",
+                "ar": "يُخطط كل مجتمع حول قلب أخضر واحد يصل إليه الجميع سيراً."
+              },
+              "image": "media/courtyard.svg",
+              "items": [
+                {
+                  "title": {
+                    "en": "Palm park",
+                    "ar": "حديقة النخيل"
+                  },
+                  "text": {
+                    "en": "Shaded lawns and a jogging loop under mature palms.",
+                    "ar": "مسطحات مظللة ومسار جري تحت نخيل ناضج."
+                  }
+                },
+                {
+                  "title": {
+                    "en": "Family pool",
+                    "ar": "مسبح عائلي"
+                  },
+                  "text": {
+                    "en": "Separate ladies’ hours and a shallow pool for children.",
+                    "ar": "أوقات مخصصة للسيدات ومسبح ضحل للأطفال."
+                  }
+                },
+                {
+                  "title": {
+                    "en": "Community mosque",
+                    "ar": "مسجد الحي"
+                  },
+                  "text": {
+                    "en": "Within a five-minute walk of every door.",
+                    "ar": "على بعد خمس دقائق سيراً من كل منزل."
+                  }
+                },
+                {
+                  "title": {
+                    "en": "Gated and calm",
+                    "ar": "مسوّر وهادئ"
+                  },
+                  "text": {
+                    "en": "Cars stay at the edges; lanes belong to people.",
+                    "ar": "السيارات على الأطراف والممرات للناس."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "numbers",
+            "type": "stats",
+            "data": {
+              "eyebrow": {
+                "en": "In numbers",
+                "ar": "بالأرقام"
+              },
+              "items": [
+                {
+                  "value": 17,
+                  "suffix": "",
+                  "label": {
+                    "en": "Years building",
+                    "ar": "عاماً من البناء"
+                  }
+                },
+                {
+                  "value": 1200,
+                  "suffix": "+",
+                  "label": {
+                    "en": "Families housed",
+                    "ar": "أسرة سكنت"
+                  }
+                },
+                {
+                  "value": 98,
+                  "suffix": "%",
+                  "label": {
+                    "en": "Handed over on time",
+                    "ar": "سُلّمت في موعدها"
+                  }
+                },
+                {
+                  "value": 4,
+                  "suffix": "",
+                  "label": {
+                    "en": "Cities",
+                    "ar": "مدن"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "reviews",
+            "type": "testimonials",
+            "data": {
+              "eyebrow": {
+                "en": "Residents",
+                "ar": "السكان"
+              },
+              "title": {
+                "en": "Neighbours who chose us",
+                "ar": "جيران اختارونا"
+              },
+              "items": [
+                {
+                  "quote": {
+                    "en": "The courtyard changed how our family spends evenings. The children play where we can see them.",
+                    "ar": "غيّر الفناء طريقة قضاء أسرتنا للمساء، فالأطفال يلعبون حيث نراهم."
+                  },
+                  "name": {
+                    "en": "Abu Faisal",
+                    "ar": "أبو فيصل"
+                  },
+                  "role": {
+                    "en": "Al Nakheel Gardens",
+                    "ar": "حدائق النخيل"
+                  },
+                  "rating": 5
+                },
+                {
+                  "quote": {
+                    "en": "Clear payment plan, honest updates every month and keys on the promised day.",
+                    "ar": "خطة دفع واضحة وتحديثات صادقة كل شهر واستلام في الموعد الموعود."
+                  },
+                  "name": {
+                    "en": "Noura A.",
+                    "ar": "نورة ع."
+                  },
+                  "role": {
+                    "en": "Ghaf Residences",
+                    "ar": "مساكن الغاف"
+                  },
+                  "rating": 5
+                },
+                {
+                  "quote": {
+                    "en": "We visited six developments. Only here did the majlis feel like a real majlis.",
+                    "ar": "زرنا ستة مشاريع، وهنا فقط شعرنا أن المجلس مجلس حقيقي."
+                  },
+                  "name": {
+                    "en": "Khalid M.",
+                    "ar": "خالد م."
+                  },
+                  "role": {
+                    "en": "Sidra Courtyards",
+                    "ar": "أفنية السدرة"
+                  },
+                  "rating": 4
+                }
+              ]
+            }
+          },
+          {
+            "uid": "register",
+            "type": "lead-form",
+            "data": {
+              "eyebrow": {
+                "en": "Register",
+                "ar": "التسجيل"
+              },
+              "title": {
+                "en": "Be first to choose your plot",
+                "ar": "كن أول من يختار قطعته"
+              },
+              "intro": {
+                "en": "Priority booking opens to registered families one week before public launch.",
+                "ar": "يبدأ الحجز المبكر للأسر المسجلة قبل الإطلاق العام بأسبوع."
+              },
+              "form": "register-interest",
+              "showContact": true
+            }
+          }
+        ]
+      },
+      "projects": {
+        "sections": [
+          {
+            "uid": "projects-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Communities",
+                "ar": "المجتمعات"
+              },
+              "title": {
+                "en": "Places to put down roots",
+                "ar": "أماكن لتستقر فيها"
+              },
+              "image": "media/hero-wide.svg"
+            }
+          },
+          {
+            "uid": "all-projects",
+            "type": "projects-grid",
+            "data": {
+              "title": {
+                "en": "Our communities",
+                "ar": "مجتمعاتنا"
+              },
+              "source": {},
+              "layout": "grid"
+            }
+          },
+          {
+            "uid": "projects-cta",
+            "type": "cta-banner",
+            "data": {
+              "title": {
+                "en": "Not sure which community fits?",
+                "ar": "لست متأكداً أي مجتمع يناسبك؟"
+              },
+              "text": {
+                "en": "Tell us about your family and we will suggest a home.",
+                "ar": "أخبرنا عن أسرتك وسنقترح عليك منزلاً."
+              },
+              "cta": {
+                "label": {
+                  "en": "Talk to an advisor",
+                  "ar": "تحدث مع مستشار"
+                },
+                "href": "/contact"
+              }
+            }
+          }
+        ]
+      },
+      "project": {
+        "sections": [
+          {
+            "uid": "project-hero",
+            "type": "project-hero",
+            "data": {
+              "cta": {
+                "label": {
+                  "en": "Register interest",
+                  "ar": "سجّل اهتمامك"
+                },
+                "href": "#register"
+              },
+              "showBrochure": true
+            }
+          },
+          {
+            "uid": "overview",
+            "type": "project-overview",
+            "data": {
+              "eyebrow": {
+                "en": "Overview",
+                "ar": "نظرة عامة"
+              },
+              "title": {
+                "en": "About the community",
+                "ar": "عن المجتمع"
+              },
+              "showAmenities": true
+            }
+          },
+          {
+            "uid": "gallery",
+            "type": "project-gallery",
+            "data": {
+              "eyebrow": {
+                "en": "Gallery",
+                "ar": "المعرض"
+              },
+              "title": {
+                "en": "Inside the homes",
+                "ar": "من داخل المنازل"
+              }
+            }
+          },
+          {
+            "uid": "masterplan",
+            "type": "masterplan",
+            "data": {
+              "eyebrow": {
+                "en": "Masterplan",
+                "ar": "المخطط العام"
+              },
+              "title": {
+                "en": "Choose your plot",
+                "ar": "اختر قطعتك"
+              },
+              "intro": {
+                "en": "Select a plot to see its status and register interest.",
+                "ar": "اختر قطعة لترى حالتها وتسجّل اهتمامك."
+              },
+              "showLegend": true
+            }
+          },
+          {
+            "uid": "residences",
+            "type": "unit-types",
+            "data": {
+              "eyebrow": {
+                "en": "Homes",
+                "ar": "المنازل"
+              },
+              "title": {
+                "en": "Townhouses and villas",
+                "ar": "تاون هاوس وفلل"
+              },
+              "showUnitsTable": true
+            }
+          },
+          {
+            "uid": "payment",
+            "type": "payment-plan",
+            "data": {
+              "eyebrow": {
+                "en": "Payment plans",
+                "ar": "خطط الدفع"
+              },
+              "title": {
+                "en": "Pay as it rises",
+                "ar": "ادفع مع تقدم البناء"
+              },
+              "note": {
+                "en": "Escrow-protected under Wafi regulations.",
+                "ar": "محمية بحساب ضمان وفق أنظمة وافي."
+              }
+            }
+          },
+          {
+            "uid": "progress",
+            "type": "construction-progress",
+            "data": {
+              "eyebrow": {
+                "en": "Construction",
+                "ar": "الإنشاء"
+              },
+              "title": {
+                "en": "Progress on site",
+                "ar": "سير العمل في الموقع"
+              }
+            }
+          },
+          {
+            "uid": "brochure",
+            "type": "brochures",
+            "data": {
+              "eyebrow": {
+                "en": "Brochure",
+                "ar": "الكتيّب"
+              },
+              "title": {
+                "en": "Take the details home",
+                "ar": "خذ التفاصيل معك"
+              },
+              "form": "brochure"
+            }
+          },
+          {
+            "uid": "register",
+            "type": "lead-form",
+            "data": {
+              "title": {
+                "en": "Reserve your home",
+                "ar": "احجز منزلك"
+              },
+              "form": "register-interest",
+              "showContact": true
+            }
+          }
+        ]
+      },
+      "about": {
+        "sections": [
+          {
+            "uid": "about-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "About",
+                "ar": "من نحن"
+              },
+              "title": {
+                "en": "Builders of neighbourhoods",
+                "ar": "بُناة أحياء"
+              },
+              "image": "media/hero-wide.svg"
+            }
+          },
+          {
+            "uid": "about-story",
+            "type": "about-split",
+            "data": {
+              "eyebrow": {
+                "en": "Since 2009",
+                "ar": "منذ 2009"
+              },
+              "title": {
+                "en": "A family company building for families",
+                "ar": "شركة عائلية تبني للعائلات"
+              },
+              "body": {
+                "en": "Wahat began with twelve townhouses in Riyadh. Seventeen years later we still walk every site with the families who will live there.\n\nOur architects, engineers and sales team sit together, so the promise made in the sales gallery is the one built on site.",
+                "ar": "بدأت واحات باثني عشر منزلاً في الرياض. وبعد سبعة عشر عاماً ما زلنا نزور كل موقع مع الأسر التي ستسكنه.\n\nيعمل معماريونا ومهندسونا وفريق المبيعات معاً، فيُبنى في الموقع ما وُعد به في صالة المبيعات."
+              },
+              "image": "media/hero-arch.svg",
+              "imageSide": "start"
+            }
+          },
+          {
+            "uid": "record",
+            "type": "track-record",
+            "data": {
+              "eyebrow": {
+                "en": "Track record",
+                "ar": "سجل الإنجاز"
+              },
+              "title": {
+                "en": "Delivered, on time",
+                "ar": "سُلّمت في موعدها"
+              },
+              "items": [
+                {
+                  "name": {
+                    "en": "Ghaf Residences",
+                    "ar": "مساكن الغاف"
+                  },
+                  "place": {
+                    "en": "Khobar",
+                    "ar": "الخبر"
+                  },
+                  "year": 2025,
+                  "units": 96,
+                  "image": "media/record-3.svg"
+                },
+                {
+                  "name": {
+                    "en": "Rawda Villas",
+                    "ar": "فلل الروضة"
+                  },
+                  "place": {
+                    "en": "Riyadh",
+                    "ar": "الرياض"
+                  },
+                  "year": 2022,
+                  "units": 64,
+                  "image": "media/record-1.svg"
+                },
+                {
+                  "name": {
+                    "en": "Areej Townhouses",
+                    "ar": "تاون هاوس أريج"
+                  },
+                  "place": {
+                    "en": "Qassim",
+                    "ar": "القصيم"
+                  },
+                  "year": 2019,
+                  "units": 120,
+                  "image": "media/record-2.svg"
+                }
+              ]
+            }
+          },
+          {
+            "uid": "courtyard",
+            "type": "oasis-courtyard",
+            "data": {
+              "title": {
+                "en": "What every community includes",
+                "ar": "ما يشمله كل مجتمع"
+              },
+              "image": "media/courtyard.svg",
+              "items": [
+                {
+                  "title": {
+                    "en": "Shade first",
+                    "ar": "الظل أولاً"
+                  },
+                  "text": {
+                    "en": "Trees planted before the first family moves in.",
+                    "ar": "تُزرع الأشجار قبل انتقال أول أسرة."
+                  }
+                },
+                {
+                  "title": {
+                    "en": "Escrow protected",
+                    "ar": "حساب ضمان"
+                  },
+                  "text": {
+                    "en": "Your payments are held in a Wafi escrow account.",
+                    "ar": "تُحفظ دفعاتك في حساب ضمان وفق وافي."
+                  }
+                },
+                {
+                  "title": {
+                    "en": "After-sales team",
+                    "ar": "فريق ما بعد البيع"
+                  },
+                  "text": {
+                    "en": "One number for every request, for ten years.",
+                    "ar": "رقم واحد لكل طلب لمدة عشر سنوات."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "about-cta",
+            "type": "cta-banner",
+            "data": {
+              "title": {
+                "en": "Visit our sales gallery",
+                "ar": "زر صالة المبيعات"
+              },
+              "cta": {
+                "label": {
+                  "en": "Get directions",
+                  "ar": "احصل على الاتجاهات"
+                },
+                "href": "/contact"
+              }
+            }
+          }
+        ]
+      },
+      "contact": {
+        "sections": [
+          {
+            "uid": "contact-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Contact",
+                "ar": "تواصل"
+              },
+              "title": {
+                "en": "We would love to host you",
+                "ar": "يسعدنا استقبالك"
+              },
+              "image": "media/hero-wide.svg"
+            }
+          },
+          {
+            "uid": "contact-details",
+            "type": "contact-details",
+            "data": {}
+          },
+          {
+            "uid": "register",
+            "type": "lead-form",
+            "data": {
+              "eyebrow": {
+                "en": "Message us",
+                "ar": "راسلنا"
+              },
+              "title": {
+                "en": "We reply the same day",
+                "ar": "نرد في اليوم نفسه"
+              },
+              "form": "contact"
+            }
+          },
+          {
+            "uid": "faq",
+            "type": "faq",
+            "data": {
+              "eyebrow": {
+                "en": "Questions",
+                "ar": "أسئلة"
+              },
+              "title": {
+                "en": "Before you visit",
+                "ar": "قبل زيارتك"
+              },
+              "items": [
+                {
+                  "question": {
+                    "en": "Can I book without visiting?",
+                    "ar": "هل يمكنني الحجز دون زيارة؟"
+                  },
+                  "answer": {
+                    "en": "Yes. An advisor can walk you through the plans by video call and send the booking form.",
+                    "ar": "نعم. يمكن لمستشارنا شرح المخططات عبر مكالمة فيديو وإرسال نموذج الحجز."
+                  }
+                },
+                {
+                  "question": {
+                    "en": "Do you work with banks?",
+                    "ar": "هل تتعاملون مع البنوك؟"
+                  },
+                  "answer": {
+                    "en": "We work with the main Saudi banks for off-plan financing and can introduce you.",
+                    "ar": "نتعامل مع البنوك السعودية الرئيسية لتمويل البيع على الخارطة ويمكننا تعريفك بها."
+                  }
+                },
+                {
+                  "question": {
+                    "en": "Where are payments held?",
+                    "ar": "أين تُحفظ الدفعات؟"
+                  },
+                  "answer": {
+                    "en": "In an escrow account registered with Wafi, released only as construction progresses.",
+                    "ar": "في حساب ضمان مسجل لدى وافي، ولا يُصرف إلا مع تقدم البناء."
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "content": {
+    "projects": [
+      {
+        "slug": "al-nakheel-gardens",
+        "name": {
+          "en": "Al Nakheel Gardens",
+          "ar": "حدائق النخيل"
+        },
+        "summary": {
+          "en": "Courtyard townhouses and villas around a palm park in north Riyadh",
+          "ar": "تاون هاوس وفلل بأفنية حول حديقة نخيل شمال الرياض"
+        },
+        "description": {
+          "en": "Al Nakheel Gardens is a walkable community of courtyard townhouses and villas, shaded by date palms and connected by quiet green lanes.\n\nEvery home opens onto a private courtyard, with a family majlis, a maid’s room and covered parking as standard.",
+          "ar": "حدائق النخيل مجتمع سكني من التاون هاوس والفلل ذات الأفنية، تظللها أشجار النخيل وتربطها ممرات خضراء هادئة.\n\nيفتح كل منزل على فناء خاص، مع مجلس عائلي وغرفة خادمة ومواقف مظللة بشكل قياسي."
+        },
+        "status": "under-construction",
+        "city": {
+          "en": "Riyadh",
+          "ar": "الرياض"
+        },
+        "district": {
+          "en": "Al Narjis",
+          "ar": "النرجس"
+        },
+        "geo": {
+          "lat": 24.8605,
+          "lng": 46.6573
+        },
+        "handover": "2027-Q4",
+        "cover": "media/nakheel/cover.svg",
+        "gallery": [
+          "media/nakheel/majlis.svg",
+          "media/nakheel/living.svg",
+          "media/nakheel/pool.svg",
+          "media/nakheel/kitchen.svg",
+          "media/nakheel/bedroom.svg"
+        ],
+        "starting_price_sar": 1850000,
+        "unitTypes": [
+          {
+            "id": "th",
+            "label": {
+              "en": "Courtyard townhouse",
+              "ar": "تاون هاوس بفناء"
+            },
+            "bedrooms": 4,
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "villa",
+            "label": {
+              "en": "Palm villa",
+              "ar": "فيلا النخيل"
+            },
+            "bedrooms": 5,
+            "floorplan": "media/plans/villa.svg"
+          }
+        ],
+        "units": [
+          {
+            "id": "TH-01",
+            "type": "th",
+            "area_sqm": 299,
+            "price_sar": 1935000,
+            "status": "available",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "TH-02",
+            "type": "th",
+            "area_sqm": 289,
+            "price_sar": 1920000,
+            "status": "available",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "TH-03",
+            "type": "th",
+            "area_sqm": 287,
+            "price_sar": 1915000,
+            "status": "sold",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "TH-04",
+            "type": "th",
+            "area_sqm": 299,
+            "price_sar": 1900000,
+            "status": "available",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "TH-05",
+            "type": "th",
+            "area_sqm": 303,
+            "price_sar": 1875000,
+            "status": "reserved",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "TH-06",
+            "type": "th",
+            "area_sqm": 301,
+            "price_sar": 1930000,
+            "status": "sold",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "TH-07",
+            "type": "th",
+            "area_sqm": 298,
+            "price_sar": 1850000,
+            "status": "available",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "TH-08",
+            "type": "th",
+            "area_sqm": 294,
+            "price_sar": 1885000,
+            "status": "available",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "TH-09",
+            "type": "th",
+            "area_sqm": 303,
+            "price_sar": 1880000,
+            "status": "available",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "TH-10",
+            "type": "th",
+            "area_sqm": 300,
+            "price_sar": 1930000,
+            "status": "sold",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "TH-11",
+            "type": "th",
+            "area_sqm": 290,
+            "price_sar": 1850000,
+            "status": "available",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "TH-12",
+            "type": "th",
+            "area_sqm": 301,
+            "price_sar": 1875000,
+            "status": "reserved",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "V-01",
+            "type": "villa",
+            "area_sqm": 415,
+            "price_sar": 3225000,
+            "status": "sold",
+            "floorplan": "media/plans/villa.svg"
+          },
+          {
+            "id": "V-02",
+            "type": "villa",
+            "area_sqm": 419,
+            "price_sar": 3390000,
+            "status": "available",
+            "floorplan": "media/plans/villa.svg"
+          },
+          {
+            "id": "V-03",
+            "type": "villa",
+            "area_sqm": 415,
+            "price_sar": 3215000,
+            "status": "available",
+            "floorplan": "media/plans/villa.svg"
+          },
+          {
+            "id": "V-04",
+            "type": "villa",
+            "area_sqm": 427,
+            "price_sar": 3260000,
+            "status": "available",
+            "floorplan": "media/plans/villa.svg"
+          }
+        ],
+        "masterplan": {
+          "image": "media/nakheel/masterplan.svg",
+          "zones": [
+            {
+              "unit": "TH-01",
+              "polygon": "14,12 21,12 21,30 14,30"
+            },
+            {
+              "unit": "TH-02",
+              "polygon": "22.5,12 29.5,12 29.5,30 22.5,30"
+            },
+            {
+              "unit": "TH-03",
+              "polygon": "31,12 38,12 38,30 31,30"
+            },
+            {
+              "unit": "TH-04",
+              "polygon": "39.5,12 46.5,12 46.5,30 39.5,30"
+            },
+            {
+              "unit": "TH-05",
+              "polygon": "48,12 55,12 55,30 48,30"
+            },
+            {
+              "unit": "TH-06",
+              "polygon": "56.5,12 63.5,12 63.5,30 56.5,30"
+            },
+            {
+              "unit": "TH-07",
+              "polygon": "14,34 21,34 21,52 14,52"
+            },
+            {
+              "unit": "TH-08",
+              "polygon": "22.5,34 29.5,34 29.5,52 22.5,52"
+            },
+            {
+              "unit": "TH-09",
+              "polygon": "31,34 38,34 38,52 31,52"
+            },
+            {
+              "unit": "TH-10",
+              "polygon": "39.5,34 46.5,34 46.5,52 39.5,52"
+            },
+            {
+              "unit": "TH-11",
+              "polygon": "48,34 55,34 55,52 48,52"
+            },
+            {
+              "unit": "TH-12",
+              "polygon": "56.5,34 63.5,34 63.5,52 56.5,52"
+            },
+            {
+              "unit": "V-01",
+              "polygon": "14,66 26,66 26,88 14,88"
+            },
+            {
+              "unit": "V-02",
+              "polygon": "28,66 40,66 40,88 28,88"
+            },
+            {
+              "unit": "V-03",
+              "polygon": "42,66 54,66 54,88 42,88"
+            },
+            {
+              "unit": "V-04",
+              "polygon": "56,66 68,66 68,88 56,88"
+            }
+          ]
+        },
+        "paymentPlans": [
+          {
+            "name": {
+              "en": "10 / 50 / 40",
+              "ar": "10 / 50 / 40"
+            },
+            "milestones": [
+              {
+                "label": {
+                  "en": "On booking",
+                  "ar": "عند الحجز"
+                },
+                "percent": 10
+              },
+              {
+                "label": {
+                  "en": "Structure complete",
+                  "ar": "اكتمال الهيكل"
+                },
+                "percent": 25
+              },
+              {
+                "label": {
+                  "en": "Facade complete",
+                  "ar": "اكتمال الواجهات"
+                },
+                "percent": 25
+              },
+              {
+                "label": {
+                  "en": "On handover",
+                  "ar": "عند التسليم"
+                },
+                "percent": 40
+              }
+            ]
+          },
+          {
+            "name": {
+              "en": "Post-handover 30 / 70",
+              "ar": "بعد التسليم 30 / 70"
+            },
+            "milestones": [
+              {
+                "label": {
+                  "en": "On booking",
+                  "ar": "عند الحجز"
+                },
+                "percent": 10
+              },
+              {
+                "label": {
+                  "en": "During construction",
+                  "ar": "أثناء البناء"
+                },
+                "percent": 20
+              },
+              {
+                "label": {
+                  "en": "On handover",
+                  "ar": "عند التسليم"
+                },
+                "percent": 30
+              },
+              {
+                "label": {
+                  "en": "12 months after handover",
+                  "ar": "بعد 12 شهراً من التسليم"
+                },
+                "percent": 40
+              }
+            ]
+          }
+        ],
+        "progress": [
+          {
+            "date": "2026-02",
+            "percent": 12,
+            "caption": {
+              "en": "Groundworks and foundations",
+              "ar": "أعمال الحفر والقواعد"
+            },
+            "media": ["media/nakheel/progress-1.svg"]
+          },
+          {
+            "date": "2026-07",
+            "percent": 38,
+            "caption": {
+              "en": "Townhouse structures rising",
+              "ar": "ارتفاع هياكل التاون هاوس"
+            },
+            "media": ["media/nakheel/progress-2.svg"]
+          },
+          {
+            "date": "2026-11",
+            "percent": 61,
+            "caption": {
+              "en": "Facades and courtyards",
+              "ar": "الواجهات والأفنية"
+            },
+            "media": ["media/nakheel/progress-3.svg"]
+          }
+        ],
+        "brochures": [
+          {
+            "label": {
+              "en": "Al Nakheel Gardens brochure",
+              "ar": "كتيّب حدائق النخيل"
+            },
+            "file": {
+              "en": "media/nakheel/brochure-en.pdf",
+              "ar": "media/nakheel/brochure-ar.pdf"
+            },
+            "gated": true
+          }
+        ],
+        "amenities": ["park", "pool", "mosque", "kids", "gym", "security"]
+      },
+      {
+        "slug": "sidra-courtyards",
+        "name": {
+          "en": "Sidra Courtyards",
+          "ar": "أفنية السدرة"
+        },
+        "summary": {
+          "en": "Contemporary family villas with shaded gardens in Jeddah",
+          "ar": "فلل عائلية عصرية بحدائق مظللة في جدة"
+        },
+        "description": {
+          "en": "Sidra Courtyards pairs clean contemporary lines with deep shade: planted courtyards, screened terraces and cool, light-filled interiors.",
+          "ar": "تجمع أفنية السدرة بين الخطوط العصرية والظلال العميقة: أفنية مزروعة وشرفات مستورة ومساحات داخلية مضيئة وباردة."
+        },
+        "status": "launching",
+        "city": {
+          "en": "Jeddah",
+          "ar": "جدة"
+        },
+        "district": {
+          "en": "Al Shati",
+          "ar": "الشاطئ"
+        },
+        "handover": "2028-Q3",
+        "cover": "media/sidra/cover.svg",
+        "starting_price_sar": 2650000,
+        "amenities": ["park", "pool", "clubhouse"]
+      },
+      {
+        "slug": "ghaf-residences",
+        "name": {
+          "en": "Ghaf Residences",
+          "ar": "مساكن الغاف"
+        },
+        "summary": {
+          "en": "Garden apartments a short walk from the boulevard in Khobar",
+          "ar": "شقق بحدائق على بعد خطوات من الممشى في الخبر"
+        },
+        "description": {
+          "en": "Two mid-rise buildings of garden and terrace apartments, completed and handed over to their owners in 2025.",
+          "ar": "مبنيان متوسطا الارتفاع من الشقق ذات الحدائق والشرفات، اكتملا وسُلّما لملاكهما في 2025."
+        },
+        "status": "delivered",
+        "city": {
+          "en": "Khobar",
+          "ar": "الخبر"
+        },
+        "district": {
+          "en": "Al Aqrabiyah",
+          "ar": "العقربية"
+        },
+        "handover": "2025-Q2",
+        "cover": "media/ghaf/cover.svg",
+        "amenities": ["gym", "parking", "security"]
+      }
+    ],
+    "properties": []
+  }
+}

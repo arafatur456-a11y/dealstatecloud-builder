@@ -1,0 +1,9 @@
+{
+  "$comment": "agent-heritage UI strings, merged over _core/i18n.json.",
+  "en": {
+    "cta.header": "Book a viewing"
+  },
+  "ar": {
+    "cta.header": "احجز معاينة"
+  }
+}

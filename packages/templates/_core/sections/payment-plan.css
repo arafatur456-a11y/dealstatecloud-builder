@@ -1,0 +1,40 @@
+.c-plan__grid {
+  display: grid;
+  gap: var(--space-7);
+  align-items: start;
+}
+@media (min-width: 960px) {
+  .c-plan__grid {
+    grid-template-columns: 0.8fr 1.2fr;
+  }
+}
+.c-plan__note {
+  font-size: var(--fs-sm);
+  color: var(--c-muted);
+}
+.c-plan__widget {
+  padding: clamp(var(--space-5), 3vw, var(--space-6));
+}
+.c-plan__table {
+  margin-block-start: var(--space-5);
+}
+.c-plan__table tr {
+  background: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--c-primary) 10%, transparent) calc(var(--share, 0) * 1%),
+    transparent 0
+  );
+}
+[dir='rtl'] .c-plan__table tr {
+  background: linear-gradient(
+    to left,
+    color-mix(in srgb, var(--c-primary) 10%, transparent) calc(var(--share, 0) * 1%),
+    transparent 0
+  );
+}
+.c-plan__total {
+  margin: var(--space-4) 0 0;
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  text-align: end;
+}

@@ -1,0 +1,17 @@
+<section class="section c-viewing" id="{{uid}}">
+  <div class="container">
+    <div class="c-viewing__panel{{#data.image}} has-image{{/data.image}}" data-reveal>
+      {{#data.image}}<img class="c-viewing__img" src="{{data.image}}" alt="" loading="lazy" width="1600" height="1000">{{/data.image}}
+      <div class="c-viewing__text">
+        {{#data.eyebrow}}<p class="eyebrow">{{data.eyebrow}}</p>{{/data.eyebrow}}
+        <h2>{{data.title}}</h2>
+        {{#data.text}}<p class="lead">{{data.text}}</p>{{/data.text}}
+        <div class="btn-row">
+          {{#data.cta}}<a class="btn" href="{{href}}"><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg> {{label}}</a>{{/data.cta}}
+          {{#site.contact.whatsappHref}}<a class="btn btn--ghost" href="{{site.contact.whatsappHref}}{{#property}}?text={{whatsappText}}{{/property}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> {{t.askWhatsapp}}</a>{{/site.contact.whatsappHref}}
+          <a class="btn btn--ghost" href="{{site.contact.phoneHref}}"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg> <bdi class="num">{{site.contact.phoneDisplay}}</bdi></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

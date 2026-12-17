@@ -18,6 +18,8 @@ export const RUNTIME_STRINGS: Record<'en' | 'ar', Record<string, string>> = {
     'lightbox.prev': 'Previous image',
     'lightbox.next': 'Next image',
     'plan.total': 'Total: {amount}',
+    'listings.count': '{count} properties',
+    'listings.one': '1 property',
   },
   ar: {
     'form.required': 'يرجى تعبئة هذا الحقل.',
@@ -33,5 +35,7 @@ export const RUNTIME_STRINGS: Record<'en' | 'ar', Record<string, string>> = {
     'lightbox.prev': 'الصورة السابقة',
     'lightbox.next': 'الصورة التالية',
     'plan.total': 'الإجمالي: {amount}',
+    'listings.count': '{count} عقار',
+    'listings.one': 'عقار واحد',
   },
 };

@@ -1,0 +1,31 @@
+{{#project}}{{#brochures.0}}
+<section class="section c-brochures" id="{{uid}}">
+  <span id="brochures"></span>
+  <div class="container c-brochures__grid">
+    <div>
+      <div class="section-head">
+        {{#data.eyebrow}}<p class="eyebrow" data-reveal>{{data.eyebrow}}</p>{{/data.eyebrow}}
+        {{#data.title}}<h2 data-reveal>{{data.title}}</h2>{{/data.title}}
+        {{#data.intro}}<p class="lead" data-reveal>{{data.intro}}</p>{{/data.intro}}
+      </div>
+      <ul class="c-brochures__list" role="list">
+        {{#brochures}}
+        <li class="glass c-brochure" data-reveal>
+          <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+          <span>{{label}}</span>
+          {{#gated}}<a class="btn btn--sm btn--ghost" href="#{{uid}}-form" data-prefill='{"brochure":"{{label}}","_download":"{{file}}"}'>{{t.downloadBrochure}}</a>{{/gated}}
+          {{^gated}}<a class="btn btn--sm btn--ghost" href="{{file}}" download>{{t.downloadBrochure}}</a>{{/gated}}
+        </li>
+        {{/brochures}}
+      </ul>
+    </div>
+    {{#data.form}}
+    <div class="glass c-lead__card" data-reveal="zoom">
+      <h3 class="c-lead__form-title">{{title}}</h3>
+      {{#intro}}<p class="c-lead__form-intro">{{intro}}</p>{{/intro}}
+      {{> lead-form}}
+    </div>
+    {{/data.form}}
+  </div>
+</section>
+{{/brochures.0}}{{/project}}

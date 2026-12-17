@@ -1,0 +1,31 @@
+.c-viewing__panel {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  border-radius: var(--card-radius);
+  background: var(--surface-alt);
+  border: 1px solid var(--card-line);
+}
+.c-viewing__text {
+  padding: clamp(var(--space-6), 5vw, var(--space-8));
+}
+.c-viewing__text h2 {
+  max-inline-size: 20ch;
+}
+.c-viewing__text .btn-row {
+  margin-block-start: var(--space-6);
+}
+.c-viewing__img {
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 260px;
+  object-fit: cover;
+}
+@media (min-width: 900px) {
+  .c-viewing__panel.has-image {
+    grid-template-columns: 0.9fr 1.1fr;
+  }
+  .c-viewing__panel.has-image .c-viewing__img {
+    order: 2;
+  }
+}

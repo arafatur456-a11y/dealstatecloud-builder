@@ -1,0 +1,58 @@
+{
+  "type": "masterplan",
+  "label": {
+    "en": "Interactive masterplan",
+    "ar": "المخطط العام التفاعلي"
+  },
+  "pages": ["project"],
+  "fields": {
+    "eyebrow": {
+      "kind": "text",
+      "label": {
+        "en": "Eyebrow",
+        "ar": "العنوان الصغير"
+      },
+      "max": 60
+    },
+    "title": {
+      "kind": "text",
+      "label": {
+        "en": "Title",
+        "ar": "العنوان"
+      },
+      "required": false,
+      "max": 120
+    },
+    "intro": {
+      "kind": "text",
+      "label": {
+        "en": "Introduction",
+        "ar": "المقدمة"
+      },
+      "multiline": true,
+      "max": 400
+    },
+    "showLegend": {
+      "kind": "toggle",
+      "label": {
+        "en": "Show legend",
+        "ar": "إظهار الدليل"
+      }
+    }
+  },
+  "defaults": {
+    "eyebrow": {
+      "en": "Masterplan",
+      "ar": "المخطط العام"
+    },
+    "title": {
+      "en": "Choose your plot",
+      "ar": "اختر قطعتك"
+    },
+    "intro": {
+      "en": "Hover or tap a plot to see its details. Available plots can be reserved straight away.",
+      "ar": "مرّر أو اضغط على أي قطعة لعرض تفاصيلها. يمكن حجز القطع المتاحة مباشرة."
+    },
+    "showLegend": true
+  }
+}

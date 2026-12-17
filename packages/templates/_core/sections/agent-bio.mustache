@@ -1,0 +1,29 @@
+<section class="section c-bio" id="{{uid}}">
+  <div class="container c-bio__grid">
+    <figure class="c-bio__portrait" data-reveal="zoom">
+      <div class="c-bio__frame" data-tilt data-tilt-max="4">
+        {{#data.image}}<img src="{{data.image}}" alt="{{data.name}}" loading="lazy" width="1200" height="1500">{{/data.image}}
+        {{^data.image}}{{#site.profile.photo}}<img src="{{site.profile.photo}}" alt="{{site.name}}" loading="lazy" width="1200" height="1500">{{/site.profile.photo}}{{/data.image}}
+      </div>
+      <figcaption>
+        <strong>{{#data.name}}{{data.name}}{{/data.name}}{{^data.name}}{{site.name}}{{/data.name}}</strong>
+        <span>{{#data.role}}{{data.role}}{{/data.role}}{{^data.role}}{{site.profile.title}}{{/data.role}}</span>
+      </figcaption>
+    </figure>
+    <div class="c-bio__text">
+      {{#data.eyebrow}}<p class="eyebrow" data-reveal>{{data.eyebrow}}</p>{{/data.eyebrow}}
+      {{#data.title}}<h2 data-reveal>{{data.title}}</h2>{{/data.title}}
+      <div class="prose" data-reveal>{{#data.body}}{{{data.body}}}{{/data.body}}{{^data.body}}<p>{{site.profile.bio}}</p>{{/data.body}}</div>
+      {{#data.stats.length}}
+      <dl class="c-bio__stats" data-reveal>
+        {{#data.stats}}<div><dt>{{label}}</dt><dd><bdi><span data-count-to="{{value}}">{{valueFmt}}</span>{{suffix}}</bdi></dd></div>{{/data.stats}}
+      </dl>
+      {{/data.stats.length}}
+      <div class="btn-row" data-reveal>
+        {{#data.cta}}<a class="btn" href="{{href}}">{{label}} <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{{/data.cta}}
+        {{#site.contact.whatsappHref}}<a class="btn btn--ghost" href="{{site.contact.whatsappHref}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> {{t.askWhatsapp}}</a>{{/site.contact.whatsappHref}}
+      </div>
+      {{#site.licenses.fal}}<p class="c-bio__license">{{t.falLicense}} <bdi class="num">{{site.licenses.fal}}</bdi></p>{{/site.licenses.fal}}
+    </div>
+  </div>
+</section>

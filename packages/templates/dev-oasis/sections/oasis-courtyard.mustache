@@ -1,0 +1,21 @@
+<section class="section oa-court" id="{{uid}}">
+  <div class="container">
+    {{> section-head}}
+    <div class="oa-court__layout">
+      <ol class="oa-court__list">
+        {{#data.items}}
+        <li class="oa-court__item" data-reveal data-reveal-delay="{{index}}0">
+          <span class="oa-court__num" aria-hidden="true">{{index}}</span>
+          <h3>{{title}}</h3>
+          {{#text}}<p>{{text}}</p>{{/text}}
+        </li>
+        {{/data.items}}
+      </ol>
+      <div class="oa-court__medallion" data-reveal="zoom" aria-hidden="true">
+        <svg class="oa-court__ring" viewBox="0 0 600 600"><use href="#oa-ring"></use></svg>
+        {{#data.image}}<img src="{{data.image}}" alt="" loading="lazy" width="1200" height="1200">{{/data.image}}
+      </div>
+    </div>
+  </div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="oa-ring" viewBox="0 0 600 600"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="300" cy="300" r="290"/><circle cx="300" cy="300" r="250" stroke-dasharray="4 10"/><path d="M300 10 L345 255 L590 300 L345 345 L300 590 L255 345 L10 300 L255 255Z"/><path d="M95 95 L322 278 L505 95 L322 322 L505 505 L278 322 L95 505 L278 278Z" opacity=".6"/></g></symbol></svg>
+</section>

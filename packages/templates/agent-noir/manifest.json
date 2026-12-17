@@ -1,0 +1,196 @@
+{
+  "$schema": "../../schema/json-schema/template-manifest.schema.json",
+  "id": "agent-noir",
+  "version": "1.0.0",
+  "category": "agent",
+  "name": {
+    "en": "Noir",
+    "ar": "نوار"
+  },
+  "description": {
+    "en": "Black and champagne, a portrait-led personal brand for agents who sell prime homes.",
+    "ar": "أسود وشمبانيا، هوية شخصية تتصدرها صورتك للوسطاء في العقارات الفاخرة."
+  },
+  "tokens": {
+    "colors": {
+      "primary": "#D6BC8C",
+      "surface": "#0D0C0B",
+      "text": "#F3ECDF",
+      "accent": "#8F7B57"
+    },
+    "fonts": {
+      "en": {
+        "heading": "Cormorant Garamond",
+        "body": "Manrope"
+      },
+      "ar": {
+        "heading": "Amiri",
+        "body": "Almarai"
+      }
+    },
+    "radius": "none",
+    "motion": "full"
+  },
+  "pages": ["home", "listings", "property", "about", "contact"],
+  "use": [
+    "property-search",
+    "listings-grid",
+    "agent-bio",
+    "sold-portfolio",
+    "testimonials",
+    "mortgage",
+    "viewing-cta",
+    "stats",
+    "faq",
+    "page-hero",
+    "property-hero",
+    "property-details",
+    "contact-details",
+    "lead-form",
+    "rich-text",
+    "cta-banner"
+  ],
+  "sections": [
+    {
+      "type": "noir-hero",
+      "label": {
+        "en": "Portrait hero",
+        "ar": "واجهة الصورة الشخصية"
+      },
+      "description": {
+        "en": "Your name in large type beside a framed portrait, with your licence and a search.",
+        "ar": "اسمك بخط كبير بجانب صورة مؤطرة مع رقم الرخصة وبحث سريع."
+      },
+      "pages": ["home"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Name or headline",
+            "ar": "الاسم أو العنوان"
+          },
+          "max": 80,
+          "required": true
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "max": 300,
+          "multiline": true
+        },
+        "image": {
+          "kind": "image",
+          "label": {
+            "en": "Portrait",
+            "ar": "الصورة الشخصية"
+          }
+        },
+        "cta": {
+          "kind": "link",
+          "label": {
+            "en": "Main button",
+            "ar": "الزر الرئيسي"
+          }
+        },
+        "search": {
+          "kind": "toggle",
+          "label": {
+            "en": "Show property search",
+            "ar": "إظهار البحث عن العقارات"
+          }
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "Prime homes, quietly sold",
+          "ar": "عقارات فاخرة تُباع بهدوء"
+        },
+        "search": true
+      }
+    },
+    {
+      "type": "noir-quote",
+      "label": {
+        "en": "Signature quote",
+        "ar": "اقتباس بالتوقيع"
+      },
+      "description": {
+        "en": "A large personal quote signed in your hand, with a row of figures.",
+        "ar": "اقتباس شخصي كبير بتوقيعك مع صف من الأرقام."
+      },
+      "pages": ["home", "about"],
+      "fields": {
+        "quote": {
+          "kind": "text",
+          "label": {
+            "en": "Quote",
+            "ar": "الاقتباس"
+          },
+          "max": 400,
+          "multiline": true,
+          "required": true
+        },
+        "name": {
+          "kind": "text",
+          "label": {
+            "en": "Signature",
+            "ar": "التوقيع"
+          },
+          "max": 60
+        },
+        "stats": {
+          "kind": "list",
+          "label": {
+            "en": "Figures",
+            "ar": "الأرقام"
+          },
+          "max": 4,
+          "item": {
+            "value": {
+              "kind": "number",
+              "label": {
+                "en": "Number",
+                "ar": "الرقم"
+              },
+              "min": 0
+            },
+            "suffix": {
+              "kind": "text",
+              "label": {
+                "en": "Suffix",
+                "ar": "اللاحقة"
+              },
+              "max": 8,
+              "localized": false
+            },
+            "label": {
+              "kind": "text",
+              "label": {
+                "en": "Label",
+                "ar": "الوصف"
+              },
+              "max": 40
+            }
+          }
+        }
+      },
+      "defaults": {
+        "quote": {
+          "en": "I represent fewer homes, so each one gets my full attention.",
+          "ar": "أمثّل عدداً أقل من العقارات لينال كل منها اهتمامي الكامل."
+        }
+      }
+    }
+  ]
+}

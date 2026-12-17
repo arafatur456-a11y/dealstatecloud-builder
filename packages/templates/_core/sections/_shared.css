@@ -1,0 +1,234 @@
+/*
+ * Shared section library. Neutral by design: every colour, radius and surface comes from variables a design
+ * sets in its styles.css (with these fallbacks). Logical properties only, so one stylesheet serves EN and AR.
+ */
+:root {
+  --surface-alt: var(--c-surface-2);
+  --card-bg: var(--c-surface-2);
+  --card-line: var(--c-line);
+  --card-radius: calc(var(--radius) * 1.25);
+  --card-shadow: none;
+  --panel-bg: var(--c-surface-2);
+  --panel-line: var(--c-line);
+  --panel-shadow: var(--shadow-md);
+  --media-radius: var(--radius);
+  --veil: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--c-surface) 92%, transparent) 8%,
+    color-mix(in srgb, var(--c-surface) 35%, transparent) 60%,
+    transparent
+  );
+  --hero-ink: var(--c-text);
+  --tag-bg: var(--c-primary);
+  --tag-fg: var(--c-on-primary);
+  --ok: #2f9e6a;
+  --warn: #c98a12;
+  --closed: #8a8f99;
+}
+
+.card {
+  background: var(--card-bg);
+  border-color: var(--card-line);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+}
+
+.c-panel,
+.c-lead__card,
+.c-pdetail__card,
+.c-mortgage__widget,
+.c-plan__widget,
+.c-overview__facts,
+.c-mp__panel,
+.c-contact__card,
+.c-brochure {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-line);
+  border-radius: var(--card-radius);
+  box-shadow: var(--panel-shadow);
+}
+
+.c-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5);
+  margin-block-end: var(--space-7);
+}
+
+.c-head-row .section-head {
+  margin-block-end: 0;
+}
+
+.c-points,
+.c-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  margin: var(--space-5) 0 var(--space-6);
+  padding: 0;
+  list-style: none;
+}
+
+.c-points {
+  display: grid;
+}
+
+.c-points li,
+.c-chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.c-chips li {
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--card-line);
+  border-radius: 999px;
+  font-size: var(--fs-sm);
+}
+
+.c-points .icon,
+.c-chips .icon {
+  color: var(--c-primary);
+}
+
+/* Property card (listings, related, search results) */
+.c-listings__grid,
+.c-projects__grid {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.c-listing,
+.c-listing .card {
+  block-size: 100%;
+}
+
+.c-prop__tag {
+  position: absolute;
+  inset-block-start: var(--space-4);
+  inset-inline-start: var(--space-4);
+  z-index: 2;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: var(--tag-bg);
+  color: var(--tag-fg);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.c-phero__tags .c-prop__tag {
+  position: static;
+  display: inline-block;
+}
+
+.c-prop.is-closed .c-prop__tag,
+.c-prop__tag--closed {
+  background: var(--closed);
+  color: #fff;
+}
+
+.c-prop.is-closed img {
+  filter: grayscale(0.7);
+}
+
+.c-prop__price {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  color: var(--c-primary);
+}
+
+.c-prop__price small {
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  color: var(--c-muted);
+}
+
+.c-prop .card__title {
+  font-size: 1.2rem;
+}
+
+.c-prop__loc {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--c-muted);
+}
+
+.c-prop__meta {
+  margin-block-start: auto;
+  padding-block-start: var(--space-3);
+  border-block-start: 1px solid var(--card-line);
+}
+
+.c-prop__type {
+  margin-inline-start: auto;
+}
+
+/* Search form (hero, quick search) */
+.c-search {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  align-items: end;
+}
+
+.c-search .btn {
+  min-block-size: 50px;
+}
+
+/* Facts list */
+.c-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
+  margin: 0;
+  border: 1px solid var(--card-line);
+  border-block-end: 0;
+  border-inline-end: 0;
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  background: var(--card-bg);
+}
+
+.c-facts > div {
+  padding: var(--space-4);
+  border-block-end: 1px solid var(--card-line);
+  border-inline-end: 1px solid var(--card-line);
+}
+
+.c-facts dt {
+  font-size: var(--fs-xs);
+  color: var(--c-muted);
+}
+
+.c-facts dd {
+  margin: var(--space-1) 0 0;
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .c-head-row {
+    margin-block-end: var(--space-6);
+  }
+}
+
+/* Grid children may shrink below their content (long select options, wide tables). */
+[class*='__grid'] > *,
+[class*='__layout'] > * {
+  min-inline-size: 0;
+}
+
+.field select {
+  max-inline-size: 100%;
+  text-overflow: ellipsis;
+}

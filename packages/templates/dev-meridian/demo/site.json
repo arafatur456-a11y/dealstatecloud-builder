@@ -1,0 +1,1222 @@
+{
+  "config": {
+    "$schema": "../../../schema/json-schema/site-config.schema.json",
+    "schemaVersion": 1,
+    "site": {
+      "id": "qalam-demo",
+      "category": "developer",
+      "template": {
+        "id": "dev-meridian",
+        "version": "1.0.0"
+      },
+      "languages": {
+        "default": "ar",
+        "enabled": ["ar", "en"],
+        "digits": "latn"
+      },
+      "domain": null
+    },
+    "brand": {
+      "name": {
+        "en": "Qalam Developments",
+        "ar": "قلم للتطوير العقاري"
+      },
+      "tagline": {
+        "en": "Buildings with a point of view",
+        "ar": "مبانٍ لها رؤية"
+      },
+      "logo": {
+        "light": "media/logo-light.svg",
+        "dark": "media/logo-dark.svg"
+      },
+      "favicon": "media/favicon.svg",
+      "contact": {
+        "phone": "+966500000000",
+        "whatsapp": "+966500000000",
+        "email": "studio@qalam.example",
+        "address": {
+          "en": "Studio 4, Prince Sultan Road, Jeddah",
+          "ar": "استوديو 4، طريق الأمير سلطان، جدة"
+        },
+        "hours": {
+          "en": "Sat–Thu, 10am–10pm",
+          "ar": "السبت–الخميس، 10 ص – 10 م"
+        },
+        "social": {
+          "instagram": "https://instagram.com/qalam-demo.example",
+          "x": "https://x.com/qalam_demo_example"
+        }
+      },
+      "licenses": {
+        "cr": "4030000002"
+      }
+    },
+    "seo": {
+      "title": {
+        "en": "Qalam Developments | Homes with a story",
+        "ar": "قلم للتطوير العقاري | منازل لها قصة"
+      },
+      "description": {
+        "en": "Townhouses, villas and apartments in Riyadh, Jeddah and Khobar, designed around how people live.",
+        "ar": "تاون هاوس وفلل وشقق في الرياض وجدة والخبر، صُممت حول أسلوب حياة ساكنيها."
+      },
+      "ogImage": "media/og.svg"
+    },
+    "forms": {
+      "register-interest": {
+        "purpose": "register-interest",
+        "title": {
+          "en": "Register your interest",
+          "ar": "سجّل اهتمامك"
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Full name",
+              "ar": "الاسم الكامل"
+            }
+          },
+          {
+            "name": "phone",
+            "kind": "phone",
+            "required": true,
+            "label": {
+              "en": "Mobile",
+              "ar": "الجوال"
+            },
+            "placeholder": {
+              "en": "+966 5x xxx xxxx",
+              "ar": "‎+966 5x xxx xxxx"
+            }
+          },
+          {
+            "name": "email",
+            "kind": "email",
+            "label": {
+              "en": "Email",
+              "ar": "البريد الإلكتروني"
+            }
+          },
+          {
+            "name": "unit_type",
+            "kind": "select",
+            "optionsFrom": "units.types",
+            "label": {
+              "en": "Home type",
+              "ar": "نوع الوحدة"
+            }
+          }
+        ],
+        "submitLabel": {
+          "en": "Register",
+          "ar": "سجّل"
+        },
+        "success": {
+          "en": "Thank you. A sales advisor will call you shortly.",
+          "ar": "شكراً لك. سيتواصل معك أحد مستشاري المبيعات قريباً."
+        },
+        "consent": {
+          "en": "I agree to be contacted about Qalam projects.",
+          "ar": "أوافق على التواصل معي بخصوص مشاريع قلم."
+        },
+        "erp": {
+          "category": "buyer",
+          "opportunity_stage": "interested",
+          "tag": "website"
+        }
+      },
+      "brochure": {
+        "purpose": "brochure",
+        "title": {
+          "en": "Get the brochure",
+          "ar": "احصل على الكتيّب"
+        },
+        "intro": {
+          "en": "Leave your details and the download starts straight away.",
+          "ar": "اترك بياناتك ويبدأ التحميل مباشرة."
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Full name",
+              "ar": "الاسم الكامل"
+            }
+          },
+          {
+            "name": "phone",
+            "kind": "phone",
+            "required": true,
+            "label": {
+              "en": "Mobile",
+              "ar": "الجوال"
+            },
+            "placeholder": {
+              "en": "+966 5x xxx xxxx",
+              "ar": "‎+966 5x xxx xxxx"
+            }
+          }
+        ],
+        "submitLabel": {
+          "en": "Get the brochure",
+          "ar": "احصل على الكتيّب"
+        },
+        "success": {
+          "en": "Thank you, your brochure is ready.",
+          "ar": "شكراً لك، الكتيّب جاهز للتحميل."
+        },
+        "erp": {
+          "category": "buyer",
+          "opportunity_stage": "new",
+          "tag": "brochure"
+        }
+      },
+      "contact": {
+        "purpose": "contact",
+        "title": {
+          "en": "Send a message",
+          "ar": "أرسل رسالة"
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Full name",
+              "ar": "الاسم الكامل"
+            }
+          },
+          {
+            "name": "phone",
+            "kind": "phone",
+            "required": true,
+            "label": {
+              "en": "Mobile",
+              "ar": "الجوال"
+            },
+            "placeholder": {
+              "en": "+966 5x xxx xxxx",
+              "ar": "‎+966 5x xxx xxxx"
+            }
+          },
+          {
+            "name": "email",
+            "kind": "email",
+            "label": {
+              "en": "Email",
+              "ar": "البريد الإلكتروني"
+            }
+          },
+          {
+            "name": "project",
+            "kind": "select",
+            "optionsFrom": "projects",
+            "label": {
+              "en": "Project",
+              "ar": "المشروع"
+            }
+          },
+          {
+            "name": "message",
+            "kind": "textarea",
+            "label": {
+              "en": "Message",
+              "ar": "الرسالة"
+            }
+          }
+        ],
+        "submitLabel": {
+          "en": "Send",
+          "ar": "إرسال"
+        },
+        "success": {
+          "en": "Thanks, your message has been sent.",
+          "ar": "شكراً، تم إرسال رسالتك."
+        },
+        "erp": {
+          "category": "buyer",
+          "opportunity_stage": "new",
+          "tag": "contact"
+        }
+      }
+    },
+    "pages": {
+      "home": {
+        "sections": [
+          {
+            "uid": "cover",
+            "type": "meridian-cover",
+            "data": {
+              "issue": {
+                "en": "Issue 17 · Winter 2026",
+                "ar": "العدد 17 · شتاء 2026"
+              },
+              "title": {
+                "en": "Buildings with a point of view",
+                "ar": "مبانٍ لها رؤية"
+              },
+              "intro": {
+                "en": "Qalam designs and builds homes for people who read the fine print: honest materials, clear plans and neighbourhoods with a story.",
+                "ar": "تصمم قلم وتبني منازل لمن يقرأ التفاصيل: مواد صادقة ومخططات واضحة وأحياء لها قصة."
+              },
+              "image": "media/cover.svg",
+              "caption": {
+                "en": "Margin Tower, Jeddah. Launching spring 2027.",
+                "ar": "برج الهامش، جدة. يُطلق في ربيع 2027."
+              },
+              "cta": {
+                "label": {
+                  "en": "Read the projects",
+                  "ar": "اقرأ المشاريع"
+                },
+                "href": "/projects"
+              },
+              "headlines": [
+                {
+                  "text": {
+                    "en": "A library garden at the heart of Al Aqiq",
+                    "ar": "حديقة مكتبة في قلب العقيق"
+                  }
+                },
+                {
+                  "text": {
+                    "en": "Why every home gets a north-lit study",
+                    "ar": "لماذا في كل منزل مكتب بإضاءة شمالية"
+                  }
+                },
+                {
+                  "text": {
+                    "en": "Folio Villas: handed over on day one",
+                    "ar": "فلل فوليو: سُلّمت في يومها الأول"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "index",
+            "type": "meridian-index",
+            "data": {
+              "eyebrow": {
+                "en": "Contents",
+                "ar": "المحتويات"
+              },
+              "title": {
+                "en": "In this issue",
+                "ar": "في هذا العدد"
+              },
+              "source": {}
+            }
+          },
+          {
+            "uid": "story",
+            "type": "about-split",
+            "data": {
+              "eyebrow": {
+                "en": "Editorial",
+                "ar": "افتتاحية"
+              },
+              "title": {
+                "en": "We write the brief before we draw the plan",
+                "ar": "نكتب الفكرة قبل أن نرسم المخطط"
+              },
+              "body": {
+                "en": "Every Qalam project begins as a short essay: who will live here, how they will move through the day and what the street should feel like at dusk.\n\nOnly when the story holds do we start drawing.",
+                "ar": "يبدأ كل مشروع من قلم بمقالة قصيرة: من سيسكن هنا، وكيف سيمضي يومه، وكيف ينبغي أن يبدو الشارع عند الغروب.\n\nولا نبدأ الرسم إلا حين تكتمل القصة."
+              },
+              "image": "media/story.svg",
+              "cta": {
+                "label": {
+                  "en": "About Qalam",
+                  "ar": "عن قلم"
+                },
+                "href": "/about"
+              },
+              "imageSide": "end"
+            }
+          },
+          {
+            "uid": "numbers",
+            "type": "stats",
+            "data": {
+              "eyebrow": {
+                "en": "By the numbers",
+                "ar": "بالأرقام"
+              },
+              "items": [
+                {
+                  "value": 11,
+                  "suffix": "",
+                  "label": {
+                    "en": "Projects completed",
+                    "ar": "مشروعاً مكتملاً"
+                  }
+                },
+                {
+                  "value": 860,
+                  "suffix": "",
+                  "label": {
+                    "en": "Homes delivered",
+                    "ar": "منزلاً سُلّم"
+                  }
+                },
+                {
+                  "value": 3,
+                  "suffix": "",
+                  "label": {
+                    "en": "Architecture awards",
+                    "ar": "جوائز معمارية"
+                  }
+                },
+                {
+                  "value": 100,
+                  "suffix": "%",
+                  "label": {
+                    "en": "Escrow protected",
+                    "ar": "محمي بحساب ضمان"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "reviews",
+            "type": "testimonials",
+            "data": {
+              "eyebrow": {
+                "en": "Letters",
+                "ar": "رسائل"
+              },
+              "title": {
+                "en": "From our residents",
+                "ar": "من سكاننا"
+              },
+              "items": [
+                {
+                  "quote": {
+                    "en": "The study is the best room in the house. I did not know I needed it.",
+                    "ar": "المكتب أجمل غرفة في المنزل، ولم أكن أعلم أنني أحتاجه."
+                  },
+                  "name": {
+                    "en": "Huda S.",
+                    "ar": "هدى س."
+                  },
+                  "role": {
+                    "en": "Folio Villas",
+                    "ar": "فلل فوليو"
+                  }
+                },
+                {
+                  "quote": {
+                    "en": "Monthly site letters told us exactly where things stood. No surprises.",
+                    "ar": "أخبرتنا رسائل الموقع الشهرية بكل شيء بدقة، بلا مفاجآت."
+                  },
+                  "name": {
+                    "en": "Faris A.",
+                    "ar": "فارس ع."
+                  },
+                  "role": {
+                    "en": "The Writers’ Quarter",
+                    "ar": "حي الكُتّاب"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "register",
+            "type": "lead-form",
+            "data": {
+              "eyebrow": {
+                "en": "Subscribe",
+                "ar": "اشترك"
+              },
+              "title": {
+                "en": "Be first to read about new launches",
+                "ar": "كن أول من يعلم بالإطلاقات الجديدة"
+              },
+              "form": "register-interest",
+              "showContact": true
+            }
+          }
+        ]
+      },
+      "projects": {
+        "sections": [
+          {
+            "uid": "projects-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Projects",
+                "ar": "المشاريع"
+              },
+              "title": {
+                "en": "The full collection",
+                "ar": "المجموعة الكاملة"
+              },
+              "image": "media/wide.svg"
+            }
+          },
+          {
+            "uid": "index",
+            "type": "meridian-index",
+            "data": {
+              "title": {
+                "en": "Every project",
+                "ar": "جميع المشاريع"
+              },
+              "source": {}
+            }
+          },
+          {
+            "uid": "all-projects",
+            "type": "projects-grid",
+            "data": {
+              "eyebrow": {
+                "en": "Gallery",
+                "ar": "معرض"
+              },
+              "title": {
+                "en": "At a glance",
+                "ar": "لمحة سريعة"
+              },
+              "source": {},
+              "layout": "grid"
+            }
+          }
+        ]
+      },
+      "project": {
+        "sections": [
+          {
+            "uid": "project-hero",
+            "type": "project-hero",
+            "data": {
+              "cta": {
+                "label": {
+                  "en": "Register interest",
+                  "ar": "سجّل اهتمامك"
+                },
+                "href": "#register"
+              },
+              "showBrochure": true
+            }
+          },
+          {
+            "uid": "overview",
+            "type": "project-overview",
+            "data": {
+              "eyebrow": {
+                "en": "Overview",
+                "ar": "نظرة عامة"
+              },
+              "title": {
+                "en": "About the project",
+                "ar": "عن المشروع"
+              },
+              "showAmenities": true
+            }
+          },
+          {
+            "uid": "gallery",
+            "type": "project-gallery",
+            "data": {
+              "eyebrow": {
+                "en": "Gallery",
+                "ar": "المعرض"
+              },
+              "title": {
+                "en": "Inside the homes",
+                "ar": "من داخل المنازل"
+              }
+            }
+          },
+          {
+            "uid": "masterplan",
+            "type": "masterplan",
+            "data": {
+              "eyebrow": {
+                "en": "Masterplan",
+                "ar": "المخطط العام"
+              },
+              "title": {
+                "en": "Choose your plot",
+                "ar": "اختر قطعتك"
+              },
+              "intro": {
+                "en": "Select a plot to see its status and register interest.",
+                "ar": "اختر قطعة لترى حالتها وتسجّل اهتمامك."
+              },
+              "showLegend": true
+            }
+          },
+          {
+            "uid": "residences",
+            "type": "unit-types",
+            "data": {
+              "eyebrow": {
+                "en": "Homes",
+                "ar": "المنازل"
+              },
+              "title": {
+                "en": "Townhouses and villas",
+                "ar": "تاون هاوس وفلل"
+              },
+              "showUnitsTable": true
+            }
+          },
+          {
+            "uid": "payment",
+            "type": "payment-plan",
+            "data": {
+              "eyebrow": {
+                "en": "Payment plans",
+                "ar": "خطط الدفع"
+              },
+              "title": {
+                "en": "Pay as it rises",
+                "ar": "ادفع مع تقدم البناء"
+              },
+              "note": {
+                "en": "Escrow-protected under Wafi regulations.",
+                "ar": "محمية بحساب ضمان وفق أنظمة وافي."
+              }
+            }
+          },
+          {
+            "uid": "progress",
+            "type": "construction-progress",
+            "data": {
+              "eyebrow": {
+                "en": "Construction",
+                "ar": "الإنشاء"
+              },
+              "title": {
+                "en": "Progress on site",
+                "ar": "سير العمل في الموقع"
+              }
+            }
+          },
+          {
+            "uid": "brochure",
+            "type": "brochures",
+            "data": {
+              "eyebrow": {
+                "en": "Brochure",
+                "ar": "الكتيّب"
+              },
+              "title": {
+                "en": "Take the details home",
+                "ar": "خذ التفاصيل معك"
+              },
+              "form": "brochure"
+            }
+          },
+          {
+            "uid": "register",
+            "type": "lead-form",
+            "data": {
+              "title": {
+                "en": "Reserve your home",
+                "ar": "احجز منزلك"
+              },
+              "form": "register-interest",
+              "showContact": true
+            }
+          }
+        ]
+      },
+      "about": {
+        "sections": [
+          {
+            "uid": "about-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "About",
+                "ar": "من نحن"
+              },
+              "title": {
+                "en": "A developer that edits",
+                "ar": "مطوّر يُحرّر"
+              },
+              "image": "media/wide.svg"
+            }
+          },
+          {
+            "uid": "about-story",
+            "type": "about-split",
+            "data": {
+              "eyebrow": {
+                "en": "Since 2012",
+                "ar": "منذ 2012"
+              },
+              "title": {
+                "en": "Small team, long sentences",
+                "ar": "فريق صغير وجمل طويلة"
+              },
+              "body": {
+                "en": "Qalam is a team of architects, engineers and writers. We take on few projects and see every one through, from the first sketch to the last snag.",
+                "ar": "قلم فريق من المعماريين والمهندسين والكتّاب. نتولى مشاريع قليلة ونتابع كلاً منها من أول رسم حتى آخر ملاحظة."
+              },
+              "image": "media/story.svg",
+              "imageSide": "start"
+            }
+          },
+          {
+            "uid": "record",
+            "type": "track-record",
+            "data": {
+              "eyebrow": {
+                "en": "Archive",
+                "ar": "الأرشيف"
+              },
+              "title": {
+                "en": "Back issues",
+                "ar": "أعداد سابقة"
+              },
+              "items": [
+                {
+                  "name": {
+                    "en": "Folio Villas",
+                    "ar": "فلل فوليو"
+                  },
+                  "place": {
+                    "en": "Khobar",
+                    "ar": "الخبر"
+                  },
+                  "year": 2025,
+                  "units": 20,
+                  "image": "media/record-1.svg"
+                },
+                {
+                  "name": {
+                    "en": "Colophon Residences",
+                    "ar": "مساكن الخاتمة"
+                  },
+                  "place": {
+                    "en": "Jeddah",
+                    "ar": "جدة"
+                  },
+                  "year": 2022,
+                  "units": 140,
+                  "image": "media/record-2.svg"
+                },
+                {
+                  "name": {
+                    "en": "Serif Townhouses",
+                    "ar": "تاون هاوس سيريف"
+                  },
+                  "place": {
+                    "en": "Riyadh",
+                    "ar": "الرياض"
+                  },
+                  "year": 2019,
+                  "units": 48,
+                  "image": "media/record-3.svg"
+                }
+              ]
+            }
+          },
+          {
+            "uid": "about-cta",
+            "type": "cta-banner",
+            "data": {
+              "title": {
+                "en": "Visit the studio",
+                "ar": "زر الاستوديو"
+              },
+              "cta": {
+                "label": {
+                  "en": "Contact us",
+                  "ar": "تواصل معنا"
+                },
+                "href": "/contact"
+              }
+            }
+          }
+        ]
+      },
+      "contact": {
+        "sections": [
+          {
+            "uid": "contact-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Contact",
+                "ar": "تواصل"
+              },
+              "title": {
+                "en": "Write to us",
+                "ar": "اكتب لنا"
+              },
+              "image": "media/wide.svg"
+            }
+          },
+          {
+            "uid": "contact-details",
+            "type": "contact-details",
+            "data": {}
+          },
+          {
+            "uid": "register",
+            "type": "lead-form",
+            "data": {
+              "eyebrow": {
+                "en": "Message",
+                "ar": "رسالة"
+              },
+              "title": {
+                "en": "We answer every letter",
+                "ar": "نرد على كل رسالة"
+              },
+              "form": "contact"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "content": {
+    "projects": [
+      {
+        "slug": "the-writers-quarter",
+        "name": {
+          "en": "The Writers’ Quarter",
+          "ar": "حي الكُتّاب"
+        },
+        "summary": {
+          "en": "Townhouses and villas around a library garden in Riyadh",
+          "ar": "تاون هاوس وفلل حول حديقة مكتبة في الرياض"
+        },
+        "description": {
+          "en": "A neighbourhood planned around a public library garden: reading courts, shaded arcades and quiet streets lined with townhouses and villas.\n\nEach home has a study with north light and a terrace that looks onto the garden.",
+          "ar": "حي مخطط حول حديقة مكتبة عامة: ساحات للقراءة وأروقة مظللة وشوارع هادئة تصطف عليها التاون هاوس والفلل.\n\nفي كل منزل مكتب بإضاءة شمالية وشرفة تطل على الحديقة."
+        },
+        "status": "under-construction",
+        "city": {
+          "en": "Riyadh",
+          "ar": "الرياض"
+        },
+        "district": {
+          "en": "Al Aqiq",
+          "ar": "العقيق"
+        },
+        "geo": {
+          "lat": 24.7745,
+          "lng": 46.6285
+        },
+        "handover": "2027-Q4",
+        "cover": "media/the-writers-quarter/cover.svg",
+        "gallery": [
+          "media/the-writers-quarter/living.svg",
+          "media/the-writers-quarter/majlis.svg",
+          "media/the-writers-quarter/kitchen.svg",
+          "media/the-writers-quarter/bedroom.svg",
+          "media/the-writers-quarter/pool.svg"
+        ],
+        "starting_price_sar": 1950000,
+        "unitTypes": [
+          {
+            "id": "th",
+            "label": {
+              "en": "Townhouse",
+              "ar": "تاون هاوس"
+            },
+            "bedrooms": 4,
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "villa",
+            "label": {
+              "en": "Villa",
+              "ar": "فيلا"
+            },
+            "bedrooms": 5,
+            "floorplan": "media/plans/villa.svg"
+          }
+        ],
+        "units": [
+          {
+            "id": "TH-01",
+            "type": "th",
+            "area_sqm": 304,
+            "price_sar": 2040000,
+            "status": "available",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "TH-02",
+            "type": "th",
+            "area_sqm": 294,
+            "price_sar": 2025000,
+            "status": "available",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "TH-03",
+            "type": "th",
+            "area_sqm": 292,
+            "price_sar": 2020000,
+            "status": "sold",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "TH-04",
+            "type": "th",
+            "area_sqm": 304,
+            "price_sar": 2005000,
+            "status": "available",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "TH-05",
+            "type": "th",
+            "area_sqm": 308,
+            "price_sar": 1975000,
+            "status": "reserved",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "TH-06",
+            "type": "th",
+            "area_sqm": 306,
+            "price_sar": 2035000,
+            "status": "sold",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "TH-07",
+            "type": "th",
+            "area_sqm": 303,
+            "price_sar": 1950000,
+            "status": "available",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "TH-08",
+            "type": "th",
+            "area_sqm": 299,
+            "price_sar": 1985000,
+            "status": "available",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "TH-09",
+            "type": "th",
+            "area_sqm": 308,
+            "price_sar": 1985000,
+            "status": "available",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "TH-10",
+            "type": "th",
+            "area_sqm": 305,
+            "price_sar": 2035000,
+            "status": "sold",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "TH-11",
+            "type": "th",
+            "area_sqm": 295,
+            "price_sar": 1950000,
+            "status": "available",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "TH-12",
+            "type": "th",
+            "area_sqm": 306,
+            "price_sar": 1975000,
+            "status": "reserved",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "V-01",
+            "type": "villa",
+            "area_sqm": 425,
+            "price_sar": 3375000,
+            "status": "sold",
+            "floorplan": "media/plans/villa.svg"
+          },
+          {
+            "id": "V-02",
+            "type": "villa",
+            "area_sqm": 429,
+            "price_sar": 3550000,
+            "status": "available",
+            "floorplan": "media/plans/villa.svg"
+          },
+          {
+            "id": "V-03",
+            "type": "villa",
+            "area_sqm": 425,
+            "price_sar": 3365000,
+            "status": "available",
+            "floorplan": "media/plans/villa.svg"
+          },
+          {
+            "id": "V-04",
+            "type": "villa",
+            "area_sqm": 437,
+            "price_sar": 3415000,
+            "status": "available",
+            "floorplan": "media/plans/villa.svg"
+          }
+        ],
+        "masterplan": {
+          "image": "media/the-writers-quarter/masterplan.svg",
+          "zones": [
+            {
+              "unit": "TH-01",
+              "polygon": "14,12 21,12 21,30 14,30"
+            },
+            {
+              "unit": "TH-02",
+              "polygon": "22.5,12 29.5,12 29.5,30 22.5,30"
+            },
+            {
+              "unit": "TH-03",
+              "polygon": "31,12 38,12 38,30 31,30"
+            },
+            {
+              "unit": "TH-04",
+              "polygon": "39.5,12 46.5,12 46.5,30 39.5,30"
+            },
+            {
+              "unit": "TH-05",
+              "polygon": "48,12 55,12 55,30 48,30"
+            },
+            {
+              "unit": "TH-06",
+              "polygon": "56.5,12 63.5,12 63.5,30 56.5,30"
+            },
+            {
+              "unit": "TH-07",
+              "polygon": "14,34 21,34 21,52 14,52"
+            },
+            {
+              "unit": "TH-08",
+              "polygon": "22.5,34 29.5,34 29.5,52 22.5,52"
+            },
+            {
+              "unit": "TH-09",
+              "polygon": "31,34 38,34 38,52 31,52"
+            },
+            {
+              "unit": "TH-10",
+              "polygon": "39.5,34 46.5,34 46.5,52 39.5,52"
+            },
+            {
+              "unit": "TH-11",
+              "polygon": "48,34 55,34 55,52 48,52"
+            },
+            {
+              "unit": "TH-12",
+              "polygon": "56.5,34 63.5,34 63.5,52 56.5,52"
+            },
+            {
+              "unit": "V-01",
+              "polygon": "14,66 26,66 26,88 14,88"
+            },
+            {
+              "unit": "V-02",
+              "polygon": "28,66 40,66 40,88 28,88"
+            },
+            {
+              "unit": "V-03",
+              "polygon": "42,66 54,66 54,88 42,88"
+            },
+            {
+              "unit": "V-04",
+              "polygon": "56,66 68,66 68,88 56,88"
+            }
+          ]
+        },
+        "paymentPlans": [
+          {
+            "name": {
+              "en": "10 / 50 / 40",
+              "ar": "10 / 50 / 40"
+            },
+            "milestones": [
+              {
+                "label": {
+                  "en": "On booking",
+                  "ar": "عند الحجز"
+                },
+                "percent": 10
+              },
+              {
+                "label": {
+                  "en": "Structure complete",
+                  "ar": "اكتمال الهيكل"
+                },
+                "percent": 25
+              },
+              {
+                "label": {
+                  "en": "Facade complete",
+                  "ar": "اكتمال الواجهات"
+                },
+                "percent": 25
+              },
+              {
+                "label": {
+                  "en": "On handover",
+                  "ar": "عند التسليم"
+                },
+                "percent": 40
+              }
+            ]
+          },
+          {
+            "name": {
+              "en": "Post-handover 30 / 70",
+              "ar": "بعد التسليم 30 / 70"
+            },
+            "milestones": [
+              {
+                "label": {
+                  "en": "On booking",
+                  "ar": "عند الحجز"
+                },
+                "percent": 10
+              },
+              {
+                "label": {
+                  "en": "During construction",
+                  "ar": "أثناء البناء"
+                },
+                "percent": 20
+              },
+              {
+                "label": {
+                  "en": "On handover",
+                  "ar": "عند التسليم"
+                },
+                "percent": 30
+              },
+              {
+                "label": {
+                  "en": "12 months after handover",
+                  "ar": "بعد 12 شهراً من التسليم"
+                },
+                "percent": 40
+              }
+            ]
+          }
+        ],
+        "progress": [
+          {
+            "date": "2026-02",
+            "percent": 14,
+            "caption": {
+              "en": "Excavation and foundations",
+              "ar": "الحفر والقواعد"
+            },
+            "media": ["media/the-writers-quarter/progress-1.svg"]
+          },
+          {
+            "date": "2026-07",
+            "percent": 41,
+            "caption": {
+              "en": "Structures rising",
+              "ar": "ارتفاع الهياكل"
+            },
+            "media": ["media/the-writers-quarter/progress-2.svg"]
+          },
+          {
+            "date": "2026-11",
+            "percent": 66,
+            "caption": {
+              "en": "Facades and landscaping",
+              "ar": "الواجهات وتنسيق المواقع"
+            },
+            "media": ["media/the-writers-quarter/progress-3.svg"]
+          }
+        ],
+        "brochures": [
+          {
+            "label": {
+              "en": "The Writers’ Quarter brochure",
+              "ar": "كتيّب حي الكُتّاب"
+            },
+            "file": {
+              "en": "media/the-writers-quarter/brochure-en.pdf",
+              "ar": "media/the-writers-quarter/brochure-ar.pdf"
+            },
+            "gated": true
+          }
+        ],
+        "amenities": ["park", "pool", "gym", "mosque", "kids", "security"]
+      },
+      {
+        "slug": "margin-tower",
+        "name": {
+          "en": "Margin Tower",
+          "ar": "برج الهامش"
+        },
+        "summary": {
+          "en": "A slender residential tower with views over the Corniche",
+          "ar": "برج سكني رشيق بإطلالة على الكورنيش"
+        },
+        "description": {
+          "en": "Thirty-two floors of apartments with deep loggias and a rooftop reading room.",
+          "ar": "اثنان وثلاثون دوراً من الشقق بشرفات عميقة وقاعة قراءة على السطح."
+        },
+        "status": "launching",
+        "city": {
+          "en": "Jeddah",
+          "ar": "جدة"
+        },
+        "district": {
+          "en": "Al Hamra",
+          "ar": "الحمراء"
+        },
+        "handover": "2028-Q3",
+        "cover": "media/margin-tower/cover.svg",
+        "starting_price_sar": 1250000,
+        "amenities": ["gym", "pool", "concierge"]
+      },
+      {
+        "slug": "folio-villas",
+        "name": {
+          "en": "Folio Villas",
+          "ar": "فلل فوليو"
+        },
+        "summary": {
+          "en": "Twenty courtyard villas, completed in 2025",
+          "ar": "عشرون فيلا بفناء، اكتملت في 2025"
+        },
+        "description": {
+          "en": "A small, complete street of courtyard villas, handed over on schedule.",
+          "ar": "شارع صغير مكتمل من الفلل ذات الأفنية، سُلّم في موعده."
+        },
+        "status": "delivered",
+        "city": {
+          "en": "Khobar",
+          "ar": "الخبر"
+        },
+        "district": {
+          "en": "Al Hizam",
+          "ar": "الحزام"
+        },
+        "handover": "2025-Q2",
+        "cover": "media/folio-villas/cover.svg",
+        "amenities": ["park", "parking", "security"]
+      }
+    ],
+    "properties": []
+  }
+}

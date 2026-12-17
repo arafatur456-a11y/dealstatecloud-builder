@@ -1,0 +1,20 @@
+<section class="section vx-print" id="{{uid}}">
+  <div class="container vx-print__grid">
+    <div class="vx-print__head">
+      {{#data.eyebrow}}<p class="eyebrow" data-reveal>{{data.eyebrow}}</p>{{/data.eyebrow}}
+      <h2 data-reveal>{{data.title}}</h2>
+      <ol class="vx-print__list">
+        {{#data.points}}
+        <li class="vx-print__item" data-reveal>
+          <span class="vx-print__num" aria-hidden="true">{{index}}</span>
+          <div><h3>{{title}}</h3>{{#text}}<p>{{text}}</p>{{/text}}</div>
+        </li>
+        {{/data.points}}
+      </ol>
+    </div>
+    <figure class="vx-print__figure" data-reveal>
+      <img src="{{data.image}}" alt="" loading="lazy" width="1200" height="1500">
+      {{#data.points}}<span class="vx-print__marker" style="left: {{x}}%; top: {{y}}%" aria-hidden="true">{{index}}</span>{{/data.points}}
+    </figure>
+  </div>
+</section>

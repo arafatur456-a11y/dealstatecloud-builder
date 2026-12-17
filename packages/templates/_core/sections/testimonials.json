@@ -1,0 +1,86 @@
+{
+  "type": "testimonials",
+  "label": {
+    "en": "Testimonials",
+    "ar": "آراء العملاء"
+  },
+  "description": {
+    "en": "Client reviews with name and rating.",
+    "ar": "آراء العملاء مع الاسم والتقييم."
+  },
+  "pages": ["home", "about", "listings", "contact", "projects"],
+  "repeatable": false,
+  "fields": {
+    "eyebrow": {
+      "kind": "text",
+      "label": {
+        "en": "Eyebrow",
+        "ar": "العنوان الصغير"
+      },
+      "max": 60
+    },
+    "title": {
+      "kind": "text",
+      "label": {
+        "en": "Title",
+        "ar": "العنوان"
+      },
+      "max": 140
+    },
+    "items": {
+      "kind": "list",
+      "label": {
+        "en": "Reviews",
+        "ar": "الآراء"
+      },
+      "itemLabel": {
+        "en": "Review",
+        "ar": "رأي"
+      },
+      "max": 12,
+      "item": {
+        "quote": {
+          "kind": "text",
+          "label": {
+            "en": "Quote",
+            "ar": "الاقتباس"
+          },
+          "max": 600,
+          "multiline": true
+        },
+        "name": {
+          "kind": "text",
+          "label": {
+            "en": "Name",
+            "ar": "الاسم"
+          },
+          "max": 80
+        },
+        "role": {
+          "kind": "text",
+          "label": {
+            "en": "Detail",
+            "ar": "التفاصيل"
+          },
+          "max": 80
+        },
+        "rating": {
+          "kind": "number",
+          "label": {
+            "en": "Stars",
+            "ar": "النجوم"
+          },
+          "min": 1,
+          "max": 5,
+          "step": 1
+        }
+      }
+    }
+  },
+  "defaults": {
+    "title": {
+      "en": "What our clients say",
+      "ar": "ماذا يقول عملاؤنا"
+    }
+  }
+}

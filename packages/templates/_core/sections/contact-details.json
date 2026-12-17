@@ -1,0 +1,46 @@
+{
+  "type": "contact-details",
+  "label": {
+    "en": "Contact details",
+    "ar": "بيانات التواصل"
+  },
+  "pages": ["contact", "about"],
+  "fields": {
+    "eyebrow": {
+      "kind": "text",
+      "label": {
+        "en": "Eyebrow",
+        "ar": "العنوان الصغير"
+      },
+      "max": 60
+    },
+    "title": {
+      "kind": "text",
+      "label": {
+        "en": "Title",
+        "ar": "العنوان"
+      },
+      "required": false,
+      "max": 120
+    },
+    "intro": {
+      "kind": "text",
+      "label": {
+        "en": "Introduction",
+        "ar": "المقدمة"
+      },
+      "multiline": true,
+      "max": 400
+    }
+  },
+  "defaults": {
+    "eyebrow": {
+      "en": "Visit us",
+      "ar": "زورونا"
+    },
+    "title": {
+      "en": "Sales gallery",
+      "ar": "صالة المبيعات"
+    }
+  }
+}

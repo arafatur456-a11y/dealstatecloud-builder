@@ -1,0 +1,9 @@
+<section class="c-page-hero" id="{{uid}}" data-parallax>
+  {{#data.image}}<img class="c-page-hero__bg" src="{{data.image}}" alt="" data-depth="-0.25" fetchpriority="high">{{/data.image}}
+  <div class="c-page-hero__veil" aria-hidden="true"></div>
+  <div class="container c-page-hero__inner">
+    {{#data.eyebrow}}<p class="eyebrow" data-intro style="--i: 0">{{data.eyebrow}}</p>{{/data.eyebrow}}
+    <h1 data-intro style="--i: 1">{{data.title}}</h1>
+    {{#data.intro}}<p class="lead" data-intro style="--i: 2">{{data.intro}}</p>{{/data.intro}}
+  </div>
+</section>

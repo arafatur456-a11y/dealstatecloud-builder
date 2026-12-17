@@ -1,0 +1,300 @@
+{
+  "$schema": "../../schema/json-schema/template-manifest.schema.json",
+  "id": "agent-metro",
+  "version": "1.0.0",
+  "category": "agent",
+  "name": {
+    "en": "Metro",
+    "ar": "مترو"
+  },
+  "description": {
+    "en": "Urban and data-forward: black, white and electric blue, big type and live-looking market figures.",
+    "ar": "حضري ويعتمد على البيانات: أسود وأبيض وأزرق كهربائي، وخطوط كبيرة وأرقام سوق حية."
+  },
+  "tokens": {
+    "colors": {
+      "primary": "#1F4BFF",
+      "surface": "#FFFFFF",
+      "text": "#0A0A0A",
+      "accent": "#D7FF3A"
+    },
+    "fonts": {
+      "en": {
+        "heading": "Space Grotesk",
+        "body": "Inter"
+      },
+      "ar": {
+        "heading": "Cairo",
+        "body": "IBM Plex Sans Arabic"
+      }
+    },
+    "radius": "sm",
+    "motion": "full"
+  },
+  "pages": ["home", "listings", "property", "about", "contact"],
+  "use": [
+    "property-search",
+    "listings-grid",
+    "agent-bio",
+    "sold-portfolio",
+    "testimonials",
+    "mortgage",
+    "viewing-cta",
+    "stats",
+    "faq",
+    "page-hero",
+    "property-hero",
+    "property-details",
+    "contact-details",
+    "lead-form",
+    "rich-text",
+    "cta-banner",
+    "about-split"
+  ],
+  "sections": [
+    {
+      "type": "metro-hero",
+      "label": {
+        "en": "Market hero",
+        "ar": "واجهة السوق"
+      },
+      "description": {
+        "en": "A black block with a large headline, the property search and a scrolling ticker of market figures.",
+        "ar": "كتلة سوداء بعنوان كبير وبحث العقارات وشريط متحرك لأرقام السوق."
+      },
+      "pages": ["home"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 100,
+          "required": true
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "max": 300,
+          "multiline": true
+        },
+        "search": {
+          "kind": "toggle",
+          "label": {
+            "en": "Show property search",
+            "ar": "إظهار البحث عن العقارات"
+          }
+        },
+        "ticker": {
+          "kind": "list",
+          "label": {
+            "en": "Ticker",
+            "ar": "الشريط"
+          },
+          "max": 8,
+          "item": {
+            "label": {
+              "kind": "text",
+              "label": {
+                "en": "Label",
+                "ar": "الوصف"
+              },
+              "max": 40
+            },
+            "value": {
+              "kind": "text",
+              "label": {
+                "en": "Value",
+                "ar": "القيمة"
+              },
+              "max": 24
+            },
+            "trend": {
+              "kind": "select",
+              "label": {
+                "en": "Trend",
+                "ar": "الاتجاه"
+              },
+              "options": [
+                {
+                  "value": "up",
+                  "label": {
+                    "en": "Up",
+                    "ar": "صعود"
+                  }
+                },
+                {
+                  "value": "down",
+                  "label": {
+                    "en": "Down",
+                    "ar": "هبوط"
+                  }
+                },
+                {
+                  "value": "flat",
+                  "label": {
+                    "en": "Flat",
+                    "ar": "ثابت"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "Know the market. Move first.",
+          "ar": "اعرف السوق. وتحرك أولاً."
+        },
+        "search": true
+      }
+    },
+    {
+      "type": "metro-market",
+      "label": {
+        "en": "Market table",
+        "ar": "جدول السوق"
+      },
+      "description": {
+        "en": "District figures with bars: price per square metre, yearly change and days on market.",
+        "ar": "أرقام الأحياء مع أشرطة: سعر المتر المربع والتغير السنوي وأيام البقاء في السوق."
+      },
+      "pages": ["home", "about", "listings"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 120,
+          "required": true
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "max": 300,
+          "multiline": true
+        },
+        "max": {
+          "kind": "number",
+          "label": {
+            "en": "Bar scale (SAR/m²)",
+            "ar": "مقياس الأشرطة (ريال/م²)"
+          },
+          "min": 1
+        },
+        "note": {
+          "kind": "text",
+          "label": {
+            "en": "Source note",
+            "ar": "ملاحظة المصدر"
+          },
+          "max": 160
+        },
+        "items": {
+          "kind": "list",
+          "label": {
+            "en": "Districts",
+            "ar": "الأحياء"
+          },
+          "max": 10,
+          "item": {
+            "name": {
+              "kind": "text",
+              "label": {
+                "en": "District",
+                "ar": "الحي"
+              },
+              "max": 40
+            },
+            "price": {
+              "kind": "number",
+              "label": {
+                "en": "SAR per m²",
+                "ar": "ريال للمتر"
+              },
+              "min": 0
+            },
+            "change": {
+              "kind": "number",
+              "label": {
+                "en": "Change in a year (%)",
+                "ar": "التغير خلال عام (%)"
+              }
+            },
+            "trend": {
+              "kind": "select",
+              "label": {
+                "en": "Trend",
+                "ar": "الاتجاه"
+              },
+              "options": [
+                {
+                  "value": "up",
+                  "label": {
+                    "en": "Up",
+                    "ar": "صعود"
+                  }
+                },
+                {
+                  "value": "down",
+                  "label": {
+                    "en": "Down",
+                    "ar": "هبوط"
+                  }
+                },
+                {
+                  "value": "flat",
+                  "label": {
+                    "en": "Flat",
+                    "ar": "ثابت"
+                  }
+                }
+              ]
+            },
+            "days": {
+              "kind": "number",
+              "label": {
+                "en": "Days on market",
+                "ar": "أيام في السوق"
+              },
+              "min": 0
+            }
+          }
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "The market by district",
+          "ar": "السوق حسب الحي"
+        },
+        "max": 10000
+      }
+    }
+  ]
+}

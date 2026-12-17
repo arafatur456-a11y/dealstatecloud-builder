@@ -1,0 +1,23 @@
+<section class="oa-hero" id="{{uid}}" data-parallax>
+  <svg class="oa-hero__lines" viewBox="0 0 600 600" aria-hidden="true" data-depth="0.15"><use href="#oa-star"></use></svg>
+  <div class="container oa-hero__grid">
+    <div class="oa-hero__text">
+      {{#data.eyebrow}}<p class="eyebrow" data-intro style="--i: 0">{{data.eyebrow}}</p>{{/data.eyebrow}}
+      <h1 data-intro style="--i: 1">{{data.title}}</h1>
+      {{#data.intro}}<p class="lead" data-intro style="--i: 2">{{data.intro}}</p>{{/data.intro}}
+      <div class="btn-row" data-intro style="--i: 3">
+        {{#data.cta}}<a class="btn" href="{{href}}">{{label}} <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{{/data.cta}}
+        {{#data.secondaryCta}}<a class="btn btn--ghost" href="{{href}}">{{label}}</a>{{/data.secondaryCta}}
+      </div>
+    </div>
+    <div class="oa-hero__visual" data-intro style="--i: 2">
+      <div class="oa-arch" data-tilt data-tilt-max="4">
+        <img src="{{data.image}}" alt="" fetchpriority="high" width="1200" height="1500" data-depth="-0.12">
+      </div>
+      {{#data.stats}}
+      <p class="oa-float oa-float--{{index}}" data-depth="0.{{index}}5"><strong><bdi><span data-count-to="{{value}}">{{valueFmt}}</span>{{suffix}}</bdi></strong><span>{{label}}</span></p>
+      {{/data.stats}}
+    </div>
+  </div>
+</section>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="oa-star" viewBox="0 0 600 600"><g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M300 20 L379 221 L580 300 L379 379 L300 580 L221 379 L20 300 L221 221Z"/><path d="M102 102 L300 170 L498 102 L430 300 L498 498 L300 430 L102 498 L170 300Z"/><circle cx="300" cy="300" r="128"/><circle cx="300" cy="300" r="200"/><path d="M300 172 L391 209 L428 300 L391 391 L300 428 L209 391 L172 300 L209 209Z"/></g></symbol></svg>

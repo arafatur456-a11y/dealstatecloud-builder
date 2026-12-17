@@ -1,0 +1,129 @@
+{
+  "type": "hero",
+  "label": {
+    "en": "Hero",
+    "ar": "الواجهة الرئيسية"
+  },
+  "description": {
+    "en": "Opening banner with a large image, headline and buttons.",
+    "ar": "الشريط الافتتاحي بصورة كبيرة وعنوان وأزرار."
+  },
+  "pages": ["home"],
+  "repeatable": false,
+  "fields": {
+    "eyebrow": {
+      "kind": "text",
+      "label": {
+        "en": "Eyebrow",
+        "ar": "العنوان الصغير"
+      },
+      "max": 60
+    },
+    "title": {
+      "kind": "text",
+      "label": {
+        "en": "Title",
+        "ar": "العنوان"
+      },
+      "max": 140,
+      "required": true
+    },
+    "intro": {
+      "kind": "text",
+      "label": {
+        "en": "Introduction",
+        "ar": "المقدمة"
+      },
+      "max": 400,
+      "multiline": true
+    },
+    "image": {
+      "kind": "image",
+      "label": {
+        "en": "Image",
+        "ar": "الصورة"
+      },
+      "required": true
+    },
+    "cta": {
+      "kind": "link",
+      "label": {
+        "en": "Main button",
+        "ar": "الزر الرئيسي"
+      }
+    },
+    "secondaryCta": {
+      "kind": "link",
+      "label": {
+        "en": "Second button",
+        "ar": "الزر الثاني"
+      }
+    },
+    "layout": {
+      "kind": "select",
+      "label": {
+        "en": "Layout",
+        "ar": "التخطيط"
+      },
+      "options": [
+        {
+          "value": "full",
+          "label": {
+            "en": "Full-bleed image",
+            "ar": "صورة كاملة"
+          }
+        },
+        {
+          "value": "split",
+          "label": {
+            "en": "Text beside image",
+            "ar": "نص بجانب الصورة"
+          }
+        },
+        {
+          "value": "center",
+          "label": {
+            "en": "Centred",
+            "ar": "في المنتصف"
+          }
+        }
+      ]
+    },
+    "search": {
+      "kind": "toggle",
+      "label": {
+        "en": "Show property search",
+        "ar": "إظهار البحث عن العقارات"
+      },
+      "help": {
+        "en": "Agents: a quick search that opens the listings page.",
+        "ar": "للوسطاء: بحث سريع يفتح صفحة العقارات."
+      }
+    },
+    "badges": {
+      "kind": "list",
+      "label": {
+        "en": "Highlights",
+        "ar": "نقاط بارزة"
+      },
+      "max": 4,
+      "item": {
+        "text": {
+          "kind": "text",
+          "label": {
+            "en": "Text",
+            "ar": "النص"
+          },
+          "max": 60
+        }
+      }
+    }
+  },
+  "defaults": {
+    "title": {
+      "en": "Homes made for the way you live",
+      "ar": "منازل صُممت لأسلوب حياتك"
+    },
+    "layout": "full"
+  }
+}

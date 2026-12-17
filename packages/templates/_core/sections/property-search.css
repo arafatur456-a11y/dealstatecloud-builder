@@ -1,0 +1,10 @@
+.c-qsearch__panel {
+  padding: clamp(var(--space-5), 4vw, var(--space-7));
+  border: 1px solid var(--panel-line);
+  border-radius: var(--card-radius);
+  background: var(--panel-bg);
+  box-shadow: var(--panel-shadow);
+}
+.c-qsearch .section-head {
+  margin-block-end: var(--space-5);
+}

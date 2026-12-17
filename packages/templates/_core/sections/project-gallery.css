@@ -1,0 +1,31 @@
+.c-gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  grid-auto-flow: dense;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 900px) {
+  .c-gallery__grid > li:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+}
+.c-gallery__item {
+  display: block;
+  block-size: 100%;
+  border-radius: var(--media-radius);
+  overflow: hidden;
+}
+.c-gallery__item img {
+  inline-size: 100%;
+  block-size: 100%;
+  aspect-ratio: 16 / 11;
+  object-fit: cover;
+  transition: transform 1s var(--ease);
+}
+.c-gallery__item:hover img {
+  transform: scale(1.05);
+}

@@ -104,13 +104,25 @@ export function newErpSecret(): string {
   return secret;
 }
 
-/** Replaces the demo brand's name everywhere in the starter text with the customer's. */
+/**
+ * Replaces the demo brand's name everywhere in the starter text with the customer's. Whole words only:
+ * the Arabic demo name "دار …" must not rewrite "مدار" inside another word.
+ */
 function rename(value: unknown, pairs: [string, string][]): unknown {
-  if (typeof value === 'string') return pairs.reduce((text, [from, to]) => text.split(from).join(to), value);
-  if (Array.isArray(value)) return value.map((item) => rename(item, pairs));
-  if (value && typeof value === 'object')
-    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, rename(item, pairs)]));
-  return value;
+  const patterns = pairs
+    .filter(([from]) => from.trim())
+    .map(([from, to]) => {
+      const escaped = from.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return [new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])${escaped}(?![\\p{L}\\p{M}\\p{N}])`, 'gu'), to] as const;
+    });
+  const walk = (item: unknown): unknown => {
+    if (typeof item === 'string') return patterns.reduce((text, [re, to]) => text.replace(re, () => to), item);
+    if (Array.isArray(item)) return item.map(walk);
+    if (item && typeof item === 'object')
+      return Object.fromEntries(Object.entries(item).map(([key, child]) => [key, walk(child)]));
+    return item;
+  };
+  return walk(value);
 }
 
 export interface BuiltSite {

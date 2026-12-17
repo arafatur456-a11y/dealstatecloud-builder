@@ -1,0 +1,1188 @@
+{
+  "config": {
+    "$schema": "../../../schema/json-schema/site-config.schema.json",
+    "schemaVersion": 1,
+    "site": {
+      "id": "dar-al-teen-demo",
+      "category": "agent",
+      "template": {
+        "id": "agent-atelier",
+        "version": "1.0.0"
+      },
+      "languages": {
+        "default": "ar",
+        "enabled": ["ar", "en"],
+        "digits": "latn"
+      },
+      "domain": null
+    },
+    "brand": {
+      "name": {
+        "en": "Dar Al-Teen Realty",
+        "ar": "دار الطين للعقار"
+      },
+      "tagline": {
+        "en": "Homes with character",
+        "ar": "منازل لها طابع"
+      },
+      "logo": {
+        "light": "media/logo-light.svg",
+        "dark": "media/logo-dark.svg"
+      },
+      "favicon": "media/favicon.svg",
+      "contact": {
+        "phone": "+966500000000",
+        "whatsapp": "+966500000000",
+        "email": "studio@daralteen.example",
+        "address": {
+          "en": "Studio 2, Prince Turki Street, Al Khobar",
+          "ar": "استوديو 2، شارع الأمير تركي، الخبر"
+        },
+        "hours": {
+          "en": "Sat–Thu, 10am–10pm",
+          "ar": "السبت–الخميس، 10 ص – 10 م"
+        },
+        "social": {
+          "instagram": "https://instagram.com/dar-al-teen-demo.example",
+          "x": "https://x.com/dar_al_teen_demo_example"
+        }
+      },
+      "licenses": {
+        "fal": "1100000003"
+      },
+      "profile": {
+        "photo": "media/founder.svg",
+        "title": {
+          "en": "Boutique real estate brokerage",
+          "ar": "وساطة عقارية بوتيك"
+        },
+        "bio": {
+          "en": "Dar Al-Teen is an independent agency of five, founded in 2017.",
+          "ar": "دار الطين وكالة مستقلة من خمسة أشخاص، تأسست عام 2017."
+        }
+      }
+    },
+    "seo": {
+      "title": {
+        "en": "Dar Al-Teen Realty | Boutique agency in Al Khobar",
+        "ar": "دار الطين للعقار | وكالة بوتيك في الخبر"
+      },
+      "description": {
+        "en": "Character homes, courtyard villas and sea-view apartments for sale and rent in Al Khobar.",
+        "ar": "منازل ذات طابع وفلل بأفنية وشقق بإطلالة بحرية للبيع والإيجار في الخبر."
+      },
+      "ogImage": "media/og.svg"
+    },
+    "forms": {
+      "viewing": {
+        "purpose": "viewing",
+        "title": {
+          "en": "Book a viewing",
+          "ar": "احجز معاينة"
+        },
+        "intro": {
+          "en": "Pick a day and we will confirm a time with you.",
+          "ar": "اختر اليوم المناسب وسنؤكد معك الموعد."
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Full name",
+              "ar": "الاسم الكامل"
+            }
+          },
+          {
+            "name": "phone",
+            "kind": "phone",
+            "required": true,
+            "label": {
+              "en": "Mobile",
+              "ar": "الجوال"
+            },
+            "placeholder": {
+              "en": "+966 5x xxx xxxx",
+              "ar": "‎+966 5x xxx xxxx"
+            }
+          },
+          {
+            "name": "date",
+            "kind": "date",
+            "label": {
+              "en": "Preferred day",
+              "ar": "اليوم المفضل"
+            }
+          }
+        ],
+        "submitLabel": {
+          "en": "Request viewing",
+          "ar": "اطلب المعاينة"
+        },
+        "success": {
+          "en": "Thank you. We will call you to confirm the viewing.",
+          "ar": "شكراً لك. سنتصل بك لتأكيد موعد المعاينة."
+        },
+        "erp": {
+          "category": "buyer",
+          "opportunity_stage": "hot",
+          "tag": "viewing"
+        }
+      },
+      "valuation": {
+        "purpose": "valuation",
+        "title": {
+          "en": "Free valuation",
+          "ar": "تقييم مجاني"
+        },
+        "intro": {
+          "en": "Thinking of selling or letting? Get a market valuation within 48 hours.",
+          "ar": "تفكر في البيع أو التأجير؟ احصل على تقييم للسوق خلال 48 ساعة."
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Full name",
+              "ar": "الاسم الكامل"
+            }
+          },
+          {
+            "name": "phone",
+            "kind": "phone",
+            "required": true,
+            "label": {
+              "en": "Mobile",
+              "ar": "الجوال"
+            },
+            "placeholder": {
+              "en": "+966 5x xxx xxxx",
+              "ar": "‎+966 5x xxx xxxx"
+            }
+          },
+          {
+            "name": "type",
+            "kind": "select",
+            "optionsFrom": "properties.types",
+            "label": {
+              "en": "Property type",
+              "ar": "نوع العقار"
+            }
+          },
+          {
+            "name": "city",
+            "kind": "select",
+            "optionsFrom": "properties.cities",
+            "label": {
+              "en": "City",
+              "ar": "المدينة"
+            }
+          },
+          {
+            "name": "message",
+            "kind": "textarea",
+            "label": {
+              "en": "Message",
+              "ar": "الرسالة"
+            }
+          }
+        ],
+        "submitLabel": {
+          "en": "Request valuation",
+          "ar": "اطلب التقييم"
+        },
+        "success": {
+          "en": "Thank you. Your valuation request has been received.",
+          "ar": "شكراً لك. تم استلام طلب التقييم."
+        },
+        "erp": {
+          "category": "owner",
+          "opportunity_stage": "new",
+          "tag": "valuation"
+        }
+      },
+      "contact": {
+        "purpose": "contact",
+        "title": {
+          "en": "Send a message",
+          "ar": "أرسل رسالة"
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Full name",
+              "ar": "الاسم الكامل"
+            }
+          },
+          {
+            "name": "phone",
+            "kind": "phone",
+            "required": true,
+            "label": {
+              "en": "Mobile",
+              "ar": "الجوال"
+            },
+            "placeholder": {
+              "en": "+966 5x xxx xxxx",
+              "ar": "‎+966 5x xxx xxxx"
+            }
+          },
+          {
+            "name": "email",
+            "kind": "email",
+            "label": {
+              "en": "Email",
+              "ar": "البريد الإلكتروني"
+            }
+          },
+          {
+            "name": "message",
+            "kind": "textarea",
+            "label": {
+              "en": "Message",
+              "ar": "الرسالة"
+            }
+          }
+        ],
+        "submitLabel": {
+          "en": "Send",
+          "ar": "إرسال"
+        },
+        "success": {
+          "en": "Thanks, your message has been sent.",
+          "ar": "شكراً، تم إرسال رسالتك."
+        },
+        "erp": {
+          "category": "buyer",
+          "opportunity_stage": "new",
+          "tag": "contact"
+        }
+      }
+    },
+    "pages": {
+      "home": {
+        "sections": [
+          {
+            "uid": "hero",
+            "type": "atelier-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Boutique agency · Al Khobar",
+                "ar": "وكالة بوتيك · الخبر"
+              },
+              "title": {
+                "en": "Homes with character",
+                "ar": "منازل لها طابع"
+              },
+              "intro": {
+                "en": "A small, independent agency for homes with good bones: courtyard villas, renovated classics and quiet apartments by the sea.",
+                "ar": "وكالة صغيرة مستقلة لمنازل أصيلة: فلل بأفنية، ومنازل كلاسيكية مجددة، وشقق هادئة قرب البحر."
+              },
+              "image": "media/hero-1.svg",
+              "image2": "media/hero-2.svg",
+              "image3": "media/hero-3.svg",
+              "cta": {
+                "label": {
+                  "en": "See the collection",
+                  "ar": "شاهد المجموعة"
+                },
+                "href": "/properties"
+              },
+              "search": true
+            }
+          },
+          {
+            "uid": "featured",
+            "type": "listings-grid",
+            "data": {
+              "eyebrow": {
+                "en": "The collection",
+                "ar": "المجموعة"
+              },
+              "title": {
+                "en": "Homes we love right now",
+                "ar": "منازل نحبها الآن"
+              },
+              "source": {
+                "filter": {
+                  "status": "available|reserved"
+                },
+                "sort": "featured",
+                "limit": 3
+              },
+              "layout": "grid",
+              "cta": {
+                "label": {
+                  "en": "All properties",
+                  "ar": "جميع العقارات"
+                },
+                "href": "/properties"
+              }
+            }
+          },
+          {
+            "uid": "services",
+            "type": "atelier-services",
+            "data": {
+              "eyebrow": {
+                "en": "Services",
+                "ar": "الخدمات"
+              },
+              "title": {
+                "en": "How we can help",
+                "ar": "كيف نساعدك"
+              },
+              "intro": {
+                "en": "A small studio, so every client works with a partner, not a call centre.",
+                "ar": "استوديو صغير، لذا يعمل كل عميل مع شريك لا مع مركز اتصال."
+              },
+              "cta": {
+                "label": {
+                  "en": "Request a valuation",
+                  "ar": "اطلب تقييماً"
+                },
+                "href": "/contact"
+              },
+              "items": [
+                {
+                  "title": {
+                    "en": "Selling",
+                    "ar": "البيع"
+                  },
+                  "text": {
+                    "en": "Pricing from real sales nearby, professional photography and a short list of serious buyers.",
+                    "ar": "تسعير مبني على صفقات قريبة فعلية، وتصوير احترافي، وقائمة قصيرة من المشترين الجادين."
+                  }
+                },
+                {
+                  "title": {
+                    "en": "Letting",
+                    "ar": "التأجير"
+                  },
+                  "text": {
+                    "en": "Tenant checks, Ejar contracts and a single point of contact for the whole lease.",
+                    "ar": "التحقق من المستأجرين وعقود إيجار وجهة تواصل واحدة طوال مدة العقد."
+                  }
+                },
+                {
+                  "title": {
+                    "en": "Buying",
+                    "ar": "الشراء"
+                  },
+                  "text": {
+                    "en": "We search on and off the market and negotiate on your side only.",
+                    "ar": "نبحث داخل السوق وخارجه ونفاوض لصالحك فقط."
+                  }
+                },
+                {
+                  "title": {
+                    "en": "Interiors advice",
+                    "ar": "استشارات التصميم الداخلي"
+                  },
+                  "text": {
+                    "en": "Small changes before listing that help a home sell faster.",
+                    "ar": "تعديلات بسيطة قبل العرض تساعد على بيع المنزل أسرع."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "reviews",
+            "type": "testimonials",
+            "data": {
+              "eyebrow": {
+                "en": "Kind words",
+                "ar": "كلمات طيبة"
+              },
+              "title": {
+                "en": "From people we have helped",
+                "ar": "ممن ساعدناهم"
+              },
+              "items": [
+                {
+                  "quote": {
+                    "en": "They understood why we loved the house and found buyers who loved it too.",
+                    "ar": "فهموا لماذا أحببنا المنزل ووجدوا مشترين أحبوه أيضاً."
+                  },
+                  "name": {
+                    "en": "Dalal F.",
+                    "ar": "دلال ف."
+                  },
+                  "role": {
+                    "en": "Seller, Al Rakah",
+                    "ar": "بائعة، الراكة"
+                  },
+                  "rating": 5
+                },
+                {
+                  "quote": {
+                    "en": "Honest about every flaw, which is exactly why we trusted them.",
+                    "ar": "صادقون في كل عيب، ولهذا وثقنا بهم."
+                  },
+                  "name": {
+                    "en": "Omar S.",
+                    "ar": "عمر س."
+                  },
+                  "role": {
+                    "en": "Buyer, Al Corniche",
+                    "ar": "مشترٍ، الكورنيش"
+                  },
+                  "rating": 5
+                }
+              ]
+            }
+          },
+          {
+            "uid": "sold",
+            "type": "sold-portfolio",
+            "data": {
+              "eyebrow": {
+                "en": "Recently",
+                "ar": "مؤخراً"
+              },
+              "title": {
+                "en": "Found new owners",
+                "ar": "وجدت ملاكاً جدداً"
+              },
+              "source": {
+                "filter": {
+                  "status": "sold|rented"
+                },
+                "limit": 6
+              }
+            }
+          },
+          {
+            "uid": "viewing",
+            "type": "viewing-cta",
+            "data": {
+              "eyebrow": {
+                "en": "Private viewing",
+                "ar": "معاينة خاصة"
+              },
+              "title": {
+                "en": "Come for coffee, stay for the house",
+                "ar": "تعال لفنجان قهوة وابقَ من أجل المنزل"
+              },
+              "text": {
+                "en": "Viewings are unhurried and always accompanied.",
+                "ar": "معاينات هادئة وبمرافقة دائماً."
+              },
+              "cta": {
+                "label": {
+                  "en": "Book a viewing",
+                  "ar": "احجز معاينة"
+                },
+                "href": "/contact"
+              },
+              "image": "media/wide.svg"
+            }
+          }
+        ]
+      },
+      "listings": {
+        "sections": [
+          {
+            "uid": "listings-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Properties",
+                "ar": "العقارات"
+              },
+              "title": {
+                "en": "The collection",
+                "ar": "المجموعة"
+              },
+              "image": "media/wide.svg"
+            }
+          },
+          {
+            "uid": "results",
+            "type": "listings-grid",
+            "data": {
+              "title": {
+                "en": "Search the listings",
+                "ar": "ابحث في العقارات"
+              },
+              "source": {},
+              "filters": true,
+              "layout": "grid"
+            }
+          },
+          {
+            "uid": "mortgage",
+            "type": "mortgage",
+            "data": {
+              "title": {
+                "en": "Estimate your payment",
+                "ar": "احسب قسطك"
+              },
+              "price": 3000000,
+              "down": 25,
+              "rate": 5.5,
+              "years": 25
+            }
+          }
+        ]
+      },
+      "property": {
+        "sections": [
+          {
+            "uid": "property-hero",
+            "type": "property-hero",
+            "data": {}
+          },
+          {
+            "uid": "details",
+            "type": "property-details",
+            "data": {
+              "form": "viewing",
+              "showMap": true
+            }
+          },
+          {
+            "uid": "mortgage",
+            "type": "mortgage",
+            "data": {
+              "title": {
+                "en": "Finance this home",
+                "ar": "موّل هذا المنزل"
+              },
+              "price": 3000000,
+              "down": 30,
+              "rate": 5.5,
+              "years": 20
+            }
+          },
+          {
+            "uid": "similar",
+            "type": "listings-grid",
+            "data": {
+              "eyebrow": {
+                "en": "More homes",
+                "ar": "منازل أخرى"
+              },
+              "title": {
+                "en": "You may also like",
+                "ar": "قد يعجبك أيضاً"
+              },
+              "source": {
+                "filter": {
+                  "status": "available"
+                },
+                "sort": "featured",
+                "limit": 3
+              },
+              "layout": "grid"
+            }
+          }
+        ]
+      },
+      "contact": {
+        "sections": [
+          {
+            "uid": "contact-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Contact",
+                "ar": "تواصل"
+              },
+              "title": {
+                "en": "Visit the studio",
+                "ar": "زر الاستوديو"
+              },
+              "image": "media/wide.svg"
+            }
+          },
+          {
+            "uid": "contact-details",
+            "type": "contact-details",
+            "data": {}
+          },
+          {
+            "uid": "valuation",
+            "type": "lead-form",
+            "data": {
+              "eyebrow": {
+                "en": "Selling or letting?",
+                "ar": "تبيع أو تؤجر؟"
+              },
+              "title": {
+                "en": "Request a free valuation",
+                "ar": "اطلب تقييماً مجانياً"
+              },
+              "form": "valuation",
+              "showContact": true
+            }
+          }
+        ]
+      },
+      "about": {
+        "sections": [
+          {
+            "uid": "about-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "About",
+                "ar": "من نحن"
+              },
+              "title": {
+                "en": "Small on purpose",
+                "ar": "صغار عن قصد"
+              },
+              "image": "media/wide.svg"
+            }
+          },
+          {
+            "uid": "bio",
+            "type": "agent-bio",
+            "data": {
+              "eyebrow": {
+                "en": "Founder",
+                "ar": "المؤسِّسة"
+              },
+              "title": {
+                "en": "Started by an architect who loved old houses",
+                "ar": "أسستها معمارية تعشق البيوت القديمة"
+              },
+              "name": {
+                "en": "Noura Al-Dossary",
+                "ar": "نورة الدوسري"
+              },
+              "role": {
+                "en": "Founder and licensed broker",
+                "ar": "المؤسِّسة ووسيطة مرخصة"
+              },
+              "image": "media/founder.svg",
+              "stats": [
+                {
+                  "value": 9,
+                  "suffix": "",
+                  "label": {
+                    "en": "Years",
+                    "ar": "سنوات"
+                  }
+                },
+                {
+                  "value": 210,
+                  "suffix": "+",
+                  "label": {
+                    "en": "Homes placed",
+                    "ar": "منزلاً"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "about-services",
+            "type": "atelier-services",
+            "data": {
+              "eyebrow": {
+                "en": "Services",
+                "ar": "الخدمات"
+              },
+              "title": {
+                "en": "How we can help",
+                "ar": "كيف نساعدك"
+              },
+              "intro": {
+                "en": "A small studio, so every client works with a partner, not a call centre.",
+                "ar": "استوديو صغير، لذا يعمل كل عميل مع شريك لا مع مركز اتصال."
+              },
+              "cta": {
+                "label": {
+                  "en": "Request a valuation",
+                  "ar": "اطلب تقييماً"
+                },
+                "href": "/contact"
+              },
+              "items": [
+                {
+                  "title": {
+                    "en": "Selling",
+                    "ar": "البيع"
+                  },
+                  "text": {
+                    "en": "Pricing from real sales nearby, professional photography and a short list of serious buyers.",
+                    "ar": "تسعير مبني على صفقات قريبة فعلية، وتصوير احترافي، وقائمة قصيرة من المشترين الجادين."
+                  }
+                },
+                {
+                  "title": {
+                    "en": "Letting",
+                    "ar": "التأجير"
+                  },
+                  "text": {
+                    "en": "Tenant checks, Ejar contracts and a single point of contact for the whole lease.",
+                    "ar": "التحقق من المستأجرين وعقود إيجار وجهة تواصل واحدة طوال مدة العقد."
+                  }
+                },
+                {
+                  "title": {
+                    "en": "Buying",
+                    "ar": "الشراء"
+                  },
+                  "text": {
+                    "en": "We search on and off the market and negotiate on your side only.",
+                    "ar": "نبحث داخل السوق وخارجه ونفاوض لصالحك فقط."
+                  }
+                },
+                {
+                  "title": {
+                    "en": "Interiors advice",
+                    "ar": "استشارات التصميم الداخلي"
+                  },
+                  "text": {
+                    "en": "Small changes before listing that help a home sell faster.",
+                    "ar": "تعديلات بسيطة قبل العرض تساعد على بيع المنزل أسرع."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "faq",
+            "type": "faq",
+            "data": {
+              "eyebrow": {
+                "en": "Questions",
+                "ar": "أسئلة"
+              },
+              "title": {
+                "en": "Before you call",
+                "ar": "قبل أن تتصل"
+              },
+              "items": [
+                {
+                  "question": {
+                    "en": "Are you licensed?",
+                    "ar": "هل أنتم مرخصون؟"
+                  },
+                  "answer": {
+                    "en": "Yes. Our FAL licence number is shown at the foot of every page.",
+                    "ar": "نعم، رقم رخصة فال ظاهر في أسفل كل صفحة."
+                  }
+                },
+                {
+                  "question": {
+                    "en": "What does a valuation cost?",
+                    "ar": "كم تكلفة التقييم؟"
+                  },
+                  "answer": {
+                    "en": "Nothing. We visit, compare recent sales nearby and send a written estimate.",
+                    "ar": "لا شيء. نزور العقار ونقارن الصفقات القريبة ونرسل تقديراً مكتوباً."
+                  }
+                },
+                {
+                  "question": {
+                    "en": "Can I view in the evening?",
+                    "ar": "هل يمكن المعاينة مساءً؟"
+                  },
+                  "answer": {
+                    "en": "Yes, viewings run until 10pm, weekends included.",
+                    "ar": "نعم، المعاينات حتى العاشرة مساءً، بما في ذلك عطلة نهاية الأسبوع."
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "content": {
+    "projects": [],
+    "properties": [
+      {
+        "property_id": 1001,
+        "slug": "villa-al-rakah-1",
+        "title": {
+          "en": "Courtyard villa with private pool",
+          "ar": "فيلا بفناء ومسبح خاص"
+        },
+        "description": {
+          "en": "A calm, light-filled villa arranged around a planted courtyard, with a separate guest majlis and a private pool.",
+          "ar": "فيلا هادئة ومضيئة حول فناء مزروع، مع مجلس ضيوف مستقل ومسبح خاص."
+        },
+        "purpose": "sale",
+        "price_sar": 4850000,
+        "rent_period": null,
+        "type": "villa",
+        "status": "available",
+        "city": {
+          "en": "Al Khobar",
+          "ar": "الخبر"
+        },
+        "district": {
+          "en": "Al Rakah",
+          "ar": "الراكة"
+        },
+        "bedrooms": 6,
+        "bathrooms": 7,
+        "area_sqm": 520,
+        "land_area_sqm": 728,
+        "garage": 2,
+        "features": ["pool", "majlis", "maid_room", "driver_room", "garden", "central_ac"],
+        "geo": {
+          "lat": 26.268,
+          "lng": 50.1775
+        },
+        "gallery": [
+          "media/listings/villa-al-rakah-1/1.svg",
+          "media/listings/villa-al-rakah-1/2.svg",
+          "media/listings/villa-al-rakah-1/3.svg",
+          "media/listings/villa-al-rakah-1/4.svg",
+          "media/listings/villa-al-rakah-1/5.svg"
+        ],
+        "floorplans": ["media/plans/villa.svg"],
+        "featured": true
+      },
+      {
+        "property_id": 1002,
+        "slug": "apartment-al-olaya-2",
+        "title": {
+          "en": "High-floor apartment with city views",
+          "ar": "شقة في دور مرتفع بإطلالة على المدينة"
+        },
+        "description": {
+          "en": "Three bedrooms on the 14th floor, open-plan living and a wide balcony facing the skyline.",
+          "ar": "ثلاث غرف نوم في الدور الرابع عشر، ومعيشة مفتوحة وشرفة واسعة تطل على الأفق."
+        },
+        "purpose": "sale",
+        "price_sar": 1650000,
+        "rent_period": null,
+        "type": "apartment",
+        "status": "available",
+        "city": {
+          "en": "Al Khobar",
+          "ar": "الخبر"
+        },
+        "district": {
+          "en": "Al Olaya",
+          "ar": "العليا"
+        },
+        "bedrooms": 3,
+        "bathrooms": 3,
+        "area_sqm": 185,
+        "features": ["elevator", "balcony", "parking", "security", "city_view"],
+        "geo": {
+          "lat": 26.28,
+          "lng": 50.1925
+        },
+        "gallery": [
+          "media/listings/apartment-al-olaya-2/1.svg",
+          "media/listings/apartment-al-olaya-2/2.svg",
+          "media/listings/apartment-al-olaya-2/3.svg",
+          "media/listings/apartment-al-olaya-2/4.svg",
+          "media/listings/apartment-al-olaya-2/5.svg"
+        ],
+        "floorplans": ["media/plans/3br.svg"],
+        "featured": true
+      },
+      {
+        "property_id": 1003,
+        "slug": "townhouse-al-hizam-al-akhdar-3",
+        "title": {
+          "en": "Corner townhouse near the park",
+          "ar": "تاون هاوس زاوية بجوار الحديقة"
+        },
+        "description": {
+          "en": "A corner townhouse with a roof terrace, a two-car garage and a short walk to the neighbourhood park.",
+          "ar": "تاون هاوس على زاوية بسطح خاص ومرآب لسيارتين وعلى بعد خطوات من حديقة الحي."
+        },
+        "purpose": "sale",
+        "price_sar": 2350000,
+        "rent_period": null,
+        "type": "townhouse",
+        "status": "reserved",
+        "city": {
+          "en": "Al Khobar",
+          "ar": "الخبر"
+        },
+        "district": {
+          "en": "Al Hizam Al Akhdar",
+          "ar": "الحزام الأخضر"
+        },
+        "bedrooms": 4,
+        "bathrooms": 5,
+        "area_sqm": 310,
+        "features": ["roof", "maid_room", "parking", "smart_home"],
+        "geo": {
+          "lat": 26.292,
+          "lng": 50.2075
+        },
+        "gallery": [
+          "media/listings/townhouse-al-hizam-al-akhdar-3/1.svg",
+          "media/listings/townhouse-al-hizam-al-akhdar-3/2.svg",
+          "media/listings/townhouse-al-hizam-al-akhdar-3/3.svg",
+          "media/listings/townhouse-al-hizam-al-akhdar-3/4.svg",
+          "media/listings/townhouse-al-hizam-al-akhdar-3/5.svg"
+        ],
+        "floorplans": ["media/plans/townhouse.svg"],
+        "featured": false
+      },
+      {
+        "property_id": 1004,
+        "slug": "penthouse-al-olaya-4",
+        "title": {
+          "en": "Duplex penthouse with roof pool",
+          "ar": "بنتهاوس دوبلكس بمسبح على السطح"
+        },
+        "description": {
+          "en": "Two floors, double-height living room and a private roof with a plunge pool.",
+          "ar": "دوران وصالة بارتفاع مزدوج وسطح خاص بمسبح صغير."
+        },
+        "purpose": "sale",
+        "price_sar": 6900000,
+        "rent_period": null,
+        "type": "penthouse",
+        "status": "available",
+        "city": {
+          "en": "Al Khobar",
+          "ar": "الخبر"
+        },
+        "district": {
+          "en": "Al Olaya",
+          "ar": "العليا"
+        },
+        "bedrooms": 4,
+        "bathrooms": 5,
+        "area_sqm": 420,
+        "features": ["roof", "pool", "elevator", "smart_home", "city_view"],
+        "geo": {
+          "lat": 26.268,
+          "lng": 50.222500000000004
+        },
+        "gallery": [
+          "media/listings/penthouse-al-olaya-4/1.svg",
+          "media/listings/penthouse-al-olaya-4/2.svg",
+          "media/listings/penthouse-al-olaya-4/3.svg",
+          "media/listings/penthouse-al-olaya-4/4.svg",
+          "media/listings/penthouse-al-olaya-4/5.svg"
+        ],
+        "floorplans": ["media/plans/villa.svg"],
+        "featured": true
+      },
+      {
+        "property_id": 1005,
+        "slug": "apartment-al-corniche-5",
+        "title": {
+          "en": "Furnished two-bedroom apartment",
+          "ar": "شقة مفروشة بغرفتي نوم"
+        },
+        "description": {
+          "en": "Move-in ready with new furniture, a gym in the building and 24-hour security.",
+          "ar": "جاهزة للسكن بأثاث جديد ونادٍ رياضي في المبنى وحراسة على مدار الساعة."
+        },
+        "purpose": "rent",
+        "price_sar": 95000,
+        "rent_period": "yearly",
+        "type": "apartment",
+        "status": "available",
+        "city": {
+          "en": "Al Khobar",
+          "ar": "الخبر"
+        },
+        "district": {
+          "en": "Al Corniche",
+          "ar": "الكورنيش"
+        },
+        "bedrooms": 2,
+        "bathrooms": 2,
+        "area_sqm": 140,
+        "features": ["furnished", "elevator", "gym", "security"],
+        "geo": {
+          "lat": 26.28,
+          "lng": 50.1775
+        },
+        "gallery": [
+          "media/listings/apartment-al-corniche-5/1.svg",
+          "media/listings/apartment-al-corniche-5/2.svg",
+          "media/listings/apartment-al-corniche-5/3.svg",
+          "media/listings/apartment-al-corniche-5/4.svg",
+          "media/listings/apartment-al-corniche-5/5.svg"
+        ],
+        "floorplans": ["media/plans/2br.svg"],
+        "featured": false
+      },
+      {
+        "property_id": 1006,
+        "slug": "villa-al-hizam-al-akhdar-6",
+        "title": {
+          "en": "Family villa with garden and annex",
+          "ar": "فيلا عائلية بحديقة وملحق"
+        },
+        "description": {
+          "en": "Five bedrooms, a landscaped garden, a pool and a separate annex for guests or staff.",
+          "ar": "خمس غرف نوم وحديقة منسقة ومسبح وملحق مستقل للضيوف أو العاملين."
+        },
+        "purpose": "rent",
+        "price_sar": 220000,
+        "rent_period": "yearly",
+        "type": "villa",
+        "status": "available",
+        "city": {
+          "en": "Al Khobar",
+          "ar": "الخبر"
+        },
+        "district": {
+          "en": "Al Hizam Al Akhdar",
+          "ar": "الحزام الأخضر"
+        },
+        "bedrooms": 5,
+        "bathrooms": 6,
+        "area_sqm": 450,
+        "land_area_sqm": 630,
+        "garage": 2,
+        "features": ["garden", "pool", "annex", "maid_room"],
+        "geo": {
+          "lat": 26.292,
+          "lng": 50.1925
+        },
+        "gallery": [
+          "media/listings/villa-al-hizam-al-akhdar-6/1.svg",
+          "media/listings/villa-al-hizam-al-akhdar-6/2.svg",
+          "media/listings/villa-al-hizam-al-akhdar-6/3.svg",
+          "media/listings/villa-al-hizam-al-akhdar-6/4.svg",
+          "media/listings/villa-al-hizam-al-akhdar-6/5.svg"
+        ],
+        "floorplans": ["media/plans/villa.svg"],
+        "featured": false
+      },
+      {
+        "property_id": 1007,
+        "slug": "land-al-corniche-7",
+        "title": {
+          "en": "Residential plot on a 30 m street",
+          "ar": "أرض سكنية على شارع 30 م"
+        },
+        "description": {
+          "en": "A north-facing residential plot of 900 m² on a 30-metre street, ready for permits.",
+          "ar": "أرض سكنية شمالية بمساحة 900 م² على شارع بعرض 30 متراً وجاهزة للتراخيص."
+        },
+        "purpose": "sale",
+        "price_sar": 3100000,
+        "rent_period": null,
+        "type": "land",
+        "status": "available",
+        "city": {
+          "en": "Al Khobar",
+          "ar": "الخبر"
+        },
+        "district": {
+          "en": "Al Corniche",
+          "ar": "الكورنيش"
+        },
+        "bedrooms": 0,
+        "bathrooms": 0,
+        "area_sqm": 900,
+        "land_area_sqm": 900,
+        "features": [],
+        "geo": {
+          "lat": 26.268,
+          "lng": 50.2075
+        },
+        "gallery": ["media/listings/land-al-corniche-7/1.svg"],
+        "floorplans": [],
+        "featured": false
+      },
+      {
+        "property_id": 1008,
+        "slug": "villa-al-rakah-8",
+        "title": {
+          "en": "Modern villa near the boulevard",
+          "ar": "فيلا عصرية قرب الممشى"
+        },
+        "description": {
+          "en": "Sold in 21 days at asking price.",
+          "ar": "بيعت خلال 21 يوماً بالسعر المطلوب."
+        },
+        "purpose": "sale",
+        "price_sar": 3950000,
+        "rent_period": null,
+        "type": "villa",
+        "status": "sold",
+        "city": {
+          "en": "Al Khobar",
+          "ar": "الخبر"
+        },
+        "district": {
+          "en": "Al Rakah",
+          "ar": "الراكة"
+        },
+        "bedrooms": 5,
+        "bathrooms": 6,
+        "area_sqm": 480,
+        "land_area_sqm": 672,
+        "garage": 2,
+        "features": ["pool", "majlis", "garden"],
+        "geo": {
+          "lat": 26.28,
+          "lng": 50.222500000000004
+        },
+        "gallery": [
+          "media/listings/villa-al-rakah-8/1.svg",
+          "media/listings/villa-al-rakah-8/2.svg",
+          "media/listings/villa-al-rakah-8/3.svg",
+          "media/listings/villa-al-rakah-8/4.svg",
+          "media/listings/villa-al-rakah-8/5.svg"
+        ],
+        "floorplans": ["media/plans/villa.svg"],
+        "featured": false
+      },
+      {
+        "property_id": 1009,
+        "slug": "duplex-al-olaya-9",
+        "title": {
+          "en": "Duplex with formal majlis",
+          "ar": "دوبلكس بمجلس رسمي"
+        },
+        "description": {
+          "en": "Let to a family in one week.",
+          "ar": "أُجّرت لعائلة خلال أسبوع."
+        },
+        "purpose": "rent",
+        "price_sar": 130000,
+        "rent_period": "yearly",
+        "type": "duplex",
+        "status": "rented",
+        "city": {
+          "en": "Al Khobar",
+          "ar": "الخبر"
+        },
+        "district": {
+          "en": "Al Olaya",
+          "ar": "العليا"
+        },
+        "bedrooms": 4,
+        "bathrooms": 4,
+        "area_sqm": 260,
+        "features": ["majlis", "parking"],
+        "geo": {
+          "lat": 26.292,
+          "lng": 50.1775
+        },
+        "gallery": [
+          "media/listings/duplex-al-olaya-9/1.svg",
+          "media/listings/duplex-al-olaya-9/2.svg",
+          "media/listings/duplex-al-olaya-9/3.svg",
+          "media/listings/duplex-al-olaya-9/4.svg",
+          "media/listings/duplex-al-olaya-9/5.svg"
+        ],
+        "floorplans": ["media/plans/villa.svg"],
+        "featured": false
+      }
+    ]
+  }
+}

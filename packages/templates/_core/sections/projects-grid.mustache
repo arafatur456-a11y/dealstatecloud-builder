@@ -1,0 +1,34 @@
+<section class="section c-projects" id="{{uid}}">
+  <div class="container">
+    <div class="c-head-row">
+      <div class="section-head">
+        {{#data.eyebrow}}<p class="eyebrow" data-reveal>{{data.eyebrow}}</p>{{/data.eyebrow}}
+        {{#data.title}}<h2 data-reveal>{{data.title}}</h2>{{/data.title}}
+        {{#data.intro}}<p class="lead" data-reveal>{{data.intro}}</p>{{/data.intro}}
+      </div>
+      {{#data.cta}}<a class="btn btn--ghost" href="{{href}}" data-reveal>{{label}}</a>{{/data.cta}}
+    </div>
+    <ul class="c-projects__grid{{#data.layoutIs.featured}} c-projects__grid--featured{{/data.layoutIs.featured}}" role="list">
+      {{#data.source}}
+      <li data-reveal data-reveal-delay="{{#first}}0{{/first}}{{^first}}150{{/first}}">
+        <article class="card c-card" data-tilt>
+          <div class="card__media">
+            <img src="{{cover}}" alt="" loading="lazy" width="1600" height="1000">
+            <span class="badge badge--{{status}} media-badge">{{statusLabel}}</span>
+          </div>
+          <div class="card__body">
+            <p class="c-card__location"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg>{{location}}</p>
+            <h3 class="card__title"><a class="card__link" href="{{url}}">{{name}}</a></h3>
+            <p class="c-card__summary">{{summary}}</p>
+            <div class="card__meta">
+              {{#handover}}<span><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg>{{handover}}</span>{{/handover}}
+              {{#availability.total}}<span><svg class="icon" aria-hidden="true"><use href="#i-key"></use></svg>{{availability.label}}</span>{{/availability.total}}
+            </div>
+            {{#startingPriceLabel}}<p class="c-card__price">{{startingPriceLabel}}</p>{{/startingPriceLabel}}
+          </div>
+        </article>
+      </li>
+      {{/data.source}}
+    </ul>
+  </div>
+</section>

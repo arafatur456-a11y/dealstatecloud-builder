@@ -1,0 +1,47 @@
+.c-units__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.c-unit.is-sold-out {
+  opacity: 0.6;
+}
+.c-unit__plan {
+  position: relative;
+  display: block;
+  background: #faf8f4;
+}
+.c-unit__plan img {
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+}
+.c-unit__zoom {
+  position: absolute;
+  inset-block-end: var(--space-3);
+  inset-inline-end: var(--space-3);
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.65);
+  color: #fff;
+  font-size: var(--fs-xs);
+}
+.c-unit .card__title {
+  font-size: 1.2rem;
+}
+.c-unit__availability {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--c-muted);
+}
+.c-units__table {
+  margin-block-start: var(--space-6);
+}
+.c-units__table summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding-block: var(--space-3);
+}

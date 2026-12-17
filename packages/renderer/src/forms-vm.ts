@@ -17,6 +17,8 @@ export interface FormContext {
   /** Project the form is shown for (project pages): its unit types fill "units.types" options. */
   project?: { slug: string; unitTypes: { id: string; label: string }[] } | null;
   content: SiteContent;
+  /** Listing the form is shown for (property pages): sent with the lead as "property". */
+  property?: string | null;
   /** Gated brochure download revealed after a successful submit. */
   download?: string;
 }
@@ -95,6 +97,7 @@ export function formVM(key: string, form: LeadForm, ctx: FormContext, locale: Lo
   }
   const hidden: { name: string; value: string }[] = [{ name: 'purpose', value: form.purpose }];
   if (ctx.project) hidden.push({ name: 'project', value: ctx.project.slug });
+  if (ctx.property) hidden.push({ name: 'property', value: ctx.property });
   return {
     id: `${ctx.idPrefix}-form`,
     key,

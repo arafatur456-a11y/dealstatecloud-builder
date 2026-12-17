@@ -1,0 +1,17 @@
+{
+  "$comment": "agent-metro UI strings, merged over _core/i18n.json.",
+  "en": {
+    "cta.header": "Get a valuation",
+    "marketDistrict": "District",
+    "marketPrice": "SAR / m²",
+    "marketChange": "12 months",
+    "marketDays": "Days on market"
+  },
+  "ar": {
+    "cta.header": "احصل على تقييم",
+    "marketDistrict": "الحي",
+    "marketPrice": "ريال / م²",
+    "marketChange": "12 شهراً",
+    "marketDays": "أيام في السوق"
+  }
+}

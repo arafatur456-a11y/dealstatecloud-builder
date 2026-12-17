@@ -1,0 +1,17 @@
+<section class="section nr-quote" id="{{uid}}">
+  <div class="container">
+    <figure class="nr-quote__figure" data-reveal>
+      <svg class="nr-quote__mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M20 10C11 13 6 20 6 29v9h14V24h-7c0-6 3-9 8-11zM42 10c-9 3-14 10-14 19v9h14V24h-7c0-6 3-9 8-11z" fill="currentColor"/></svg>
+      <blockquote><p>{{data.quote}}</p></blockquote>
+      <figcaption>
+        <svg class="nr-quote__sign" viewBox="0 0 320 60" aria-hidden="true"><path d="M6 44c18-30 30-34 34-26s-10 28-2 28 22-38 30-36-6 32 2 32 16-24 26-26 2 20 10 20 30-10 60-12 70 0 150-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        {{#data.name}}<cite>{{data.name}}</cite>{{/data.name}}
+      </figcaption>
+    </figure>
+    {{#data.stats.length}}
+    <dl class="nr-quote__stats">
+      {{#data.stats}}<div data-reveal data-reveal-delay="{{index}}00"><dt>{{label}}</dt><dd><bdi><span data-count-to="{{value}}">{{valueFmt}}</span>{{suffix}}</bdi></dd></div>{{/data.stats}}
+    </dl>
+    {{/data.stats.length}}
+  </div>
+</section>

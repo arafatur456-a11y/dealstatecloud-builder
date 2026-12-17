@@ -1,0 +1,18 @@
+<section class="section c-record" id="{{uid}}">
+  <div class="container">
+    {{> section-head}}
+    <ol class="c-record__list">
+      {{#data.items}}
+      <li class="c-record__item" data-reveal data-reveal-delay="{{index}}0">
+        {{#image}}<div class="c-record__media"><img src="{{image}}" alt="" loading="lazy" width="1600" height="1000"></div>{{/image}}
+        <div class="c-record__body">
+          <p class="c-record__year"><bdi class="num">{{year}}</bdi></p>
+          <h3>{{name}}</h3>
+          {{#place}}<p class="c-record__place"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg>{{place}}</p>{{/place}}
+          {{#units}}<p class="c-record__units"><span data-count-to="{{units}}">{{unitsFmt}}</span> {{t.trackRecordUnits}}</p>{{/units}}
+        </div>
+      </li>
+      {{/data.items}}
+    </ol>
+  </div>
+</section>

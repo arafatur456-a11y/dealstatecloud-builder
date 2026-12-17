@@ -1,0 +1,89 @@
+.c-mp {
+  display: grid;
+  gap: var(--space-4);
+}
+.c-mp__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.c-mp__legend button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 40px;
+  padding-inline: var(--space-4);
+  border: 1px solid var(--card-line);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--fs-sm);
+  cursor: pointer;
+}
+.c-mp__legend button[aria-pressed='true'] {
+  border-color: var(--c-primary);
+  background: color-mix(in srgb, var(--c-primary) 14%, transparent);
+}
+[data-status='available'] {
+  --mp-color: var(--ok);
+}
+[data-status='reserved'] {
+  --mp-color: var(--warn);
+}
+[data-status='sold'] {
+  --mp-color: var(--closed);
+}
+.c-mp__swatch {
+  inline-size: 12px;
+  block-size: 12px;
+  border-radius: 3px;
+  background: var(--mp-color);
+}
+.c-mp__stage {
+  position: relative;
+  border-radius: var(--media-radius);
+  overflow: hidden;
+  border: 1px solid var(--card-line);
+}
+.c-mp__image {
+  inline-size: 100%;
+}
+.c-mp__overlay {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+.c-mp__overlay polygon {
+  fill: color-mix(in srgb, var(--mp-color) 38%, transparent);
+  stroke: var(--mp-color);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+  transition:
+    fill 0.3s var(--ease),
+    opacity 0.3s var(--ease);
+}
+.c-mp__overlay polygon:hover,
+.c-mp__overlay polygon:focus-visible,
+.c-mp__overlay polygon.is-selected {
+  fill: color-mix(in srgb, var(--mp-color) 78%, transparent);
+  outline: none;
+}
+.c-mp__overlay polygon.is-dimmed {
+  opacity: 0.12;
+}
+.c-mp__panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border-inline-start: 3px solid var(--mp-color, var(--c-primary));
+}
+.c-mp__label {
+  margin: 0;
+  font-weight: 500;
+}

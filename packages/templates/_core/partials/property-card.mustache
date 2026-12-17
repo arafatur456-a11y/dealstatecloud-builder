@@ -1,0 +1,18 @@
+<li class="c-listing" data-item data-purpose="{{purpose}}" data-type="{{type}}" data-city="{{cityKey}}" data-beds="{{bedrooms}}" data-price="{{priceValue}}" data-area="{{areaValue}}" data-reveal>
+  <article class="card c-prop{{#closed}} is-closed{{/closed}}" data-tilt data-tilt-max="5">
+    <div class="card__media">
+      <img src="{{cover}}" alt="" loading="lazy" width="1600" height="1000">
+      <span class="c-prop__tag">{{#closed}}{{statusLabel}}{{/closed}}{{^closed}}{{purposeLabel}}{{/closed}}</span>
+    </div>
+    <div class="card__body">
+      <p class="c-prop__price"><bdi>{{price}}</bdi>{{#priceSuffix}} <small>{{priceSuffix}}</small>{{/priceSuffix}}</p>
+      <h3 class="card__title"><a class="card__link" href="{{url}}">{{title}}</a></h3>
+      <p class="c-prop__loc"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg>{{location}}</p>
+      <div class="card__meta c-prop__meta">
+        {{#hasRooms}}<span><svg class="icon" aria-hidden="true"><use href="#i-bed"></use></svg>{{bedroomsLabel}}</span>{{/hasRooms}}
+        <span><svg class="icon" aria-hidden="true"><use href="#i-area"></use></svg><bdi>{{area}}</bdi></span>
+        <span class="c-prop__type">{{typeLabel}}</span>
+      </div>
+    </div>
+  </article>
+</li>

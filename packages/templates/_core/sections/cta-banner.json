@@ -1,0 +1,63 @@
+{
+  "type": "cta-banner",
+  "label": {
+    "en": "Call to action",
+    "ar": "دعوة لاتخاذ إجراء"
+  },
+  "pages": ["home", "projects", "listings", "about", "contact", "project", "property"],
+  "repeatable": true,
+  "fields": {
+    "title": {
+      "kind": "text",
+      "label": {
+        "en": "Title",
+        "ar": "العنوان"
+      },
+      "required": true,
+      "max": 120
+    },
+    "text": {
+      "kind": "text",
+      "label": {
+        "en": "Text",
+        "ar": "النص"
+      },
+      "multiline": true,
+      "max": 300
+    },
+    "cta": {
+      "kind": "link",
+      "label": {
+        "en": "Button",
+        "ar": "الزر"
+      }
+    },
+    "secondaryCta": {
+      "kind": "link",
+      "label": {
+        "en": "Second button",
+        "ar": "الزر الثاني"
+      }
+    },
+    "image": {
+      "kind": "image",
+      "label": {
+        "en": "Background image",
+        "ar": "صورة الخلفية"
+      }
+    }
+  },
+  "defaults": {
+    "title": {
+      "en": "Find your place above the city",
+      "ar": "اعثر على مكانك فوق المدينة"
+    },
+    "cta": {
+      "label": {
+        "en": "Register interest",
+        "ar": "سجّل اهتمامك"
+      },
+      "href": "#register"
+    }
+  }
+}

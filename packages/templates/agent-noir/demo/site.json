@@ -1,0 +1,1112 @@
+{
+  "config": {
+    "$schema": "../../../schema/json-schema/site-config.schema.json",
+    "schemaVersion": 1,
+    "site": {
+      "id": "noir-demo",
+      "category": "agent",
+      "template": {
+        "id": "agent-noir",
+        "version": "1.0.0"
+      },
+      "languages": {
+        "default": "ar",
+        "enabled": ["ar", "en"],
+        "digits": "latn"
+      },
+      "domain": null
+    },
+    "brand": {
+      "name": {
+        "en": "Sara Al-Mutairi",
+        "ar": "سارة المطيري"
+      },
+      "tagline": {
+        "en": "Prime homes, quietly sold",
+        "ar": "عقارات فاخرة تُباع بهدوء"
+      },
+      "logo": {
+        "light": "media/logo-light.svg",
+        "dark": "media/logo-dark.svg"
+      },
+      "favicon": "media/favicon.svg",
+      "contact": {
+        "phone": "+966500000000",
+        "whatsapp": "+966500000000",
+        "email": "sara@noir.example",
+        "address": {
+          "en": "By appointment, Al Olaya, Riyadh",
+          "ar": "بموعد مسبق، العليا، الرياض"
+        },
+        "hours": {
+          "en": "Sun–Thu, 9am–9pm",
+          "ar": "الأحد–الخميس، 9 ص – 9 م"
+        },
+        "social": {
+          "instagram": "https://instagram.com/noir.example",
+          "linkedin": "https://linkedin.com/in/noir-example"
+        }
+      },
+      "licenses": {
+        "fal": "1100000001"
+      },
+      "profile": {
+        "photo": "media/portrait.svg",
+        "title": {
+          "en": "Licensed real estate broker",
+          "ar": "وسيطة عقارية مرخصة"
+        },
+        "bio": {
+          "en": "I advise owners and buyers of prime homes in north Riyadh. Every client works with me directly, from pricing to the final handover of keys.",
+          "ar": "أقدم الاستشارة لملاك ومشتري العقارات الفاخرة شمال الرياض، ويعمل كل عميل معي مباشرة من التسعير حتى تسليم المفاتيح."
+        }
+      }
+    },
+    "seo": {
+      "title": {
+        "en": "Sara Al-Mutairi | Prime homes in Riyadh",
+        "ar": "سارة المطيري | عقارات فاخرة في الرياض"
+      },
+      "description": {
+        "en": "Villas, penthouses and prime apartments for sale and rent in north Riyadh.",
+        "ar": "فلل وبنتهاوس وشقق فاخرة للبيع والإيجار شمال الرياض."
+      },
+      "ogImage": "media/og.svg"
+    },
+    "forms": {
+      "viewing": {
+        "purpose": "viewing",
+        "title": {
+          "en": "Book a viewing",
+          "ar": "احجز معاينة"
+        },
+        "intro": {
+          "en": "Pick a day and we will confirm a time with you.",
+          "ar": "اختر اليوم المناسب وسنؤكد معك الموعد."
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Full name",
+              "ar": "الاسم الكامل"
+            }
+          },
+          {
+            "name": "phone",
+            "kind": "phone",
+            "required": true,
+            "label": {
+              "en": "Mobile",
+              "ar": "الجوال"
+            },
+            "placeholder": {
+              "en": "+966 5x xxx xxxx",
+              "ar": "‎+966 5x xxx xxxx"
+            }
+          },
+          {
+            "name": "date",
+            "kind": "date",
+            "label": {
+              "en": "Preferred day",
+              "ar": "اليوم المفضل"
+            }
+          }
+        ],
+        "submitLabel": {
+          "en": "Request viewing",
+          "ar": "اطلب المعاينة"
+        },
+        "success": {
+          "en": "Thank you. We will call you to confirm the viewing.",
+          "ar": "شكراً لك. سنتصل بك لتأكيد موعد المعاينة."
+        },
+        "erp": {
+          "category": "buyer",
+          "opportunity_stage": "hot",
+          "tag": "viewing"
+        }
+      },
+      "valuation": {
+        "purpose": "valuation",
+        "title": {
+          "en": "Free valuation",
+          "ar": "تقييم مجاني"
+        },
+        "intro": {
+          "en": "Thinking of selling or letting? Get a market valuation within 48 hours.",
+          "ar": "تفكر في البيع أو التأجير؟ احصل على تقييم للسوق خلال 48 ساعة."
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Full name",
+              "ar": "الاسم الكامل"
+            }
+          },
+          {
+            "name": "phone",
+            "kind": "phone",
+            "required": true,
+            "label": {
+              "en": "Mobile",
+              "ar": "الجوال"
+            },
+            "placeholder": {
+              "en": "+966 5x xxx xxxx",
+              "ar": "‎+966 5x xxx xxxx"
+            }
+          },
+          {
+            "name": "type",
+            "kind": "select",
+            "optionsFrom": "properties.types",
+            "label": {
+              "en": "Property type",
+              "ar": "نوع العقار"
+            }
+          },
+          {
+            "name": "city",
+            "kind": "select",
+            "optionsFrom": "properties.cities",
+            "label": {
+              "en": "City",
+              "ar": "المدينة"
+            }
+          },
+          {
+            "name": "message",
+            "kind": "textarea",
+            "label": {
+              "en": "Message",
+              "ar": "الرسالة"
+            }
+          }
+        ],
+        "submitLabel": {
+          "en": "Request valuation",
+          "ar": "اطلب التقييم"
+        },
+        "success": {
+          "en": "Thank you. Your valuation request has been received.",
+          "ar": "شكراً لك. تم استلام طلب التقييم."
+        },
+        "erp": {
+          "category": "owner",
+          "opportunity_stage": "new",
+          "tag": "valuation"
+        }
+      },
+      "contact": {
+        "purpose": "contact",
+        "title": {
+          "en": "Send a message",
+          "ar": "أرسل رسالة"
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Full name",
+              "ar": "الاسم الكامل"
+            }
+          },
+          {
+            "name": "phone",
+            "kind": "phone",
+            "required": true,
+            "label": {
+              "en": "Mobile",
+              "ar": "الجوال"
+            },
+            "placeholder": {
+              "en": "+966 5x xxx xxxx",
+              "ar": "‎+966 5x xxx xxxx"
+            }
+          },
+          {
+            "name": "email",
+            "kind": "email",
+            "label": {
+              "en": "Email",
+              "ar": "البريد الإلكتروني"
+            }
+          },
+          {
+            "name": "message",
+            "kind": "textarea",
+            "label": {
+              "en": "Message",
+              "ar": "الرسالة"
+            }
+          }
+        ],
+        "submitLabel": {
+          "en": "Send",
+          "ar": "إرسال"
+        },
+        "success": {
+          "en": "Thanks, your message has been sent.",
+          "ar": "شكراً، تم إرسال رسالتك."
+        },
+        "erp": {
+          "category": "buyer",
+          "opportunity_stage": "new",
+          "tag": "contact"
+        }
+      }
+    },
+    "pages": {
+      "home": {
+        "sections": [
+          {
+            "uid": "hero",
+            "type": "noir-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Prime residential · Riyadh",
+                "ar": "عقارات سكنية فاخرة · الرياض"
+              },
+              "title": {
+                "en": "Prime homes, quietly sold",
+                "ar": "عقارات فاخرة تُباع بهدوء"
+              },
+              "intro": {
+                "en": "Private sales and lettings of villas and penthouses in north Riyadh, handled personally from first viewing to handover.",
+                "ar": "بيع وتأجير خاص للفلل والبنتهاوس شمال الرياض، بمتابعة شخصية من أول معاينة حتى التسليم."
+              },
+              "image": "media/portrait.svg",
+              "cta": {
+                "label": {
+                  "en": "View properties",
+                  "ar": "تصفح العقارات"
+                },
+                "href": "/properties"
+              },
+              "search": true
+            }
+          },
+          {
+            "uid": "featured",
+            "type": "listings-grid",
+            "data": {
+              "eyebrow": {
+                "en": "Selected",
+                "ar": "مختارات"
+              },
+              "title": {
+                "en": "Currently representing",
+                "ar": "أمثلها حالياً"
+              },
+              "source": {
+                "filter": {
+                  "status": "available|reserved"
+                },
+                "sort": "featured",
+                "limit": 3
+              },
+              "layout": "grid",
+              "cta": {
+                "label": {
+                  "en": "All properties",
+                  "ar": "جميع العقارات"
+                },
+                "href": "/properties"
+              }
+            }
+          },
+          {
+            "uid": "quote",
+            "type": "noir-quote",
+            "data": {
+              "quote": {
+                "en": "I represent fewer homes, so each one gets my full attention.",
+                "ar": "أمثّل عدداً أقل من العقارات لينال كل منها اهتمامي الكامل."
+              },
+              "name": {
+                "en": "Sara Al-Mutairi",
+                "ar": "سارة المطيري"
+              },
+              "stats": [
+                {
+                  "value": 12,
+                  "suffix": "",
+                  "label": {
+                    "en": "Years in prime",
+                    "ar": "عاماً في الفاخر"
+                  }
+                },
+                {
+                  "value": 340,
+                  "suffix": "+",
+                  "label": {
+                    "en": "Homes sold",
+                    "ar": "منزلاً بِيع"
+                  }
+                },
+                {
+                  "value": 21,
+                  "suffix": "",
+                  "label": {
+                    "en": "Average days to sell",
+                    "ar": "متوسط أيام البيع"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "sold",
+            "type": "sold-portfolio",
+            "data": {
+              "eyebrow": {
+                "en": "Track record",
+                "ar": "سجل الصفقات"
+              },
+              "title": {
+                "en": "Recently closed",
+                "ar": "صفقات حديثة"
+              },
+              "source": {
+                "filter": {
+                  "status": "sold|rented"
+                },
+                "limit": 6
+              }
+            }
+          },
+          {
+            "uid": "reviews",
+            "type": "testimonials",
+            "data": {
+              "eyebrow": {
+                "en": "Clients",
+                "ar": "العملاء"
+              },
+              "title": {
+                "en": "In their words",
+                "ar": "بكلماتهم"
+              },
+              "items": [
+                {
+                  "quote": {
+                    "en": "Sold above our expectations, without a single open house.",
+                    "ar": "بيعت بأعلى من توقعاتنا دون يوم مفتوح واحد."
+                  },
+                  "name": {
+                    "en": "A. Al-Rashid",
+                    "ar": "ع. الراشد"
+                  },
+                  "role": {
+                    "en": "Villa in Hittin",
+                    "ar": "فيلا في حطين"
+                  },
+                  "rating": 5
+                },
+                {
+                  "quote": {
+                    "en": "Sara found the right tenant in a week and handled every detail.",
+                    "ar": "وجدت سارة المستأجر المناسب خلال أسبوع وتابعت كل التفاصيل."
+                  },
+                  "name": {
+                    "en": "M. Al-Qahtani",
+                    "ar": "م. القحطاني"
+                  },
+                  "role": {
+                    "en": "Duplex in Al Olaya",
+                    "ar": "دوبلكس في العليا"
+                  },
+                  "rating": 5
+                }
+              ]
+            }
+          },
+          {
+            "uid": "mortgage",
+            "type": "mortgage",
+            "data": {
+              "eyebrow": {
+                "en": "Financing",
+                "ar": "التمويل"
+              },
+              "title": {
+                "en": "Plan the numbers first",
+                "ar": "خطط للأرقام أولاً"
+              },
+              "price": 4500000,
+              "down": 30,
+              "rate": 5.25,
+              "years": 20
+            }
+          },
+          {
+            "uid": "viewing",
+            "type": "viewing-cta",
+            "data": {
+              "eyebrow": {
+                "en": "Private viewing",
+                "ar": "معاينة خاصة"
+              },
+              "title": {
+                "en": "See a home on your schedule",
+                "ar": "شاهد المنزل في الوقت الذي يناسبك"
+              },
+              "text": {
+                "en": "Evenings and weekends included. I accompany every viewing myself.",
+                "ar": "بما في ذلك المساء وعطلات نهاية الأسبوع، وأرافق كل معاينة بنفسي."
+              },
+              "cta": {
+                "label": {
+                  "en": "Book a viewing",
+                  "ar": "احجز معاينة"
+                },
+                "href": "/contact"
+              },
+              "image": "media/hero.svg"
+            }
+          }
+        ]
+      },
+      "listings": {
+        "sections": [
+          {
+            "uid": "listings-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Properties",
+                "ar": "العقارات"
+              },
+              "title": {
+                "en": "Homes I represent",
+                "ar": "منازل أمثلها"
+              },
+              "image": "media/hero.svg"
+            }
+          },
+          {
+            "uid": "results",
+            "type": "listings-grid",
+            "data": {
+              "title": {
+                "en": "Search the portfolio",
+                "ar": "ابحث في المحفظة"
+              },
+              "source": {},
+              "filters": true,
+              "layout": "grid"
+            }
+          },
+          {
+            "uid": "mortgage",
+            "type": "mortgage",
+            "data": {
+              "title": {
+                "en": "Estimate your payment",
+                "ar": "احسب قسطك"
+              },
+              "price": 3000000,
+              "down": 25,
+              "rate": 5.5,
+              "years": 25
+            }
+          }
+        ]
+      },
+      "property": {
+        "sections": [
+          {
+            "uid": "property-hero",
+            "type": "property-hero",
+            "data": {}
+          },
+          {
+            "uid": "details",
+            "type": "property-details",
+            "data": {
+              "form": "viewing",
+              "showMap": true
+            }
+          },
+          {
+            "uid": "mortgage",
+            "type": "mortgage",
+            "data": {
+              "title": {
+                "en": "Finance this home",
+                "ar": "موّل هذا المنزل"
+              },
+              "price": 3000000,
+              "down": 30,
+              "rate": 5.25,
+              "years": 20
+            }
+          },
+          {
+            "uid": "similar",
+            "type": "listings-grid",
+            "data": {
+              "eyebrow": {
+                "en": "More homes",
+                "ar": "منازل أخرى"
+              },
+              "title": {
+                "en": "You may also like",
+                "ar": "قد يعجبك أيضاً"
+              },
+              "source": {
+                "filter": {
+                  "status": "available"
+                },
+                "sort": "featured",
+                "limit": 3
+              },
+              "layout": "grid"
+            }
+          }
+        ]
+      },
+      "about": {
+        "sections": [
+          {
+            "uid": "about-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "About",
+                "ar": "نبذة"
+              },
+              "title": {
+                "en": "One agent, fully accountable",
+                "ar": "وسيط واحد، مسؤولية كاملة"
+              },
+              "image": "media/hero.svg"
+            }
+          },
+          {
+            "uid": "bio",
+            "type": "agent-bio",
+            "data": {
+              "eyebrow": {
+                "en": "Sara Al-Mutairi",
+                "ar": "سارة المطيري"
+              },
+              "title": {
+                "en": "Twelve years in prime Riyadh",
+                "ar": "اثنا عشر عاماً في عقارات الرياض الفاخرة"
+              },
+              "stats": [
+                {
+                  "value": 340,
+                  "suffix": "+",
+                  "label": {
+                    "en": "Homes sold",
+                    "ar": "منزلاً بِيع"
+                  }
+                },
+                {
+                  "value": 98,
+                  "suffix": "%",
+                  "label": {
+                    "en": "Asking price achieved",
+                    "ar": "من السعر المطلوب"
+                  }
+                }
+              ],
+              "cta": {
+                "label": {
+                  "en": "Request a valuation",
+                  "ar": "اطلب تقييماً"
+                },
+                "href": "/contact"
+              }
+            }
+          },
+          {
+            "uid": "quote",
+            "type": "noir-quote",
+            "data": {
+              "quote": {
+                "en": "Discretion is not a service. It is the whole job.",
+                "ar": "الكتمان ليس خدمة إضافية، بل هو جوهر العمل."
+              },
+              "name": {
+                "en": "Sara Al-Mutairi",
+                "ar": "سارة المطيري"
+              }
+            }
+          },
+          {
+            "uid": "faq",
+            "type": "faq",
+            "data": {
+              "eyebrow": {
+                "en": "Questions",
+                "ar": "أسئلة"
+              },
+              "title": {
+                "en": "Working together",
+                "ar": "كيف نعمل معاً"
+              },
+              "items": [
+                {
+                  "question": {
+                    "en": "Do you list homes publicly?",
+                    "ar": "هل تعرضين العقارات علناً؟"
+                  },
+                  "answer": {
+                    "en": "Only when you want to. Many of my sales happen off-market, with buyers I already know.",
+                    "ar": "فقط إذا رغبت. كثير من صفقاتي تتم بعيداً عن السوق مع مشترين أعرفهم."
+                  }
+                },
+                {
+                  "question": {
+                    "en": "What is your fee?",
+                    "ar": "ما هي العمولة؟"
+                  },
+                  "answer": {
+                    "en": "A fixed percentage agreed in writing before marketing begins, as the FAL regulations require.",
+                    "ar": "نسبة ثابتة يُتفق عليها كتابياً قبل بدء التسويق وفق أنظمة فال."
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "contact": {
+        "sections": [
+          {
+            "uid": "contact-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Contact",
+                "ar": "تواصل"
+              },
+              "title": {
+                "en": "Let’s talk privately",
+                "ar": "لنتحدث على انفراد"
+              },
+              "image": "media/hero.svg"
+            }
+          },
+          {
+            "uid": "contact-details",
+            "type": "contact-details",
+            "data": {}
+          },
+          {
+            "uid": "valuation",
+            "type": "lead-form",
+            "data": {
+              "eyebrow": {
+                "en": "Selling or letting?",
+                "ar": "تبيع أو تؤجر؟"
+              },
+              "title": {
+                "en": "Request a confidential valuation",
+                "ar": "اطلب تقييماً سرياً"
+              },
+              "form": "valuation",
+              "showContact": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "content": {
+    "projects": [],
+    "properties": [
+      {
+        "property_id": 1001,
+        "slug": "villa-hittin-1",
+        "title": {
+          "en": "Courtyard villa with private pool",
+          "ar": "فيلا بفناء ومسبح خاص"
+        },
+        "description": {
+          "en": "A calm, light-filled villa arranged around a planted courtyard, with a separate guest majlis and a private pool.",
+          "ar": "فيلا هادئة ومضيئة حول فناء مزروع، مع مجلس ضيوف مستقل ومسبح خاص."
+        },
+        "purpose": "sale",
+        "price_sar": 4850000,
+        "rent_period": null,
+        "type": "villa",
+        "status": "available",
+        "city": {
+          "en": "Riyadh",
+          "ar": "الرياض"
+        },
+        "district": {
+          "en": "Hittin",
+          "ar": "حطين"
+        },
+        "bedrooms": 6,
+        "bathrooms": 7,
+        "area_sqm": 520,
+        "land_area_sqm": 728,
+        "garage": 2,
+        "features": ["pool", "majlis", "maid_room", "driver_room", "garden", "central_ac"],
+        "geo": {
+          "lat": 24.758,
+          "lng": 46.6175
+        },
+        "gallery": [
+          "media/listings/villa-hittin-1/1.svg",
+          "media/listings/villa-hittin-1/2.svg",
+          "media/listings/villa-hittin-1/3.svg",
+          "media/listings/villa-hittin-1/4.svg",
+          "media/listings/villa-hittin-1/5.svg"
+        ],
+        "floorplans": ["media/plans/villa.svg"],
+        "featured": true
+      },
+      {
+        "property_id": 1002,
+        "slug": "apartment-al-olaya-2",
+        "title": {
+          "en": "High-floor apartment with city views",
+          "ar": "شقة في دور مرتفع بإطلالة على المدينة"
+        },
+        "description": {
+          "en": "Three bedrooms on the 14th floor, open-plan living and a wide balcony facing the skyline.",
+          "ar": "ثلاث غرف نوم في الدور الرابع عشر، ومعيشة مفتوحة وشرفة واسعة تطل على الأفق."
+        },
+        "purpose": "sale",
+        "price_sar": 1650000,
+        "rent_period": null,
+        "type": "apartment",
+        "status": "available",
+        "city": {
+          "en": "Riyadh",
+          "ar": "الرياض"
+        },
+        "district": {
+          "en": "Al Olaya",
+          "ar": "العليا"
+        },
+        "bedrooms": 3,
+        "bathrooms": 3,
+        "area_sqm": 185,
+        "features": ["elevator", "balcony", "parking", "security", "city_view"],
+        "geo": {
+          "lat": 24.77,
+          "lng": 46.6325
+        },
+        "gallery": [
+          "media/listings/apartment-al-olaya-2/1.svg",
+          "media/listings/apartment-al-olaya-2/2.svg",
+          "media/listings/apartment-al-olaya-2/3.svg",
+          "media/listings/apartment-al-olaya-2/4.svg",
+          "media/listings/apartment-al-olaya-2/5.svg"
+        ],
+        "floorplans": ["media/plans/3br.svg"],
+        "featured": true
+      },
+      {
+        "property_id": 1003,
+        "slug": "townhouse-al-malqa-3",
+        "title": {
+          "en": "Corner townhouse near the park",
+          "ar": "تاون هاوس زاوية بجوار الحديقة"
+        },
+        "description": {
+          "en": "A corner townhouse with a roof terrace, a two-car garage and a short walk to the neighbourhood park.",
+          "ar": "تاون هاوس على زاوية بسطح خاص ومرآب لسيارتين وعلى بعد خطوات من حديقة الحي."
+        },
+        "purpose": "sale",
+        "price_sar": 2350000,
+        "rent_period": null,
+        "type": "townhouse",
+        "status": "reserved",
+        "city": {
+          "en": "Riyadh",
+          "ar": "الرياض"
+        },
+        "district": {
+          "en": "Al Malqa",
+          "ar": "الملقا"
+        },
+        "bedrooms": 4,
+        "bathrooms": 5,
+        "area_sqm": 310,
+        "features": ["roof", "maid_room", "parking", "smart_home"],
+        "geo": {
+          "lat": 24.782,
+          "lng": 46.6475
+        },
+        "gallery": [
+          "media/listings/townhouse-al-malqa-3/1.svg",
+          "media/listings/townhouse-al-malqa-3/2.svg",
+          "media/listings/townhouse-al-malqa-3/3.svg",
+          "media/listings/townhouse-al-malqa-3/4.svg",
+          "media/listings/townhouse-al-malqa-3/5.svg"
+        ],
+        "floorplans": ["media/plans/townhouse.svg"],
+        "featured": false
+      },
+      {
+        "property_id": 1004,
+        "slug": "penthouse-al-olaya-4",
+        "title": {
+          "en": "Duplex penthouse with roof pool",
+          "ar": "بنتهاوس دوبلكس بمسبح على السطح"
+        },
+        "description": {
+          "en": "Two floors, double-height living room and a private roof with a plunge pool.",
+          "ar": "دوران وصالة بارتفاع مزدوج وسطح خاص بمسبح صغير."
+        },
+        "purpose": "sale",
+        "price_sar": 6900000,
+        "rent_period": null,
+        "type": "penthouse",
+        "status": "available",
+        "city": {
+          "en": "Riyadh",
+          "ar": "الرياض"
+        },
+        "district": {
+          "en": "Al Olaya",
+          "ar": "العليا"
+        },
+        "bedrooms": 4,
+        "bathrooms": 5,
+        "area_sqm": 420,
+        "features": ["roof", "pool", "elevator", "smart_home", "city_view"],
+        "geo": {
+          "lat": 24.758,
+          "lng": 46.6625
+        },
+        "gallery": [
+          "media/listings/penthouse-al-olaya-4/1.svg",
+          "media/listings/penthouse-al-olaya-4/2.svg",
+          "media/listings/penthouse-al-olaya-4/3.svg",
+          "media/listings/penthouse-al-olaya-4/4.svg",
+          "media/listings/penthouse-al-olaya-4/5.svg"
+        ],
+        "floorplans": ["media/plans/villa.svg"],
+        "featured": true
+      },
+      {
+        "property_id": 1005,
+        "slug": "apartment-al-yasmin-5",
+        "title": {
+          "en": "Furnished two-bedroom apartment",
+          "ar": "شقة مفروشة بغرفتي نوم"
+        },
+        "description": {
+          "en": "Move-in ready with new furniture, a gym in the building and 24-hour security.",
+          "ar": "جاهزة للسكن بأثاث جديد ونادٍ رياضي في المبنى وحراسة على مدار الساعة."
+        },
+        "purpose": "rent",
+        "price_sar": 95000,
+        "rent_period": "yearly",
+        "type": "apartment",
+        "status": "available",
+        "city": {
+          "en": "Riyadh",
+          "ar": "الرياض"
+        },
+        "district": {
+          "en": "Al Yasmin",
+          "ar": "الياسمين"
+        },
+        "bedrooms": 2,
+        "bathrooms": 2,
+        "area_sqm": 140,
+        "features": ["furnished", "elevator", "gym", "security"],
+        "geo": {
+          "lat": 24.77,
+          "lng": 46.6175
+        },
+        "gallery": [
+          "media/listings/apartment-al-yasmin-5/1.svg",
+          "media/listings/apartment-al-yasmin-5/2.svg",
+          "media/listings/apartment-al-yasmin-5/3.svg",
+          "media/listings/apartment-al-yasmin-5/4.svg",
+          "media/listings/apartment-al-yasmin-5/5.svg"
+        ],
+        "floorplans": ["media/plans/2br.svg"],
+        "featured": false
+      },
+      {
+        "property_id": 1006,
+        "slug": "villa-al-malqa-6",
+        "title": {
+          "en": "Family villa with garden and annex",
+          "ar": "فيلا عائلية بحديقة وملحق"
+        },
+        "description": {
+          "en": "Five bedrooms, a landscaped garden, a pool and a separate annex for guests or staff.",
+          "ar": "خمس غرف نوم وحديقة منسقة ومسبح وملحق مستقل للضيوف أو العاملين."
+        },
+        "purpose": "rent",
+        "price_sar": 220000,
+        "rent_period": "yearly",
+        "type": "villa",
+        "status": "available",
+        "city": {
+          "en": "Riyadh",
+          "ar": "الرياض"
+        },
+        "district": {
+          "en": "Al Malqa",
+          "ar": "الملقا"
+        },
+        "bedrooms": 5,
+        "bathrooms": 6,
+        "area_sqm": 450,
+        "land_area_sqm": 630,
+        "garage": 2,
+        "features": ["garden", "pool", "annex", "maid_room"],
+        "geo": {
+          "lat": 24.782,
+          "lng": 46.6325
+        },
+        "gallery": [
+          "media/listings/villa-al-malqa-6/1.svg",
+          "media/listings/villa-al-malqa-6/2.svg",
+          "media/listings/villa-al-malqa-6/3.svg",
+          "media/listings/villa-al-malqa-6/4.svg",
+          "media/listings/villa-al-malqa-6/5.svg"
+        ],
+        "floorplans": ["media/plans/villa.svg"],
+        "featured": false
+      },
+      {
+        "property_id": 1007,
+        "slug": "land-al-yasmin-7",
+        "title": {
+          "en": "Residential plot on a 30 m street",
+          "ar": "أرض سكنية على شارع 30 م"
+        },
+        "description": {
+          "en": "A north-facing residential plot of 900 m² on a 30-metre street, ready for permits.",
+          "ar": "أرض سكنية شمالية بمساحة 900 م² على شارع بعرض 30 متراً وجاهزة للتراخيص."
+        },
+        "purpose": "sale",
+        "price_sar": 3100000,
+        "rent_period": null,
+        "type": "land",
+        "status": "available",
+        "city": {
+          "en": "Riyadh",
+          "ar": "الرياض"
+        },
+        "district": {
+          "en": "Al Yasmin",
+          "ar": "الياسمين"
+        },
+        "bedrooms": 0,
+        "bathrooms": 0,
+        "area_sqm": 900,
+        "land_area_sqm": 900,
+        "features": [],
+        "geo": {
+          "lat": 24.758,
+          "lng": 46.6475
+        },
+        "gallery": ["media/listings/land-al-yasmin-7/1.svg"],
+        "floorplans": [],
+        "featured": false
+      },
+      {
+        "property_id": 1008,
+        "slug": "villa-hittin-8",
+        "title": {
+          "en": "Modern villa near the boulevard",
+          "ar": "فيلا عصرية قرب الممشى"
+        },
+        "description": {
+          "en": "Sold in 21 days at asking price.",
+          "ar": "بيعت خلال 21 يوماً بالسعر المطلوب."
+        },
+        "purpose": "sale",
+        "price_sar": 3950000,
+        "rent_period": null,
+        "type": "villa",
+        "status": "sold",
+        "city": {
+          "en": "Riyadh",
+          "ar": "الرياض"
+        },
+        "district": {
+          "en": "Hittin",
+          "ar": "حطين"
+        },
+        "bedrooms": 5,
+        "bathrooms": 6,
+        "area_sqm": 480,
+        "land_area_sqm": 672,
+        "garage": 2,
+        "features": ["pool", "majlis", "garden"],
+        "geo": {
+          "lat": 24.77,
+          "lng": 46.6625
+        },
+        "gallery": [
+          "media/listings/villa-hittin-8/1.svg",
+          "media/listings/villa-hittin-8/2.svg",
+          "media/listings/villa-hittin-8/3.svg",
+          "media/listings/villa-hittin-8/4.svg",
+          "media/listings/villa-hittin-8/5.svg"
+        ],
+        "floorplans": ["media/plans/villa.svg"],
+        "featured": false
+      },
+      {
+        "property_id": 1009,
+        "slug": "duplex-al-olaya-9",
+        "title": {
+          "en": "Duplex with formal majlis",
+          "ar": "دوبلكس بمجلس رسمي"
+        },
+        "description": {
+          "en": "Let to a family in one week.",
+          "ar": "أُجّرت لعائلة خلال أسبوع."
+        },
+        "purpose": "rent",
+        "price_sar": 130000,
+        "rent_period": "yearly",
+        "type": "duplex",
+        "status": "rented",
+        "city": {
+          "en": "Riyadh",
+          "ar": "الرياض"
+        },
+        "district": {
+          "en": "Al Olaya",
+          "ar": "العليا"
+        },
+        "bedrooms": 4,
+        "bathrooms": 4,
+        "area_sqm": 260,
+        "features": ["majlis", "parking"],
+        "geo": {
+          "lat": 24.782,
+          "lng": 46.6175
+        },
+        "gallery": [
+          "media/listings/duplex-al-olaya-9/1.svg",
+          "media/listings/duplex-al-olaya-9/2.svg",
+          "media/listings/duplex-al-olaya-9/3.svg",
+          "media/listings/duplex-al-olaya-9/4.svg",
+          "media/listings/duplex-al-olaya-9/5.svg"
+        ],
+        "floorplans": ["media/plans/villa.svg"],
+        "featured": false
+      }
+    ]
+  }
+}

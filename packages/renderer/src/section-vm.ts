@@ -31,6 +31,8 @@ export interface SectionContext {
   uid: string;
   /** Current project on a project detail page */
   project: ProjectVM | null;
+  /** Slug of the listing on a property detail page */
+  property?: string | null;
 }
 
 function linkHref(href: string, ctx: SectionContext): string {
@@ -48,7 +50,12 @@ function resolveRef(field: Extract<FieldDef, { kind: 'ref' }>, value: unknown, c
     limit?: number;
   };
   const matches = (item: Record<string, unknown>) =>
-    Object.entries(ref.filter ?? {}).every(([key, expected]) => item[key] === expected);
+    Object.entries(ref.filter ?? {}).every(([key, expected]) =>
+      // "available|reserved" matches either value.
+      typeof expected === 'string' && expected.includes('|')
+        ? expected.split('|').includes(String(item[key]))
+        : item[key] === expected,
+    );
   const pick = <T extends Record<string, unknown>>(items: T[], id: (item: T) => (string | number)[]) => {
     const list = ref.ids?.length
       ? ref.ids
@@ -134,6 +141,7 @@ function fieldValue(
             {
               idPrefix: path,
               project: ctx.project ? { slug: ctx.project.slug, unitTypes: ctx.project.unitTypes } : null,
+              property: ctx.property ?? null,
               content: ctx.content,
             },
             ctx.locale,

@@ -1,0 +1,368 @@
+/*
+ * Metro: urban and data-forward. Pure black and white, electric blue for action,
+ * a lime highlight, tight grotesk type, hard edges and live-looking figures.
+ */
+
+:root {
+  --c-on-primary: #fff;
+  --c-line: rgb(10 10 10 / 0.12);
+  --surface-alt: #f2f2f0;
+  --card-bg: #fff;
+  --card-line: #0a0a0a;
+  --card-radius: 4px;
+  --card-shadow: none;
+  --panel-bg: #fff;
+  --panel-line: #0a0a0a;
+  --panel-shadow: 8px 8px 0 #0a0a0a;
+  --media-radius: 4px;
+  --veil: linear-gradient(to top, rgb(0 0 0 / 0.85), rgb(0 0 0 / 0.15) 70%);
+  --hero-ink: #fff;
+  --tag-bg: #d7ff3a;
+  --tag-fg: #0a0a0a;
+  --ok: #157a3c;
+  --warn: #9a5b00;
+  --closed: #6b6b6b;
+  --lime: #d7ff3a;
+  --ink: #0a0a0a;
+  --up: #157a3c;
+  --down: #c0262d;
+  --fs-h1: clamp(2.8rem, 1.2rem + 6vw, 7rem);
+  --fs-h2: clamp(2rem, 1.2rem + 2.8vw, 3.6rem);
+}
+
+h1,
+h2 {
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+}
+
+:root:lang(ar) :is(h1, h2) {
+  letter-spacing: 0;
+  line-height: 1.25;
+  font-weight: 800;
+}
+
+.eyebrow {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.eyebrow::before,
+.section-head--center .eyebrow::after {
+  inline-size: 0.7rem;
+  block-size: 0.7rem;
+  border-radius: 0;
+  background: var(--c-primary);
+}
+
+.btn {
+  border-radius: 4px;
+}
+
+.btn:hover {
+  --btn-bg: var(--ink);
+  --btn-line: var(--ink);
+  box-shadow: 4px 4px 0 var(--lime);
+}
+
+.btn--ghost {
+  --btn-bg: transparent;
+  --btn-fg: var(--ink);
+  --btn-line: var(--ink);
+}
+
+.btn--glass {
+  --btn-bg: transparent;
+  --btn-fg: #fff;
+  --btn-line: #fff;
+}
+
+.lang-switch {
+  border-radius: 4px;
+}
+
+.site-header {
+  background: rgb(255 255 255 / 0.94);
+  border-block-end: 2px solid var(--ink);
+}
+
+.site-header.is-scrolled {
+  box-shadow: none;
+}
+
+.site-nav__list a::after {
+  background: var(--c-primary);
+  block-size: 3px;
+}
+
+.site-footer {
+  background: var(--ink);
+  color: #b0b0b0;
+  border: 0;
+}
+
+.site-footer h2,
+.site-footer a {
+  color: #fff;
+}
+
+.site-footer img {
+  filter: brightness(0) invert(1);
+}
+
+.section + .section {
+  border-block-start: 2px solid var(--ink);
+}
+
+.glass {
+  background: #fff;
+  border: 2px solid var(--ink);
+  color: var(--c-text);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.badge {
+  border-radius: 2px;
+  background: var(--lime);
+  color: var(--ink);
+  border-color: var(--ink);
+  backdrop-filter: none;
+}
+
+.field input,
+.field select,
+.field textarea {
+  border-radius: 4px;
+  border: 2px solid var(--ink);
+  background: #fff;
+}
+
+.card {
+  border-width: 2px;
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+
+.card:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 8px 8px 0 var(--c-primary);
+}
+
+.c-prop__tag {
+  border: 2px solid var(--ink);
+}
+
+.c-prop__price {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+.c-stat {
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+}
+
+.c-stat dd {
+  font-family: var(--font-heading);
+  letter-spacing: -0.04em;
+}
+
+/* ---------- metro-hero ---------- */
+.mt-hero {
+  background: var(--ink);
+  color: #fff;
+  overflow: hidden;
+}
+
+.mt-hero__inner {
+  padding-block: clamp(3rem, 7vw, 7rem) clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.mt-hero .eyebrow {
+  color: var(--lime);
+}
+
+.mt-hero .eyebrow::before {
+  background: var(--lime);
+}
+
+.mt-hero h1 {
+  max-inline-size: 15ch;
+  margin-block: var(--space-4) var(--space-5);
+  font-size: var(--fs-h1);
+  color: #fff;
+}
+
+.mt-hero .lead {
+  max-inline-size: 36rem;
+  color: #c9c9c9;
+}
+
+.mt-hero__search {
+  margin-block-start: var(--space-7);
+  padding: var(--space-5);
+  background: #fff;
+  color: var(--ink);
+  border-radius: 4px;
+  box-shadow: 8px 8px 0 var(--c-primary);
+}
+
+.mt-hero__count {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  font-weight: 700;
+}
+
+.mt-dot {
+  inline-size: 0.6rem;
+  block-size: 0.6rem;
+  border-radius: 50%;
+  background: #1aa34a;
+  box-shadow: 0 0 0 0 rgb(26 163 74 / 0.6);
+  animation: mt-live 1.8s infinite;
+}
+
+@keyframes mt-live {
+  70% {
+    box-shadow: 0 0 0 10px rgb(26 163 74 / 0);
+  }
+}
+
+.mt-ticker {
+  display: flex;
+  overflow: hidden;
+  border-block: 2px solid var(--lime);
+  background: var(--lime);
+  color: var(--ink);
+  direction: ltr;
+}
+
+.mt-ticker__track {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--space-7);
+  margin: 0;
+  padding: 0.9rem var(--space-7) 0.9rem 0;
+  list-style: none;
+  white-space: nowrap;
+  animation: mt-scroll 40s linear infinite;
+}
+
+.mt-ticker:hover .mt-ticker__track {
+  animation-play-state: paused;
+}
+
+@keyframes mt-scroll {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.mt-tick {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
+}
+
+:root[dir='rtl'] .mt-tick {
+  direction: rtl;
+}
+
+.mt-tick strong {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+}
+
+.mt-tick--up strong::before,
+.mt-change--up bdi::before {
+  content: '▲ ';
+  font-size: 0.7em;
+}
+
+.mt-tick--down strong::before,
+.mt-change--down bdi::before {
+  content: '▼ ';
+  font-size: 0.7em;
+}
+
+/* ---------- metro-market ---------- */
+.mt-market__wrap {
+  overflow-x: auto;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+}
+
+.mt-market__table {
+  inline-size: 100%;
+  min-inline-size: 36rem;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+
+.mt-market__table :is(th, td) {
+  padding: 0.85rem var(--space-4);
+  text-align: start;
+  border-block-end: 1px solid var(--c-line);
+}
+
+.mt-market__table thead th {
+  background: var(--ink);
+  color: #fff;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mt-market__table tbody tr:hover {
+  background: #f6ffd6;
+}
+
+.mt-market__table tbody th {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+}
+
+.mt-market__table td:nth-child(2) {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.mt-bar {
+  display: block;
+  flex: 0 0 auto;
+  inline-size: calc(var(--v) / var(--max) * 12rem);
+  max-inline-size: 12rem;
+  block-size: 0.6rem;
+  background: var(--c-primary);
+}
+
+.mt-change--up {
+  color: var(--up);
+  font-weight: 700;
+}
+
+.mt-change--down {
+  color: var(--down);
+  font-weight: 700;
+}
+
+.mt-market__note {
+  margin: var(--space-3) 0 0;
+  font-size: var(--fs-xs);
+  color: #555;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mt-ticker__track,
+  .mt-dot {
+    animation: none;
+  }
+}

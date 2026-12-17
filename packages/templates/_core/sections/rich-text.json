@@ -1,0 +1,36 @@
+{
+  "type": "rich-text",
+  "label": {
+    "en": "Text block",
+    "ar": "كتلة نصية"
+  },
+  "pages": ["home", "about", "contact", "projects", "listings", "project", "property"],
+  "repeatable": true,
+  "fields": {
+    "eyebrow": {
+      "kind": "text",
+      "label": {
+        "en": "Eyebrow",
+        "ar": "العنوان الصغير"
+      },
+      "max": 60
+    },
+    "title": {
+      "kind": "text",
+      "label": {
+        "en": "Title",
+        "ar": "العنوان"
+      },
+      "required": false,
+      "max": 120
+    },
+    "body": {
+      "kind": "richtext",
+      "label": {
+        "en": "Text",
+        "ar": "النص"
+      },
+      "required": true
+    }
+  }
+}

@@ -1,0 +1,23 @@
+<section class="mt-hero" id="{{uid}}">
+  <div class="container mt-hero__inner">
+    {{#data.eyebrow}}<p class="eyebrow" data-intro style="--i: 0">{{data.eyebrow}}</p>{{/data.eyebrow}}
+    <h1 data-intro style="--i: 1">{{data.title}}</h1>
+    {{#data.intro}}<p class="lead" data-intro style="--i: 2">{{data.intro}}</p>{{/data.intro}}
+    {{#data.search}}{{#facets.has}}
+    <div class="mt-hero__search" data-intro style="--i: 3">
+      <p class="mt-hero__count"><span class="mt-dot" aria-hidden="true"></span> {{facets.countLabel}}</p>
+      {{> search-form}}
+    </div>
+    {{/facets.has}}{{/data.search}}
+  </div>
+  {{#data.ticker.length}}
+  <div class="mt-ticker" data-marquee>
+    <ul class="mt-ticker__track">
+      {{#data.ticker}}<li class="mt-tick mt-tick--{{trend}}"><span>{{label}}</span> <strong><bdi>{{value}}</bdi></strong></li>{{/data.ticker}}
+    </ul>
+    <ul class="mt-ticker__track" aria-hidden="true">
+      {{#data.ticker}}<li class="mt-tick mt-tick--{{trend}}"><span>{{label}}</span> <strong><bdi>{{value}}</bdi></strong></li>{{/data.ticker}}
+    </ul>
+  </div>
+  {{/data.ticker.length}}
+</section>

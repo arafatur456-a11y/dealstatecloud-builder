@@ -1,0 +1,251 @@
+{
+  "$schema": "../../schema/json-schema/template-manifest.schema.json",
+  "id": "dev-vertex",
+  "version": "1.0.0",
+  "category": "developer",
+  "name": {
+    "en": "Vertex",
+    "ar": "فيرتكس"
+  },
+  "description": {
+    "en": "Architectural monochrome, sharp angles and one bold accent. For developers whose buildings do the talking.",
+    "ar": "أحادية اللون معمارية وزوايا حادة ولون واحد جريء. للمطورين الذين تتحدث مبانيهم عنهم."
+  },
+  "tokens": {
+    "colors": {
+      "primary": "#C2410C",
+      "surface": "#EEEEEB",
+      "text": "#151515",
+      "accent": "#3B3B3B"
+    },
+    "fonts": {
+      "en": {
+        "heading": "Space Grotesk",
+        "body": "Manrope"
+      },
+      "ar": {
+        "heading": "Cairo",
+        "body": "IBM Plex Sans Arabic"
+      }
+    },
+    "radius": "none",
+    "motion": "full"
+  },
+  "pages": ["home", "projects", "project", "about", "contact"],
+  "use": [
+    "about-split",
+    "projects-grid",
+    "stats",
+    "track-record",
+    "testimonials",
+    "faq",
+    "lead-form",
+    "page-hero",
+    "cta-banner",
+    "rich-text",
+    "contact-details",
+    "project-hero",
+    "project-overview",
+    "project-gallery",
+    "masterplan",
+    "unit-types",
+    "payment-plan",
+    "construction-progress",
+    "brochures"
+  ],
+  "sections": [
+    {
+      "type": "vertex-hero",
+      "label": {
+        "en": "Angled hero",
+        "ar": "واجهة مائلة"
+      },
+      "description": {
+        "en": "A split opening cut on the diagonal: stacked headline, an angled image panel and a band of key figures.",
+        "ar": "افتتاحية مقسومة بقطع مائل: عنوان متدرج ولوحة صورة مائلة وشريط أرقام رئيسية."
+      },
+      "pages": ["home"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 100,
+          "required": true
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "max": 300,
+          "multiline": true
+        },
+        "image": {
+          "kind": "image",
+          "label": {
+            "en": "Image",
+            "ar": "الصورة"
+          },
+          "required": true
+        },
+        "cta": {
+          "kind": "link",
+          "label": {
+            "en": "Main button",
+            "ar": "الزر الرئيسي"
+          }
+        },
+        "secondaryCta": {
+          "kind": "link",
+          "label": {
+            "en": "Second button",
+            "ar": "الزر الثاني"
+          }
+        },
+        "stats": {
+          "kind": "list",
+          "label": {
+            "en": "Figures",
+            "ar": "الأرقام"
+          },
+          "max": 4,
+          "item": {
+            "value": {
+              "kind": "number",
+              "label": {
+                "en": "Number",
+                "ar": "الرقم"
+              },
+              "min": 0
+            },
+            "suffix": {
+              "kind": "text",
+              "label": {
+                "en": "Suffix",
+                "ar": "اللاحقة"
+              },
+              "max": 8,
+              "localized": false
+            },
+            "label": {
+              "kind": "text",
+              "label": {
+                "en": "Label",
+                "ar": "الوصف"
+              },
+              "max": 40
+            }
+          }
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "Built on clear lines",
+          "ar": "مبنية على خطوط واضحة"
+        }
+      }
+    },
+    {
+      "type": "vertex-blueprint",
+      "label": {
+        "en": "Blueprint callouts",
+        "ar": "مخطط بنقاط"
+      },
+      "description": {
+        "en": "A dark drafting-grid panel: one image with numbered markers and a matching list of design points.",
+        "ar": "لوحة داكنة بشبكة رسم: صورة بعلامات مرقمة وقائمة مطابقة لنقاط التصميم."
+      },
+      "pages": ["home", "about"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 120,
+          "required": true
+        },
+        "image": {
+          "kind": "image",
+          "label": {
+            "en": "Image",
+            "ar": "الصورة"
+          },
+          "required": true
+        },
+        "points": {
+          "kind": "list",
+          "label": {
+            "en": "Points",
+            "ar": "النقاط"
+          },
+          "max": 5,
+          "item": {
+            "title": {
+              "kind": "text",
+              "label": {
+                "en": "Title",
+                "ar": "العنوان"
+              },
+              "max": 60
+            },
+            "text": {
+              "kind": "text",
+              "label": {
+                "en": "Text",
+                "ar": "النص"
+              },
+              "max": 200,
+              "multiline": true
+            },
+            "x": {
+              "kind": "number",
+              "label": {
+                "en": "Marker across (%)",
+                "ar": "موضع العلامة أفقياً (%)"
+              },
+              "min": 0,
+              "max": 100
+            },
+            "y": {
+              "kind": "number",
+              "label": {
+                "en": "Marker down (%)",
+                "ar": "موضع العلامة رأسياً (%)"
+              },
+              "min": 0,
+              "max": 100
+            }
+          }
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "Every line has a reason",
+          "ar": "لكل خط سبب"
+        }
+      }
+    }
+  ]
+}

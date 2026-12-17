@@ -1,0 +1,29 @@
+.c-split__grid {
+  display: grid;
+  gap: var(--space-8);
+  align-items: center;
+}
+@media (min-width: 900px) {
+  .c-split__grid {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+  .c-split--reverse .c-split__media {
+    order: -1;
+  }
+}
+.c-split__media {
+  margin: 0;
+}
+.c-frame {
+  border-radius: var(--media-radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+.c-frame img {
+  inline-size: 100%;
+  aspect-ratio: 7 / 8;
+  object-fit: cover;
+}
+.c-points {
+  margin-block: var(--space-5) var(--space-6);
+}

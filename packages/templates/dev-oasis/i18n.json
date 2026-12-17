@@ -1,0 +1,9 @@
+{
+  "$comment": "dev-oasis UI strings, merged over _core/i18n.json.",
+  "en": {
+    "cta.header": "Register interest"
+  },
+  "ar": {
+    "cta.header": "سجّل اهتمامك"
+  }
+}

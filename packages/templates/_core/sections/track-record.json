@@ -1,0 +1,100 @@
+{
+  "type": "track-record",
+  "label": {
+    "en": "Track record",
+    "ar": "سجل الإنجازات"
+  },
+  "description": {
+    "en": "Delivered projects with year and number of homes.",
+    "ar": "مشاريع مُسلّمة مع سنة الإنجاز وعدد الوحدات."
+  },
+  "pages": ["home", "about", "projects"],
+  "repeatable": false,
+  "fields": {
+    "eyebrow": {
+      "kind": "text",
+      "label": {
+        "en": "Eyebrow",
+        "ar": "العنوان الصغير"
+      },
+      "max": 60
+    },
+    "title": {
+      "kind": "text",
+      "label": {
+        "en": "Title",
+        "ar": "العنوان"
+      },
+      "max": 140
+    },
+    "intro": {
+      "kind": "text",
+      "label": {
+        "en": "Introduction",
+        "ar": "المقدمة"
+      },
+      "max": 400,
+      "multiline": true
+    },
+    "items": {
+      "kind": "list",
+      "label": {
+        "en": "Projects",
+        "ar": "المشاريع"
+      },
+      "itemLabel": {
+        "en": "Project",
+        "ar": "مشروع"
+      },
+      "max": 12,
+      "item": {
+        "name": {
+          "kind": "text",
+          "label": {
+            "en": "Name",
+            "ar": "الاسم"
+          },
+          "max": 80
+        },
+        "place": {
+          "kind": "text",
+          "label": {
+            "en": "Location",
+            "ar": "الموقع"
+          },
+          "max": 80
+        },
+        "year": {
+          "kind": "number",
+          "label": {
+            "en": "Year completed",
+            "ar": "سنة الإنجاز"
+          },
+          "min": 1950,
+          "max": 2100
+        },
+        "units": {
+          "kind": "number",
+          "label": {
+            "en": "Homes",
+            "ar": "الوحدات"
+          },
+          "min": 0
+        },
+        "image": {
+          "kind": "image",
+          "label": {
+            "en": "Image",
+            "ar": "الصورة"
+          }
+        }
+      }
+    }
+  },
+  "defaults": {
+    "title": {
+      "en": "Delivered, on time",
+      "ar": "مشاريع سُلّمت في موعدها"
+    }
+  }
+}

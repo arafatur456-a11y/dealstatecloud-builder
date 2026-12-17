@@ -1,0 +1,63 @@
+{
+  "type": "payment-plan",
+  "label": {
+    "en": "Payment plan calculator",
+    "ar": "حاسبة خطة الدفع"
+  },
+  "pages": ["project"],
+  "fields": {
+    "eyebrow": {
+      "kind": "text",
+      "label": {
+        "en": "Eyebrow",
+        "ar": "العنوان الصغير"
+      },
+      "max": 60
+    },
+    "title": {
+      "kind": "text",
+      "label": {
+        "en": "Title",
+        "ar": "العنوان"
+      },
+      "required": false,
+      "max": 120
+    },
+    "intro": {
+      "kind": "text",
+      "label": {
+        "en": "Introduction",
+        "ar": "المقدمة"
+      },
+      "multiline": true,
+      "max": 400
+    },
+    "note": {
+      "kind": "text",
+      "label": {
+        "en": "Small print",
+        "ar": "ملاحظة"
+      },
+      "multiline": true,
+      "max": 300
+    }
+  },
+  "defaults": {
+    "eyebrow": {
+      "en": "Payment plan",
+      "ar": "خطة الدفع"
+    },
+    "title": {
+      "en": "Pay as it rises",
+      "ar": "ادفع مع ارتفاع البناء"
+    },
+    "intro": {
+      "en": "Choose a residence and a plan to see what is due at each stage.",
+      "ar": "اختر الوحدة والخطة لمعرفة المبلغ المستحق في كل مرحلة."
+    },
+    "note": {
+      "en": "Indicative amounts. Final prices are confirmed on booking.",
+      "ar": "المبالغ استرشادية، ويتم تأكيد الأسعار النهائية عند الحجز."
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "type": "projects-grid",
+  "label": {
+    "en": "Projects",
+    "ar": "المشاريع"
+  },
+  "pages": ["home", "projects", "about"],
+  "fields": {
+    "eyebrow": {
+      "kind": "text",
+      "label": {
+        "en": "Eyebrow",
+        "ar": "العنوان الصغير"
+      },
+      "max": 60
+    },
+    "title": {
+      "kind": "text",
+      "label": {
+        "en": "Title",
+        "ar": "العنوان"
+      },
+      "required": false,
+      "max": 120
+    },
+    "intro": {
+      "kind": "text",
+      "label": {
+        "en": "Introduction",
+        "ar": "المقدمة"
+      },
+      "multiline": true,
+      "max": 400
+    },
+    "source": {
+      "kind": "ref",
+      "collection": "projects",
+      "label": {
+        "en": "Projects to show",
+        "ar": "المشاريع المعروضة"
+      },
+      "maxItems": 24
+    },
+    "layout": {
+      "kind": "select",
+      "label": {
+        "en": "Layout",
+        "ar": "التخطيط"
+      },
+      "options": [
+        {
+          "value": "grid",
+          "label": {
+            "en": "Grid",
+            "ar": "شبكة"
+          }
+        },
+        {
+          "value": "featured",
+          "label": {
+            "en": "First project large",
+            "ar": "المشروع الأول كبير"
+          }
+        }
+      ]
+    },
+    "cta": {
+      "kind": "link",
+      "label": {
+        "en": "Button",
+        "ar": "الزر"
+      }
+    }
+  },
+  "defaults": {
+    "eyebrow": {
+      "en": "Portfolio",
+      "ar": "أعمالنا"
+    },
+    "title": {
+      "en": "Our projects",
+      "ar": "مشاريعنا"
+    },
+    "source": {},
+    "layout": "featured"
+  }
+}

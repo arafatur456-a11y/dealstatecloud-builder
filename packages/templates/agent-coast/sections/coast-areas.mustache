@@ -1,0 +1,19 @@
+<section class="section co-areas" id="{{uid}}">
+  <div class="container">
+    {{> section-head}}
+    <ul class="co-areas__grid">
+      {{#data.items}}
+      <li data-reveal>
+        <a class="co-area" href="{{site.listingsUrl}}?q={{name}}" data-tilt data-tilt-max="4">
+          {{#image}}<img src="{{image}}" alt="" loading="lazy" width="1200" height="1500">{{/image}}
+          <span class="co-area__body">
+            <strong>{{name}}</strong>
+            {{#note}}<span>{{note}}</span>{{/note}}
+            <span class="co-area__more">{{t.areaListings}} <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+          </span>
+        </a>
+      </li>
+      {{/data.items}}
+    </ul>
+  </div>
+</section>

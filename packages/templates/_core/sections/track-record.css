@@ -1,0 +1,44 @@
+.c-record__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.c-record__item {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--card-line);
+  border-radius: var(--card-radius);
+  background: var(--card-bg);
+  overflow: hidden;
+}
+.c-record__media img {
+  inline-size: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+.c-record__body {
+  padding: var(--space-5);
+}
+.c-record__year {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--c-primary);
+}
+.c-record__body h3 {
+  margin: 0 0 var(--space-2);
+  font-size: 1.2rem;
+}
+.c-record__place,
+.c-record__units {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--c-muted);
+}

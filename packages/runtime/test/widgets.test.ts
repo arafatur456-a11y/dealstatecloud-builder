@@ -65,3 +65,64 @@ describe('lightbox', () => {
     expect(dialog.querySelector('.lightbox__count')!.textContent).toBe('2 / 2');
   });
 });
+
+describe('listings', () => {
+  const html = `
+    <div data-listings>
+      <form data-filters>
+        <select name="purpose"><option value=""></option><option value="sale"></option><option value="rent"></option></select>
+        <select name="beds"><option value=""></option><option value="3"></option></select>
+        <select name="sort"><option value=""></option><option value="price_asc"></option></select>
+      </form>
+      <p data-results-count></p>
+      <ul data-results>
+        <li data-item data-purpose="sale" data-beds="4" data-price="3000000" id="a">Villa</li>
+        <li data-item data-purpose="rent" data-beds="2" data-price="90000" id="b">Flat</li>
+        <li data-item data-purpose="sale" data-beds="3" data-price="1200000" id="c">Duplex</li>
+      </ul>
+      <p data-empty hidden></p>
+    </div>`;
+  const ctx = {
+    lang: 'en' as const,
+    dir: 'ltr' as const,
+    digits: 'latn' as const,
+    strings: { 'listings.count': '{count} properties', 'listings.one': '1 property' },
+  };
+  const visible = () =>
+    Array.from(document.querySelectorAll<HTMLElement>('[data-item]'))
+      .filter((el) => !el.hidden)
+      .map((el) => el.id);
+
+  it('starts from the address, filters, sorts and writes the filters back', async () => {
+    const { initListings } = await import('../src/modules/listings');
+    document.body.innerHTML = html;
+    window.history.replaceState(null, '', '/en/properties/?purpose=sale');
+    initListings(ctx);
+    expect(visible()).toEqual(['a', 'c']);
+    expect(document.querySelector('[data-results-count]')!.textContent).toBe('2 properties');
+    const form = document.querySelector('form')!;
+    (form.elements.namedItem('sort') as HTMLSelectElement).value = 'price_asc';
+    (form.elements.namedItem('beds') as HTMLSelectElement).value = '3';
+    form.dispatchEvent(new Event('change'));
+    expect(visible()).toEqual(['c', 'a']);
+    expect(window.location.search).toBe('?purpose=sale&beds=3&sort=price_asc');
+    (form.elements.namedItem('purpose') as HTMLSelectElement).value = 'rent';
+    form.dispatchEvent(new Event('change'));
+    expect(visible()).toEqual([]);
+    expect(document.querySelector<HTMLElement>('[data-empty]')!.hidden).toBe(false);
+  });
+
+  it('loads a map only when asked', async () => {
+    const { initMaps } = await import('../src/modules/listings');
+    document.body.innerHTML =
+      '<div data-map data-src="https://maps.example/embed" data-title="Map"><div class="actions"><button data-map-load></button></div></div>';
+    initMaps();
+    expect(document.querySelector('iframe')).toBeNull();
+    document.querySelector('button')!.click();
+    const frame = document.querySelector('iframe')!;
+    expect(frame.getAttribute('src')).toBe('https://maps.example/embed');
+    // The frame sits on the map box, not inside the button's wrapper (which is hidden once loaded).
+    expect(frame.parentElement).toBe(document.querySelector('[data-map]'));
+    expect(document.querySelector('[data-map]')!.classList.contains('is-loaded')).toBe(true);
+  });
+});

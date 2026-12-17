@@ -1,0 +1,24 @@
+<section class="section c-lead" id="{{uid}}">
+  <div class="container c-lead__grid">
+    <div class="c-lead__text"{{#data.image}} style="--lead-image: url('{{data.image}}')"{{/data.image}}>
+      {{#data.eyebrow}}<p class="eyebrow" data-reveal>{{data.eyebrow}}</p>{{/data.eyebrow}}
+      {{#data.title}}<h2 data-reveal>{{data.title}}</h2>{{/data.title}}
+      {{#data.intro}}<p class="lead" data-reveal>{{data.intro}}</p>{{/data.intro}}
+      {{#data.showContact}}
+      <ul class="c-lead__contact" data-reveal>
+        {{#site.contact}}
+        <li><a href="{{phoneHref}}"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg><span><small>{{t.callUs}}</small><bdi class="num">{{phoneDisplay}}</bdi></span></a></li>
+        {{#whatsappHref}}<li><a href="{{whatsappHref}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg><span><small>{{t.whatsappUs}}</small><bdi class="num">{{whatsappDisplay}}</bdi></span></a></li>{{/whatsappHref}}
+        {{/site.contact}}
+      </ul>
+      {{/data.showContact}}
+    </div>
+    <div class="glass c-lead__card" data-reveal="zoom">
+      {{#data.form}}
+      <h3 class="c-lead__form-title">{{title}}</h3>
+      {{#intro}}<p class="c-lead__form-intro">{{intro}}</p>{{/intro}}
+      {{> lead-form}}
+      {{/data.form}}
+    </div>
+  </div>
+</section>

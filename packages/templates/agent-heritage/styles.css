@@ -1,0 +1,373 @@
+/*
+ * Heritage: Najdi warmth. Sand and mud-brick, palm green, triangular friezes
+ * (the crenellations of old Riyadh walls) and a doorway-framed hero.
+ */
+
+:root {
+  --c-on-primary: #fff;
+  --c-line: rgb(42 28 18 / 0.14);
+  --surface-alt: #ead8bb;
+  --card-bg: #faf3e7;
+  --card-line: rgb(142 59 31 / 0.18);
+  --card-radius: 6px;
+  --card-shadow: 0 18px 34px -26px rgb(70 35 15 / 0.5);
+  --panel-bg: #faf3e7;
+  --panel-line: rgb(142 59 31 / 0.25);
+  --panel-shadow: 0 30px 60px -34px rgb(70 35 15 / 0.55);
+  --media-radius: 6px;
+  --veil: linear-gradient(to top, rgb(48 24 10 / 0.82), rgb(48 24 10 / 0.12) 70%);
+  --hero-ink: #fff;
+  --tag-bg: #faf3e7;
+  --tag-fg: #2a1c12;
+  --ok: #2f5d50;
+  --warn: #8a5000;
+  --closed: #74665a;
+  --mud: #c48a5a;
+  --mud-dark: #8e3b1f;
+  --palm: #2f5d50;
+  --frieze: 22px;
+  --fs-h1: clamp(2.6rem, 1.4rem + 4.6vw, 5.4rem);
+}
+
+/* A row of triangles pointing up, drawn with a single conic gradient. */
+.hr-frieze,
+.hr-hero::before,
+.hr-values::before,
+.hr-values::after,
+.site-footer::before {
+  background: conic-gradient(from 135deg at 50% 0, var(--frieze-color, var(--mud-dark)) 90deg, transparent 0) 0 0 /
+    var(--frieze) calc(var(--frieze) / 2) repeat-x;
+}
+
+h1,
+h2 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.06;
+}
+
+:root:lang(ar) :is(h1, h2) {
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+.eyebrow {
+  color: var(--mud-dark);
+  font-weight: 700;
+}
+
+.eyebrow::before,
+.section-head--center .eyebrow::after {
+  inline-size: 0.8rem;
+  block-size: 0.55rem;
+  border-radius: 0;
+  background: var(--mud-dark);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.lead {
+  color: #4f3b2c;
+}
+
+.btn {
+  border-radius: 4px;
+}
+
+.btn--ghost {
+  --btn-bg: transparent;
+  --btn-fg: var(--mud-dark);
+  --btn-line: rgb(142 59 31 / 0.5);
+}
+
+.btn--glass {
+  --btn-bg: rgb(255 255 255 / 0.14);
+  --btn-fg: #fff;
+  --btn-line: rgb(255 255 255 / 0.6);
+}
+
+.site-header {
+  background: rgb(243 231 211 / 0.92);
+  border-block-end: 1px solid rgb(142 59 31 / 0.2);
+}
+
+.site-nav__list a::after {
+  background: var(--mud-dark);
+}
+
+.site-footer {
+  position: relative;
+  background: #3a2416;
+  color: #d9c6ad;
+  border: 0;
+}
+
+.site-footer::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(var(--frieze) / -2);
+  block-size: calc(var(--frieze) / 2);
+  --frieze-color: #3a2416;
+}
+
+.site-footer h2,
+.site-footer a {
+  color: #fff;
+}
+
+.site-footer img {
+  filter: brightness(0) invert(1);
+}
+
+.badge {
+  border-radius: 2px;
+  background: rgb(250 243 231 / 0.95);
+  color: #2a1c12;
+  border-color: transparent;
+}
+
+.badge--available,
+.badge--launching,
+.badge--off-plan {
+  color: #245044;
+}
+
+.badge--reserved,
+.badge--under-construction {
+  color: #8a5000;
+}
+
+.badge--sold,
+.badge--delivered {
+  color: #5e5248;
+}
+
+.field input,
+.field select,
+.field textarea {
+  border-radius: 4px;
+  background: #fffaf2;
+}
+
+.card {
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.45s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card__media {
+  border-block-end: 4px solid var(--mud);
+}
+
+.c-stat {
+  border-block-start: 3px solid var(--mud-dark);
+}
+
+.c-stat dd {
+  font-family: var(--font-heading);
+  color: var(--mud-dark);
+}
+
+/* ---------- heritage-hero ---------- */
+.hr-hero {
+  position: relative;
+  padding-block: clamp(3rem, 6vw, 6rem) clamp(2.5rem, 5vw, 5rem);
+  background:
+    radial-gradient(circle at 20% 20%, rgb(255 255 255 / 0.25), transparent 50%),
+    repeating-linear-gradient(0deg, rgb(142 59 31 / 0.04) 0 2px, transparent 2px 34px), var(--surface-alt);
+  overflow-x: clip;
+}
+
+.hr-hero::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: calc(var(--frieze) / 2);
+  --frieze-color: var(--c-surface);
+}
+
+.hr-hero__grid {
+  display: grid;
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.hr-hero__text {
+  padding-block-start: clamp(0rem, 4vw, 3.5rem);
+}
+
+.hr-hero h1 {
+  margin-block: var(--space-3) var(--space-5);
+  font-size: var(--fs-h1);
+}
+
+.hr-hero .lead {
+  max-inline-size: 34rem;
+  margin-block-end: var(--space-6);
+}
+
+.hr-door {
+  position: relative;
+  justify-self: center;
+  inline-size: min(100%, 26rem);
+  margin-block-start: 2rem;
+  padding: 1.1rem 1.1rem 0;
+  background: var(--mud);
+  box-shadow:
+    inset 0 0 0 6px var(--mud-dark),
+    0 40px 70px -40px rgb(70 35 15 / 0.7);
+}
+
+.hr-door__lintel {
+  position: absolute;
+  inset-inline: -1.2rem;
+  inset-block-start: -1.4rem;
+  block-size: 1.4rem;
+  background:
+    conic-gradient(from 135deg at 50% 0, var(--mud-dark) 90deg, transparent 0) 0 0 / 1.4rem 0.7rem repeat-x,
+    linear-gradient(var(--mud-dark), var(--mud-dark)) 0 100% / 100% 0.7rem no-repeat;
+}
+
+.hr-door__frame {
+  overflow: hidden;
+  aspect-ratio: 3 / 4.2;
+  border: 4px solid #f3e7d3;
+  border-block-end: 0;
+  background: var(--card-bg);
+}
+
+.hr-door__frame img {
+  display: block;
+  inline-size: 100%;
+  block-size: 108%;
+  object-fit: cover;
+}
+
+.hr-hero__search {
+  margin-block-start: var(--space-7);
+}
+
+.hr-hero__search .c-search {
+  padding: var(--space-5);
+  background: var(--card-bg);
+  border: 1px solid var(--card-line);
+  border-block-start: 4px solid var(--mud-dark);
+  box-shadow: var(--card-shadow);
+}
+
+/* On small screens the doorway leads, so late web fonts reflow only the text below it. */
+@media (max-width: 899px) {
+  .hr-door {
+    order: -1;
+    inline-size: min(100%, 18rem);
+  }
+}
+
+@media (min-width: 900px) {
+  .hr-hero__grid {
+    grid-template-columns: 1.15fr 1fr;
+  }
+}
+
+/* ---------- heritage-values ---------- */
+.hr-values {
+  position: relative;
+  background: var(--palm);
+  color: #efe4d2;
+  overflow: hidden;
+}
+
+.hr-values::before,
+.hr-values::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  block-size: calc(var(--frieze) / 2);
+  --frieze-color: var(--c-surface);
+}
+
+.hr-values::before {
+  inset-block-start: 0;
+  rotate: 180deg;
+}
+
+.hr-values::after {
+  inset-block-end: 0;
+}
+
+.hr-values h2,
+.hr-values h3 {
+  color: #fff;
+}
+
+.hr-values .eyebrow {
+  color: #f0c9a0;
+}
+
+.hr-values .eyebrow::before,
+.hr-values .eyebrow::after {
+  background: #f0c9a0;
+}
+
+.hr-values__motif {
+  position: absolute;
+  inset-inline-end: -2rem;
+  inset-block-start: 50%;
+  margin: 0;
+  translate: 0 -50%;
+  font-family: var(--font-heading);
+  font-size: clamp(6rem, 18vw, 16rem);
+  line-height: 1;
+  color: rgb(255 255 255 / 0.06);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.hr-values .container {
+  position: relative;
+}
+
+.hr-values__list {
+  display: grid;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hr-value {
+  padding: var(--space-5);
+  border: 1px solid rgb(255 255 255 / 0.18);
+  background: rgb(255 255 255 / 0.04);
+}
+
+.hr-value__mark {
+  display: block;
+  inline-size: 3.3rem;
+  block-size: 0.8rem;
+  margin-block-end: var(--space-4);
+  --frieze-color: #f0c9a0;
+  background: conic-gradient(from 135deg at 50% 0, #f0c9a0 90deg, transparent 0) 0 0 / 1.1rem 0.8rem repeat-x;
+}
+
+.hr-value h3 {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-heading);
+  font-size: var(--fs-lg);
+}
+
+.hr-value p {
+  margin: 0;
+  color: #d8cbb6;
+}
+
+@media (min-width: 900px) {
+  .hr-values__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

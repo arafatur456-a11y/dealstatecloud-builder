@@ -1,0 +1,38 @@
+.c-faq__grid {
+  display: grid;
+  gap: var(--space-6);
+}
+@media (min-width: 960px) {
+  .c-faq__grid {
+    grid-template-columns: 0.8fr 1.2fr;
+    align-items: start;
+  }
+}
+.c-faq__item {
+  border-block-end: 1px solid var(--card-line);
+}
+.c-faq__item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block: var(--space-5);
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  cursor: pointer;
+  list-style: none;
+}
+.c-faq__item summary::-webkit-details-marker {
+  display: none;
+}
+.c-faq__item summary .icon {
+  flex: none;
+  color: var(--c-primary);
+  transition: transform 0.4s var(--ease);
+}
+.c-faq__item[open] summary .icon {
+  transform: rotate(45deg);
+}
+.c-faq__item .prose {
+  padding-block-end: var(--space-5);
+}

@@ -1,0 +1,17 @@
+<section class="section c-reviews" id="{{uid}}">
+  <div class="container">
+    {{> section-head}}
+    <ul class="c-reviews__list" role="list">
+      {{#data.items}}
+      <li data-reveal data-reveal-delay="{{index}}00">
+        <figure class="c-review" data-tilt data-tilt-max="4">
+          <svg class="icon c-review__mark" aria-hidden="true"><use href="#i-quote"></use></svg>
+          {{#rating}}<p class="c-review__stars" style="--stars: {{rating}}" role="img" aria-label="{{ratingFmt}} / 5"><span aria-hidden="true">★★★★★</span></p>{{/rating}}
+          <blockquote><p>{{quote}}</p></blockquote>
+          <figcaption><strong>{{name}}</strong>{{#role}}<span>{{role}}</span>{{/role}}</figcaption>
+        </figure>
+      </li>
+      {{/data.items}}
+    </ul>
+  </div>
+</section>

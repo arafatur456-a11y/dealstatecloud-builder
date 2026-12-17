@@ -1,0 +1,15 @@
+<section class="section hr-values" id="{{uid}}">
+  {{#data.motif}}<p class="hr-values__motif" aria-hidden="true">{{data.motif}}</p>{{/data.motif}}
+  <div class="container">
+    {{> section-head}}
+    <ul class="hr-values__list">
+      {{#data.items}}
+      <li class="hr-value" data-reveal>
+        <span class="hr-value__mark" aria-hidden="true"></span>
+        <h3>{{title}}</h3>
+        {{#text}}<p>{{text}}</p>{{/text}}
+      </li>
+      {{/data.items}}
+    </ul>
+  </div>
+</section>

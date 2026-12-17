@@ -1,0 +1,23 @@
+<section class="section section--tight c-stats" id="{{uid}}">
+  <div class="container">
+    {{#data.title}}
+    <div class="section-head section-head--center">
+      {{#data.eyebrow}}<p class="eyebrow" data-reveal>{{data.eyebrow}}</p>{{/data.eyebrow}}
+      <h2 data-reveal>{{data.title}}</h2>
+    </div>
+    {{/data.title}}
+    {{^data.title}}{{#data.eyebrow}}
+    <div class="section-head section-head--center">
+      <p class="eyebrow" data-reveal>{{data.eyebrow}}</p>
+    </div>
+    {{/data.eyebrow}}{{/data.title}}
+    <dl class="c-stats__grid">
+      {{#data.items}}
+      <div class="c-stat" data-reveal data-reveal-delay="{{index}}00">
+        <dt>{{label}}</dt>
+        <dd><bdi><span data-count-to="{{value}}">{{valueFmt}}</span>{{#suffix}}<span class="c-stat__suffix">{{suffix}}</span>{{/suffix}}</bdi></dd>
+      </div>
+      {{/data.items}}
+    </dl>
+  </div>
+</section>

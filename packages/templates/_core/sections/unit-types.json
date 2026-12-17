@@ -1,0 +1,54 @@
+{
+  "type": "unit-types",
+  "label": {
+    "en": "Unit types and floor plans",
+    "ar": "أنواع الوحدات والمخططات"
+  },
+  "pages": ["project"],
+  "fields": {
+    "eyebrow": {
+      "kind": "text",
+      "label": {
+        "en": "Eyebrow",
+        "ar": "العنوان الصغير"
+      },
+      "max": 60
+    },
+    "title": {
+      "kind": "text",
+      "label": {
+        "en": "Title",
+        "ar": "العنوان"
+      },
+      "required": false,
+      "max": 120
+    },
+    "intro": {
+      "kind": "text",
+      "label": {
+        "en": "Introduction",
+        "ar": "المقدمة"
+      },
+      "multiline": true,
+      "max": 400
+    },
+    "showUnitsTable": {
+      "kind": "toggle",
+      "label": {
+        "en": "Show the unit list",
+        "ar": "إظهار قائمة الوحدات"
+      }
+    }
+  },
+  "defaults": {
+    "eyebrow": {
+      "en": "Residences",
+      "ar": "الوحدات"
+    },
+    "title": {
+      "en": "Floor plans and availability",
+      "ar": "المخططات والتوفر"
+    },
+    "showUnitsTable": true
+  }
+}

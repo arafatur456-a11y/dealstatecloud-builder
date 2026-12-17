@@ -1,0 +1,61 @@
+{
+  "type": "sold-portfolio",
+  "label": {
+    "en": "Sold portfolio",
+    "ar": "صفقات منجزة"
+  },
+  "description": {
+    "en": "Properties you have sold or let.",
+    "ar": "عقارات قمت ببيعها أو تأجيرها."
+  },
+  "pages": ["home", "about", "listings"],
+  "repeatable": false,
+  "fields": {
+    "eyebrow": {
+      "kind": "text",
+      "label": {
+        "en": "Eyebrow",
+        "ar": "العنوان الصغير"
+      },
+      "max": 60
+    },
+    "title": {
+      "kind": "text",
+      "label": {
+        "en": "Title",
+        "ar": "العنوان"
+      },
+      "max": 140
+    },
+    "intro": {
+      "kind": "text",
+      "label": {
+        "en": "Introduction",
+        "ar": "المقدمة"
+      },
+      "max": 400,
+      "multiline": true
+    },
+    "source": {
+      "kind": "ref",
+      "label": {
+        "en": "Properties",
+        "ar": "العقارات"
+      },
+      "collection": "properties",
+      "maxItems": 12
+    }
+  },
+  "defaults": {
+    "title": {
+      "en": "Recently closed",
+      "ar": "صفقات حديثة"
+    },
+    "source": {
+      "filter": {
+        "status": "sold|rented"
+      },
+      "limit": 6
+    }
+  }
+}

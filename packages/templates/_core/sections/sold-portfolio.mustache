@@ -1,0 +1,18 @@
+{{#data.sourceCount}}
+<section class="section c-sold" id="{{uid}}">
+  <div class="container">
+    {{> section-head}}
+    <ul class="c-sold__grid" role="list">
+      {{#data.source}}
+      <li class="c-sold__item" data-reveal data-reveal-delay="{{#first}}0{{/first}}{{^first}}100{{/first}}">
+        <a href="{{url}}" class="c-sold__link">
+          <img src="{{cover}}" alt="" loading="lazy" width="1600" height="1000">
+          <span class="c-sold__stamp">{{statusLabel}}</span>
+          <span class="c-sold__caption"><strong>{{title}}</strong><span>{{location}} · <bdi>{{price}}</bdi></span></span>
+        </a>
+      </li>
+      {{/data.source}}
+    </ul>
+  </div>
+</section>
+{{/data.sourceCount}}

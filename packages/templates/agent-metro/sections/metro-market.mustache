@@ -1,0 +1,23 @@
+<section class="section mt-market" id="{{uid}}">
+  <div class="container">
+    {{> section-head}}
+    <div class="mt-market__wrap" data-reveal>
+      <table class="mt-market__table" style="--max: {{data.max}}">
+        <thead>
+          <tr><th scope="col">{{t.marketDistrict}}</th><th scope="col">{{t.marketPrice}}</th><th scope="col">{{t.marketChange}}</th><th scope="col">{{t.marketDays}}</th></tr>
+        </thead>
+        <tbody>
+          {{#data.items}}
+          <tr>
+            <th scope="row">{{name}}</th>
+            <td><span class="mt-bar" style="--v: {{price}}" aria-hidden="true"></span><bdi class="num">{{priceFmt}}</bdi></td>
+            <td class="mt-change mt-change--{{trend}}"><bdi class="num">{{changeFmt}}%</bdi></td>
+            <td><bdi class="num">{{daysFmt}}</bdi></td>
+          </tr>
+          {{/data.items}}
+        </tbody>
+      </table>
+    </div>
+    {{#data.note}}<p class="mt-market__note">{{data.note}}</p>{{/data.note}}
+  </div>
+</section>

@@ -4,6 +4,7 @@ import { initForms } from './modules/forms';
 import { initHeader } from './modules/header';
 import { initLanguage } from './modules/language';
 import { initLightbox } from './modules/lightbox';
+import { initListings, initMaps } from './modules/listings';
 import { initMasterplans } from './modules/masterplan';
 import { initMortgage, initPaymentPlans } from './modules/calculators';
 import { initParallax } from './modules/parallax';
@@ -29,6 +30,8 @@ function start(): void {
     ['mortgage', () => initMortgage(ctx)],
     ['payment-plans', () => initPaymentPlans(ctx)],
     ['masterplans', () => initMasterplans()],
+    ['listings', () => initListings(ctx)],
+    ['maps', () => initMaps()],
     ['lightbox', () => initLightbox(ctx)],
     ['forms', () => initForms(ctx)],
   ];

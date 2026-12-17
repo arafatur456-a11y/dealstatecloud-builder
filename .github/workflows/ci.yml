@@ -66,10 +66,28 @@ jobs:
       - run: npm ci
       - run: npx vitest run --project bridge
 
-  # Renders the reference design's demo in EN/AR and checks it in a real browser at phone and desktop widths.
+  # Renders every design's demo in EN/AR and checks it in a real browser at phone and desktop widths, then
+  # drives its widgets: developer widgets on dev-skyline, listings, mortgage, map and viewing on each agent design.
   site-qa:
+    name: site-qa (${{ matrix.design }})
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        design:
+          [
+            dev-skyline,
+            dev-oasis,
+            dev-meridian,
+            dev-vertex,
+            dev-lumiere,
+            agent-noir,
+            agent-coast,
+            agent-atelier,
+            agent-metro,
+            agent-heritage,
+          ]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -80,15 +98,18 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Start preview server
         run: |
-          npm run preview -- dev-skyline > preview.log 2>&1 &
+          npm run preview -- ${{ matrix.design }} > preview.log 2>&1 &
           for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:4173/en/ && exit 0; sleep 1; done
           cat preview.log; exit 1
       - run: node scripts/qa-site.mjs --shots qa-shots
-      - run: node scripts/qa-interactions.mjs
+      - if: matrix.design == 'dev-skyline'
+        run: node scripts/qa-interactions.mjs
+      - if: startsWith(matrix.design, 'agent-')
+        run: node scripts/qa-agent-interactions.mjs
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: qa-screenshots
+          name: qa-screenshots-${{ matrix.design }}
           path: qa-shots
           retention-days: 7
 

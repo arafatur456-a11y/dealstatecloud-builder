@@ -1,0 +1,15 @@
+<section class="section lu-bento" id="{{uid}}">
+  <div class="container">
+    {{> section-head}}
+    <ul class="lu-bento__grid{{#data.image}} lu-bento__grid--image{{/data.image}}">
+      {{#data.image}}<li class="lu-bento__media" data-reveal><img src="{{data.image}}" alt="" loading="lazy" width="1200" height="1500"></li>{{/data.image}}
+      {{#data.items}}
+      <li class="lu-tile" data-reveal data-tilt data-tilt-max="4">
+        <span class="lu-tile__icon" aria-hidden="true"><svg class="icon"><use href="#i-{{icon}}"></use></svg></span>
+        <h3>{{title}}</h3>
+        {{#text}}<p>{{text}}</p>{{/text}}
+      </li>
+      {{/data.items}}
+    </ul>
+  </div>
+</section>

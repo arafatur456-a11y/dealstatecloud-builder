@@ -1,0 +1,35 @@
+.c-cta {
+  position: relative;
+  padding-block: var(--space-9);
+  overflow: hidden;
+  isolation: isolate;
+  text-align: center;
+  color: var(--hero-ink);
+  background: var(--surface-alt);
+}
+.c-cta__bg {
+  position: absolute;
+  inset: -10% 0;
+  z-index: -2;
+  inline-size: 100%;
+  block-size: 120%;
+  object-fit: cover;
+}
+.c-cta__veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--c-surface) 62%, transparent);
+}
+.c-cta__inner h2 {
+  max-inline-size: 22ch;
+  margin-inline: auto;
+}
+.c-cta .lead {
+  margin-inline: auto;
+  color: inherit;
+}
+.c-cta .btn-row {
+  justify-content: center;
+  margin-block-start: var(--space-6);
+}

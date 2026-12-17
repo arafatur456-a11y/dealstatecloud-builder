@@ -1,0 +1,46 @@
+{
+  "type": "property-search",
+  "label": {
+    "en": "Property search",
+    "ar": "البحث عن عقار"
+  },
+  "description": {
+    "en": "A search form that opens the listings page with the chosen filters.",
+    "ar": "نموذج بحث يفتح صفحة العقارات بالفلاتر المختارة."
+  },
+  "pages": ["home", "about", "contact"],
+  "repeatable": false,
+  "fields": {
+    "eyebrow": {
+      "kind": "text",
+      "label": {
+        "en": "Eyebrow",
+        "ar": "العنوان الصغير"
+      },
+      "max": 60
+    },
+    "title": {
+      "kind": "text",
+      "label": {
+        "en": "Title",
+        "ar": "العنوان"
+      },
+      "max": 140
+    },
+    "intro": {
+      "kind": "text",
+      "label": {
+        "en": "Introduction",
+        "ar": "المقدمة"
+      },
+      "max": 400,
+      "multiline": true
+    }
+  },
+  "defaults": {
+    "title": {
+      "en": "Find your next home",
+      "ar": "ابحث عن منزلك القادم"
+    }
+  }
+}

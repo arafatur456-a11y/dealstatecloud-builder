@@ -1,0 +1,61 @@
+{
+  "type": "viewing-cta",
+  "label": {
+    "en": "Viewing and WhatsApp",
+    "ar": "المعاينة وواتساب"
+  },
+  "description": {
+    "en": "Buttons to book a viewing, chat on WhatsApp or call.",
+    "ar": "أزرار لحجز معاينة أو المحادثة عبر واتساب أو الاتصال."
+  },
+  "pages": ["home", "listings", "property", "about", "contact", "projects", "project"],
+  "repeatable": true,
+  "fields": {
+    "eyebrow": {
+      "kind": "text",
+      "label": {
+        "en": "Eyebrow",
+        "ar": "العنوان الصغير"
+      },
+      "max": 60
+    },
+    "title": {
+      "kind": "text",
+      "label": {
+        "en": "Title",
+        "ar": "العنوان"
+      },
+      "max": 140,
+      "required": true
+    },
+    "text": {
+      "kind": "text",
+      "label": {
+        "en": "Introduction",
+        "ar": "المقدمة"
+      },
+      "max": 400,
+      "multiline": true
+    },
+    "cta": {
+      "kind": "link",
+      "label": {
+        "en": "Viewing button",
+        "ar": "زر المعاينة"
+      }
+    },
+    "image": {
+      "kind": "image",
+      "label": {
+        "en": "Image",
+        "ar": "الصورة"
+      }
+    }
+  },
+  "defaults": {
+    "title": {
+      "en": "See it in person",
+      "ar": "شاهده على الطبيعة"
+    }
+  }
+}

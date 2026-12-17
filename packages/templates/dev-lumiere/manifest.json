@@ -1,0 +1,304 @@
+{
+  "$schema": "../../schema/json-schema/template-manifest.schema.json",
+  "id": "dev-lumiere",
+  "version": "1.0.0",
+  "category": "developer",
+  "name": {
+    "en": "Lumière",
+    "ar": "لوميير"
+  },
+  "description": {
+    "en": "Soft pastel light, rounded forms and floating glass panels. For developers selling a bright, modern lifestyle.",
+    "ar": "ضوء باستيل ناعم وأشكال دائرية ولوحات زجاجية عائمة. للمطورين الذين يقدمون أسلوب حياة عصري ومشرق."
+  },
+  "tokens": {
+    "colors": {
+      "primary": "#5B3FD9",
+      "surface": "#F7F4FC",
+      "text": "#1E1B2E",
+      "accent": "#E58FB1"
+    },
+    "fonts": {
+      "en": {
+        "heading": "Manrope",
+        "body": "Inter"
+      },
+      "ar": {
+        "heading": "Tajawal",
+        "body": "Almarai"
+      }
+    },
+    "radius": "xl",
+    "motion": "full"
+  },
+  "pages": ["home", "projects", "project", "about", "contact"],
+  "use": [
+    "about-split",
+    "projects-grid",
+    "stats",
+    "track-record",
+    "testimonials",
+    "faq",
+    "lead-form",
+    "page-hero",
+    "cta-banner",
+    "rich-text",
+    "contact-details",
+    "project-hero",
+    "project-overview",
+    "project-gallery",
+    "masterplan",
+    "unit-types",
+    "payment-plan",
+    "construction-progress",
+    "brochures"
+  ],
+  "sections": [
+    {
+      "type": "lumiere-hero",
+      "label": {
+        "en": "Floating hero",
+        "ar": "واجهة عائمة"
+      },
+      "description": {
+        "en": "A centred headline over a soft gradient, with the image in a rounded frame and glass cards floating around it at different depths.",
+        "ar": "عنوان في المنتصف فوق تدرج ناعم، مع صورة في إطار دائري وبطاقات زجاجية تطفو حولها على أعماق مختلفة."
+      },
+      "pages": ["home"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 100,
+          "required": true
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "max": 300,
+          "multiline": true
+        },
+        "image": {
+          "kind": "image",
+          "label": {
+            "en": "Image",
+            "ar": "الصورة"
+          },
+          "required": true
+        },
+        "cta": {
+          "kind": "link",
+          "label": {
+            "en": "Main button",
+            "ar": "الزر الرئيسي"
+          }
+        },
+        "secondaryCta": {
+          "kind": "link",
+          "label": {
+            "en": "Second button",
+            "ar": "الزر الثاني"
+          }
+        },
+        "cards": {
+          "kind": "list",
+          "label": {
+            "en": "Floating cards",
+            "ar": "البطاقات العائمة"
+          },
+          "max": 3,
+          "item": {
+            "value": {
+              "kind": "number",
+              "label": {
+                "en": "Number",
+                "ar": "الرقم"
+              },
+              "min": 0
+            },
+            "suffix": {
+              "kind": "text",
+              "label": {
+                "en": "Suffix",
+                "ar": "اللاحقة"
+              },
+              "max": 8,
+              "localized": false
+            },
+            "label": {
+              "kind": "text",
+              "label": {
+                "en": "Label",
+                "ar": "الوصف"
+              },
+              "max": 40
+            }
+          }
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "Homes full of light",
+          "ar": "منازل مليئة بالضوء"
+        }
+      }
+    },
+    {
+      "type": "lumiere-bento",
+      "label": {
+        "en": "Glass bento",
+        "ar": "شبكة زجاجية"
+      },
+      "description": {
+        "en": "A bento grid of glass tiles with icons, plus one large image tile.",
+        "ar": "شبكة بلاطات زجاجية بأيقونات، مع بلاطة صورة كبيرة."
+      },
+      "pages": ["home", "about", "project"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 120,
+          "required": true
+        },
+        "image": {
+          "kind": "image",
+          "label": {
+            "en": "Image",
+            "ar": "الصورة"
+          }
+        },
+        "items": {
+          "kind": "list",
+          "label": {
+            "en": "Tiles",
+            "ar": "البلاطات"
+          },
+          "max": 6,
+          "item": {
+            "icon": {
+              "kind": "select",
+              "label": {
+                "en": "Icon",
+                "ar": "الأيقونة"
+              },
+              "options": [
+                {
+                  "value": "building",
+                  "label": {
+                    "en": "Building",
+                    "ar": "مبنى"
+                  }
+                },
+                {
+                  "value": "key",
+                  "label": {
+                    "en": "Key",
+                    "ar": "مفتاح"
+                  }
+                },
+                {
+                  "value": "layers",
+                  "label": {
+                    "en": "Layers",
+                    "ar": "طبقات"
+                  }
+                },
+                {
+                  "value": "chart",
+                  "label": {
+                    "en": "Chart",
+                    "ar": "رسم بياني"
+                  }
+                },
+                {
+                  "value": "clock",
+                  "label": {
+                    "en": "Clock",
+                    "ar": "ساعة"
+                  }
+                },
+                {
+                  "value": "star",
+                  "label": {
+                    "en": "Star",
+                    "ar": "نجمة"
+                  }
+                },
+                {
+                  "value": "check",
+                  "label": {
+                    "en": "Check",
+                    "ar": "علامة صح"
+                  }
+                },
+                {
+                  "value": "map",
+                  "label": {
+                    "en": "Map",
+                    "ar": "خريطة"
+                  }
+                },
+                {
+                  "value": "area",
+                  "label": {
+                    "en": "Area",
+                    "ar": "مساحة"
+                  }
+                }
+              ]
+            },
+            "title": {
+              "kind": "text",
+              "label": {
+                "en": "Title",
+                "ar": "العنوان"
+              },
+              "max": 60
+            },
+            "text": {
+              "kind": "text",
+              "label": {
+                "en": "Text",
+                "ar": "النص"
+              },
+              "max": 160,
+              "multiline": true
+            }
+          }
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "Designed around your day",
+          "ar": "مصممة حول يومك"
+        }
+      }
+    }
+  ]
+}

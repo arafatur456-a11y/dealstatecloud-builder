@@ -1,0 +1,9 @@
+{
+  "$comment": "dev-lumiere UI strings, merged over _core/i18n.json.",
+  "en": {
+    "cta.header": "Register"
+  },
+  "ar": {
+    "cta.header": "سجّل الآن"
+  }
+}

@@ -74,6 +74,31 @@ function readStrings(file: string): Record<'en' | 'ar', Record<string, string>> 
 
 export class TemplateError extends Error {}
 
+/**
+ * Shared sections a design "uses": _core/sections/<type>.json (definition), <type>.mustache (markup) and an
+ * optional <type>.css. A definition lists every page the section can go on; only the design's pages are kept.
+ */
+function coreSections(dir: string, types: string[], pages: string[], id: string) {
+  const defs: { type: string; pages: string[] }[] = [];
+  const markup: Record<string, string> = {};
+  // Helpers every shared section relies on (cards, chips, head rows), then each section's own rules.
+  const css: string[] = types.length ? [join(dir, '_shared.css')] : [];
+  for (const type of types) {
+    const file = join(dir, `${type}.json`);
+    if (!/^[a-z0-9-]+$/.test(type) || !existsSync(file)) {
+      throw new TemplateError(`Template "${id}" uses unknown shared section "${type}"`);
+    }
+    const def = JSON.parse(readFileSync(file, 'utf8')) as { type: string; pages: string[] };
+    def.pages = def.pages.filter((page) => pages.includes(page));
+    if (!def.pages.length) throw new TemplateError(`Shared section "${type}" fits none of "${id}"'s pages`);
+    defs.push(def);
+    const source = join(dir, `${type}.mustache`);
+    if (existsSync(source)) markup[type] = readFileSync(source, 'utf8');
+    css.push(join(dir, `${type}.css`));
+  }
+  return { defs, markup, css };
+}
+
 export function loadTemplate(id: string, root = templatesRoot()): LoadedTemplate {
   if (!/^[a-z0-9-]+$/.test(id) || id.startsWith('_')) throw new TemplateError(`Invalid template id "${id}"`);
   // Read at run time; a deployed platform ships these files through next.config's outputFileTracingIncludes.
@@ -81,14 +106,23 @@ export function loadTemplate(id: string, root = templatesRoot()): LoadedTemplate
   const coreDir = join(/*turbopackIgnore: true*/ root, '_core');
   const manifestFile = join(dir, 'manifest.json');
   if (!existsSync(manifestFile)) throw new TemplateError(`Template "${id}" not found in ${root}`);
-  const parsed = templateManifestSchema.safeParse(JSON.parse(readFileSync(manifestFile, 'utf8')));
+  const raw = JSON.parse(readFileSync(manifestFile, 'utf8')) as {
+    pages?: string[];
+    use?: string[];
+    sections?: { type: string }[];
+  };
+  const coreSectionsDir = join(/*turbopackIgnore: true*/ root, '_core', 'sections');
+  const shared = coreSections(coreSectionsDir, raw.use ?? [], raw.pages ?? [], id);
+  const ownTypes = new Set((raw.sections ?? []).map((section) => section.type));
+  raw.sections = [...shared.defs.filter((def) => !ownTypes.has(def.type)), ...(raw.sections ?? [])];
+  const parsed = templateManifestSchema.safeParse(raw);
   if (!parsed.success) {
     throw new TemplateError(`Template "${id}" manifest is invalid: ${JSON.stringify(parsed.error.issues.slice(0, 5))}`);
   }
   const manifest = parsed.data;
   if (manifest.id !== id) throw new TemplateError(`Template folder "${id}" holds manifest "${manifest.id}"`);
 
-  const sections = readMustacheDir(join(dir, 'sections'));
+  const sections = { ...shared.markup, ...readMustacheDir(join(dir, 'sections')) };
   const missing = manifest.sections.map((s) => s.type).filter((type) => !(type in sections));
   if (missing.length) throw new TemplateError(`Template "${id}" has no markup for sections: ${missing.join(', ')}`);
 
@@ -102,7 +136,12 @@ export function loadTemplate(id: string, root = templatesRoot()): LoadedTemplate
 
   const coreStrings = readStrings(join(coreDir, 'i18n.json'));
   const ownStrings = readStrings(join(dir, 'i18n.json'));
-  const css = [join(coreDir, 'css/base.css'), join(coreDir, 'css/components.css'), join(dir, 'styles.css')]
+  const css = [
+    join(coreDir, 'css/base.css'),
+    join(coreDir, 'css/components.css'),
+    ...shared.css,
+    join(dir, 'styles.css'),
+  ]
     .filter(existsSync)
     .map((file) => readFileSync(file, 'utf8'));
 

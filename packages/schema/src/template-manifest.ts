@@ -158,6 +158,12 @@ export const templateManifestSchema = z
     description: localizedText(300),
     tokens: designTokensSchema,
     pages: z.array(pageKeySchema).min(1),
+    /**
+     * Shared sections from packages/templates/_core/sections that this design uses. The loader adds their
+     * definitions (limited to this design's pages) before the design's own; a design restyles them in its
+     * CSS and may replace their markup with sections/<type>.mustache.
+     */
+    use: z.array(slugSchema).max(80).optional(),
     sections: z.array(sectionDefSchema).min(1),
   })
   .superRefine((manifest, ctx) => {

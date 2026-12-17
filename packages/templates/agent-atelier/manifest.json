@@ -1,0 +1,219 @@
+{
+  "$schema": "../../schema/json-schema/template-manifest.schema.json",
+  "id": "agent-atelier",
+  "version": "1.0.0",
+  "category": "agent",
+  "name": {
+    "en": "Atelier",
+    "ar": "أتيليه"
+  },
+  "description": {
+    "en": "A boutique agency look: warm earth tones, refined serif type and arched frames.",
+    "ar": "مظهر وكالة بوتيك: ألوان ترابية دافئة وخطوط أنيقة وإطارات مقوسة."
+  },
+  "tokens": {
+    "colors": {
+      "primary": "#7A4A2E",
+      "surface": "#F4EFE7",
+      "text": "#2B2420",
+      "accent": "#8C7B5B"
+    },
+    "fonts": {
+      "en": {
+        "heading": "Fraunces",
+        "body": "Manrope"
+      },
+      "ar": {
+        "heading": "El Messiri",
+        "body": "Almarai"
+      }
+    },
+    "radius": "lg",
+    "motion": "full"
+  },
+  "pages": ["home", "listings", "property", "about", "contact"],
+  "use": [
+    "property-search",
+    "listings-grid",
+    "agent-bio",
+    "sold-portfolio",
+    "testimonials",
+    "mortgage",
+    "viewing-cta",
+    "stats",
+    "faq",
+    "page-hero",
+    "property-hero",
+    "property-details",
+    "contact-details",
+    "lead-form",
+    "rich-text",
+    "cta-banner",
+    "about-split"
+  ],
+  "sections": [
+    {
+      "type": "atelier-hero",
+      "label": {
+        "en": "Arched collage",
+        "ar": "كولاج مقوس"
+      },
+      "description": {
+        "en": "A refined opening with three images in arched frames and an optional search bar.",
+        "ar": "افتتاحية أنيقة بثلاث صور في إطارات مقوسة وشريط بحث اختياري."
+      },
+      "pages": ["home"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 100,
+          "required": true
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "max": 300,
+          "multiline": true
+        },
+        "image": {
+          "kind": "image",
+          "label": {
+            "en": "Main image",
+            "ar": "الصورة الرئيسية"
+          },
+          "required": true
+        },
+        "image2": {
+          "kind": "image",
+          "label": {
+            "en": "Second image",
+            "ar": "الصورة الثانية"
+          }
+        },
+        "image3": {
+          "kind": "image",
+          "label": {
+            "en": "Third image",
+            "ar": "الصورة الثالثة"
+          }
+        },
+        "cta": {
+          "kind": "link",
+          "label": {
+            "en": "Main button",
+            "ar": "الزر الرئيسي"
+          }
+        },
+        "search": {
+          "kind": "toggle",
+          "label": {
+            "en": "Show property search",
+            "ar": "إظهار البحث عن العقارات"
+          }
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "Homes with character",
+          "ar": "منازل لها طابع"
+        },
+        "search": true
+      }
+    },
+    {
+      "type": "atelier-services",
+      "label": {
+        "en": "Services",
+        "ar": "الخدمات"
+      },
+      "description": {
+        "en": "Numbered services, each with a short description, laid out like a menu card.",
+        "ar": "خدمات مرقمة لكل منها وصف قصير، مرتبة مثل بطاقة قائمة."
+      },
+      "pages": ["home", "about"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 120,
+          "required": true
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "max": 300,
+          "multiline": true
+        },
+        "items": {
+          "kind": "list",
+          "label": {
+            "en": "Services",
+            "ar": "الخدمات"
+          },
+          "max": 6,
+          "item": {
+            "title": {
+              "kind": "text",
+              "label": {
+                "en": "Title",
+                "ar": "العنوان"
+              },
+              "max": 60
+            },
+            "text": {
+              "kind": "text",
+              "label": {
+                "en": "Text",
+                "ar": "النص"
+              },
+              "max": 220,
+              "multiline": true
+            }
+          }
+        },
+        "cta": {
+          "kind": "link",
+          "label": {
+            "en": "Main button",
+            "ar": "الزر الرئيسي"
+          }
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "How we can help",
+          "ar": "كيف نساعدك"
+        }
+      }
+    }
+  ]
+}

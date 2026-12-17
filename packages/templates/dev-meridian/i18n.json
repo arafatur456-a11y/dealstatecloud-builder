@@ -1,0 +1,9 @@
+{
+  "$comment": "dev-meridian UI strings, merged over _core/i18n.json.",
+  "en": {
+    "cta.header": "Enquire"
+  },
+  "ar": {
+    "cta.header": "استفسر"
+  }
+}

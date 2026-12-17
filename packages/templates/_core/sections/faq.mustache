@@ -1,0 +1,13 @@
+<section class="section c-faq" id="{{uid}}">
+  <div class="container c-faq__grid">
+    {{> section-head}}
+    <div class="c-faq__list">
+      {{#data.items}}
+      <details class="c-faq__item" data-reveal{{#first}} open{{/first}}>
+        <summary>{{question}}<svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></summary>
+        <div class="prose">{{{answer}}}</div>
+      </details>
+      {{/data.items}}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,1308 @@
+{
+  "config": {
+    "$schema": "../../../schema/json-schema/site-config.schema.json",
+    "schemaVersion": 1,
+    "site": {
+      "id": "sana-demo",
+      "category": "developer",
+      "template": {
+        "id": "dev-lumiere",
+        "version": "1.0.0"
+      },
+      "languages": {
+        "default": "ar",
+        "enabled": ["ar", "en"],
+        "digits": "latn"
+      },
+      "domain": null
+    },
+    "brand": {
+      "name": {
+        "en": "Sana Developments",
+        "ar": "سنا للتطوير العقاري"
+      },
+      "tagline": {
+        "en": "Homes full of light",
+        "ar": "منازل مليئة بالضوء"
+      },
+      "logo": {
+        "light": "media/logo-light.svg",
+        "dark": "media/logo-dark.svg"
+      },
+      "favicon": "media/favicon.svg",
+      "contact": {
+        "phone": "+966500000000",
+        "whatsapp": "+966500000000",
+        "email": "hello@sana.example",
+        "address": {
+          "en": "Sana Pavilion, Anas Ibn Malik Road, Riyadh",
+          "ar": "جناح سنا، طريق أنس بن مالك، الرياض"
+        },
+        "hours": {
+          "en": "Sat–Thu, 10am–10pm",
+          "ar": "السبت–الخميس، 10 ص – 10 م"
+        },
+        "social": {
+          "instagram": "https://instagram.com/sana-demo.example",
+          "x": "https://x.com/sana_demo_example"
+        }
+      },
+      "licenses": {
+        "cr": "1010000004"
+      }
+    },
+    "seo": {
+      "title": {
+        "en": "Sana Developments | Homes full of light",
+        "ar": "سنا للتطوير العقاري | منازل مليئة بالضوء"
+      },
+      "description": {
+        "en": "Bright townhouses, villas and apartments around gardens in Riyadh, Jeddah and Al Khobar.",
+        "ar": "تاون هاوس وفلل وشقق مشرقة حول الحدائق في الرياض وجدة والخبر."
+      },
+      "ogImage": "media/og.svg"
+    },
+    "forms": {
+      "register-interest": {
+        "purpose": "register-interest",
+        "title": {
+          "en": "Register your interest",
+          "ar": "سجّل اهتمامك"
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Full name",
+              "ar": "الاسم الكامل"
+            }
+          },
+          {
+            "name": "phone",
+            "kind": "phone",
+            "required": true,
+            "label": {
+              "en": "Mobile",
+              "ar": "الجوال"
+            },
+            "placeholder": {
+              "en": "+966 5x xxx xxxx",
+              "ar": "‎+966 5x xxx xxxx"
+            }
+          },
+          {
+            "name": "email",
+            "kind": "email",
+            "label": {
+              "en": "Email",
+              "ar": "البريد الإلكتروني"
+            }
+          },
+          {
+            "name": "unit_type",
+            "kind": "select",
+            "optionsFrom": "units.types",
+            "label": {
+              "en": "Home type",
+              "ar": "نوع الوحدة"
+            }
+          }
+        ],
+        "submitLabel": {
+          "en": "Register",
+          "ar": "سجّل"
+        },
+        "success": {
+          "en": "Thank you. A sales advisor will call you shortly.",
+          "ar": "شكراً لك. سيتواصل معك أحد مستشاري المبيعات قريباً."
+        },
+        "consent": {
+          "en": "I agree to be contacted about Sana projects.",
+          "ar": "أوافق على التواصل معي بخصوص مشاريع سنا."
+        },
+        "erp": {
+          "category": "buyer",
+          "opportunity_stage": "interested",
+          "tag": "website"
+        }
+      },
+      "brochure": {
+        "purpose": "brochure",
+        "title": {
+          "en": "Get the brochure",
+          "ar": "احصل على الكتيّب"
+        },
+        "intro": {
+          "en": "Leave your details and the download starts straight away.",
+          "ar": "اترك بياناتك ويبدأ التحميل مباشرة."
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Full name",
+              "ar": "الاسم الكامل"
+            }
+          },
+          {
+            "name": "phone",
+            "kind": "phone",
+            "required": true,
+            "label": {
+              "en": "Mobile",
+              "ar": "الجوال"
+            },
+            "placeholder": {
+              "en": "+966 5x xxx xxxx",
+              "ar": "‎+966 5x xxx xxxx"
+            }
+          }
+        ],
+        "submitLabel": {
+          "en": "Get the brochure",
+          "ar": "احصل على الكتيّب"
+        },
+        "success": {
+          "en": "Thank you, your brochure is ready.",
+          "ar": "شكراً لك، الكتيّب جاهز للتحميل."
+        },
+        "erp": {
+          "category": "buyer",
+          "opportunity_stage": "new",
+          "tag": "brochure"
+        }
+      },
+      "contact": {
+        "purpose": "contact",
+        "title": {
+          "en": "Send a message",
+          "ar": "أرسل رسالة"
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Full name",
+              "ar": "الاسم الكامل"
+            }
+          },
+          {
+            "name": "phone",
+            "kind": "phone",
+            "required": true,
+            "label": {
+              "en": "Mobile",
+              "ar": "الجوال"
+            },
+            "placeholder": {
+              "en": "+966 5x xxx xxxx",
+              "ar": "‎+966 5x xxx xxxx"
+            }
+          },
+          {
+            "name": "email",
+            "kind": "email",
+            "label": {
+              "en": "Email",
+              "ar": "البريد الإلكتروني"
+            }
+          },
+          {
+            "name": "project",
+            "kind": "select",
+            "optionsFrom": "projects",
+            "label": {
+              "en": "Project",
+              "ar": "المشروع"
+            }
+          },
+          {
+            "name": "message",
+            "kind": "textarea",
+            "label": {
+              "en": "Message",
+              "ar": "الرسالة"
+            }
+          }
+        ],
+        "submitLabel": {
+          "en": "Send",
+          "ar": "إرسال"
+        },
+        "success": {
+          "en": "Thanks, your message has been sent.",
+          "ar": "شكراً، تم إرسال رسالتك."
+        },
+        "erp": {
+          "category": "buyer",
+          "opportunity_stage": "new",
+          "tag": "contact"
+        }
+      }
+    },
+    "pages": {
+      "home": {
+        "sections": [
+          {
+            "uid": "hero",
+            "type": "lumiere-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Now launching: Halo Park",
+                "ar": "يُطلق الآن: هالو بارك"
+              },
+              "title": {
+                "en": "Homes full of light",
+                "ar": "منازل مليئة بالضوء"
+              },
+              "intro": {
+                "en": "Bright, calm homes in neighbourhoods built around gardens. Designed for families who want more daylight and less traffic.",
+                "ar": "منازل مشرقة وهادئة في أحياء مبنية حول الحدائق. صُممت للعائلات التي تريد ضوءاً أكثر وزحاماً أقل."
+              },
+              "image": "media/hero.svg",
+              "cta": {
+                "label": {
+                  "en": "Explore Halo Park",
+                  "ar": "استكشف هالو بارك"
+                },
+                "href": "/projects/halo-park"
+              },
+              "secondaryCta": {
+                "label": {
+                  "en": "All projects",
+                  "ar": "جميع المشاريع"
+                },
+                "href": "/projects"
+              },
+              "cards": [
+                {
+                  "value": 16,
+                  "suffix": "",
+                  "label": {
+                    "en": "Homes available",
+                    "ar": "منزلاً متاحاً"
+                  }
+                },
+                {
+                  "value": 40,
+                  "suffix": "%",
+                  "label": {
+                    "en": "Green space",
+                    "ar": "مساحات خضراء"
+                  }
+                },
+                {
+                  "value": 3,
+                  "suffix": "",
+                  "label": {
+                    "en": "Parks inside",
+                    "ar": "حدائق داخل الحي"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "features",
+            "type": "lumiere-bento",
+            "data": {
+              "eyebrow": {
+                "en": "Why Sana",
+                "ar": "لماذا سنا"
+              },
+              "title": {
+                "en": "Designed around your day",
+                "ar": "مصممة حول يومك"
+              },
+              "image": "media/bento.svg",
+              "items": [
+                {
+                  "icon": "star",
+                  "title": {
+                    "en": "Daylight first",
+                    "ar": "الضوء أولاً"
+                  },
+                  "text": {
+                    "en": "Every room gets direct daylight; no dark corridors.",
+                    "ar": "تحصل كل غرفة على ضوء مباشر، بلا ممرات مظلمة."
+                  }
+                },
+                {
+                  "icon": "map",
+                  "title": {
+                    "en": "Car-free streets",
+                    "ar": "شوارع بلا سيارات"
+                  },
+                  "text": {
+                    "en": "Parking sits at the edge; the centre belongs to people.",
+                    "ar": "المواقف على الأطراف، والوسط للناس."
+                  }
+                },
+                {
+                  "icon": "layers",
+                  "title": {
+                    "en": "Flexible plans",
+                    "ar": "مخططات مرنة"
+                  },
+                  "text": {
+                    "en": "A spare room that can be a study, a nursery or a guest suite.",
+                    "ar": "غرفة إضافية تصلح مكتباً أو غرفة طفل أو جناح ضيوف."
+                  }
+                },
+                {
+                  "icon": "clock",
+                  "title": {
+                    "en": "On time, every time",
+                    "ar": "في الموعد دائماً"
+                  },
+                  "text": {
+                    "en": "Every Sana project so far has handed over on schedule.",
+                    "ar": "سُلّمت كل مشاريع سنا حتى الآن في موعدها."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "projects",
+            "type": "projects-grid",
+            "data": {
+              "eyebrow": {
+                "en": "Projects",
+                "ar": "المشاريع"
+              },
+              "title": {
+                "en": "Find your place",
+                "ar": "اعثر على مكانك"
+              },
+              "source": {},
+              "layout": "grid"
+            }
+          },
+          {
+            "uid": "numbers",
+            "type": "stats",
+            "data": {
+              "items": [
+                {
+                  "value": 9,
+                  "suffix": "",
+                  "label": {
+                    "en": "Years",
+                    "ar": "سنوات"
+                  }
+                },
+                {
+                  "value": 1400,
+                  "suffix": "+",
+                  "label": {
+                    "en": "Families housed",
+                    "ar": "عائلة تسكن معنا"
+                  }
+                },
+                {
+                  "value": 98,
+                  "suffix": "%",
+                  "label": {
+                    "en": "Would buy again",
+                    "ar": "سيشترون مجدداً"
+                  }
+                },
+                {
+                  "value": 100,
+                  "suffix": "%",
+                  "label": {
+                    "en": "On-time handover",
+                    "ar": "تسليم في الموعد"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "reviews",
+            "type": "testimonials",
+            "data": {
+              "eyebrow": {
+                "en": "Owners",
+                "ar": "الملاك"
+              },
+              "title": {
+                "en": "Happy at home",
+                "ar": "سعداء في منازلهم"
+              },
+              "items": [
+                {
+                  "quote": {
+                    "en": "We barely switch the lights on before sunset.",
+                    "ar": "نادراً ما نشعل الأضواء قبل الغروب."
+                  },
+                  "name": {
+                    "en": "Lama R.",
+                    "ar": "لمى ر."
+                  },
+                  "role": {
+                    "en": "Dune Light Villas",
+                    "ar": "فلل ضوء الكثبان"
+                  }
+                },
+                {
+                  "quote": {
+                    "en": "The kids live in the park. We can see them from the kitchen.",
+                    "ar": "الأطفال يقضون وقتهم في الحديقة، ونراهم من المطبخ."
+                  },
+                  "name": {
+                    "en": "Turki M.",
+                    "ar": "تركي م."
+                  },
+                  "role": {
+                    "en": "Dune Light Villas",
+                    "ar": "فلل ضوء الكثبان"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "register",
+            "type": "lead-form",
+            "data": {
+              "eyebrow": {
+                "en": "Register",
+                "ar": "سجّل"
+              },
+              "title": {
+                "en": "Get the Halo Park launch prices",
+                "ar": "احصل على أسعار إطلاق هالو بارك"
+              },
+              "form": "register-interest",
+              "showContact": true
+            }
+          }
+        ]
+      },
+      "projects": {
+        "sections": [
+          {
+            "uid": "projects-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Projects",
+                "ar": "المشاريع"
+              },
+              "title": {
+                "en": "Bright places to live",
+                "ar": "أماكن مشرقة للعيش"
+              },
+              "image": "media/wide.svg"
+            }
+          },
+          {
+            "uid": "all-projects",
+            "type": "projects-grid",
+            "data": {
+              "title": {
+                "en": "All projects",
+                "ar": "جميع المشاريع"
+              },
+              "source": {},
+              "layout": "featured"
+            }
+          },
+          {
+            "uid": "projects-cta",
+            "type": "cta-banner",
+            "data": {
+              "title": {
+                "en": "Not sure which one fits?",
+                "ar": "لست متأكداً أيها يناسبك؟"
+              },
+              "cta": {
+                "label": {
+                  "en": "Talk to us",
+                  "ar": "تحدث إلينا"
+                },
+                "href": "/contact"
+              }
+            }
+          }
+        ]
+      },
+      "project": {
+        "sections": [
+          {
+            "uid": "project-hero",
+            "type": "project-hero",
+            "data": {
+              "cta": {
+                "label": {
+                  "en": "Register interest",
+                  "ar": "سجّل اهتمامك"
+                },
+                "href": "#register"
+              },
+              "showBrochure": true
+            }
+          },
+          {
+            "uid": "overview",
+            "type": "project-overview",
+            "data": {
+              "eyebrow": {
+                "en": "Overview",
+                "ar": "نظرة عامة"
+              },
+              "title": {
+                "en": "About the project",
+                "ar": "عن المشروع"
+              },
+              "showAmenities": true
+            }
+          },
+          {
+            "uid": "gallery",
+            "type": "project-gallery",
+            "data": {
+              "eyebrow": {
+                "en": "Gallery",
+                "ar": "المعرض"
+              },
+              "title": {
+                "en": "Inside the homes",
+                "ar": "من داخل المنازل"
+              }
+            }
+          },
+          {
+            "uid": "masterplan",
+            "type": "masterplan",
+            "data": {
+              "eyebrow": {
+                "en": "Masterplan",
+                "ar": "المخطط العام"
+              },
+              "title": {
+                "en": "Choose your plot",
+                "ar": "اختر قطعتك"
+              },
+              "intro": {
+                "en": "Select a plot to see its status and register interest.",
+                "ar": "اختر قطعة لترى حالتها وتسجّل اهتمامك."
+              },
+              "showLegend": true
+            }
+          },
+          {
+            "uid": "residences",
+            "type": "unit-types",
+            "data": {
+              "eyebrow": {
+                "en": "Homes",
+                "ar": "المنازل"
+              },
+              "title": {
+                "en": "Townhouses and villas",
+                "ar": "تاون هاوس وفلل"
+              },
+              "showUnitsTable": true
+            }
+          },
+          {
+            "uid": "payment",
+            "type": "payment-plan",
+            "data": {
+              "eyebrow": {
+                "en": "Payment plans",
+                "ar": "خطط الدفع"
+              },
+              "title": {
+                "en": "Pay as it rises",
+                "ar": "ادفع مع تقدم البناء"
+              },
+              "note": {
+                "en": "Escrow-protected under Wafi regulations.",
+                "ar": "محمية بحساب ضمان وفق أنظمة وافي."
+              }
+            }
+          },
+          {
+            "uid": "progress",
+            "type": "construction-progress",
+            "data": {
+              "eyebrow": {
+                "en": "Construction",
+                "ar": "الإنشاء"
+              },
+              "title": {
+                "en": "Progress on site",
+                "ar": "سير العمل في الموقع"
+              }
+            }
+          },
+          {
+            "uid": "brochure",
+            "type": "brochures",
+            "data": {
+              "eyebrow": {
+                "en": "Brochure",
+                "ar": "الكتيّب"
+              },
+              "title": {
+                "en": "Take the details home",
+                "ar": "خذ التفاصيل معك"
+              },
+              "form": "brochure"
+            }
+          },
+          {
+            "uid": "register",
+            "type": "lead-form",
+            "data": {
+              "title": {
+                "en": "Reserve your home",
+                "ar": "احجز منزلك"
+              },
+              "form": "register-interest",
+              "showContact": true
+            }
+          }
+        ]
+      },
+      "about": {
+        "sections": [
+          {
+            "uid": "about-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "About",
+                "ar": "من نحن"
+              },
+              "title": {
+                "en": "Light is our material",
+                "ar": "الضوء مادتنا"
+              },
+              "image": "media/wide.svg"
+            }
+          },
+          {
+            "uid": "about-story",
+            "type": "about-split",
+            "data": {
+              "eyebrow": {
+                "en": "Our story",
+                "ar": "قصتنا"
+              },
+              "title": {
+                "en": "We started with a window",
+                "ar": "بدأنا بنافذة"
+              },
+              "body": {
+                "en": "Sana began with a simple question: why are so many new homes so dark? Every plan we draw starts from where the sun rises and sets.",
+                "ar": "بدأت سنا بسؤال بسيط: لماذا كثير من المنازل الجديدة مظلمة؟ كل مخطط نرسمه يبدأ من حيث تشرق الشمس وتغرب."
+              },
+              "image": "media/story.svg",
+              "imageSide": "end"
+            }
+          },
+          {
+            "uid": "about-values",
+            "type": "lumiere-bento",
+            "data": {
+              "eyebrow": {
+                "en": "What we promise",
+                "ar": "ما نعد به"
+              },
+              "title": {
+                "en": "Five things in every Sana home",
+                "ar": "خمسة أشياء في كل منزل من سنا"
+              },
+              "image": "media/bento.svg",
+              "items": [
+                {
+                  "icon": "star",
+                  "title": {
+                    "en": "Daylight first",
+                    "ar": "الضوء أولاً"
+                  },
+                  "text": {
+                    "en": "Every room gets direct daylight; no dark corridors.",
+                    "ar": "تحصل كل غرفة على ضوء مباشر، بلا ممرات مظلمة."
+                  }
+                },
+                {
+                  "icon": "map",
+                  "title": {
+                    "en": "Car-free streets",
+                    "ar": "شوارع بلا سيارات"
+                  },
+                  "text": {
+                    "en": "Parking sits at the edge; the centre belongs to people.",
+                    "ar": "المواقف على الأطراف، والوسط للناس."
+                  }
+                },
+                {
+                  "icon": "layers",
+                  "title": {
+                    "en": "Flexible plans",
+                    "ar": "مخططات مرنة"
+                  },
+                  "text": {
+                    "en": "A spare room that can be a study, a nursery or a guest suite.",
+                    "ar": "غرفة إضافية تصلح مكتباً أو غرفة طفل أو جناح ضيوف."
+                  }
+                },
+                {
+                  "icon": "clock",
+                  "title": {
+                    "en": "On time, every time",
+                    "ar": "في الموعد دائماً"
+                  },
+                  "text": {
+                    "en": "Every Sana project so far has handed over on schedule.",
+                    "ar": "سُلّمت كل مشاريع سنا حتى الآن في موعدها."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "record",
+            "type": "track-record",
+            "data": {
+              "eyebrow": {
+                "en": "Delivered",
+                "ar": "مُسلّمة"
+              },
+              "title": {
+                "en": "Homes already lived in",
+                "ar": "منازل مسكونة بالفعل"
+              },
+              "items": [
+                {
+                  "name": {
+                    "en": "Dune Light Villas",
+                    "ar": "فلل ضوء الكثبان"
+                  },
+                  "place": {
+                    "en": "Al Khobar",
+                    "ar": "الخبر"
+                  },
+                  "year": 2025,
+                  "units": 24,
+                  "image": "media/record-1.svg"
+                },
+                {
+                  "name": {
+                    "en": "Glow Residences",
+                    "ar": "مساكن جلو"
+                  },
+                  "place": {
+                    "en": "Jeddah",
+                    "ar": "جدة"
+                  },
+                  "year": 2022,
+                  "units": 180,
+                  "image": "media/record-2.svg"
+                },
+                {
+                  "name": {
+                    "en": "Sunrise Court",
+                    "ar": "ساحة الشروق"
+                  },
+                  "place": {
+                    "en": "Riyadh",
+                    "ar": "الرياض"
+                  },
+                  "year": 2019,
+                  "units": 64,
+                  "image": "media/record-3.svg"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "contact": {
+        "sections": [
+          {
+            "uid": "contact-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Contact",
+                "ar": "تواصل"
+              },
+              "title": {
+                "en": "Come and see the light",
+                "ar": "تعال وشاهد الضوء"
+              },
+              "image": "media/wide.svg"
+            }
+          },
+          {
+            "uid": "contact-details",
+            "type": "contact-details",
+            "data": {}
+          },
+          {
+            "uid": "contact-form",
+            "type": "lead-form",
+            "data": {
+              "eyebrow": {
+                "en": "Message",
+                "ar": "رسالة"
+              },
+              "title": {
+                "en": "How can we help?",
+                "ar": "كيف نساعدك؟"
+              },
+              "form": "contact"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "content": {
+    "projects": [
+      {
+        "slug": "halo-park",
+        "name": {
+          "en": "Halo Park",
+          "ar": "هالو بارك"
+        },
+        "summary": {
+          "en": "Light-filled townhouses and villas around a ring-shaped park",
+          "ar": "تاون هاوس وفلل مشرقة حول حديقة دائرية"
+        },
+        "description": {
+          "en": "Every home faces a ring of gardens, play lawns and shaded walking loops, so children can cycle from door to park without crossing a road.\n\nDouble-height living rooms and clerestory windows bring soft daylight deep into each plan.",
+          "ar": "تطل كل المنازل على حلقة من الحدائق والمروج ومسارات المشي المظللة، ليصل الأطفال بدراجاتهم من الباب إلى الحديقة دون عبور شارع.\n\nصالات بارتفاع مزدوج ونوافذ علوية تُدخل ضوء النهار الناعم إلى عمق كل مخطط."
+        },
+        "status": "under-construction",
+        "city": {
+          "en": "Riyadh",
+          "ar": "الرياض"
+        },
+        "district": {
+          "en": "Al Arid",
+          "ar": "العارض"
+        },
+        "geo": {
+          "lat": 24.889,
+          "lng": 46.611
+        },
+        "handover": "2027-Q4",
+        "cover": "media/halo-park/cover.svg",
+        "gallery": [
+          "media/halo-park/living.svg",
+          "media/halo-park/majlis.svg",
+          "media/halo-park/kitchen.svg",
+          "media/halo-park/bedroom.svg",
+          "media/halo-park/pool.svg"
+        ],
+        "starting_price_sar": 1950000,
+        "unitTypes": [
+          {
+            "id": "th",
+            "label": {
+              "en": "Townhouse",
+              "ar": "تاون هاوس"
+            },
+            "bedrooms": 4,
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "villa",
+            "label": {
+              "en": "Villa",
+              "ar": "فيلا"
+            },
+            "bedrooms": 5,
+            "floorplan": "media/plans/villa.svg"
+          }
+        ],
+        "units": [
+          {
+            "id": "TH-01",
+            "type": "th",
+            "area_sqm": 304,
+            "price_sar": 2040000,
+            "status": "available",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "TH-02",
+            "type": "th",
+            "area_sqm": 294,
+            "price_sar": 2025000,
+            "status": "available",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "TH-03",
+            "type": "th",
+            "area_sqm": 292,
+            "price_sar": 2020000,
+            "status": "sold",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "TH-04",
+            "type": "th",
+            "area_sqm": 304,
+            "price_sar": 2005000,
+            "status": "available",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "TH-05",
+            "type": "th",
+            "area_sqm": 308,
+            "price_sar": 1975000,
+            "status": "reserved",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "TH-06",
+            "type": "th",
+            "area_sqm": 306,
+            "price_sar": 2035000,
+            "status": "sold",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "TH-07",
+            "type": "th",
+            "area_sqm": 303,
+            "price_sar": 1950000,
+            "status": "available",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "TH-08",
+            "type": "th",
+            "area_sqm": 299,
+            "price_sar": 1985000,
+            "status": "available",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "TH-09",
+            "type": "th",
+            "area_sqm": 308,
+            "price_sar": 1985000,
+            "status": "available",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "TH-10",
+            "type": "th",
+            "area_sqm": 305,
+            "price_sar": 2035000,
+            "status": "sold",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "TH-11",
+            "type": "th",
+            "area_sqm": 295,
+            "price_sar": 1950000,
+            "status": "available",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "TH-12",
+            "type": "th",
+            "area_sqm": 306,
+            "price_sar": 1975000,
+            "status": "reserved",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "V-01",
+            "type": "villa",
+            "area_sqm": 425,
+            "price_sar": 3375000,
+            "status": "sold",
+            "floorplan": "media/plans/villa.svg"
+          },
+          {
+            "id": "V-02",
+            "type": "villa",
+            "area_sqm": 429,
+            "price_sar": 3550000,
+            "status": "available",
+            "floorplan": "media/plans/villa.svg"
+          },
+          {
+            "id": "V-03",
+            "type": "villa",
+            "area_sqm": 425,
+            "price_sar": 3365000,
+            "status": "available",
+            "floorplan": "media/plans/villa.svg"
+          },
+          {
+            "id": "V-04",
+            "type": "villa",
+            "area_sqm": 437,
+            "price_sar": 3415000,
+            "status": "available",
+            "floorplan": "media/plans/villa.svg"
+          }
+        ],
+        "masterplan": {
+          "image": "media/halo-park/masterplan.svg",
+          "zones": [
+            {
+              "unit": "TH-01",
+              "polygon": "14,12 21,12 21,30 14,30"
+            },
+            {
+              "unit": "TH-02",
+              "polygon": "22.5,12 29.5,12 29.5,30 22.5,30"
+            },
+            {
+              "unit": "TH-03",
+              "polygon": "31,12 38,12 38,30 31,30"
+            },
+            {
+              "unit": "TH-04",
+              "polygon": "39.5,12 46.5,12 46.5,30 39.5,30"
+            },
+            {
+              "unit": "TH-05",
+              "polygon": "48,12 55,12 55,30 48,30"
+            },
+            {
+              "unit": "TH-06",
+              "polygon": "56.5,12 63.5,12 63.5,30 56.5,30"
+            },
+            {
+              "unit": "TH-07",
+              "polygon": "14,34 21,34 21,52 14,52"
+            },
+            {
+              "unit": "TH-08",
+              "polygon": "22.5,34 29.5,34 29.5,52 22.5,52"
+            },
+            {
+              "unit": "TH-09",
+              "polygon": "31,34 38,34 38,52 31,52"
+            },
+            {
+              "unit": "TH-10",
+              "polygon": "39.5,34 46.5,34 46.5,52 39.5,52"
+            },
+            {
+              "unit": "TH-11",
+              "polygon": "48,34 55,34 55,52 48,52"
+            },
+            {
+              "unit": "TH-12",
+              "polygon": "56.5,34 63.5,34 63.5,52 56.5,52"
+            },
+            {
+              "unit": "V-01",
+              "polygon": "14,66 26,66 26,88 14,88"
+            },
+            {
+              "unit": "V-02",
+              "polygon": "28,66 40,66 40,88 28,88"
+            },
+            {
+              "unit": "V-03",
+              "polygon": "42,66 54,66 54,88 42,88"
+            },
+            {
+              "unit": "V-04",
+              "polygon": "56,66 68,66 68,88 56,88"
+            }
+          ]
+        },
+        "paymentPlans": [
+          {
+            "name": {
+              "en": "10 / 50 / 40",
+              "ar": "10 / 50 / 40"
+            },
+            "milestones": [
+              {
+                "label": {
+                  "en": "On booking",
+                  "ar": "عند الحجز"
+                },
+                "percent": 10
+              },
+              {
+                "label": {
+                  "en": "Structure complete",
+                  "ar": "اكتمال الهيكل"
+                },
+                "percent": 25
+              },
+              {
+                "label": {
+                  "en": "Facade complete",
+                  "ar": "اكتمال الواجهات"
+                },
+                "percent": 25
+              },
+              {
+                "label": {
+                  "en": "On handover",
+                  "ar": "عند التسليم"
+                },
+                "percent": 40
+              }
+            ]
+          },
+          {
+            "name": {
+              "en": "Post-handover 30 / 70",
+              "ar": "بعد التسليم 30 / 70"
+            },
+            "milestones": [
+              {
+                "label": {
+                  "en": "On booking",
+                  "ar": "عند الحجز"
+                },
+                "percent": 10
+              },
+              {
+                "label": {
+                  "en": "During construction",
+                  "ar": "أثناء البناء"
+                },
+                "percent": 20
+              },
+              {
+                "label": {
+                  "en": "On handover",
+                  "ar": "عند التسليم"
+                },
+                "percent": 30
+              },
+              {
+                "label": {
+                  "en": "12 months after handover",
+                  "ar": "بعد 12 شهراً من التسليم"
+                },
+                "percent": 40
+              }
+            ]
+          }
+        ],
+        "progress": [
+          {
+            "date": "2026-02",
+            "percent": 14,
+            "caption": {
+              "en": "Excavation and foundations",
+              "ar": "الحفر والقواعد"
+            },
+            "media": ["media/halo-park/progress-1.svg"]
+          },
+          {
+            "date": "2026-07",
+            "percent": 41,
+            "caption": {
+              "en": "Structures rising",
+              "ar": "ارتفاع الهياكل"
+            },
+            "media": ["media/halo-park/progress-2.svg"]
+          },
+          {
+            "date": "2026-11",
+            "percent": 66,
+            "caption": {
+              "en": "Facades and landscaping",
+              "ar": "الواجهات وتنسيق المواقع"
+            },
+            "media": ["media/halo-park/progress-3.svg"]
+          }
+        ],
+        "brochures": [
+          {
+            "label": {
+              "en": "Halo Park brochure",
+              "ar": "كتيّب هالو بارك"
+            },
+            "file": {
+              "en": "media/halo-park/brochure-en.pdf",
+              "ar": "media/halo-park/brochure-ar.pdf"
+            },
+            "gated": true
+          }
+        ],
+        "amenities": ["park", "pool", "gym", "mosque", "kids", "security"]
+      },
+      {
+        "slug": "prism-residences",
+        "name": {
+          "en": "Prism Residences",
+          "ar": "مساكن بريزم"
+        },
+        "summary": {
+          "en": "Apartments with glass-wrapped corners and rooftop gardens",
+          "ar": "شقق بزوايا زجاجية وحدائق على السطح"
+        },
+        "description": {
+          "en": "One- to three-bedroom apartments wrapped in fritted glass, with a rooftop garden and lap pool.",
+          "ar": "شقق من غرفة إلى ثلاث غرف بواجهات زجاجية منقوشة، مع حديقة ومسبح على السطح."
+        },
+        "status": "launching",
+        "city": {
+          "en": "Jeddah",
+          "ar": "جدة"
+        },
+        "district": {
+          "en": "Al Shati",
+          "ar": "الشاطئ"
+        },
+        "handover": "2028-Q3",
+        "cover": "media/prism-residences/cover.svg",
+        "starting_price_sar": 1250000,
+        "amenities": ["gym", "pool", "concierge"]
+      },
+      {
+        "slug": "dune-light-villas",
+        "name": {
+          "en": "Dune Light Villas",
+          "ar": "فلل ضوء الكثبان"
+        },
+        "summary": {
+          "en": "Twenty-four villas by the water, delivered in 2025",
+          "ar": "أربع وعشرون فيلا على الماء، سُلّمت في 2025"
+        },
+        "description": {
+          "en": "Low, light villas with private gardens, completed and handed over in 2025.",
+          "ar": "فلل منخفضة مشرقة بحدائق خاصة، اكتملت وسُلّمت في 2025."
+        },
+        "status": "delivered",
+        "city": {
+          "en": "Al Khobar",
+          "ar": "الخبر"
+        },
+        "district": {
+          "en": "Half Moon Bay",
+          "ar": "نصف القمر"
+        },
+        "handover": "2025-Q2",
+        "cover": "media/dune-light-villas/cover.svg",
+        "amenities": ["park", "parking", "security"]
+      }
+    ],
+    "properties": []
+  }
+}

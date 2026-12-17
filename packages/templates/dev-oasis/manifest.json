@@ -1,0 +1,245 @@
+{
+  "$schema": "../../schema/json-schema/template-manifest.schema.json",
+  "id": "dev-oasis",
+  "version": "1.0.0",
+  "category": "developer",
+  "name": {
+    "en": "Oasis",
+    "ar": "واحة"
+  },
+  "description": {
+    "en": "Warm sand tones, Arabesque line work and soft, raised cards. For developers of family communities and garden homes.",
+    "ar": "ألوان رملية دافئة وزخارف هندسية عربية وبطاقات ناعمة بارزة. لمطوري المجتمعات العائلية والمنازل ذات الحدائق."
+  },
+  "tokens": {
+    "colors": {
+      "primary": "#A55424",
+      "surface": "#F5EDE1",
+      "text": "#2A1E15",
+      "accent": "#2D6A5B",
+      "sand": "#E8D9C2"
+    },
+    "fonts": {
+      "en": {
+        "heading": "Fraunces",
+        "body": "DM Sans"
+      },
+      "ar": {
+        "heading": "El Messiri",
+        "body": "Tajawal"
+      }
+    },
+    "radius": "xl",
+    "motion": "full"
+  },
+  "pages": ["home", "projects", "project", "about", "contact"],
+  "use": [
+    "about-split",
+    "projects-grid",
+    "stats",
+    "track-record",
+    "testimonials",
+    "faq",
+    "lead-form",
+    "page-hero",
+    "cta-banner",
+    "rich-text",
+    "contact-details",
+    "project-hero",
+    "project-overview",
+    "project-gallery",
+    "masterplan",
+    "unit-types",
+    "payment-plan",
+    "construction-progress",
+    "brochures"
+  ],
+  "sections": [
+    {
+      "type": "oasis-hero",
+      "label": {
+        "en": "Arched hero",
+        "ar": "الواجهة المقوّسة"
+      },
+      "description": {
+        "en": "Headline beside an arched window with Arabesque line work and floating figures.",
+        "ar": "عنوان بجانب نافذة مقوسة بزخارف هندسية وأرقام عائمة."
+      },
+      "pages": ["home"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 120,
+          "required": true
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "max": 300,
+          "multiline": true
+        },
+        "image": {
+          "kind": "image",
+          "label": {
+            "en": "Image",
+            "ar": "الصورة"
+          },
+          "required": true
+        },
+        "cta": {
+          "kind": "link",
+          "label": {
+            "en": "Main button",
+            "ar": "الزر الرئيسي"
+          }
+        },
+        "secondaryCta": {
+          "kind": "link",
+          "label": {
+            "en": "Second button",
+            "ar": "الزر الثاني"
+          }
+        },
+        "stats": {
+          "kind": "list",
+          "label": {
+            "en": "Floating figures",
+            "ar": "أرقام عائمة"
+          },
+          "max": 3,
+          "item": {
+            "value": {
+              "kind": "number",
+              "label": {
+                "en": "Number",
+                "ar": "الرقم"
+              },
+              "min": 0
+            },
+            "suffix": {
+              "kind": "text",
+              "label": {
+                "en": "Suffix",
+                "ar": "اللاحقة"
+              },
+              "max": 8,
+              "localized": false
+            },
+            "label": {
+              "kind": "text",
+              "label": {
+                "en": "Label",
+                "ar": "الوصف"
+              },
+              "max": 40
+            }
+          }
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "Homes gathered around green courtyards",
+          "ar": "منازل تلتف حول أفنية خضراء"
+        }
+      }
+    },
+    {
+      "type": "oasis-courtyard",
+      "label": {
+        "en": "Courtyard amenities",
+        "ar": "مرافق الفناء"
+      },
+      "description": {
+        "en": "Community features arranged around a geometric courtyard medallion.",
+        "ar": "مزايا المجتمع حول ميدالية هندسية تمثل الفناء."
+      },
+      "pages": ["home", "project", "about"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 120
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "max": 300,
+          "multiline": true
+        },
+        "image": {
+          "kind": "image",
+          "label": {
+            "en": "Centre image",
+            "ar": "صورة المنتصف"
+          }
+        },
+        "items": {
+          "kind": "list",
+          "label": {
+            "en": "Features",
+            "ar": "المزايا"
+          },
+          "itemLabel": {
+            "en": "Feature",
+            "ar": "ميزة"
+          },
+          "max": 8,
+          "item": {
+            "title": {
+              "kind": "text",
+              "label": {
+                "en": "Title",
+                "ar": "العنوان"
+              },
+              "max": 60
+            },
+            "text": {
+              "kind": "text",
+              "label": {
+                "en": "Text",
+                "ar": "النص"
+              },
+              "max": 160,
+              "multiline": true
+            }
+          }
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "Life around the courtyard",
+          "ar": "حياة حول الفناء"
+        }
+      }
+    }
+  ]
+}

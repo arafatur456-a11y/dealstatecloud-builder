@@ -1,0 +1,67 @@
+{
+  "type": "faq",
+  "label": {
+    "en": "Questions",
+    "ar": "الأسئلة الشائعة"
+  },
+  "description": {
+    "en": "Questions and answers that open on click.",
+    "ar": "أسئلة وأجوبة تُفتح عند النقر."
+  },
+  "pages": ["home", "about", "contact", "listings", "projects", "project", "property"],
+  "repeatable": false,
+  "fields": {
+    "eyebrow": {
+      "kind": "text",
+      "label": {
+        "en": "Eyebrow",
+        "ar": "العنوان الصغير"
+      },
+      "max": 60
+    },
+    "title": {
+      "kind": "text",
+      "label": {
+        "en": "Title",
+        "ar": "العنوان"
+      },
+      "max": 140
+    },
+    "items": {
+      "kind": "list",
+      "label": {
+        "en": "Questions",
+        "ar": "الأسئلة"
+      },
+      "itemLabel": {
+        "en": "Question",
+        "ar": "سؤال"
+      },
+      "max": 20,
+      "item": {
+        "question": {
+          "kind": "text",
+          "label": {
+            "en": "Question",
+            "ar": "السؤال"
+          },
+          "max": 200
+        },
+        "answer": {
+          "kind": "richtext",
+          "label": {
+            "en": "Answer",
+            "ar": "الإجابة"
+          },
+          "max": 2000
+        }
+      }
+    }
+  },
+  "defaults": {
+    "title": {
+      "en": "Questions, answered",
+      "ar": "إجابات لأسئلتك"
+    }
+  }
+}

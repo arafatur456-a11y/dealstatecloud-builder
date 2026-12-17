@@ -1,0 +1,97 @@
+{
+  "type": "listings-grid",
+  "label": {
+    "en": "Property listings",
+    "ar": "قائمة العقارات"
+  },
+  "description": {
+    "en": "Listings from your properties, with optional search filters.",
+    "ar": "عقارات من قائمتك مع فلاتر بحث اختيارية."
+  },
+  "pages": ["home", "listings", "property", "about"],
+  "repeatable": false,
+  "fields": {
+    "eyebrow": {
+      "kind": "text",
+      "label": {
+        "en": "Eyebrow",
+        "ar": "العنوان الصغير"
+      },
+      "max": 60
+    },
+    "title": {
+      "kind": "text",
+      "label": {
+        "en": "Title",
+        "ar": "العنوان"
+      },
+      "max": 140
+    },
+    "intro": {
+      "kind": "text",
+      "label": {
+        "en": "Introduction",
+        "ar": "المقدمة"
+      },
+      "max": 400,
+      "multiline": true
+    },
+    "source": {
+      "kind": "ref",
+      "label": {
+        "en": "Properties",
+        "ar": "العقارات"
+      },
+      "collection": "properties",
+      "maxItems": 48
+    },
+    "filters": {
+      "kind": "toggle",
+      "label": {
+        "en": "Show filters",
+        "ar": "إظهار الفلاتر"
+      }
+    },
+    "layout": {
+      "kind": "select",
+      "label": {
+        "en": "Layout",
+        "ar": "التخطيط"
+      },
+      "options": [
+        {
+          "value": "grid",
+          "label": {
+            "en": "Grid",
+            "ar": "شبكة"
+          }
+        },
+        {
+          "value": "list",
+          "label": {
+            "en": "List",
+            "ar": "قائمة"
+          }
+        }
+      ]
+    },
+    "cta": {
+      "kind": "link",
+      "label": {
+        "en": "Button",
+        "ar": "الزر"
+      }
+    }
+  },
+  "defaults": {
+    "title": {
+      "en": "Featured properties",
+      "ar": "عقارات مختارة"
+    },
+    "source": {
+      "sort": "featured",
+      "limit": 6
+    },
+    "layout": "grid"
+  }
+}

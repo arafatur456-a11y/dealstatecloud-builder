@@ -1,0 +1,106 @@
+{
+  "type": "about-split",
+  "label": {
+    "en": "Story with image",
+    "ar": "قصة مع صورة"
+  },
+  "pages": ["home", "about"],
+  "fields": {
+    "eyebrow": {
+      "kind": "text",
+      "label": {
+        "en": "Eyebrow",
+        "ar": "العنوان الصغير"
+      },
+      "max": 60
+    },
+    "title": {
+      "kind": "text",
+      "label": {
+        "en": "Title",
+        "ar": "العنوان"
+      },
+      "required": true,
+      "max": 120
+    },
+    "body": {
+      "kind": "richtext",
+      "label": {
+        "en": "Text",
+        "ar": "النص"
+      },
+      "required": true
+    },
+    "image": {
+      "kind": "image",
+      "label": {
+        "en": "Image",
+        "ar": "الصورة"
+      }
+    },
+    "points": {
+      "kind": "list",
+      "label": {
+        "en": "Key points",
+        "ar": "نقاط رئيسية"
+      },
+      "max": 6,
+      "item": {
+        "text": {
+          "kind": "text",
+          "label": {
+            "en": "Point",
+            "ar": "النقطة"
+          },
+          "required": true,
+          "max": 120
+        }
+      }
+    },
+    "cta": {
+      "kind": "link",
+      "label": {
+        "en": "Button",
+        "ar": "الزر"
+      }
+    },
+    "imageSide": {
+      "kind": "select",
+      "label": {
+        "en": "Image side",
+        "ar": "جهة الصورة"
+      },
+      "options": [
+        {
+          "value": "start",
+          "label": {
+            "en": "Start",
+            "ar": "البداية"
+          }
+        },
+        {
+          "value": "end",
+          "label": {
+            "en": "End",
+            "ar": "النهاية"
+          }
+        }
+      ]
+    }
+  },
+  "defaults": {
+    "eyebrow": {
+      "en": "Our story",
+      "ar": "قصتنا"
+    },
+    "title": {
+      "en": "Building more than homes",
+      "ar": "نبني أكثر من مجرد منازل"
+    },
+    "body": {
+      "en": "For over fifteen years we have shaped some of the city's most recognisable addresses.",
+      "ar": "على مدى أكثر من خمسة عشر عاماً صنعنا بعضاً من أبرز العناوين في المدينة."
+    },
+    "imageSide": "end"
+  }
+}

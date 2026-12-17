@@ -1,0 +1,201 @@
+{
+  "$schema": "../../schema/json-schema/template-manifest.schema.json",
+  "id": "agent-heritage",
+  "version": "1.0.0",
+  "category": "agent",
+  "name": {
+    "en": "Heritage",
+    "ar": "تراث"
+  },
+  "description": {
+    "en": "Najdi warmth: mud-brick tones, triangular friezes and a doorway-framed hero. For agents rooted in their city.",
+    "ar": "دفء نجدي: ألوان الطين وأفاريز مثلثة وواجهة بإطار باب تراثي. للوسطاء المتجذرين في مدينتهم."
+  },
+  "tokens": {
+    "colors": {
+      "primary": "#8E3B1F",
+      "surface": "#F3E7D3",
+      "text": "#2A1C12",
+      "accent": "#2F5D50"
+    },
+    "fonts": {
+      "en": {
+        "heading": "Playfair Display",
+        "body": "DM Sans"
+      },
+      "ar": {
+        "heading": "El Messiri",
+        "body": "Tajawal"
+      }
+    },
+    "radius": "sm",
+    "motion": "full"
+  },
+  "pages": ["home", "listings", "property", "about", "contact"],
+  "use": [
+    "property-search",
+    "listings-grid",
+    "agent-bio",
+    "sold-portfolio",
+    "testimonials",
+    "mortgage",
+    "viewing-cta",
+    "stats",
+    "faq",
+    "page-hero",
+    "property-hero",
+    "property-details",
+    "contact-details",
+    "lead-form",
+    "rich-text",
+    "cta-banner",
+    "about-split"
+  ],
+  "sections": [
+    {
+      "type": "heritage-hero",
+      "label": {
+        "en": "Doorway hero",
+        "ar": "واجهة الباب"
+      },
+      "description": {
+        "en": "A mud-wall opening with triangle friezes, the image framed as a Najdi doorway and an optional search.",
+        "ar": "افتتاحية بجدار طيني وأفاريز مثلثة، والصورة في إطار باب نجدي، مع بحث اختياري."
+      },
+      "pages": ["home"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 100,
+          "required": true
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "max": 300,
+          "multiline": true
+        },
+        "image": {
+          "kind": "image",
+          "label": {
+            "en": "Image",
+            "ar": "الصورة"
+          },
+          "required": true
+        },
+        "cta": {
+          "kind": "link",
+          "label": {
+            "en": "Main button",
+            "ar": "الزر الرئيسي"
+          }
+        },
+        "search": {
+          "kind": "toggle",
+          "label": {
+            "en": "Show property search",
+            "ar": "إظهار البحث عن العقارات"
+          }
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "Rooted in the city",
+          "ar": "متجذرون في المدينة"
+        },
+        "search": true
+      }
+    },
+    {
+      "type": "heritage-values",
+      "label": {
+        "en": "Values frieze",
+        "ar": "إفريز القيم"
+      },
+      "description": {
+        "en": "Three values between triangle friezes, over a large watermark word.",
+        "ar": "ثلاث قيم بين أفاريز مثلثة، فوق كلمة كبيرة بخلفية شفافة."
+      },
+      "pages": ["home", "about"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 120,
+          "required": true
+        },
+        "motif": {
+          "kind": "text",
+          "label": {
+            "en": "Watermark word",
+            "ar": "الكلمة الخلفية"
+          },
+          "max": 20
+        },
+        "items": {
+          "kind": "list",
+          "label": {
+            "en": "Values",
+            "ar": "القيم"
+          },
+          "max": 4,
+          "item": {
+            "title": {
+              "kind": "text",
+              "label": {
+                "en": "Title",
+                "ar": "العنوان"
+              },
+              "max": 50
+            },
+            "text": {
+              "kind": "text",
+              "label": {
+                "en": "Text",
+                "ar": "النص"
+              },
+              "max": 200,
+              "multiline": true
+            }
+          }
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "What we hold to",
+          "ar": "ما نتمسك به"
+        },
+        "motif": {
+          "en": "Asala",
+          "ar": "أصالة"
+        }
+      }
+    }
+  ]
+}

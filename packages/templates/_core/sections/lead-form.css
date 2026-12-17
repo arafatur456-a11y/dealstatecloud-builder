@@ -1,0 +1,47 @@
+.c-lead__grid {
+  display: grid;
+  gap: var(--space-7);
+  align-items: start;
+}
+@media (min-width: 960px) {
+  .c-lead__grid {
+    grid-template-columns: 0.9fr 1.1fr;
+  }
+}
+.c-lead__card {
+  padding: clamp(var(--space-5), 4vw, var(--space-7));
+}
+.c-lead__form-title {
+  margin-block-end: var(--space-2);
+}
+.c-lead__form-intro {
+  color: var(--c-muted);
+}
+.c-lead__contact {
+  display: grid;
+  gap: var(--space-3);
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.c-lead__contact a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  text-decoration: none;
+  color: inherit;
+}
+.c-lead__contact .icon {
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding: 0.7rem;
+  border-radius: 50%;
+  border: 1px solid var(--card-line);
+  color: var(--c-primary);
+}
+.c-lead__contact span {
+  display: grid;
+}
+.c-lead__contact small {
+  color: var(--c-muted);
+}

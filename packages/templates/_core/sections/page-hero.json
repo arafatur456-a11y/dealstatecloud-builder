@@ -1,0 +1,49 @@
+{
+  "type": "page-hero",
+  "label": {
+    "en": "Page header",
+    "ar": "ترويسة الصفحة"
+  },
+  "pages": ["projects", "listings", "about", "contact"],
+  "fields": {
+    "eyebrow": {
+      "kind": "text",
+      "label": {
+        "en": "Eyebrow",
+        "ar": "العنوان الصغير"
+      },
+      "max": 60
+    },
+    "title": {
+      "kind": "text",
+      "label": {
+        "en": "Title",
+        "ar": "العنوان"
+      },
+      "required": true,
+      "max": 120
+    },
+    "intro": {
+      "kind": "text",
+      "label": {
+        "en": "Introduction",
+        "ar": "المقدمة"
+      },
+      "multiline": true,
+      "max": 400
+    },
+    "image": {
+      "kind": "image",
+      "label": {
+        "en": "Background image",
+        "ar": "صورة الخلفية"
+      }
+    }
+  },
+  "defaults": {
+    "title": {
+      "en": "Our projects",
+      "ar": "مشاريعنا"
+    }
+  }
+}

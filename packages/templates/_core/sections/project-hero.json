@@ -1,0 +1,34 @@
+{
+  "type": "project-hero",
+  "label": {
+    "en": "Project header",
+    "ar": "ترويسة المشروع"
+  },
+  "pages": ["project"],
+  "fields": {
+    "cta": {
+      "kind": "link",
+      "label": {
+        "en": "Main button",
+        "ar": "الزر الرئيسي"
+      }
+    },
+    "showBrochure": {
+      "kind": "toggle",
+      "label": {
+        "en": "Brochure button",
+        "ar": "زر الكتيّب"
+      }
+    }
+  },
+  "defaults": {
+    "cta": {
+      "label": {
+        "en": "Register interest",
+        "ar": "سجّل اهتمامك"
+      },
+      "href": "#register"
+    },
+    "showBrochure": true
+  }
+}

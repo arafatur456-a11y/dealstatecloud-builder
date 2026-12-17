@@ -1,0 +1,72 @@
+{
+  "type": "stats",
+  "label": {
+    "en": "Track record figures",
+    "ar": "أرقام الإنجازات"
+  },
+  "pages": ["home", "about", "projects", "listings"],
+  "fields": {
+    "eyebrow": {
+      "kind": "text",
+      "label": {
+        "en": "Eyebrow",
+        "ar": "العنوان الصغير"
+      },
+      "max": 60
+    },
+    "title": {
+      "kind": "text",
+      "label": {
+        "en": "Title",
+        "ar": "العنوان"
+      },
+      "required": false,
+      "max": 120
+    },
+    "items": {
+      "kind": "list",
+      "label": {
+        "en": "Figures",
+        "ar": "الأرقام"
+      },
+      "required": true,
+      "min": 1,
+      "max": 4,
+      "item": {
+        "value": {
+          "kind": "number",
+          "label": {
+            "en": "Value",
+            "ar": "القيمة"
+          },
+          "required": true,
+          "min": 0
+        },
+        "suffix": {
+          "kind": "text",
+          "label": {
+            "en": "Suffix",
+            "ar": "اللاحقة"
+          },
+          "localized": false,
+          "max": 4
+        },
+        "label": {
+          "kind": "text",
+          "label": {
+            "en": "Label",
+            "ar": "الوصف"
+          },
+          "required": true,
+          "max": 50
+        }
+      }
+    }
+  },
+  "defaults": {
+    "eyebrow": {
+      "en": "Track record",
+      "ar": "سجل الإنجازات"
+    }
+  }
+}

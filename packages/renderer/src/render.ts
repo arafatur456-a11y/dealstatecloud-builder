@@ -80,6 +80,7 @@ function siteVM(config: SiteConfig, locale: Locale, media: MediaRegistry, curren
     logo: { light: media.url(brand.logo.light), dark: media.url(brand.logo.dark ?? brand.logo.light) },
     favicon: media.url(brand.favicon),
     homeUrl: pageUrl(lang),
+    listingsUrl: config.pages.listings ? pageUrl(lang, 'properties') : '',
     nav,
     headerCta: config.pages.contact ? { label: locale.t('cta.header'), href: pageUrl(lang, 'contact') } : null,
     contact: {
@@ -100,6 +101,34 @@ function siteVM(config: SiteConfig, locale: Locale, media: MediaRegistry, curren
       ? { photo: media.url(brand.profile.photo), title: brand.profile.title[lang], bio: brand.profile.bio[lang] }
       : null,
     year: locale.number(year).replace(/[,٬]/g, ''),
+  };
+}
+
+/** Choices for listing search forms, from the listings the site actually has. */
+function listingFacets(content: SiteContent, locale: Locale) {
+  const lang = locale.lang;
+  const properties = content.properties;
+  const types = [...new Set(properties.map((p) => p.type))];
+  const cities = [...new Map(properties.map((p) => [p.city.en, p.city[lang]])).entries()];
+  const purposes = [...new Set(properties.map((p) => p.purpose))];
+  const prices = properties.filter((p) => p.purpose === 'sale').map((p) => p.price_sar);
+  const top = Math.max(0, ...prices);
+  const steps = [500_000, 1_000_000, 2_000_000, 3_000_000, 5_000_000, 10_000_000, 20_000_000].filter(
+    (step) => step < top,
+  );
+  return {
+    has: properties.length > 0,
+    types: types.map((value) => ({ value, label: locale.t(`type.${value}`) })),
+    cities: cities.map(([value, label]) => ({ value, label })),
+    purposes: purposes.map((value) => ({ value, label: locale.t(`purpose.${value}`) })),
+    hasPurposes: purposes.length > 1,
+    beds: [1, 2, 3, 4, 5].map((value) => ({ value, label: locale.t('beds.min', { count: locale.number(value) }) })),
+    prices: steps.map((value) => ({ value, label: locale.t('price.max', { price: locale.price(value) }) })),
+    count: properties.length,
+    countLabel:
+      properties.length === 1
+        ? locale.t('listings.one')
+        : locale.t('listings.count', { count: locale.number(properties.length) }),
   };
 }
 
@@ -159,6 +188,8 @@ export async function renderSite(options: RenderOptions): Promise<RenderResult> 
       ...Object.fromEntries(Object.entries(template.strings[lang]).filter(([k]) => k in RUNTIME_STRINGS[lang])),
     };
 
+    const facets = listingFacets(content, locale);
+
     const renderPage = (page: PagePlan, notFound = false): string => {
       const project: ProjectVM | null = page.project ? projectVM(page.project, locale, media) : null;
       const property: PropertyVM | null = page.property ? propertyVM(page.property, locale, media) : null;
@@ -175,13 +206,22 @@ export async function renderSite(options: RenderOptions): Promise<RenderResult> 
             .map((section) => {
               const def = sectionDefs.get(section.type);
               if (!def) return '';
-              const data = sectionVM(def, section.data, { locale, media, config, content, uid: section.uid, project });
+              const data = sectionVM(def, section.data, {
+                locale,
+                media,
+                config,
+                content,
+                uid: section.uid,
+                project,
+                property: property?.slug ?? null,
+              });
               const view = {
                 uid: section.uid,
                 data,
                 site,
                 project,
                 property,
+                facets,
                 t,
                 lang,
                 page: { key: page.key, lang, dir: directionOf(lang) },
@@ -197,8 +237,14 @@ export async function renderSite(options: RenderOptions): Promise<RenderResult> 
         : page.key === 'home'
           ? config.seo.title[lang]
           : `${seoTitle || name || locale.t(`nav.${page.key}`)} | ${site.name}`;
-      const description = pageConfig.seo?.description?.[lang] || project?.summary || config.seo.description[lang];
-      const ogImage = media.url(pageConfig.seo?.ogImage ?? (project ? page.project!.cover : config.seo.ogImage));
+      const propertySummary = page.property
+        ? [property!.typeLabel, property!.purposeLabel, property!.location, property!.price].join(' · ')
+        : '';
+      const description =
+        pageConfig.seo?.description?.[lang] || project?.summary || propertySummary || config.seo.description[lang];
+      const ogImage = media.url(
+        pageConfig.seo?.ogImage ?? (project ? page.project!.cover : (page.property?.gallery[0] ?? config.seo.ogImage)),
+      );
       const view = {
         page: {
           key: page.key,

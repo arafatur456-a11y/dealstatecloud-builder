@@ -30,6 +30,89 @@
         "arabic": "ibm-plex-sans-arabic-arabic-{weight}-normal.woff2",
         "latin": "ibm-plex-sans-arabic-latin-{weight}-normal.woff2"
       }
+    },
+    "Fraunces": {
+      "package": "@fontsource-variable/fraunces",
+      "weight": "100 900",
+      "files": {
+        "latin": "fraunces-latin-wght-normal.woff2"
+      }
+    },
+    "DM Sans": {
+      "package": "@fontsource-variable/dm-sans",
+      "weight": "100 1000",
+      "files": {
+        "latin": "dm-sans-latin-wght-normal.woff2"
+      }
+    },
+    "Space Grotesk": {
+      "package": "@fontsource-variable/space-grotesk",
+      "weight": "300 700",
+      "files": {
+        "latin": "space-grotesk-latin-wght-normal.woff2"
+      }
+    },
+    "Manrope": {
+      "package": "@fontsource-variable/manrope",
+      "weight": "200 800",
+      "files": {
+        "latin": "manrope-latin-wght-normal.woff2"
+      }
+    },
+    "Cormorant Garamond": {
+      "package": "@fontsource/cormorant-garamond",
+      "weights": [500, 600],
+      "files": {
+        "latin": "cormorant-garamond-latin-{weight}-normal.woff2"
+      }
+    },
+    "Tajawal": {
+      "package": "@fontsource/tajawal",
+      "weights": [400, 700],
+      "files": {
+        "arabic": "tajawal-arabic-{weight}-normal.woff2",
+        "latin": "tajawal-latin-{weight}-normal.woff2"
+      }
+    },
+    "Amiri": {
+      "package": "@fontsource/amiri",
+      "weights": [400],
+      "files": {
+        "arabic": "amiri-arabic-{weight}-normal.woff2",
+        "latin": "amiri-latin-{weight}-normal.woff2"
+      }
+    },
+    "Almarai": {
+      "package": "@fontsource/almarai",
+      "weights": [400, 700],
+      "files": {
+        "arabic": "almarai-arabic-{weight}-normal.woff2",
+        "latin": "almarai-latin-{weight}-normal.woff2"
+      }
+    },
+    "El Messiri": {
+      "package": "@fontsource-variable/el-messiri",
+      "weight": "400 700",
+      "files": {
+        "arabic": "el-messiri-arabic-wght-normal.woff2",
+        "latin": "el-messiri-latin-wght-normal.woff2"
+      }
+    },
+    "Reem Kufi": {
+      "package": "@fontsource-variable/reem-kufi",
+      "weight": "400 700",
+      "files": {
+        "arabic": "reem-kufi-arabic-wght-normal.woff2",
+        "latin": "reem-kufi-latin-wght-normal.woff2"
+      }
+    },
+    "Cairo": {
+      "package": "@fontsource-variable/cairo",
+      "weight": "200 1000",
+      "files": {
+        "arabic": "cairo-arabic-wght-normal.woff2",
+        "latin": "cairo-latin-wght-normal.woff2"
+      }
     }
   },
   "unicodeRanges": {

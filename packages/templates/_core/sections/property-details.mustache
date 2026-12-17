@@ -1,0 +1,49 @@
+{{#property}}
+<section class="section c-pdetail" id="{{uid}}">
+  <div class="container c-pdetail__grid">
+    <div class="c-pdetail__main">
+      <h2 data-reveal>{{t.description}}</h2>
+      <div class="prose" data-reveal>{{{descriptionHtml}}}</div>
+      <h3 class="c-pdetail__sub" data-reveal>{{t.details}}</h3>
+      <dl class="c-facts" data-reveal>
+        {{#facts}}<div><dt>{{label}}</dt><dd>{{value}}</dd></div>{{/facts}}
+      </dl>
+      {{#hasFeatures}}
+      <h3 class="c-pdetail__sub" data-reveal>{{t.features}}</h3>
+      <ul class="c-chips" data-reveal>{{#features}}<li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>{{label}}</li>{{/features}}</ul>
+      {{/hasFeatures}}
+      {{#hasFloorplans}}
+      <h3 class="c-pdetail__sub" data-reveal>{{t.floorplans}}</h3>
+      <ul class="c-pdetail__plans" role="list">{{#floorplans}}<li data-reveal><a href="{{src}}" data-lightbox="{{uid}}-plans" data-caption="{{t.floorplans}} {{index}}"><img src="{{src}}" alt="{{t.floorplans}} {{index}}" loading="lazy" width="1200" height="900"></a></li>{{/floorplans}}</ul>
+      {{/hasFloorplans}}
+      {{#video}}<p data-reveal><a class="link-arrow" href="{{video}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg> {{t.video}}</a></p>{{/video}}
+      {{#data.showMap}}{{#map}}
+      <h3 class="c-pdetail__sub" data-reveal>{{t.mapTitle}}</h3>
+      <div class="c-map" data-map data-src="{{embed}}" data-title="{{t.mapTitle}}" data-reveal>
+        <svg class="c-map__art" viewBox="0 0 400 200" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><path d="M0 140C80 120 120 160 200 130S330 60 400 80M0 60C90 80 150 30 240 50S360 120 400 110M120 0v200M300 0v200" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="10"/><circle cx="200" cy="100" r="12" fill="currentColor"/></svg>
+        <div class="c-map__actions">
+          <button class="btn btn--sm" type="button" data-map-load><svg class="icon" aria-hidden="true"><use href="#i-map"></use></svg> {{t.mapLoad}}</button>
+          <a class="link-arrow" href="{{link}}" target="_blank" rel="noopener">{{t.mapOpen}}</a>
+          <small>{{t.mapNote}}</small>
+        </div>
+      </div>
+      {{/map}}{{/data.showMap}}
+    </div>
+    <aside class="c-pdetail__aside">
+      <div class="c-pdetail__card" id="viewing" data-reveal>
+        {{#data.form}}
+        <h2 class="c-pdetail__form-title">{{title}}</h2>
+        {{#intro}}<p class="c-pdetail__form-intro">{{intro}}</p>{{/intro}}
+        {{> lead-form}}
+        {{/data.form}}
+        {{#site.contact}}
+        <div class="c-pdetail__direct">
+          <a class="btn btn--ghost btn--sm" href="{{phoneHref}}"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg> {{t.callAgent}}</a>
+          {{#whatsappHref}}<a class="btn btn--ghost btn--sm" href="{{whatsappHref}}?text={{property.whatsappText}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> {{t.whatsapp}}</a>{{/whatsappHref}}
+        </div>
+        {{/site.contact}}
+      </div>
+    </aside>
+  </div>
+</section>
+{{/property}}

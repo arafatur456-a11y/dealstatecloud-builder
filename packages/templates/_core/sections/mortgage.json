@@ -1,0 +1,90 @@
+{
+  "type": "mortgage",
+  "label": {
+    "en": "Mortgage calculator",
+    "ar": "حاسبة التمويل"
+  },
+  "description": {
+    "en": "Monthly payment estimate. On a property page it starts from that price.",
+    "ar": "تقدير القسط الشهري، ويبدأ بسعر العقار في صفحته."
+  },
+  "pages": ["home", "listings", "property", "about", "contact", "project"],
+  "repeatable": false,
+  "fields": {
+    "eyebrow": {
+      "kind": "text",
+      "label": {
+        "en": "Eyebrow",
+        "ar": "العنوان الصغير"
+      },
+      "max": 60
+    },
+    "title": {
+      "kind": "text",
+      "label": {
+        "en": "Title",
+        "ar": "العنوان"
+      },
+      "max": 140
+    },
+    "intro": {
+      "kind": "text",
+      "label": {
+        "en": "Introduction",
+        "ar": "المقدمة"
+      },
+      "max": 400,
+      "multiline": true
+    },
+    "price": {
+      "kind": "number",
+      "label": {
+        "en": "Starting price",
+        "ar": "السعر المبدئي"
+      },
+      "min": 0,
+      "unit": {
+        "en": "SAR",
+        "ar": "ريال"
+      }
+    },
+    "down": {
+      "kind": "number",
+      "label": {
+        "en": "Down payment %",
+        "ar": "الدفعة الأولى ٪"
+      },
+      "min": 0,
+      "max": 90
+    },
+    "rate": {
+      "kind": "number",
+      "label": {
+        "en": "Profit rate %",
+        "ar": "نسبة الربح ٪"
+      },
+      "min": 0,
+      "max": 20,
+      "step": 0.05
+    },
+    "years": {
+      "kind": "number",
+      "label": {
+        "en": "Years",
+        "ar": "السنوات"
+      },
+      "min": 1,
+      "max": 30
+    }
+  },
+  "defaults": {
+    "title": {
+      "en": "What would it cost each month?",
+      "ar": "كم سيكون القسط الشهري؟"
+    },
+    "price": 1500000,
+    "down": 20,
+    "rate": 5.5,
+    "years": 25
+  }
+}

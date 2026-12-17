@@ -1,0 +1,12 @@
+<section class="c-cta" id="{{uid}}" data-parallax>
+  {{#data.image}}<img class="c-cta__bg" src="{{data.image}}" alt="" data-depth="-0.3" loading="lazy">{{/data.image}}
+  <div class="c-cta__veil" aria-hidden="true"></div>
+  <div class="container c-cta__inner" data-reveal>
+    <h2>{{data.title}}</h2>
+    {{#data.text}}<p class="lead">{{data.text}}</p>{{/data.text}}
+    <div class="btn-row">
+      {{#data.cta}}<a class="btn" href="{{href}}">{{label}} <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{{/data.cta}}
+      {{#data.secondaryCta}}<a class="btn btn--glass" href="{{href}}">{{label}}</a>{{/data.secondaryCta}}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,17 @@
+<form class="c-search" action="{{site.listingsUrl}}" method="get" role="search">
+  {{#facets.hasPurposes}}
+  <div class="field">
+    <label for="{{uid}}-purpose">{{t.filterPurpose}}</label>
+    <select id="{{uid}}-purpose" name="purpose"><option value="">{{t.filterAny}}</option>{{#facets.purposes}}<option value="{{value}}">{{label}}</option>{{/facets.purposes}}</select>
+  </div>
+  {{/facets.hasPurposes}}
+  <div class="field">
+    <label for="{{uid}}-type">{{t.filterType}}</label>
+    <select id="{{uid}}-type" name="type"><option value="">{{t.filterAny}}</option>{{#facets.types}}<option value="{{value}}">{{label}}</option>{{/facets.types}}</select>
+  </div>
+  <div class="field">
+    <label for="{{uid}}-city">{{t.filterCity}}</label>
+    <select id="{{uid}}-city" name="city"><option value="">{{t.filterAny}}</option>{{#facets.cities}}<option value="{{value}}">{{label}}</option>{{/facets.cities}}</select>
+  </div>
+  <button class="btn" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg> {{t.filterSearch}}</button>
+</form>

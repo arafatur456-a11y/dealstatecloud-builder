@@ -1,0 +1,69 @@
+{
+  "type": "lead-form",
+  "label": {
+    "en": "Lead form",
+    "ar": "نموذج التواصل"
+  },
+  "pages": ["home", "projects", "listings", "about", "contact", "project", "property"],
+  "fields": {
+    "eyebrow": {
+      "kind": "text",
+      "label": {
+        "en": "Eyebrow",
+        "ar": "العنوان الصغير"
+      },
+      "max": 60
+    },
+    "title": {
+      "kind": "text",
+      "label": {
+        "en": "Title",
+        "ar": "العنوان"
+      },
+      "required": false,
+      "max": 120
+    },
+    "intro": {
+      "kind": "text",
+      "label": {
+        "en": "Introduction",
+        "ar": "المقدمة"
+      },
+      "multiline": true,
+      "max": 400
+    },
+    "form": {
+      "kind": "form",
+      "label": {
+        "en": "Form",
+        "ar": "النموذج"
+      },
+      "required": true
+    },
+    "image": {
+      "kind": "image",
+      "label": {
+        "en": "Side image",
+        "ar": "الصورة الجانبية"
+      }
+    },
+    "showContact": {
+      "kind": "toggle",
+      "label": {
+        "en": "Show phone and WhatsApp",
+        "ar": "إظهار الهاتف وواتساب"
+      }
+    }
+  },
+  "defaults": {
+    "eyebrow": {
+      "en": "Register interest",
+      "ar": "سجّل اهتمامك"
+    },
+    "title": {
+      "en": "Be the first to know",
+      "ar": "كن أول من يعلم"
+    },
+    "showContact": true
+  }
+}

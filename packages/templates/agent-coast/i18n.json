@@ -1,0 +1,11 @@
+{
+  "$comment": "agent-coast UI strings, merged over _core/i18n.json.",
+  "en": {
+    "cta.header": "Book a viewing",
+    "areaListings": "See homes"
+  },
+  "ar": {
+    "cta.header": "احجز معاينة",
+    "areaListings": "شاهد المنازل"
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "$schema": "../../schema/json-schema/template-manifest.schema.json",
+  "id": "agent-coast",
+  "version": "1.0.0",
+  "category": "agent",
+  "name": {
+    "en": "Coast",
+    "ar": "الساحل"
+  },
+  "description": {
+    "en": "Sea-light blues, white space and a wave-cut hero. For agents selling homes by the water.",
+    "ar": "أزرق بلون البحر ومساحات بيضاء وواجهة بقطع موجي. للوسطاء الذين يبيعون منازل قرب الماء."
+  },
+  "tokens": {
+    "colors": {
+      "primary": "#0E6BA8",
+      "surface": "#F6FAFC",
+      "text": "#0F2233",
+      "accent": "#F2B880"
+    },
+    "fonts": {
+      "en": {
+        "heading": "DM Sans",
+        "body": "Inter"
+      },
+      "ar": {
+        "heading": "Noto Kufi Arabic",
+        "body": "IBM Plex Sans Arabic"
+      }
+    },
+    "radius": "lg",
+    "motion": "full"
+  },
+  "pages": ["home", "listings", "property", "about", "contact"],
+  "use": [
+    "property-search",
+    "listings-grid",
+    "agent-bio",
+    "sold-portfolio",
+    "testimonials",
+    "mortgage",
+    "viewing-cta",
+    "stats",
+    "faq",
+    "page-hero",
+    "property-hero",
+    "property-details",
+    "contact-details",
+    "lead-form",
+    "rich-text",
+    "cta-banner",
+    "about-split"
+  ],
+  "sections": [
+    {
+      "type": "coast-hero",
+      "label": {
+        "en": "Wave hero",
+        "ar": "واجهة موجية"
+      },
+      "description": {
+        "en": "A full-width photo cut by a wave line, with a floating search panel.",
+        "ar": "صورة بعرض الصفحة يقطعها خط موجي، مع لوحة بحث عائمة."
+      },
+      "pages": ["home"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 100,
+          "required": true
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "max": 300,
+          "multiline": true
+        },
+        "image": {
+          "kind": "image",
+          "label": {
+            "en": "Image",
+            "ar": "الصورة"
+          },
+          "required": true
+        },
+        "search": {
+          "kind": "toggle",
+          "label": {
+            "en": "Show property search",
+            "ar": "إظهار البحث عن العقارات"
+          }
+        },
+        "cta": {
+          "kind": "link",
+          "label": {
+            "en": "Main button",
+            "ar": "الزر الرئيسي"
+          }
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "Homes by the sea",
+          "ar": "منازل على البحر"
+        },
+        "search": true
+      }
+    },
+    {
+      "type": "coast-areas",
+      "label": {
+        "en": "Neighbourhood cards",
+        "ar": "بطاقات الأحياء"
+      },
+      "description": {
+        "en": "Neighbourhood cards with a photo and a short note; each opens the listings searched for that area.",
+        "ar": "بطاقات أحياء بصورة ونبذة قصيرة؛ كل بطاقة تفتح العقارات المبحوث عنها في ذلك الحي."
+      },
+      "pages": ["home", "about"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 120,
+          "required": true
+        },
+        "items": {
+          "kind": "list",
+          "label": {
+            "en": "Areas",
+            "ar": "الأحياء"
+          },
+          "max": 6,
+          "item": {
+            "name": {
+              "kind": "text",
+              "label": {
+                "en": "Name",
+                "ar": "الاسم"
+              },
+              "max": 40
+            },
+            "note": {
+              "kind": "text",
+              "label": {
+                "en": "Note",
+                "ar": "النبذة"
+              },
+              "max": 120
+            },
+            "image": {
+              "kind": "image",
+              "label": {
+                "en": "Image",
+                "ar": "الصورة"
+              }
+            }
+          }
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "Know the coast",
+          "ar": "اعرف الساحل"
+        }
+      }
+    }
+  ]
+}

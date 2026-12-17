@@ -1,0 +1,20 @@
+<section class="co-hero" id="{{uid}}" data-parallax>
+  <div class="co-hero__media">
+    <img src="{{data.image}}" alt="" fetchpriority="high" width="1600" height="1000" data-depth="-0.12">
+    <svg class="co-hero__wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C 180 20 360 20 540 60 S 900 110 1080 70 S 1320 20 1440 50 L1440 120 L0 120 Z"/></svg>
+  </div>
+  <div class="container co-hero__inner">
+    <div class="co-hero__text">
+      {{#data.eyebrow}}<p class="eyebrow" data-intro style="--i: 0">{{data.eyebrow}}</p>{{/data.eyebrow}}
+      <h1 data-intro style="--i: 1">{{data.title}}</h1>
+      {{#data.intro}}<p class="lead" data-intro style="--i: 2">{{data.intro}}</p>{{/data.intro}}
+      {{#data.cta}}<p data-intro style="--i: 3"><a class="btn btn--glass" href="{{href}}">{{label}} <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></a></p>{{/data.cta}}
+    </div>
+    {{#data.search}}{{#facets.has}}
+    <div class="co-hero__search glass" data-intro style="--i: 4">
+      <p class="co-hero__count"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg> {{facets.countLabel}}</p>
+      {{> search-form}}
+    </div>
+    {{/facets.has}}{{/data.search}}
+  </div>
+</section>

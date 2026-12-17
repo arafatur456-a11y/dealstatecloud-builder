@@ -1,0 +1,20 @@
+<section class="section c-split{{#data.imageSideIs.start}} c-split--reverse{{/data.imageSideIs.start}}" id="{{uid}}">
+  <div class="container c-split__grid">
+    <div class="c-split__text">
+      {{#data.eyebrow}}<p class="eyebrow" data-reveal>{{data.eyebrow}}</p>{{/data.eyebrow}}
+      <h2 data-reveal>{{data.title}}</h2>
+      <div class="prose" data-reveal>{{{data.body}}}</div>
+      {{#data.points.length}}
+      <ul class="c-points" data-reveal>
+        {{#data.points}}<li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>{{text}}</li>{{/data.points}}
+      </ul>
+      {{/data.points.length}}
+      {{#data.cta}}<a class="link-arrow" href="{{href}}" data-reveal>{{label}} <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{{/data.cta}}
+    </div>
+    {{#data.image}}
+    <figure class="c-split__media" data-reveal="zoom">
+      <div class="c-frame" data-tilt data-tilt-max="5"><img src="{{data.image}}" alt="" loading="lazy" width="1400" height="1600"></div>
+    </figure>
+    {{/data.image}}
+  </div>
+</section>

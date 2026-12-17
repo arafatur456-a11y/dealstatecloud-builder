@@ -1,0 +1,98 @@
+.c-pdetail__grid {
+  display: grid;
+  gap: var(--space-7);
+  align-items: start;
+}
+@media (min-width: 1000px) {
+  .c-pdetail__grid {
+    grid-template-columns: minmax(0, 1.6fr) minmax(320px, 1fr);
+  }
+  .c-pdetail__card {
+    position: sticky;
+    inset-block-start: calc(var(--header-h) + var(--space-5));
+  }
+}
+.c-pdetail__main h2 {
+  font-size: var(--fs-h3);
+}
+.c-pdetail__sub {
+  margin-block: var(--space-7) var(--space-4);
+}
+.c-pdetail__plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.c-pdetail__plans a {
+  display: block;
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #faf8f4;
+}
+.c-pdetail__plans img {
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+}
+.c-pdetail__card {
+  padding: var(--space-6);
+}
+.c-pdetail__form-title {
+  font-size: var(--fs-h3);
+  margin-block-end: var(--space-2);
+}
+.c-pdetail__form-intro {
+  color: var(--c-muted);
+}
+.c-pdetail__card .form__grid {
+  grid-template-columns: 1fr;
+}
+.c-pdetail__direct {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block-start: var(--space-5);
+  padding-block-start: var(--space-5);
+  border-block-start: 1px solid var(--panel-line);
+}
+.c-map {
+  position: relative;
+  display: grid;
+  min-block-size: 300px;
+  border: 1px solid var(--card-line);
+  border-radius: var(--media-radius);
+  overflow: hidden;
+  background: var(--surface-alt);
+  color: var(--c-primary);
+}
+.c-map__art {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+.c-map__actions {
+  position: relative;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  text-align: center;
+  color: var(--c-text);
+}
+.c-map__actions small {
+  color: var(--c-muted);
+}
+.c-map iframe {
+  position: relative;
+  inline-size: 100%;
+  min-block-size: 360px;
+  border: 0;
+}
+.c-map.is-loaded .c-map__actions {
+  display: none;
+}

@@ -1,0 +1,38 @@
+.c-brochures__grid {
+  display: grid;
+  gap: var(--space-7);
+  align-items: start;
+}
+@media (min-width: 960px) {
+  .c-brochures__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.c-brochures__list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.c-brochure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  box-shadow: none;
+}
+.c-brochure > .icon {
+  color: var(--c-primary);
+}
+.c-brochure span {
+  flex: 1;
+  font-weight: 600;
+}
+.c-lead__card {
+  padding: clamp(var(--space-5), 4vw, var(--space-7));
+}
+.c-lead__form-intro {
+  color: var(--c-muted);
+}
