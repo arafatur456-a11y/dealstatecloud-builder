@@ -43,6 +43,7 @@ export const sites = mysqlTable('sites', {
   secretEnc: varchar('secret_enc', { length: 255 }).notNull(),
   domain: varchar('domain', { length: 200 }),
   status: varchar('status', { length: 16 }).$type<'draft' | 'published'>().notNull(),
+  revision: int('revision', { unsigned: true }).notNull().default(0),
   createdAt: datetime('created_at', { fsp: 3 }).notNull(),
   updatedAt: datetime('updated_at', { fsp: 3 }).notNull(),
 });

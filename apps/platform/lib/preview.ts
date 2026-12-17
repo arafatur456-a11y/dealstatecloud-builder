@@ -15,9 +15,10 @@ export function renderPreview(site: {
   config: unknown;
   content: unknown;
   updatedAt: Date;
+  revision?: number;
   media: () => Promise<Map<string, Buffer>>;
 }): Promise<Map<string, Buffer>> {
-  const key = `${site.id}:${site.updatedAt.getTime()}`;
+  const key = `${site.id}:${site.revision ?? 0}:${site.updatedAt.getTime()}`;
   const hit = cache.get(key);
   if (hit) return hit;
   for (const old of cache.keys()) if (old.startsWith(`${site.id}:`)) cache.delete(old);

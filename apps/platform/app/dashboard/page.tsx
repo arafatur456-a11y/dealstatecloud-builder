@@ -81,7 +81,10 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
                   <dd>{date.format(site.updatedAt)}</dd>
                 </dl>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-sm text-muted">{t('dashboard.preview')}:</span>
+                  <Link href={`/sites/${site.id}/edit`} className="btn !py-1.5 text-sm" data-edit-site>
+                    {t('dashboard.edit')}
+                  </Link>
+                  <span className="ms-1 text-sm text-muted">{t('dashboard.preview')}:</span>
                   <a href={`${base}/ar/`} target="_blank" rel="noopener" className="btn-ghost !py-1.5 text-sm">
                     {t('dashboard.previewAr')}
                   </a>
@@ -98,7 +101,6 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
                     </ConfirmButton>
                   </form>
                 </div>
-                <p className="text-xs text-muted">{t('dashboard.builderSoon')}</p>
               </li>
             );
           })}

@@ -40,6 +40,8 @@ jobs:
           extensions: curl, pdo_sqlite
           tools: none
       - run: npm ci
+      # The builder tests use a database of their own, next to the one the service creates.
+      - run: mysql -h 127.0.0.1 -uroot -proot -e "CREATE DATABASE dsb_test_builder; GRANT ALL ON dsb_test_builder.* TO 'dsb'@'%';"
       - run: npm run format:check
       - run: npm run lint
       - run: npm run typecheck
@@ -90,10 +92,10 @@ jobs:
           path: qa-shots
           retention-days: 7
 
-  # Builds the platform and walks a new user from sign-up to a previewable site in a real browser.
+  # Builds the platform, walks a new user from sign-up to a previewable site, then edits every field in the builder.
   platform-e2e:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     services:
       mariadb:
         image: mariadb:10.11
@@ -125,11 +127,12 @@ jobs:
           for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:3000/ && exit 0; sleep 1; done
           cat platform.log; exit 1
       - run: node scripts/qa-platform.mjs --shots qa-shots/platform
+      - run: node scripts/qa-builder.mjs --shots qa-shots/builder
       - if: failure()
         run: cat platform.log
       - if: always()
         uses: actions/upload-artifact@v4
         with:
           name: platform-screenshots
-          path: qa-shots/platform
+          path: qa-shots
           retention-days: 7

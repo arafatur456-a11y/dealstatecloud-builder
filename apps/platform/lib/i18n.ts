@@ -85,7 +85,7 @@ const en = {
   'dashboard.updated': 'Updated',
   'status.draft': 'Draft',
   'status.published': 'Published',
-  'dashboard.builderSoon': 'Editing in the visual builder comes next.',
+  'dashboard.edit': 'Edit website',
 } as const;
 
 export type Key = keyof typeof en;
@@ -173,7 +173,7 @@ const ar: Record<Key, string> = {
   'dashboard.updated': 'آخر تحديث',
   'status.draft': 'مسودة',
   'status.published': 'منشور',
-  'dashboard.builderSoon': 'التعديل في المحرر المرئي هو الخطوة التالية.',
+  'dashboard.edit': 'تعديل الموقع',
 };
 
 const dictionaries: Record<Lang, Record<Key, string>> = { en, ar };

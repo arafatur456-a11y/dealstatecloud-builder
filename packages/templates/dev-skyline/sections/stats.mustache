@@ -6,6 +6,11 @@
       <h2 data-reveal>{{data.title}}</h2>
     </div>
     {{/data.title}}
+    {{^data.title}}{{#data.eyebrow}}
+    <div class="section-head section-head--center">
+      <p class="eyebrow" data-reveal>{{data.eyebrow}}</p>
+    </div>
+    {{/data.eyebrow}}{{/data.title}}
     <dl class="sk-stats__grid">
       {{#data.items}}
       <div class="sk-stat" data-reveal data-reveal-delay="{{index}}00">

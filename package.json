@@ -25,7 +25,8 @@
     "export": "npm run export -w @dsb/publisher --",
     "connect": "npm run connect -w @dsb/publisher --",
     "platform": "npm run dev -w @dsb/platform",
-    "qa:platform": "node scripts/qa-platform.mjs"
+    "qa:platform": "node scripts/qa-platform.mjs",
+    "qa:builder": "node scripts/qa-builder.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",

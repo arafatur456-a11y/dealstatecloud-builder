@@ -49,6 +49,9 @@ const nextConfig: NextConfig = {
       '../../node_modules/@fontsource*/*/package.json',
     ],
     '/onboarding': ['../../packages/templates/**/*'],
+    // The builder reads the design's manifest and sample media.
+    '/sites/**': ['../../packages/templates/**/*'],
+    '/api/sites/**': ['../../packages/templates/**/*'],
   },
   async headers() {
     return [

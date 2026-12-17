@@ -22,7 +22,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   return (
     <html lang={lang} dir={dirOf(lang)}>
       <body className="antialiased">
-        <header className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-5">
+        <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-3 px-5 py-5">
           <Link
             href={user ? '/dashboard' : '/'}
             className="flex items-center gap-2.5 text-lg font-semibold tracking-tight whitespace-nowrap"

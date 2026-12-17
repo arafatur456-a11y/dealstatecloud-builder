@@ -37,7 +37,8 @@ npm run check
 
 `check` runs, in order: `format:check`, `lint`, `typecheck` (`tsc -b`, then the platform), `test` (Vitest, one
 project per package) and `lint:php`. The platform tests need a database they may wipe, by default
-`mysql://dsb:dsb@127.0.0.1:3306/dsb_test` (set `DSB_TEST_DATABASE_URL` to change it). Each can also be run on its own, for example `npm test`.
+`mysql://dsb:dsb@127.0.0.1:3306/dsb_test`, and the builder tests a second one with `_builder` added to its name
+(set `DSB_TEST_DATABASE_URL` to change both). Each can also be run on its own, for example `npm test`.
 
 Workspace packages are consumed as TypeScript source (`"exports": "./src/index.ts"`). The only build output is
 the browser bundle of `runtime`, which the renderer builds with esbuild while it renders a site.
@@ -85,10 +86,13 @@ Deploying and connecting to the ERP (`npm run connect -- <site>`) are described 
 npm run platform
 ```
 
-Starts the platform (`apps/platform`) at http://localhost:3000: sign-up, the onboarding wizard, the dashboard and
-a preview of each site. It needs a database and an encryption key; setup and deployment are in
-[`apps/platform/README.md`](apps/platform/README.md). With the platform running, `npm run qa:platform` walks a new
-user from sign-up to a previewed site in Chromium; CI runs it in the `platform-e2e` job.
+Starts the platform (`apps/platform`) at http://localhost:3000: sign-up, the onboarding wizard, the dashboard, the
+visual builder and a preview of each site. It needs a database and an encryption key; setup and deployment are in
+[`apps/platform/README.md`](apps/platform/README.md).
+
+With the platform running, `npm run qa:platform` walks a new user from sign-up to a previewed site in Chromium, and
+`npm run qa:builder` opens every section of every page in the builder, edits each field and checks that the live
+preview shows the change in English and Arabic. CI runs both in the `platform-e2e` job and keeps the screenshots.
 
 ## Designs
 

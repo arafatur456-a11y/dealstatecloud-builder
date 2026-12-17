@@ -1,8 +1,8 @@
 # @dsb/platform
 
 The DealState Cloud platform (Next.js): sign-up and sign-in, the onboarding wizard (category → design → brand →
-contact), the dashboard and a private preview of each site in English and Arabic. The visual builder (M6) and
-publishing (M7) come next.
+contact), the dashboard, the visual builder and a private preview of each site in English and Arabic. The projects
+manager (M7) and publishing (M8) come next.
 
 ## Environment
 
@@ -46,6 +46,30 @@ npm run platform
 3. Run the migrations against that database once, from any machine: `DATABASE_URL=… npm run db:migrate -w @dsb/platform`.
 
 On Hostinger later, the same app runs as a Node.js app with the same two variables.
+
+## Builder
+
+`/sites/<site-id>/edit`, opened from the dashboard with **Edit website**:
+
+- **Sections** of each page: add (only the sections the design allows on that page), drag or move up and down,
+  show or hide, duplicate (repeatable sections), delete. Clicking a section in the preview selects it.
+- **Fields** of the design's manifest, every kind: text and rich text with English and Arabic side by side (a
+  missing translation is marked), images and image lists, links, numbers, choices, switches, colours, lists of
+  items, the projects or properties a section shows, and the lead form it uses.
+- **Site settings**: brand name, tagline, logos, browser icon, colours, contact details and social links, search
+  engine title and description, default language and digits.
+- **Media library**: JPG, PNG, WebP, GIF and AVIF, recognised by their content (SVG and anything else is refused,
+  since files are served from the platform's own address). Photos over 2400 px are scaled down in the browser
+  before upload; 4 MB per file, 300 files and 200 MB per site. Files still used on the site cannot be deleted.
+- **Undo / redo** (also Ctrl+Z, Ctrl+Shift+Z or Ctrl+Y), and **autosave** 0.6 s after the last change. Only valid
+  drafts are saved; fields with problems are marked. Required texts may stay empty in a draft and are enforced when
+  publishing.
+- **Live preview** in two frames: the new version loads in the hidden one and replaces the visible one at the same
+  scroll position. English or Arabic, desktop, tablet or phone width.
+
+Each save names the revision it started from (`PUT /api/sites/<id>/config`); if another tab saved in between, the
+save is refused and the builder offers to load the latest version. The site's ERP id, design, domain and ERP status
+are never taken from the browser. Builder requests must come from the platform's own origin.
 
 ## Preview
 
