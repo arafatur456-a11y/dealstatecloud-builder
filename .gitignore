@@ -11,3 +11,5 @@ coverage/
 /out/
 packages/bridge-php/src/storage/*
 !packages/bridge-php/src/storage/.htaccess
+/.tmp/
+/qa-shots/

@@ -1,0 +1,21 @@
+{{#project}}
+<section class="sk-project-hero" id="{{uid}}" data-parallax>
+  <img class="sk-project-hero__bg" src="{{cover}}" alt="" data-depth="-0.3" fetchpriority="high" width="1600" height="1000">
+  <div class="sk-project-hero__veil" aria-hidden="true"></div>
+  <div class="container sk-project-hero__inner">
+    <p data-intro style="--i: 0"><span class="badge badge--{{status}}">{{statusLabel}}</span></p>
+    <h1 data-intro style="--i: 1">{{name}}</h1>
+    <p class="lead" data-intro style="--i: 2">{{summary}}</p>
+    <div class="btn-row" data-intro style="--i: 2">
+      {{#data.cta}}<a class="btn" href="{{href}}">{{label}} <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{{/data.cta}}
+      {{#data.showBrochure}}{{#brochures.0}}<a class="btn btn--glass" href="#brochures"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg> {{t.downloadBrochure}}</a>{{/brochures.0}}{{/data.showBrochure}}
+    </div>
+    <dl class="glass sk-facts" data-intro style="--i: 3">
+      <div><dt><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg>{{t.location}}</dt><dd>{{location}}</dd></div>
+      {{#handover}}<div><dt><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg>{{t.handoverLabel}}</dt><dd>{{handover}}</dd></div>{{/handover}}
+      {{#startingPrice}}<div><dt><svg class="icon" aria-hidden="true"><use href="#i-key"></use></svg>{{t.startingFrom}}</dt><dd>{{startingPrice}}</dd></div>{{/startingPrice}}
+      {{#availability.total}}<div><dt><svg class="icon" aria-hidden="true"><use href="#i-building"></use></svg>{{t.unitsAvailable}}</dt><dd>{{availability.availableLabel}} / {{availability.totalLabel}}</dd></div>{{/availability.total}}
+    </dl>
+  </div>
+</section>
+{{/project}}

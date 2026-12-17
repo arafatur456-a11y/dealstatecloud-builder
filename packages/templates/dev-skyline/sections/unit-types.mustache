@@ -1,0 +1,47 @@
+{{#project}}{{#hasUnitTypes}}
+<section class="section sk-units" id="{{uid}}">
+  <div class="container">
+    <div class="section-head">
+      {{#data.eyebrow}}<p class="eyebrow" data-reveal>{{data.eyebrow}}</p>{{/data.eyebrow}}
+      {{#data.title}}<h2 data-reveal>{{data.title}}</h2>{{/data.title}}
+      {{#data.intro}}<p class="lead" data-reveal>{{data.intro}}</p>{{/data.intro}}
+    </div>
+    <ul class="sk-units__grid" role="list">
+      {{#unitTypes}}
+      <li class="card sk-unit{{#soldOut}} is-sold-out{{/soldOut}}" data-tilt data-tilt-max="4" data-reveal>
+        {{#floorplan}}
+        <a class="sk-unit__plan" href="{{floorplan}}" data-lightbox="plans" data-caption="{{label}}">
+          <img src="{{floorplan}}" alt="{{t.viewFloorplan}}: {{label}}" loading="lazy" width="1200" height="900">
+          <span class="sk-unit__zoom">{{t.viewFloorplan}}</span>
+        </a>
+        {{/floorplan}}
+        <div class="card__body">
+          <h3 class="card__title">{{label}}</h3>
+          <div class="card__meta">
+            <span><svg class="icon" aria-hidden="true"><use href="#i-bed"></use></svg>{{bedroomsLabel}}</span>
+            {{#areaLabel}}<span><svg class="icon" aria-hidden="true"><use href="#i-area"></use></svg><bdi>{{areaLabel}}</bdi></span>{{/areaLabel}}
+          </div>
+          {{#fromPriceLabel}}<p class="sk-card__price">{{fromPriceLabel}}</p>{{/fromPriceLabel}}
+          <p class="sk-unit__availability">{{availableLabel}}</p>
+        </div>
+      </li>
+      {{/unitTypes}}
+    </ul>
+    {{#data.showUnitsTable}}{{#hasUnits}}
+    <details class="sk-units__table" data-reveal>
+      <summary>{{t.units}} <bdi class="num">({{availability.totalLabel}})</bdi></summary>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th scope="col">{{t.unit}}</th><th scope="col">{{t.type}}</th><th scope="col">{{t.area}}</th><th scope="col">{{t.price}}</th><th scope="col">{{t.status}}</th></tr></thead>
+          <tbody>
+            {{#units}}
+            <tr><td><bdi>{{id}}</bdi></td><td>{{typeLabel}}</td><td>{{area}} {{t.sqm}}</td><td>{{#price}}{{price}}{{/price}}{{^price}}—{{/price}}</td><td><span class="badge badge--{{status}}">{{statusLabel}}</span></td></tr>
+            {{/units}}
+          </tbody>
+        </table>
+      </div>
+    </details>
+    {{/hasUnits}}{{/data.showUnitsTable}}
+  </div>
+</section>
+{{/hasUnitTypes}}{{/project}}

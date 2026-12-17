@@ -1,0 +1,1312 @@
+{
+  "config": {
+    "$schema": "../../../schema/json-schema/site-config.schema.json",
+    "schemaVersion": 1,
+    "site": {
+      "id": "aurum-demo",
+      "category": "developer",
+      "template": {
+        "id": "dev-skyline",
+        "version": "1.0.0"
+      },
+      "languages": {
+        "default": "ar",
+        "enabled": ["ar", "en"],
+        "digits": "latn"
+      },
+      "domain": null
+    },
+    "brand": {
+      "name": {
+        "en": "Aurum Developments",
+        "ar": "أوروم للتطوير العقاري"
+      },
+      "tagline": {
+        "en": "Landmark homes above the city",
+        "ar": "منازل استثنائية فوق المدينة"
+      },
+      "logo": {
+        "light": "media/logo-light.svg",
+        "dark": "media/logo-dark.svg"
+      },
+      "favicon": "media/favicon.svg",
+      "contact": {
+        "phone": "+966500000000",
+        "whatsapp": "+966500000000",
+        "email": "sales@aurum.example",
+        "address": {
+          "en": "Sales gallery, King Fahd Road, Riyadh",
+          "ar": "صالة المبيعات، طريق الملك فهد، الرياض"
+        },
+        "hours": {
+          "en": "Sat–Thu, 10am–10pm",
+          "ar": "السبت–الخميس، 10 ص – 10 م"
+        },
+        "mapUrl": "https://www.google.com/maps/search/?api=1&query=24.7136,46.6753",
+        "social": {
+          "instagram": "https://instagram.com/aurum.example",
+          "x": "https://x.com/aurum_example",
+          "linkedin": "https://linkedin.com/company/aurum-example"
+        }
+      },
+      "licenses": {
+        "cr": "1010000000"
+      }
+    },
+    "seo": {
+      "title": {
+        "en": "Aurum Developments | Landmark residences in Riyadh",
+        "ar": "أوروم للتطوير العقاري | مساكن استثنائية في الرياض"
+      },
+      "description": {
+        "en": "Off-plan towers, townhouses and villas in Riyadh with flexible payment plans. Register your interest today.",
+        "ar": "أبراج وتاون هاوس وفلل على الخارطة في الرياض بخطط دفع مرنة. سجّل اهتمامك اليوم."
+      },
+      "ogImage": "media/og.svg"
+    },
+    "pages": {
+      "home": {
+        "sections": [
+          {
+            "uid": "hero",
+            "type": "hero-parallax",
+            "data": {
+              "eyebrow": {
+                "en": "Riyadh · Since 2008",
+                "ar": "الرياض · منذ 2008"
+              },
+              "headline": {
+                "en": "Where the skyline begins",
+                "ar": "حيث يبدأ الأفق"
+              },
+              "subheadline": {
+                "en": "Glass towers, garden townhouses and private villas, designed for the way you want to live.",
+                "ar": "أبراج زجاجية وتاون هاوس بحدائق وفلل خاصة، صُممت لأسلوب الحياة الذي تريده."
+              },
+              "layers": ["media/hero-sky.svg", "media/hero-city.svg", "media/hero-towers.svg"],
+              "cta": {
+                "label": {
+                  "en": "Explore projects",
+                  "ar": "استكشف المشاريع"
+                },
+                "href": "/projects"
+              },
+              "secondaryCta": {
+                "label": {
+                  "en": "Register interest",
+                  "ar": "سجّل اهتمامك"
+                },
+                "href": "#register"
+              },
+              "highlights": [
+                {
+                  "value": "12+",
+                  "label": {
+                    "en": "Projects delivered",
+                    "ar": "مشروعاً مُسلَّماً"
+                  }
+                },
+                {
+                  "value": "3,400",
+                  "label": {
+                    "en": "Homes handed over",
+                    "ar": "منزلاً تم تسليمه"
+                  }
+                },
+                {
+                  "value": "2028",
+                  "label": {
+                    "en": "Noor Heights handover",
+                    "ar": "تسليم مرتفعات النور"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "story",
+            "type": "about-split",
+            "data": {
+              "eyebrow": {
+                "en": "Our story",
+                "ar": "قصتنا"
+              },
+              "title": {
+                "en": "Building more than homes",
+                "ar": "نبني أكثر من مجرد منازل"
+              },
+              "body": {
+                "en": "For over fifteen years we have shaped some of Riyadh's most recognisable addresses.\n\nEvery Aurum project starts with the view: where the light falls, how the evening skyline frames the living room, and how a family will move through the home.",
+                "ar": "على مدى أكثر من خمسة عشر عاماً صنعنا بعضاً من أبرز العناوين في الرياض.\n\nيبدأ كل مشروع من أوروم بالإطلالة: أين يسقط الضوء، وكيف يؤطر أفق المساء غرفة المعيشة، وكيف ستتحرك العائلة داخل المنزل."
+              },
+              "image": "media/about.svg",
+              "points": [
+                {
+                  "text": {
+                    "en": "Award-winning architecture partners",
+                    "ar": "شركاء معماريون حائزون على جوائز"
+                  }
+                },
+                {
+                  "text": {
+                    "en": "Escrow-protected off-plan sales",
+                    "ar": "مبيعات على الخارطة محمية بحساب ضمان"
+                  }
+                },
+                {
+                  "text": {
+                    "en": "10-year structural warranty",
+                    "ar": "ضمان إنشائي لمدة 10 سنوات"
+                  }
+                }
+              ],
+              "cta": {
+                "label": {
+                  "en": "About Aurum",
+                  "ar": "عن أوروم"
+                },
+                "href": "/about"
+              },
+              "imageSide": "end"
+            }
+          },
+          {
+            "uid": "projects",
+            "type": "projects-grid",
+            "data": {
+              "eyebrow": {
+                "en": "Portfolio",
+                "ar": "أعمالنا"
+              },
+              "title": {
+                "en": "Addresses that define the city",
+                "ar": "عناوين تصنع ملامح المدينة"
+              },
+              "source": {},
+              "layout": "featured",
+              "cta": {
+                "label": {
+                  "en": "All projects",
+                  "ar": "جميع المشاريع"
+                },
+                "href": "/projects"
+              }
+            }
+          },
+          {
+            "uid": "track-record",
+            "type": "stats",
+            "data": {
+              "eyebrow": {
+                "en": "Track record",
+                "ar": "سجل الإنجازات"
+              },
+              "title": {
+                "en": "Fifteen years of handing over keys",
+                "ar": "خمسة عشر عاماً من تسليم المفاتيح"
+              },
+              "items": [
+                {
+                  "value": 12,
+                  "suffix": "+",
+                  "label": {
+                    "en": "Projects delivered",
+                    "ar": "مشروعاً مُسلَّماً"
+                  }
+                },
+                {
+                  "value": 3400,
+                  "label": {
+                    "en": "Homes handed over",
+                    "ar": "منزلاً تم تسليمه"
+                  }
+                },
+                {
+                  "value": 98,
+                  "suffix": "%",
+                  "label": {
+                    "en": "Delivered on time",
+                    "ar": "تم تسليمها في موعدها"
+                  }
+                },
+                {
+                  "value": 4,
+                  "label": {
+                    "en": "Design awards",
+                    "ar": "جوائز تصميم"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "horizon",
+            "type": "horizon-showcase",
+            "data": {
+              "eyebrow": {
+                "en": "Why Aurum",
+                "ar": "لماذا أوروم"
+              },
+              "title": {
+                "en": "Designed for the horizon",
+                "ar": "صُممت لتعانق الأفق"
+              },
+              "body": {
+                "en": "Floor-to-ceiling glass, deep terraces and orientation planned around the evening light.",
+                "ar": "زجاج من الأرض حتى السقف، شرفات واسعة، وتوجيه مدروس نحو ضوء المساء."
+              },
+              "background": "media/hero-sky.svg",
+              "foreground": "media/hero-towers.svg",
+              "cards": [
+                {
+                  "icon": "layers",
+                  "title": {
+                    "en": "Every view planned",
+                    "ar": "كل إطلالة مدروسة"
+                  },
+                  "text": {
+                    "en": "Units are angled to keep the skyline in frame from the living room.",
+                    "ar": "زُوّيت الوحدات لتبقى الأفق في إطار غرفة المعيشة."
+                  }
+                },
+                {
+                  "icon": "key",
+                  "title": {
+                    "en": "Escrow protected",
+                    "ar": "محمي بحساب ضمان"
+                  },
+                  "text": {
+                    "en": "Off-plan payments are held in a regulated escrow account.",
+                    "ar": "تُحفظ دفعات البيع على الخارطة في حساب ضمان مرخّص."
+                  }
+                },
+                {
+                  "icon": "clock",
+                  "title": {
+                    "en": "Delivered on time",
+                    "ar": "التسليم في الموعد"
+                  },
+                  "text": {
+                    "en": "98% of our homes were handed over on or before schedule.",
+                    "ar": "سُلّم 98٪ من منازلنا في موعدها أو قبله."
+                  }
+                },
+                {
+                  "icon": "check",
+                  "title": {
+                    "en": "10-year warranty",
+                    "ar": "ضمان 10 سنوات"
+                  },
+                  "text": {
+                    "en": "Structural warranty and a dedicated after-sales team.",
+                    "ar": "ضمان إنشائي وفريق مخصص لخدمة ما بعد البيع."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "awards",
+            "type": "milestones-ticker",
+            "data": {
+              "items": [
+                {
+                  "text": {
+                    "en": "Best Residential Development 2025",
+                    "ar": "أفضل مشروع سكني 2025"
+                  }
+                },
+                {
+                  "text": {
+                    "en": "3,400 homes handed over",
+                    "ar": "3,400 منزل تم تسليمه"
+                  }
+                },
+                {
+                  "text": {
+                    "en": "Noor Heights: phase 1 sold out",
+                    "ar": "مرتفعات النور: نفاد المرحلة الأولى"
+                  }
+                },
+                {
+                  "text": {
+                    "en": "LEED Gold certified towers",
+                    "ar": "أبراج حاصلة على شهادة LEED الذهبية"
+                  }
+                },
+                {
+                  "text": {
+                    "en": "Escrow-registered since 2012",
+                    "ar": "مسجلون في حسابات الضمان منذ 2012"
+                  }
+                }
+              ],
+              "speed": "slow"
+            }
+          },
+          {
+            "uid": "register",
+            "type": "lead-form",
+            "data": {
+              "eyebrow": {
+                "en": "Register interest",
+                "ar": "سجّل اهتمامك"
+              },
+              "title": {
+                "en": "Be the first to know",
+                "ar": "كن أول من يعلم"
+              },
+              "intro": {
+                "en": "Priority access to new launches, floor plans and launch prices.",
+                "ar": "أولوية الاطلاع على الإطلاقات الجديدة والمخططات وأسعار الإطلاق."
+              },
+              "form": "register-interest",
+              "showContact": true
+            }
+          }
+        ]
+      },
+      "projects": {
+        "sections": [
+          {
+            "uid": "projects-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Portfolio",
+                "ar": "أعمالنا"
+              },
+              "title": {
+                "en": "Our projects",
+                "ar": "مشاريعنا"
+              },
+              "intro": {
+                "en": "From launch to handover: every Aurum address, in one place.",
+                "ar": "من الإطلاق حتى التسليم: جميع عناوين أوروم في مكان واحد."
+              },
+              "image": "media/the-crest/cover.svg"
+            }
+          },
+          {
+            "uid": "all-projects",
+            "type": "projects-grid",
+            "data": {
+              "eyebrow": {
+                "en": "Launching, building, delivered",
+                "ar": "إطلاق وإنشاء وتسليم"
+              },
+              "title": {
+                "en": "Find the address that fits",
+                "ar": "اختر العنوان الذي يناسبك"
+              },
+              "source": {},
+              "layout": "grid"
+            }
+          }
+        ]
+      },
+      "project": {
+        "sections": [
+          {
+            "uid": "project-hero",
+            "type": "project-hero",
+            "data": {}
+          },
+          {
+            "uid": "overview",
+            "type": "project-overview",
+            "data": {}
+          },
+          {
+            "uid": "gallery",
+            "type": "project-gallery",
+            "data": {}
+          },
+          {
+            "uid": "masterplan",
+            "type": "masterplan",
+            "data": {}
+          },
+          {
+            "uid": "residences",
+            "type": "unit-types",
+            "data": {}
+          },
+          {
+            "uid": "payment",
+            "type": "payment-plan",
+            "data": {}
+          },
+          {
+            "uid": "progress",
+            "type": "construction-progress",
+            "data": {}
+          },
+          {
+            "uid": "brochure",
+            "type": "brochures",
+            "data": {
+              "form": "brochure"
+            }
+          },
+          {
+            "uid": "register",
+            "type": "lead-form",
+            "data": {
+              "title": {
+                "en": "Reserve your residence",
+                "ar": "احجز وحدتك"
+              },
+              "form": "register-interest",
+              "showContact": true
+            }
+          }
+        ]
+      },
+      "about": {
+        "sections": [
+          {
+            "uid": "about-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "About",
+                "ar": "من نحن"
+              },
+              "title": {
+                "en": "Fifteen years above the city",
+                "ar": "خمسة عشر عاماً فوق المدينة"
+              },
+              "image": "media/about.svg"
+            }
+          },
+          {
+            "uid": "about-story",
+            "type": "about-split",
+            "data": {
+              "title": {
+                "en": "Building more than homes",
+                "ar": "نبني أكثر من مجرد منازل"
+              },
+              "body": {
+                "en": "Aurum was founded in 2008 with a single tower and a simple promise: deliver what we show.\n\nToday our team of architects, engineers and customer specialists works on every project from the first sketch to the last key.",
+                "ar": "تأسست أوروم في عام 2008 ببرج واحد ووعد بسيط: أن نسلّم ما نعرضه.\n\nواليوم يعمل فريقنا من المعماريين والمهندسين وخبراء العملاء على كل مشروع من الرسم الأول حتى آخر مفتاح."
+              },
+              "image": "media/noor-heights/lobby.svg",
+              "imageSide": "start"
+            }
+          },
+          {
+            "uid": "about-stats",
+            "type": "stats",
+            "data": {
+              "items": [
+                {
+                  "value": 12,
+                  "suffix": "+",
+                  "label": {
+                    "en": "Projects delivered",
+                    "ar": "مشروعاً مُسلَّماً"
+                  }
+                },
+                {
+                  "value": 3400,
+                  "label": {
+                    "en": "Homes handed over",
+                    "ar": "منزلاً تم تسليمه"
+                  }
+                },
+                {
+                  "value": 250,
+                  "label": {
+                    "en": "Team members",
+                    "ar": "عضواً في الفريق"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "about-commitments",
+            "type": "rich-text",
+            "data": {
+              "eyebrow": {
+                "en": "Our commitments",
+                "ar": "التزاماتنا"
+              },
+              "title": {
+                "en": "What every buyer can expect",
+                "ar": "ما يمكن لكل مشترٍ أن يتوقعه"
+              },
+              "body": {
+                "en": "Every off-plan payment goes into a regulated escrow account and is released only as construction milestones are certified.\n\nWe publish a construction update every quarter, with photos from site, and we hand over with a 10-year structural warranty and a one-year snagging service.",
+                "ar": "تُودَع كل دفعة على الخارطة في حساب ضمان مرخّص، ولا تُصرف إلا عند اعتماد مراحل الإنشاء.\n\nننشر تحديثاً عن سير الإنشاء كل ربع سنة مع صور من الموقع، ونسلّم المنازل مع ضمان إنشائي لمدة 10 سنوات وخدمة معالجة الملاحظات لمدة عام."
+              }
+            }
+          },
+          {
+            "uid": "about-cta",
+            "type": "cta-banner",
+            "data": {
+              "title": {
+                "en": "Visit our sales gallery",
+                "ar": "زُر صالة المبيعات"
+              },
+              "text": {
+                "en": "See materials, models and live availability with our advisors.",
+                "ar": "اطّلع على المواد والمجسمات والتوفر المباشر مع مستشارينا."
+              },
+              "cta": {
+                "label": {
+                  "en": "Contact us",
+                  "ar": "تواصل معنا"
+                },
+                "href": "/contact"
+              },
+              "image": "media/noor-heights/cover.svg"
+            }
+          }
+        ]
+      },
+      "contact": {
+        "sections": [
+          {
+            "uid": "contact-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Contact",
+                "ar": "تواصل"
+              },
+              "title": {
+                "en": "Talk to an advisor",
+                "ar": "تحدّث مع مستشار"
+              },
+              "image": "media/azure-residences/cover.svg"
+            }
+          },
+          {
+            "uid": "contact-details",
+            "type": "contact-details",
+            "data": {}
+          },
+          {
+            "uid": "register",
+            "type": "lead-form",
+            "data": {
+              "eyebrow": {
+                "en": "Message us",
+                "ar": "راسلنا"
+              },
+              "title": {
+                "en": "We reply within the hour",
+                "ar": "نرد خلال ساعة"
+              },
+              "form": "contact",
+              "showContact": false
+            }
+          }
+        ]
+      }
+    },
+    "forms": {
+      "register-interest": {
+        "purpose": "register-interest",
+        "title": {
+          "en": "Register your interest",
+          "ar": "سجّل اهتمامك"
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Full name",
+              "ar": "الاسم الكامل"
+            }
+          },
+          {
+            "name": "phone",
+            "kind": "phone",
+            "required": true,
+            "label": {
+              "en": "Mobile",
+              "ar": "الجوال"
+            },
+            "placeholder": {
+              "en": "+966 5x xxx xxxx",
+              "ar": "‎+966 5x xxx xxxx"
+            }
+          },
+          {
+            "name": "email",
+            "kind": "email",
+            "label": {
+              "en": "Email",
+              "ar": "البريد الإلكتروني"
+            }
+          },
+          {
+            "name": "unit_type",
+            "kind": "select",
+            "optionsFrom": "units.types",
+            "label": {
+              "en": "Residence",
+              "ar": "الوحدة"
+            }
+          }
+        ],
+        "submitLabel": {
+          "en": "Register",
+          "ar": "سجّل"
+        },
+        "success": {
+          "en": "Thank you. An advisor will call you shortly.",
+          "ar": "شكراً لك. سيتواصل معك أحد المستشارين قريباً."
+        },
+        "consent": {
+          "en": "I agree to be contacted about Aurum projects.",
+          "ar": "أوافق على التواصل معي بخصوص مشاريع أوروم."
+        },
+        "erp": {
+          "category": "buyer",
+          "opportunity_stage": "interested",
+          "tag": "website"
+        }
+      },
+      "brochure": {
+        "purpose": "brochure",
+        "title": {
+          "en": "Get the brochure",
+          "ar": "احصل على الكتيّب"
+        },
+        "intro": {
+          "en": "Leave your details and the download starts straight away.",
+          "ar": "اترك بياناتك ويبدأ التحميل مباشرة."
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Full name",
+              "ar": "الاسم الكامل"
+            }
+          },
+          {
+            "name": "phone",
+            "kind": "phone",
+            "required": true,
+            "label": {
+              "en": "Mobile",
+              "ar": "الجوال"
+            }
+          }
+        ],
+        "submitLabel": {
+          "en": "Get the brochure",
+          "ar": "احصل على الكتيّب"
+        },
+        "success": {
+          "en": "Thank you, your brochure is ready.",
+          "ar": "شكراً لك، الكتيّب جاهز للتحميل."
+        },
+        "erp": {
+          "category": "buyer",
+          "opportunity_stage": "new",
+          "tag": "brochure"
+        }
+      },
+      "contact": {
+        "purpose": "contact",
+        "title": {
+          "en": "Send a message",
+          "ar": "أرسل رسالة"
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Full name",
+              "ar": "الاسم الكامل"
+            }
+          },
+          {
+            "name": "phone",
+            "kind": "phone",
+            "required": true,
+            "label": {
+              "en": "Mobile",
+              "ar": "الجوال"
+            }
+          },
+          {
+            "name": "email",
+            "kind": "email",
+            "label": {
+              "en": "Email",
+              "ar": "البريد الإلكتروني"
+            }
+          },
+          {
+            "name": "project",
+            "kind": "select",
+            "optionsFrom": "projects",
+            "label": {
+              "en": "Project",
+              "ar": "المشروع"
+            }
+          },
+          {
+            "name": "message",
+            "kind": "textarea",
+            "label": {
+              "en": "Message",
+              "ar": "الرسالة"
+            }
+          }
+        ],
+        "submitLabel": {
+          "en": "Send",
+          "ar": "إرسال"
+        },
+        "success": {
+          "en": "Thanks, your message has been sent.",
+          "ar": "شكراً، تم إرسال رسالتك."
+        },
+        "erp": {
+          "category": "buyer",
+          "opportunity_stage": "new",
+          "tag": "contact"
+        }
+      }
+    }
+  },
+  "content": {
+    "projects": [
+      {
+        "slug": "noor-heights",
+        "name": {
+          "en": "Noor Heights",
+          "ar": "مرتفعات النور"
+        },
+        "summary": {
+          "en": "Garden townhouses, villas and park-view apartments in Al Malqa",
+          "ar": "تاون هاوس بحدائق وفلل وشقق مطلة على الحديقة في حي الملقا"
+        },
+        "description": {
+          "en": "Noor Heights is a gated community of townhouses, villas and apartments wrapped around a two-hectare central park.\n\nEvery home faces west over the park and the city skyline, with private terraces, covered parking and smart-home systems as standard.",
+          "ar": "مرتفعات النور مجتمع مسوّر من التاون هاوس والفلل والشقق يحيط بحديقة مركزية بمساحة هكتارين.\n\nتطل جميع المنازل غرباً على الحديقة وأفق المدينة، مع شرفات خاصة ومواقف مظللة وأنظمة منزل ذكي بشكل قياسي."
+        },
+        "status": "launching",
+        "city": {
+          "en": "Riyadh",
+          "ar": "الرياض"
+        },
+        "district": {
+          "en": "Al Malqa",
+          "ar": "الملقا"
+        },
+        "geo": {
+          "lat": 24.8121,
+          "lng": 46.6115
+        },
+        "handover": "2028-Q4",
+        "cover": "media/noor-heights/cover.svg",
+        "gallery": [
+          "media/noor-heights/living.svg",
+          "media/noor-heights/bedroom.svg",
+          "media/noor-heights/pool.svg",
+          "media/noor-heights/lobby.svg"
+        ],
+        "unitTypes": [
+          {
+            "id": "2br",
+            "label": {
+              "en": "Two-bedroom apartment",
+              "ar": "شقة بغرفتي نوم"
+            },
+            "bedrooms": 2,
+            "floorplan": "media/floorplans/2br.svg"
+          },
+          {
+            "id": "3br",
+            "label": {
+              "en": "Three-bedroom apartment",
+              "ar": "شقة بثلاث غرف نوم"
+            },
+            "bedrooms": 3,
+            "floorplan": "media/floorplans/3br.svg"
+          },
+          {
+            "id": "th-a",
+            "label": {
+              "en": "Park townhouse",
+              "ar": "تاون هاوس الحديقة"
+            },
+            "bedrooms": 4,
+            "floorplan": "media/floorplans/townhouse.svg"
+          },
+          {
+            "id": "th-b",
+            "label": {
+              "en": "Corner townhouse",
+              "ar": "تاون هاوس الزاوية"
+            },
+            "bedrooms": 4,
+            "floorplan": "media/floorplans/townhouse.svg"
+          },
+          {
+            "id": "villa",
+            "label": {
+              "en": "Signature villa",
+              "ar": "الفيلا المميزة"
+            },
+            "bedrooms": 5,
+            "floorplan": "media/floorplans/villa.svg"
+          }
+        ],
+        "units": [
+          {
+            "id": "T-01",
+            "type": "th-a",
+            "area_sqm": 310,
+            "price_sar": 2465000,
+            "status": "available",
+            "floorplan": "media/floorplans/townhouse.svg"
+          },
+          {
+            "id": "T-02",
+            "type": "th-a",
+            "area_sqm": 310,
+            "price_sar": 2480000,
+            "status": "sold",
+            "floorplan": "media/floorplans/townhouse.svg"
+          },
+          {
+            "id": "T-03",
+            "type": "th-a",
+            "area_sqm": 310,
+            "price_sar": 2495000,
+            "status": "reserved",
+            "floorplan": "media/floorplans/townhouse.svg"
+          },
+          {
+            "id": "T-04",
+            "type": "th-a",
+            "area_sqm": 310,
+            "price_sar": 2510000,
+            "status": "available",
+            "floorplan": "media/floorplans/townhouse.svg"
+          },
+          {
+            "id": "T-05",
+            "type": "th-a",
+            "area_sqm": 310,
+            "price_sar": 2525000,
+            "status": "sold",
+            "floorplan": "media/floorplans/townhouse.svg"
+          },
+          {
+            "id": "T-06",
+            "type": "th-a",
+            "area_sqm": 310,
+            "price_sar": 2540000,
+            "status": "available",
+            "floorplan": "media/floorplans/townhouse.svg"
+          },
+          {
+            "id": "T-07",
+            "type": "th-b",
+            "area_sqm": 340,
+            "price_sar": 2795000,
+            "status": "available",
+            "floorplan": "media/floorplans/townhouse.svg"
+          },
+          {
+            "id": "T-08",
+            "type": "th-b",
+            "area_sqm": 340,
+            "price_sar": 2810000,
+            "status": "sold",
+            "floorplan": "media/floorplans/townhouse.svg"
+          },
+          {
+            "id": "T-09",
+            "type": "th-b",
+            "area_sqm": 340,
+            "price_sar": 2825000,
+            "status": "reserved",
+            "floorplan": "media/floorplans/townhouse.svg"
+          },
+          {
+            "id": "T-10",
+            "type": "th-b",
+            "area_sqm": 340,
+            "price_sar": 2840000,
+            "status": "available",
+            "floorplan": "media/floorplans/townhouse.svg"
+          },
+          {
+            "id": "T-11",
+            "type": "th-b",
+            "area_sqm": 340,
+            "price_sar": 2855000,
+            "status": "sold",
+            "floorplan": "media/floorplans/townhouse.svg"
+          },
+          {
+            "id": "T-12",
+            "type": "th-b",
+            "area_sqm": 340,
+            "price_sar": 2870000,
+            "status": "available",
+            "floorplan": "media/floorplans/townhouse.svg"
+          },
+          {
+            "id": "V-01",
+            "type": "villa",
+            "area_sqm": 530,
+            "price_sar": 4260000,
+            "status": "available",
+            "floorplan": "media/floorplans/villa.svg"
+          },
+          {
+            "id": "V-02",
+            "type": "villa",
+            "area_sqm": 540,
+            "price_sar": 4320000,
+            "status": "sold",
+            "floorplan": "media/floorplans/villa.svg"
+          },
+          {
+            "id": "V-03",
+            "type": "villa",
+            "area_sqm": 550,
+            "price_sar": 4380000,
+            "status": "reserved",
+            "floorplan": "media/floorplans/villa.svg"
+          },
+          {
+            "id": "V-04",
+            "type": "villa",
+            "area_sqm": 560,
+            "price_sar": 4440000,
+            "status": "available",
+            "floorplan": "media/floorplans/villa.svg"
+          },
+          {
+            "id": "A-101",
+            "type": "2br",
+            "floor": 1,
+            "area_sqm": 138,
+            "price_sar": 1005000,
+            "status": "sold"
+          },
+          {
+            "id": "A-102",
+            "type": "2br",
+            "floor": 1,
+            "area_sqm": 141,
+            "price_sar": 1010000,
+            "status": "available"
+          },
+          {
+            "id": "A-103",
+            "type": "3br",
+            "floor": 1,
+            "area_sqm": 188,
+            "price_sar": 1430000,
+            "status": "available"
+          },
+          {
+            "id": "A-104",
+            "type": "3br",
+            "floor": 1,
+            "area_sqm": 190,
+            "price_sar": 1435000,
+            "status": "reserved"
+          },
+          {
+            "id": "A-201",
+            "type": "2br",
+            "floor": 2,
+            "area_sqm": 138,
+            "price_sar": 1025000,
+            "status": "available"
+          },
+          {
+            "id": "A-202",
+            "type": "2br",
+            "floor": 2,
+            "area_sqm": 141,
+            "price_sar": 1030000,
+            "status": "available"
+          },
+          {
+            "id": "A-203",
+            "type": "3br",
+            "floor": 2,
+            "area_sqm": 188,
+            "price_sar": 1455000,
+            "status": "sold"
+          },
+          {
+            "id": "A-204",
+            "type": "3br",
+            "floor": 2,
+            "area_sqm": 190,
+            "price_sar": 1460000,
+            "status": "available"
+          }
+        ],
+        "masterplan": {
+          "image": "media/noor-heights/masterplan.svg",
+          "zones": [
+            {
+              "unit": "T-01",
+              "polygon": "14,14 22,14 22,32 14,32"
+            },
+            {
+              "unit": "T-02",
+              "polygon": "23,14 31,14 31,32 23,32"
+            },
+            {
+              "unit": "T-03",
+              "polygon": "32,14 40,14 40,32 32,32"
+            },
+            {
+              "unit": "T-04",
+              "polygon": "41,14 49,14 49,32 41,32"
+            },
+            {
+              "unit": "T-05",
+              "polygon": "50,14 58,14 58,32 50,32"
+            },
+            {
+              "unit": "T-06",
+              "polygon": "59,14 67,14 67,32 59,32"
+            },
+            {
+              "unit": "T-07",
+              "polygon": "14,36 22,36 22,54 14,54"
+            },
+            {
+              "unit": "T-08",
+              "polygon": "23,36 31,36 31,54 23,54"
+            },
+            {
+              "unit": "T-09",
+              "polygon": "32,36 40,36 40,54 32,54"
+            },
+            {
+              "unit": "T-10",
+              "polygon": "41,36 49,36 49,54 41,54"
+            },
+            {
+              "unit": "T-11",
+              "polygon": "50,36 58,36 58,54 50,54"
+            },
+            {
+              "unit": "T-12",
+              "polygon": "59,36 67,36 67,54 59,54"
+            },
+            {
+              "unit": "V-01",
+              "polygon": "14,64 26,64 26,86 14,86"
+            },
+            {
+              "unit": "V-02",
+              "polygon": "27.5,64 39.5,64 39.5,86 27.5,86"
+            },
+            {
+              "unit": "V-03",
+              "polygon": "41,64 53,64 53,86 41,86"
+            },
+            {
+              "unit": "V-04",
+              "polygon": "54.5,64 66.5,64 66.5,86 54.5,86"
+            }
+          ]
+        },
+        "paymentPlans": [
+          {
+            "name": {
+              "en": "10 / 50 / 40",
+              "ar": "10 / 50 / 40"
+            },
+            "milestones": [
+              {
+                "label": {
+                  "en": "On booking",
+                  "ar": "عند الحجز"
+                },
+                "percent": 10
+              },
+              {
+                "label": {
+                  "en": "Structure complete",
+                  "ar": "اكتمال الهيكل"
+                },
+                "percent": 25
+              },
+              {
+                "label": {
+                  "en": "Facade complete",
+                  "ar": "اكتمال الواجهات"
+                },
+                "percent": 25
+              },
+              {
+                "label": {
+                  "en": "On handover",
+                  "ar": "عند التسليم"
+                },
+                "percent": 40
+              }
+            ]
+          },
+          {
+            "name": {
+              "en": "Post-handover 30 / 70",
+              "ar": "بعد التسليم 30 / 70"
+            },
+            "milestones": [
+              {
+                "label": {
+                  "en": "On booking",
+                  "ar": "عند الحجز"
+                },
+                "percent": 10
+              },
+              {
+                "label": {
+                  "en": "During construction",
+                  "ar": "أثناء البناء"
+                },
+                "percent": 20
+              },
+              {
+                "label": {
+                  "en": "On handover",
+                  "ar": "عند التسليم"
+                },
+                "percent": 30
+              },
+              {
+                "label": {
+                  "en": "12 months after handover",
+                  "ar": "بعد 12 شهراً من التسليم"
+                },
+                "percent": 40
+              }
+            ]
+          }
+        ],
+        "progress": [
+          {
+            "date": "2026-03",
+            "percent": 12,
+            "caption": {
+              "en": "Groundbreaking and foundations",
+              "ar": "وضع حجر الأساس والقواعد"
+            },
+            "media": ["media/noor-heights/progress-1.svg"]
+          },
+          {
+            "date": "2026-08",
+            "percent": 35,
+            "caption": {
+              "en": "Townhouse structures up to roof level",
+              "ar": "اكتمال هياكل التاون هاوس حتى السطح"
+            },
+            "media": ["media/noor-heights/progress-2.svg"]
+          },
+          {
+            "date": "2026-12",
+            "percent": 58,
+            "caption": {
+              "en": "Apartment tower at level 9 of 16",
+              "ar": "برج الشقق عند الدور التاسع من 16"
+            },
+            "media": ["media/noor-heights/progress-3.svg"]
+          }
+        ],
+        "brochures": [
+          {
+            "label": {
+              "en": "Noor Heights brochure",
+              "ar": "كتيّب مرتفعات النور"
+            },
+            "file": {
+              "en": "media/noor-heights/brochure-en.pdf",
+              "ar": "media/noor-heights/brochure-ar.pdf"
+            },
+            "gated": true
+          }
+        ],
+        "amenities": ["park", "pool", "gym", "clubhouse", "kids", "mosque", "security", "smart"]
+      },
+      {
+        "slug": "azure-residences",
+        "name": {
+          "en": "Azure Residences",
+          "ar": "مساكن أزور"
+        },
+        "summary": {
+          "en": "A single sculpted tower of sky apartments in Hittin",
+          "ar": "برج واحد منحوت من شقق السماء في حي حطين"
+        },
+        "description": {
+          "en": "Thirty-two floors of sky apartments with a rooftop pool and residents' lounge.",
+          "ar": "اثنان وثلاثون طابقاً من شقق السماء مع مسبح على السطح وصالة للسكان."
+        },
+        "status": "under-construction",
+        "city": {
+          "en": "Riyadh",
+          "ar": "الرياض"
+        },
+        "district": {
+          "en": "Hittin",
+          "ar": "حطين"
+        },
+        "handover": "2027-Q2",
+        "cover": "media/azure-residences/cover.svg",
+        "starting_price_sar": 1250000,
+        "amenities": ["pool", "spa", "concierge", "parking"]
+      },
+      {
+        "slug": "the-crest",
+        "name": {
+          "en": "The Crest",
+          "ar": "ذا كرست"
+        },
+        "summary": {
+          "en": "Three terraced towers, now home to 600 families",
+          "ar": "ثلاثة أبراج مدرّجة، تحتضن اليوم 600 عائلة"
+        },
+        "description": {
+          "en": "Delivered in 2024, The Crest set a new standard for terraced living in north Riyadh.",
+          "ar": "سُلّم في عام 2024، ورسم ذا كرست معياراً جديداً للسكن المدرّج في شمال الرياض."
+        },
+        "status": "delivered",
+        "city": {
+          "en": "Riyadh",
+          "ar": "الرياض"
+        },
+        "district": {
+          "en": "Al Yasmin",
+          "ar": "الياسمين"
+        },
+        "handover": "2024-06",
+        "cover": "media/the-crest/cover.svg",
+        "amenities": ["retail", "gym", "parking"]
+      }
+    ],
+    "properties": []
+  }
+}

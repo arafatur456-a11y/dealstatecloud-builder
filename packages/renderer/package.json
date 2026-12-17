@@ -8,6 +8,12 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@dsb/schema": "0.0.0"
+    "@dsb/runtime": "0.0.0",
+    "@dsb/schema": "0.0.0",
+    "@dsb/templates": "0.0.0",
+    "mustache": "^4.2.0"
+  },
+  "scripts": {
+    "preview": "tsx scripts/preview.ts"
   }
 }

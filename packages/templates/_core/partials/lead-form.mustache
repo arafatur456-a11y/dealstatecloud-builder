@@ -1,0 +1,45 @@
+<form class="form" id="{{id}}" data-dsb-form="{{key}}" data-endpoint="{{endpoint}}" data-success="{{success}}"{{#download}} data-download="{{download}}"{{/download}}>
+  <div class="form__grid">
+    {{#fields}}
+    {{#isInput}}
+    <div class="field{{#full}} field--full{{/full}}">
+      <label for="{{id}}">{{label}}{{#required}} <span aria-hidden="true">*</span>{{/required}}</label>
+      <input id="{{id}}" name="{{name}}" type="{{inputType}}"{{#required}} required{{/required}}{{#autocomplete}} autocomplete="{{autocomplete}}"{{/autocomplete}}{{#inputmode}} inputmode="{{inputmode}}"{{/inputmode}}{{#pattern}} pattern="{{pattern}}"{{/pattern}}{{#placeholder}} placeholder="{{placeholder}}"{{/placeholder}} aria-describedby="{{id}}-error">
+      <span class="field__error" id="{{id}}-error" data-error-for="{{name}}"></span>
+    </div>
+    {{/isInput}}
+    {{#isTextarea}}
+    <div class="field field--full">
+      <label for="{{id}}">{{label}}{{#required}} <span aria-hidden="true">*</span>{{/required}}</label>
+      <textarea id="{{id}}" name="{{name}}"{{#required}} required{{/required}}{{#placeholder}} placeholder="{{placeholder}}"{{/placeholder}} aria-describedby="{{id}}-error"></textarea>
+      <span class="field__error" id="{{id}}-error" data-error-for="{{name}}"></span>
+    </div>
+    {{/isTextarea}}
+    {{#isSelect}}
+    <div class="field">
+      <label for="{{id}}">{{label}}{{#required}} <span aria-hidden="true">*</span>{{/required}}</label>
+      <select id="{{id}}" name="{{name}}"{{#required}} required{{/required}} aria-describedby="{{id}}-error">
+        <option value="">{{placeholderOption}}</option>
+        {{#options}}<option value="{{value}}">{{label}}</option>{{/options}}
+      </select>
+      <span class="field__error" id="{{id}}-error" data-error-for="{{name}}"></span>
+    </div>
+    {{/isSelect}}
+    {{#isCheckbox}}
+    <div class="field--full">
+      <label class="field--check"><input type="checkbox" name="{{name}}"{{#required}} required{{/required}} aria-describedby="{{id}}-error"> <span>{{label}}</span></label>
+      <span class="field__error" id="{{id}}-error" data-error-for="{{name}}"></span>
+    </div>
+    {{/isCheckbox}}
+    {{/fields}}
+  </div>
+  {{#hidden}}
+  <input type="hidden" name="{{name}}" value="{{value}}">
+  {{/hidden}}
+  <div class="form__hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+  <div class="btn-row">
+    <button class="btn" type="submit">{{submitLabel}} <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+    <template data-form-download><a class="btn btn--ghost" download>{{downloadLabel}} <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></a></template>
+  </div>
+  <p class="form__status" data-form-status role="status" aria-live="polite"></p>
+</form>

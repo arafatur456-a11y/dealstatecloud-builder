@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="{{page.lang}}" dir="{{page.dir}}" class="no-js{{#page.motionClass}} {{page.motionClass}}{{/page.motionClass}}" data-digits="{{page.digits}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{page.title}}</title>
+<meta name="description" content="{{page.description}}">
+{{#page.canonical}}
+<link rel="canonical" href="{{page.canonical}}">
+{{#page.alternates}}
+<link rel="alternate" hreflang="{{lang}}" href="{{href}}">
+{{/page.alternates}}
+<link rel="alternate" hreflang="x-default" href="{{page.xDefault}}">
+<meta property="og:url" content="{{page.canonical}}">
+{{/page.canonical}}
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{page.title}}">
+<meta property="og:description" content="{{page.description}}">
+<meta property="og:locale" content="{{page.ogLocale}}">
+{{#page.ogImage}}
+<meta property="og:image" content="{{page.ogImage}}">
+<meta name="twitter:card" content="summary_large_image">
+{{/page.ogImage}}
+<meta name="theme-color" content="{{page.themeColor}}">
+{{#site.favicon}}
+<link rel="icon" href="{{site.favicon}}">
+{{/site.favicon}}
+{{#page.preload}}
+<link rel="preload" href="{{href}}" as="{{as}}"{{#type}} type="{{type}}"{{/type}}{{#crossorigin}} crossorigin{{/crossorigin}}{{#fetchpriority}} fetchpriority="{{fetchpriority}}"{{/fetchpriority}}>
+{{/page.preload}}
+<link rel="stylesheet" href="{{assets.css}}">
+<style>{{{page.tokensCss}}}</style>
+<script>document.documentElement.classList.replace('no-js','js')</script>
+<script defer src="{{assets.js}}"></script>
+{{#page.jsonLd}}
+<script type="application/ld+json">{{{page.jsonLd}}}</script>
+{{/page.jsonLd}}
+</head>
+<body class="page page--{{page.key}}">
+<a class="skip-link" href="#main">{{t.skip}}</a>
+{{> core/sprite}}
+{{> header}}
+<main id="main">
+{{{sectionsHtml}}}
+</main>
+{{> footer}}
+{{#site.contact.whatsappHref}}
+<a class="fab-whatsapp" href="{{site.contact.whatsappHref}}" target="_blank" rel="noopener" aria-label="{{t.whatsapp}}"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg></a>
+{{/site.contact.whatsappHref}}
+<script type="application/json" id="dsb-i18n">{{{runtimeStringsJson}}}</script>
+</body>
+</html>

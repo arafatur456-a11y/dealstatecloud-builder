@@ -29,3 +29,29 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run lint:php
+
+  # Renders the reference design's demo in EN/AR and checks it in a real browser at phone and desktop widths.
+  site-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Start preview server
+        run: |
+          npm run preview -- dev-skyline > preview.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:4173/en/ && exit 0; sleep 1; done
+          cat preview.log; exit 1
+      - run: node scripts/qa-site.mjs --shots qa-shots
+      - run: node scripts/qa-interactions.mjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-screenshots
+          path: qa-shots
+          retention-days: 7

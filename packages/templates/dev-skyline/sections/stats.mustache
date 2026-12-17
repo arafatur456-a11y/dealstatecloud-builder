@@ -1,0 +1,18 @@
+<section class="section section--tight sk-stats" id="{{uid}}">
+  <div class="container">
+    {{#data.title}}
+    <div class="section-head section-head--center">
+      {{#data.eyebrow}}<p class="eyebrow" data-reveal>{{data.eyebrow}}</p>{{/data.eyebrow}}
+      <h2 data-reveal>{{data.title}}</h2>
+    </div>
+    {{/data.title}}
+    <dl class="sk-stats__grid">
+      {{#data.items}}
+      <div class="sk-stat" data-reveal data-reveal-delay="{{index}}00">
+        <dt>{{label}}</dt>
+        <dd><span data-count-to="{{value}}">{{valueFmt}}</span>{{#suffix}}<span class="sk-stat__suffix">{{suffix}}</span>{{/suffix}}</dd>
+      </div>
+      {{/data.items}}
+    </dl>
+  </div>
+</section>

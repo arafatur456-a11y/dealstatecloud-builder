@@ -6,3 +6,4 @@ package-lock.json
 *.php
 docs
 *.md
+.tmp

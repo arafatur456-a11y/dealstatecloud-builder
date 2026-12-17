@@ -1,9 +1,11 @@
-import { directionOf, type Language } from '@dsb/schema';
-
 /**
- * @dsb/renderer: SiteConfig + template → static files for /en and /ar (M4).
- * For now it only provides the <html> attributes every page starts with.
+ * @dsb/renderer: SiteConfig + content + template → static files for every enabled language.
+ * M2 covers rendering and local preview; ZIP export and the bridge files arrive in M3/M4.
  */
-export function htmlAttributes(lang: Language): { lang: Language; dir: 'ltr' | 'rtl' } {
-  return { lang, dir: directionOf(lang) };
-}
+export { loadTemplate, templatesRoot, TemplateError, type LoadedTemplate } from './template';
+export { renderSite, writeSite, type RenderOptions, type RenderResult, type RenderedFile } from './render';
+export { createLocale, type Locale } from './strings';
+export { projectVM, propertyVM, pageUrl } from './content-vm';
+export { formVM, LEAD_ENDPOINT } from './forms-vm';
+export { sectionVM } from './section-vm';
+export { escapeHtml, richText, inlineJson } from './html';

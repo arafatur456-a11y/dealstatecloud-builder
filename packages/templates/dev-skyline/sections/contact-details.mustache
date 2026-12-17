@@ -1,0 +1,39 @@
+<section class="section sk-contact" id="{{uid}}">
+  <div class="container">
+    <div class="section-head">
+      {{#data.eyebrow}}<p class="eyebrow" data-reveal>{{data.eyebrow}}</p>{{/data.eyebrow}}
+      {{#data.title}}<h2 data-reveal>{{data.title}}</h2>{{/data.title}}
+      {{#data.intro}}<p class="lead" data-reveal>{{data.intro}}</p>{{/data.intro}}
+    </div>
+    {{#site.contact}}
+    <ul class="sk-contact__grid" role="list">
+      <li class="glass sk-contact__card" data-tilt data-reveal>
+        <svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg>
+        <h3>{{t.callUs}}</h3>
+        <a href="{{phoneHref}}"><bdi class="num">{{phoneDisplay}}</bdi></a>
+      </li>
+      {{#whatsappHref}}
+      <li class="glass sk-contact__card" data-tilt data-reveal data-reveal-delay="100">
+        <svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg>
+        <h3>{{t.whatsappUs}}</h3>
+        <a href="{{whatsappHref}}" target="_blank" rel="noopener"><bdi class="num">{{whatsappDisplay}}</bdi></a>
+      </li>
+      {{/whatsappHref}}
+      <li class="glass sk-contact__card" data-tilt data-reveal data-reveal-delay="200">
+        <svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg>
+        <h3>{{t.emailUs}}</h3>
+        <a href="mailto:{{email}}"><bdi class="num">{{email}}</bdi></a>
+      </li>
+      {{#address}}
+      <li class="glass sk-contact__card" data-tilt data-reveal data-reveal-delay="300">
+        <svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg>
+        <h3>{{t.address}}</h3>
+        <p>{{address}}</p>
+        {{#hours}}<p class="sk-contact__hours"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>{{hours}}</p>{{/hours}}
+        {{#mapUrl}}<a class="link-arrow" href="{{mapUrl}}" target="_blank" rel="noopener">{{t.openMap}} <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{{/mapUrl}}
+      </li>
+      {{/address}}
+    </ul>
+    {{/site.contact}}
+  </div>
+</section>

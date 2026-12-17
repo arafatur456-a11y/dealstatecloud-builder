@@ -1,0 +1,86 @@
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { basename, dirname, join } from 'node:path';
+import { templateManifestSchema, type TemplateManifest } from '@dsb/schema';
+
+/**
+ * A design loaded from packages/templates/<id>, together with the shared _core it builds on.
+ * A design's partials/ override core partials of the same name (header, footer, …); core partials
+ * stay reachable as core/<name>.
+ */
+export interface LoadedTemplate {
+  dir: string;
+  manifest: TemplateManifest;
+  /** Section type → Mustache source */
+  sections: Record<string, string>;
+  /** Partial name → Mustache source ("header", "core/header", …) */
+  partials: Record<string, string>;
+  /** Core CSS then design CSS, in order */
+  css: string[];
+  /** UI strings: core strings with the design's merged over them */
+  strings: Record<'en' | 'ar', Record<string, string>>;
+}
+
+const require = createRequire(import.meta.url);
+
+export function templatesRoot(): string {
+  return dirname(require.resolve('@dsb/templates/package.json'));
+}
+
+function readMustacheDir(dir: string): Record<string, string> {
+  if (!existsSync(dir)) return {};
+  return Object.fromEntries(
+    readdirSync(dir)
+      .filter((file) => file.endsWith('.mustache'))
+      .map((file) => [basename(file, '.mustache'), readFileSync(join(dir, file), 'utf8')]),
+  );
+}
+
+function readStrings(file: string): Record<'en' | 'ar', Record<string, string>> {
+  if (!existsSync(file)) return { en: {}, ar: {} };
+  const data = JSON.parse(readFileSync(file, 'utf8')) as Record<string, Record<string, string>>;
+  return { en: data.en ?? {}, ar: data.ar ?? {} };
+}
+
+export class TemplateError extends Error {}
+
+export function loadTemplate(id: string, root = templatesRoot()): LoadedTemplate {
+  if (!/^[a-z0-9-]+$/.test(id) || id.startsWith('_')) throw new TemplateError(`Invalid template id "${id}"`);
+  const dir = join(root, id);
+  const coreDir = join(root, '_core');
+  const manifestFile = join(dir, 'manifest.json');
+  if (!existsSync(manifestFile)) throw new TemplateError(`Template "${id}" not found in ${root}`);
+  const parsed = templateManifestSchema.safeParse(JSON.parse(readFileSync(manifestFile, 'utf8')));
+  if (!parsed.success) {
+    throw new TemplateError(`Template "${id}" manifest is invalid: ${JSON.stringify(parsed.error.issues.slice(0, 5))}`);
+  }
+  const manifest = parsed.data;
+  if (manifest.id !== id) throw new TemplateError(`Template folder "${id}" holds manifest "${manifest.id}"`);
+
+  const sections = readMustacheDir(join(dir, 'sections'));
+  const missing = manifest.sections.map((s) => s.type).filter((type) => !(type in sections));
+  if (missing.length) throw new TemplateError(`Template "${id}" has no markup for sections: ${missing.join(', ')}`);
+
+  const core = readMustacheDir(join(coreDir, 'partials'));
+  const own = readMustacheDir(join(dir, 'partials'));
+  const partials: Record<string, string> = {
+    ...core,
+    ...Object.fromEntries(Object.entries(core).map(([name, source]) => [`core/${name}`, source])),
+    ...own,
+  };
+
+  const coreStrings = readStrings(join(coreDir, 'i18n.json'));
+  const ownStrings = readStrings(join(dir, 'i18n.json'));
+  const css = [join(coreDir, 'css/base.css'), join(coreDir, 'css/components.css'), join(dir, 'styles.css')]
+    .filter(existsSync)
+    .map((file) => readFileSync(file, 'utf8'));
+
+  return {
+    dir,
+    manifest,
+    sections,
+    partials,
+    css,
+    strings: { en: { ...coreStrings.en, ...ownStrings.en }, ar: { ...coreStrings.ar, ...ownStrings.ar } },
+  };
+}

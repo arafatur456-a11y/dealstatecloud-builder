@@ -1,0 +1,143 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { validateSite, type SiteConfig, type SiteContent } from '@dsb/schema';
+import { loadTemplate, renderSite, templatesRoot, type LoadedTemplate, type RenderResult } from '../src/index';
+import { displayPhone } from '../src/render';
+
+const TEMPLATE = 'dev-skyline';
+const demoDir = join(templatesRoot(), TEMPLATE, 'demo');
+
+let template: LoadedTemplate;
+let demo: { config: SiteConfig; content: SiteContent };
+
+function loadDemo(): { config: SiteConfig; content: SiteContent } {
+  const result = validateSite(JSON.parse(readFileSync(join(demoDir, 'site.json'), 'utf8')), template.manifest, 'draft');
+  if (!result.ok) throw new Error(JSON.stringify(result.problems, null, 2));
+  return result.value;
+}
+
+const text = (result: RenderResult, path: string): string => {
+  const file = result.files.find((f) => f.path === path);
+  if (!file) throw new Error(`${path} not rendered; have ${result.files.map((f) => f.path).join(', ')}`);
+  return String(file.content);
+};
+
+const html = (result: RenderResult) => result.files.filter((f) => f.path.endsWith('.html'));
+
+describe(`renderSite (${TEMPLATE} demo)`, () => {
+  let result: RenderResult;
+
+  beforeAll(async () => {
+    template = loadTemplate(TEMPLATE);
+    demo = loadDemo();
+    result = await renderSite({ ...demo, template, mediaRoot: demoDir, year: 2026 });
+  }, 30_000);
+
+  it('renders every page in both languages plus the root redirect', () => {
+    const pages = html(result)
+      .map((f) => f.path)
+      .sort();
+    for (const lang of ['en', 'ar']) {
+      for (const path of [
+        '',
+        'projects/',
+        'about/',
+        'contact/',
+        ...demo.content.projects.map((p) => `projects/${p.slug}/`),
+      ]) {
+        expect(pages).toContain(`${lang}/${path}index.html`);
+      }
+    }
+    expect(pages).toContain('index.html');
+    expect(text(result, 'index.html')).toContain("localStorage.getItem('dsb:lang')");
+  });
+
+  it('finds all media and leaves no template tags behind', () => {
+    expect(result.missingMedia).toEqual([]);
+    for (const file of html(result)) {
+      expect(String(file.content), file.path).not.toMatch(/\{\{|\}\}/);
+      expect(String(file.content), file.path).not.toContain('undefined');
+    }
+  });
+
+  it('sets language and direction per page', () => {
+    expect(text(result, 'en/index.html')).toMatch(/<html lang="en" dir="ltr"/);
+    expect(text(result, 'ar/index.html')).toMatch(/<html lang="ar" dir="rtl"/);
+    expect(text(result, 'ar/index.html')).toContain('حيث يبدأ الأفق');
+  });
+
+  it('links the language switch to the same page in the other language', () => {
+    const page = text(result, 'en/projects/noor-heights/index.html');
+    expect(page).toMatch(
+      /data-lang-switch[^>]*href="\/ar\/projects\/noor-heights\/"|href="\/ar\/projects\/noor-heights\/"[^>]*data-lang-switch/,
+    );
+  });
+
+  it('every internal link and asset points at a rendered file or a page anchor', () => {
+    const paths = new Set(result.files.map((f) => '/' + f.path));
+    for (const file of html(result)) {
+      const content = String(file.content);
+      const ids = new Set([...content.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+      for (const [, attr] of content.matchAll(/\s(?:href|src)="(\/[^"]*|#[^"]*)"/g)) {
+        const [path, hash] = attr!.split('#');
+        if (path) {
+          const target = path.endsWith('/') ? `${path}index.html` : path;
+          expect(paths.has(target) || target.startsWith('/erp-bridge/'), `${file.path} → ${attr}`).toBe(true);
+        } else if (hash && !hash.startsWith('i-')) {
+          expect(ids.has(hash), `${file.path} → #${hash}`).toBe(true);
+        }
+      }
+    }
+  });
+
+  it('uses every section type of the template somewhere in the demo', () => {
+    const used = new Set(Object.values(demo.config.pages).flatMap((page) => page?.sections.map((s) => s.type) ?? []));
+    expect(template.manifest.sections.map((s) => s.type).filter((type) => !used.has(type))).toEqual([]);
+  });
+
+  it('fingerprints CSS and JS and keeps the runtime small', () => {
+    const css = result.files.find((f) => /^assets\/css\/site\.[0-9a-f]{10}\.css$/.test(f.path));
+    const js = result.files.find((f) => /^assets\/js\/dsb\.[0-9a-f]{10}\.js$/.test(f.path));
+    expect(css).toBeDefined();
+    expect(js).toBeDefined();
+    expect(String(js!.content).length).toBeLessThan(40_000);
+    expect(text(result, 'en/index.html')).toContain(`/${css!.path}`);
+  });
+
+  it('wires lead forms to the bridge with a honeypot and the ERP form key', () => {
+    const page = text(result, 'en/index.html');
+    expect(page).toContain('data-endpoint="/erp-bridge/index.php?route=lead"');
+    expect(page).toMatch(/data-dsb-form="register-interest"/);
+    expect(page).toContain('name="website"');
+  });
+
+  it('leaves canonical and hreflang out without a domain, and makes them absolute with one', async () => {
+    expect(text(result, 'en/index.html')).not.toContain('rel="canonical"');
+    const config = structuredClone(demo.config);
+    config.site.domain = 'https://aurum.example';
+    const withDomain = await renderSite({ config, content: demo.content, template, mediaRoot: demoDir, year: 2026 });
+    const page = text(withDomain, 'ar/about/index.html');
+    expect(page).toContain('<link rel="canonical" href="https://aurum.example/ar/about/">');
+    expect(page).toContain('<link rel="alternate" hreflang="en" href="https://aurum.example/en/about/">');
+    expect(page).toContain('hreflang="x-default" href="https://aurum.example/"');
+  }, 30_000);
+
+  it('escapes user text', async () => {
+    const config = structuredClone(demo.config);
+    config.brand.name.en = 'Aurum <script>alert(1)</script> & "Co"';
+    const escaped = await renderSite({ config, content: demo.content, template, mediaRoot: demoDir, year: 2026 });
+    const page = text(escaped, 'en/index.html');
+    expect(page).not.toContain('<script>alert(1)</script>');
+    expect(page).toContain('Aurum &lt;script&gt;alert(1)&lt;/script&gt; &amp; &quot;Co&quot;');
+  }, 30_000);
+});
+
+describe('displayPhone', () => {
+  it('groups Saudi numbers and leaves others alone', () => {
+    expect(displayPhone('+966500000000')).toBe('+966 50 000 0000');
+    expect(displayPhone('+966112345678')).toBe('+966 11 234 5678');
+    expect(displayPhone('920012345')).toBe('920 012 345');
+    expect(displayPhone('+971501234567')).toBe('+971501234567');
+  });
+});

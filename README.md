@@ -14,7 +14,7 @@ The architecture, schemas and build plan are in [`docs/ARCHITECTURE.md`](docs/AR
 | `packages/templates`   | The 10 designs (Mustache sections, CSS, i18n)                          | M2, M9   |
 | `packages/runtime`     | Browser JS shipped with every site                                     | M2       |
 | `packages/bridge-php`  | PHP bridge between a published site and the ERP                        | M3       |
-| `packages/renderer`    | SiteConfig + template → static EN/AR files                             | M4       |
+| `packages/renderer`    | SiteConfig + template → static EN/AR files, local preview              | M2, M4   |
 | `packages/publisher`   | ZIP export, FTP/SFTP deploy                                            | M4, M8   |
 | `wordpress/`           | WordPress theme + Elementor widgets (Phase 2)                          | Phase 2  |
 
@@ -36,5 +36,35 @@ npm run check
 `check` runs, in order: `format:check`, `lint`, `typecheck` (`tsc -b`), `test` (Vitest, one project per package)
 and `lint:php`. Each can also be run on its own, for example `npm test`.
 
-Workspace packages are consumed as TypeScript source (`"exports": "./src/index.ts"`); there is no package build
-step yet. The browser bundle for `runtime` is added in M2.
+Workspace packages are consumed as TypeScript source (`"exports": "./src/index.ts"`). The only build output is
+the browser bundle of `runtime`, which the renderer builds with esbuild while it renders a site.
+
+## Previewing a design
+
+```bash
+npm run preview -- dev-skyline
+```
+
+This renders the design's demo site (`packages/templates/<design>/demo/site.json`) in English and Arabic to
+`out/<design>/` and serves it at http://localhost:4173/. The server answers the lead endpoint with
+`{"success":true}`, so forms can be tried before the PHP bridge exists (M3). `--port 5000` changes the port and
+`--no-serve` only renders.
+
+With the preview running, in a second terminal:
+
+```bash
+npm run qa:site
+```
+
+`qa:site` opens every page in both languages at 390 px and 1440 px in Chromium and fails on console errors,
+failed requests, broken links or images, text pushed off screen, sideways scrolling, or wrong `lang`/`dir`. It
+then drives the widgets: masterplan, payment plan, lead and brochure forms, language switch and lightbox. CI runs
+the same checks in the `site-qa` job and keeps the screenshots as an artifact.
+
+## Designs
+
+Each design in `packages/templates/<id>/` holds `manifest.json` (sections, fields, defaults, tokens), one
+Mustache file per section in `sections/`, `styles.css`, `i18n.json` and a `demo/` site. Shared pieces live in
+`packages/templates/_core/` (base and component CSS, layout, header, footer, lead form, icons, fonts, strings).
+Sections never use JavaScript directly: they mark up behaviour with the data attributes listed in
+[`packages/runtime/README.md`](packages/runtime/README.md).

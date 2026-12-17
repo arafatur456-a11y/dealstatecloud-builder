@@ -1,0 +1,434 @@
+/*
+ * Core styles shared by every design. Rules:
+ * - Logical properties only (margin-inline-start, inset-inline-end, text-align: start): the same CSS
+ *   serves English (ltr) and Arabic (rtl). Never use left/right for layout.
+ * - Colours, fonts and radius come from tokens the renderer writes into :root
+ *   (--c-primary, --c-surface, --c-text, --c-accent, --font-heading, --font-body, --radius).
+ * - Motion is opt-out: prefers-reduced-motion and html.motion-none switch it all off.
+ */
+
+@view-transition {
+  navigation: auto;
+}
+
+:root {
+  --c-muted: color-mix(in srgb, var(--c-text) 68%, var(--c-surface));
+  --c-line: color-mix(in srgb, var(--c-text) 14%, transparent);
+  --c-surface-2: color-mix(in srgb, var(--c-surface) 92%, var(--c-text));
+  --c-surface-3: color-mix(in srgb, var(--c-surface) 84%, var(--c-text));
+  --c-on-primary: var(--c-surface);
+  --c-success: #3fae7a;
+  --c-warning: #d9a440;
+  --c-danger: #d6604d;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: clamp(4.5rem, 9vw, 8rem);
+  --container: 1240px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --header-h: 76px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-lg: 0 30px 80px -30px rgb(0 0 0 / 0.55);
+  --shadow-md: 0 14px 40px -20px rgb(0 0 0 / 0.45);
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.9375rem;
+  --fs-md: 1.0625rem;
+  --fs-lg: clamp(1.15rem, 1.05rem + 0.4vw, 1.35rem);
+  --fs-h3: clamp(1.35rem, 1.2rem + 0.6vw, 1.75rem);
+  --fs-h2: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+  --fs-h1: clamp(2.6rem, 1.6rem + 4.4vw, 5.5rem);
+  --lh-body: 1.65;
+  --tracking-caps: 0.18em;
+}
+
+/* Arabic script needs more line height and no letter spacing (it breaks joined letters). */
+:root:lang(ar) {
+  --lh-body: 1.85;
+  --tracking-caps: 0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-block-start: calc(var(--header-h) + 1rem);
+  background: var(--c-surface);
+  color-scheme: dark light;
+}
+
+body {
+  margin: 0;
+  min-block-size: 100vh;
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+  color: var(--c-text);
+  background: var(--c-surface);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+html.nav-open body {
+  overflow: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.12;
+  margin: 0 0 var(--space-4);
+  text-wrap: balance;
+}
+
+:root:lang(ar) :is(h1, h2, h3, h4) {
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: var(--fs-h1);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: var(--fs-h2);
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: var(--fs-h3);
+}
+
+:root:lang(ar) :is(h1, h2, h3) {
+  letter-spacing: 0;
+}
+
+p {
+  margin: 0 0 var(--space-4);
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-primary);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--c-primary);
+  color: var(--c-on-primary);
+}
+
+table {
+  border-collapse: collapse;
+  inline-size: 100%;
+}
+
+/* Numbers, phones, prices and codes stay left-to-right inside Arabic text. */
+.ltr,
+bdi.num,
+[dir='ltr'] {
+  unicode-bidi: isolate;
+}
+
+.container {
+  inline-size: 100%;
+  max-inline-size: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  position: relative;
+  padding-block: var(--space-9);
+}
+
+.section--tight {
+  padding-block: var(--space-8);
+}
+
+/* Components set display on buttons and links; the hidden attribute must still win. */
+[hidden] {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  inset-block-start: -100px;
+  inset-inline-start: var(--space-4);
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  background: var(--c-primary);
+  color: var(--c-on-primary);
+  border-radius: var(--radius);
+}
+
+.skip-link:focus {
+  inset-block-start: var(--space-4);
+}
+
+/* Icons are inline SVG <use> of the sprite; direction-sensitive icons flip in RTL. */
+.icon {
+  inline-size: 1.15em;
+  block-size: 1.15em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[dir='rtl'] .icon--flip {
+  transform: scaleX(-1);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-block-end: var(--space-4);
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--c-primary);
+}
+
+.eyebrow::before {
+  content: '';
+  inline-size: 2.5rem;
+  block-size: 1px;
+  background: currentColor;
+}
+
+.lead {
+  font-size: var(--fs-lg);
+  color: var(--c-muted);
+  max-inline-size: 62ch;
+}
+
+.section-head {
+  max-inline-size: 760px;
+  margin-block-end: var(--space-7);
+}
+
+.section-head--center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.section-head--center .eyebrow::after {
+  content: '';
+  inline-size: 2.5rem;
+  block-size: 1px;
+  background: currentColor;
+}
+
+.prose p:last-child {
+  margin-block-end: 0;
+}
+
+.prose {
+  color: var(--c-muted);
+  max-inline-size: 68ch;
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.grid--2 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+}
+
+.grid--3 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+
+.grid--4 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+}
+
+/* ---------- Motion ---------- */
+
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 0.9s var(--ease),
+    transform 0.9s var(--ease);
+}
+
+html.js [data-reveal='fade'] {
+  transform: none;
+}
+
+html.js [data-reveal='zoom'] {
+  transform: scale(0.96);
+}
+
+/*
+ * First-screen entrance: transform only, never opacity, so hero text is painted (and counted for LCP) at once.
+ * style="--i: 2" staggers items. Use data-reveal only below the fold.
+ */
+[data-intro] {
+  animation: dsb-intro 1s var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+
+@keyframes dsb-intro {
+  from {
+    transform: translateY(22px);
+  }
+}
+
+/* If dsb.js never runs (blocked, failed to load), revealed content still appears after a moment. */
+html.js:not(.dsb-ready) [data-reveal] {
+  animation: dsb-reveal-fallback 0.6s 2.5s forwards;
+}
+
+@keyframes dsb-reveal-fallback {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+html.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+[data-tilt] {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  transform: perspective(1100px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transform-style: preserve-3d;
+  transition: transform 0.6s var(--ease);
+  will-change: transform;
+}
+
+[data-tilt].is-tilting {
+  transition: transform 0.12s linear;
+}
+
+/* Glare that follows the pointer on tilted cards. */
+[data-tilt]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgb(255 255 255 / 0.14),
+    transparent 55%
+  );
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+
+[data-tilt].is-tilting::after {
+  opacity: 1;
+}
+
+[data-parallax] [data-depth] {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html.js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+
+  [data-tilt] {
+    transform: none;
+  }
+
+  @view-transition {
+    navigation: none;
+  }
+}
+
+html.motion-none *,
+html.motion-none *::before,
+html.motion-none *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+html.motion-none.js [data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+}

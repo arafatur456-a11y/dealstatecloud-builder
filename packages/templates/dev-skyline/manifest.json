@@ -1,0 +1,1282 @@
+{
+  "$schema": "../../schema/json-schema/template-manifest.schema.json",
+  "id": "dev-skyline",
+  "version": "1.0.0",
+  "category": "developer",
+  "name": {
+    "en": "Skyline",
+    "ar": "سكاي لاين"
+  },
+  "description": {
+    "en": "Dark glass and gold, a layered parallax tower hero, glass cards and an interactive masterplan.",
+    "ar": "زجاج داكن ولمسات ذهبية، واجهة أبراج متعددة الطبقات، بطاقات زجاجية ومخطط عام تفاعلي."
+  },
+  "tokens": {
+    "colors": {
+      "primary": "#C8A24A",
+      "surface": "#0E1116",
+      "text": "#F4F1EA",
+      "accent": "#6F93D8"
+    },
+    "fonts": {
+      "en": {
+        "heading": "Playfair Display",
+        "body": "Inter"
+      },
+      "ar": {
+        "heading": "Noto Kufi Arabic",
+        "body": "IBM Plex Sans Arabic"
+      }
+    },
+    "radius": "md",
+    "motion": "full"
+  },
+  "pages": ["home", "projects", "project", "about", "contact"],
+  "sections": [
+    {
+      "type": "hero-parallax",
+      "label": {
+        "en": "Parallax hero",
+        "ar": "واجهة متحركة الطبقات"
+      },
+      "description": {
+        "en": "Full-screen hero with three image layers that move at different speeds.",
+        "ar": "واجهة بملء الشاشة بثلاث طبقات صور تتحرك بسرعات مختلفة."
+      },
+      "pages": ["home"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "headline": {
+          "kind": "text",
+          "label": {
+            "en": "Headline",
+            "ar": "العنوان الرئيسي"
+          },
+          "required": true,
+          "max": 90
+        },
+        "subheadline": {
+          "kind": "text",
+          "label": {
+            "en": "Subheadline",
+            "ar": "العنوان الفرعي"
+          },
+          "multiline": true,
+          "max": 220
+        },
+        "cta": {
+          "kind": "link",
+          "label": {
+            "en": "Main button",
+            "ar": "الزر الرئيسي"
+          }
+        },
+        "secondaryCta": {
+          "kind": "link",
+          "label": {
+            "en": "Second button",
+            "ar": "الزر الثاني"
+          }
+        },
+        "layers": {
+          "kind": "images",
+          "label": {
+            "en": "Layers (back to front)",
+            "ar": "الطبقات (من الخلف إلى الأمام)"
+          },
+          "required": true,
+          "min": 1,
+          "max": 3
+        },
+        "highlights": {
+          "kind": "list",
+          "label": {
+            "en": "Highlights",
+            "ar": "أبرز المعلومات"
+          },
+          "max": 3,
+          "item": {
+            "value": {
+              "kind": "text",
+              "label": {
+                "en": "Value",
+                "ar": "القيمة"
+              },
+              "localized": false,
+              "max": 16,
+              "required": true
+            },
+            "label": {
+              "kind": "text",
+              "label": {
+                "en": "Label",
+                "ar": "الوصف"
+              },
+              "max": 40,
+              "required": true
+            }
+          }
+        }
+      },
+      "defaults": {
+        "eyebrow": {
+          "en": "Riyadh · Since 2008",
+          "ar": "الرياض · منذ 2008"
+        },
+        "headline": {
+          "en": "Where the skyline begins",
+          "ar": "حيث يبدأ الأفق"
+        },
+        "subheadline": {
+          "en": "Landmark residences designed for the way you want to live.",
+          "ar": "مساكن استثنائية صُممت لأسلوب الحياة الذي تريده."
+        },
+        "cta": {
+          "label": {
+            "en": "Explore projects",
+            "ar": "استكشف المشاريع"
+          },
+          "href": "/projects"
+        },
+        "secondaryCta": {
+          "label": {
+            "en": "Register interest",
+            "ar": "سجّل اهتمامك"
+          },
+          "href": "#register"
+        }
+      }
+    },
+    {
+      "type": "page-hero",
+      "label": {
+        "en": "Page header",
+        "ar": "ترويسة الصفحة"
+      },
+      "pages": ["projects", "about", "contact"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "required": true,
+          "max": 120
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "multiline": true,
+          "max": 400
+        },
+        "image": {
+          "kind": "image",
+          "label": {
+            "en": "Background image",
+            "ar": "صورة الخلفية"
+          }
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "Our projects",
+          "ar": "مشاريعنا"
+        }
+      }
+    },
+    {
+      "type": "about-split",
+      "label": {
+        "en": "Story with image",
+        "ar": "قصة مع صورة"
+      },
+      "pages": ["home", "about"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "required": true,
+          "max": 120
+        },
+        "body": {
+          "kind": "richtext",
+          "label": {
+            "en": "Text",
+            "ar": "النص"
+          },
+          "required": true
+        },
+        "image": {
+          "kind": "image",
+          "label": {
+            "en": "Image",
+            "ar": "الصورة"
+          }
+        },
+        "points": {
+          "kind": "list",
+          "label": {
+            "en": "Key points",
+            "ar": "نقاط رئيسية"
+          },
+          "max": 6,
+          "item": {
+            "text": {
+              "kind": "text",
+              "label": {
+                "en": "Point",
+                "ar": "النقطة"
+              },
+              "required": true,
+              "max": 120
+            }
+          }
+        },
+        "cta": {
+          "kind": "link",
+          "label": {
+            "en": "Button",
+            "ar": "الزر"
+          }
+        },
+        "imageSide": {
+          "kind": "select",
+          "label": {
+            "en": "Image side",
+            "ar": "جهة الصورة"
+          },
+          "options": [
+            {
+              "value": "start",
+              "label": {
+                "en": "Start",
+                "ar": "البداية"
+              }
+            },
+            {
+              "value": "end",
+              "label": {
+                "en": "End",
+                "ar": "النهاية"
+              }
+            }
+          ]
+        }
+      },
+      "defaults": {
+        "eyebrow": {
+          "en": "Our story",
+          "ar": "قصتنا"
+        },
+        "title": {
+          "en": "Building more than homes",
+          "ar": "نبني أكثر من مجرد منازل"
+        },
+        "body": {
+          "en": "For over fifteen years we have shaped some of the city's most recognisable addresses.",
+          "ar": "على مدى أكثر من خمسة عشر عاماً صنعنا بعضاً من أبرز العناوين في المدينة."
+        },
+        "imageSide": "end"
+      }
+    },
+    {
+      "type": "projects-grid",
+      "label": {
+        "en": "Projects",
+        "ar": "المشاريع"
+      },
+      "pages": ["home", "projects"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "required": false,
+          "max": 120
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "multiline": true,
+          "max": 400
+        },
+        "source": {
+          "kind": "ref",
+          "collection": "projects",
+          "label": {
+            "en": "Projects to show",
+            "ar": "المشاريع المعروضة"
+          },
+          "maxItems": 24
+        },
+        "layout": {
+          "kind": "select",
+          "label": {
+            "en": "Layout",
+            "ar": "التخطيط"
+          },
+          "options": [
+            {
+              "value": "grid",
+              "label": {
+                "en": "Grid",
+                "ar": "شبكة"
+              }
+            },
+            {
+              "value": "featured",
+              "label": {
+                "en": "First project large",
+                "ar": "المشروع الأول كبير"
+              }
+            }
+          ]
+        },
+        "cta": {
+          "kind": "link",
+          "label": {
+            "en": "Button",
+            "ar": "الزر"
+          }
+        }
+      },
+      "defaults": {
+        "eyebrow": {
+          "en": "Portfolio",
+          "ar": "أعمالنا"
+        },
+        "title": {
+          "en": "Our projects",
+          "ar": "مشاريعنا"
+        },
+        "source": {},
+        "layout": "featured"
+      }
+    },
+    {
+      "type": "stats",
+      "label": {
+        "en": "Track record figures",
+        "ar": "أرقام الإنجازات"
+      },
+      "pages": ["home", "about"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "required": false,
+          "max": 120
+        },
+        "items": {
+          "kind": "list",
+          "label": {
+            "en": "Figures",
+            "ar": "الأرقام"
+          },
+          "required": true,
+          "min": 1,
+          "max": 4,
+          "item": {
+            "value": {
+              "kind": "number",
+              "label": {
+                "en": "Value",
+                "ar": "القيمة"
+              },
+              "required": true,
+              "min": 0
+            },
+            "suffix": {
+              "kind": "text",
+              "label": {
+                "en": "Suffix",
+                "ar": "اللاحقة"
+              },
+              "localized": false,
+              "max": 4
+            },
+            "label": {
+              "kind": "text",
+              "label": {
+                "en": "Label",
+                "ar": "الوصف"
+              },
+              "required": true,
+              "max": 50
+            }
+          }
+        }
+      },
+      "defaults": {
+        "eyebrow": {
+          "en": "Track record",
+          "ar": "سجل الإنجازات"
+        }
+      }
+    },
+    {
+      "type": "horizon-showcase",
+      "label": {
+        "en": "Horizon showcase (signature)",
+        "ar": "عرض الأفق (حصري)"
+      },
+      "description": {
+        "en": "Panoramic layered scene with glass feature cards floating over it.",
+        "ar": "مشهد بانورامي متعدد الطبقات تطفو فوقه بطاقات زجاجية."
+      },
+      "pages": ["home"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "required": true,
+          "max": 120
+        },
+        "body": {
+          "kind": "text",
+          "label": {
+            "en": "Text",
+            "ar": "النص"
+          },
+          "multiline": true,
+          "max": 400
+        },
+        "background": {
+          "kind": "image",
+          "label": {
+            "en": "Background layer",
+            "ar": "الطبقة الخلفية"
+          }
+        },
+        "foreground": {
+          "kind": "image",
+          "label": {
+            "en": "Foreground layer",
+            "ar": "الطبقة الأمامية"
+          }
+        },
+        "cards": {
+          "kind": "list",
+          "label": {
+            "en": "Feature cards",
+            "ar": "بطاقات المزايا"
+          },
+          "min": 1,
+          "max": 4,
+          "item": {
+            "icon": {
+              "kind": "select",
+              "label": {
+                "en": "Icon",
+                "ar": "الأيقونة"
+              },
+              "options": [
+                {
+                  "value": "building",
+                  "label": {
+                    "en": "Building",
+                    "ar": "مبنى"
+                  }
+                },
+                {
+                  "value": "key",
+                  "label": {
+                    "en": "Key",
+                    "ar": "مفتاح"
+                  }
+                },
+                {
+                  "value": "layers",
+                  "label": {
+                    "en": "Layers",
+                    "ar": "طبقات"
+                  }
+                },
+                {
+                  "value": "chart",
+                  "label": {
+                    "en": "Growth",
+                    "ar": "نمو"
+                  }
+                },
+                {
+                  "value": "check",
+                  "label": {
+                    "en": "Quality",
+                    "ar": "جودة"
+                  }
+                },
+                {
+                  "value": "clock",
+                  "label": {
+                    "en": "On time",
+                    "ar": "في الوقت"
+                  }
+                }
+              ]
+            },
+            "title": {
+              "kind": "text",
+              "label": {
+                "en": "Title",
+                "ar": "العنوان"
+              },
+              "required": true,
+              "max": 60
+            },
+            "text": {
+              "kind": "text",
+              "label": {
+                "en": "Text",
+                "ar": "النص"
+              },
+              "multiline": true,
+              "max": 200
+            }
+          }
+        }
+      },
+      "defaults": {
+        "eyebrow": {
+          "en": "Why Aurum",
+          "ar": "لماذا أوروم"
+        },
+        "title": {
+          "en": "Designed for the horizon",
+          "ar": "صُممت لتعانق الأفق"
+        }
+      }
+    },
+    {
+      "type": "milestones-ticker",
+      "label": {
+        "en": "Milestones ticker (signature)",
+        "ar": "شريط الإنجازات (حصري)"
+      },
+      "description": {
+        "en": "A slow, endless band of awards and milestones.",
+        "ar": "شريط متواصل وهادئ للجوائز والإنجازات."
+      },
+      "pages": ["home", "about"],
+      "repeatable": true,
+      "fields": {
+        "items": {
+          "kind": "list",
+          "label": {
+            "en": "Items",
+            "ar": "العناصر"
+          },
+          "required": true,
+          "min": 2,
+          "max": 12,
+          "item": {
+            "text": {
+              "kind": "text",
+              "label": {
+                "en": "Text",
+                "ar": "النص"
+              },
+              "required": true,
+              "max": 80
+            }
+          }
+        },
+        "speed": {
+          "kind": "select",
+          "label": {
+            "en": "Speed",
+            "ar": "السرعة"
+          },
+          "options": [
+            {
+              "value": "slow",
+              "label": {
+                "en": "Slow",
+                "ar": "بطيء"
+              }
+            },
+            {
+              "value": "normal",
+              "label": {
+                "en": "Normal",
+                "ar": "عادي"
+              }
+            }
+          ]
+        }
+      },
+      "defaults": {
+        "speed": "slow"
+      }
+    },
+    {
+      "type": "cta-banner",
+      "label": {
+        "en": "Call to action",
+        "ar": "دعوة لاتخاذ إجراء"
+      },
+      "pages": ["home", "about", "project"],
+      "repeatable": true,
+      "fields": {
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "required": true,
+          "max": 120
+        },
+        "text": {
+          "kind": "text",
+          "label": {
+            "en": "Text",
+            "ar": "النص"
+          },
+          "multiline": true,
+          "max": 300
+        },
+        "cta": {
+          "kind": "link",
+          "label": {
+            "en": "Button",
+            "ar": "الزر"
+          }
+        },
+        "secondaryCta": {
+          "kind": "link",
+          "label": {
+            "en": "Second button",
+            "ar": "الزر الثاني"
+          }
+        },
+        "image": {
+          "kind": "image",
+          "label": {
+            "en": "Background image",
+            "ar": "صورة الخلفية"
+          }
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "Find your place above the city",
+          "ar": "اعثر على مكانك فوق المدينة"
+        },
+        "cta": {
+          "label": {
+            "en": "Register interest",
+            "ar": "سجّل اهتمامك"
+          },
+          "href": "#register"
+        }
+      }
+    },
+    {
+      "type": "lead-form",
+      "label": {
+        "en": "Lead form",
+        "ar": "نموذج التواصل"
+      },
+      "pages": ["home", "project", "about", "contact"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "required": false,
+          "max": 120
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "multiline": true,
+          "max": 400
+        },
+        "form": {
+          "kind": "form",
+          "label": {
+            "en": "Form",
+            "ar": "النموذج"
+          },
+          "required": true
+        },
+        "image": {
+          "kind": "image",
+          "label": {
+            "en": "Side image",
+            "ar": "الصورة الجانبية"
+          }
+        },
+        "showContact": {
+          "kind": "toggle",
+          "label": {
+            "en": "Show phone and WhatsApp",
+            "ar": "إظهار الهاتف وواتساب"
+          }
+        }
+      },
+      "defaults": {
+        "eyebrow": {
+          "en": "Register interest",
+          "ar": "سجّل اهتمامك"
+        },
+        "title": {
+          "en": "Be the first to know",
+          "ar": "كن أول من يعلم"
+        },
+        "showContact": true
+      }
+    },
+    {
+      "type": "project-hero",
+      "label": {
+        "en": "Project header",
+        "ar": "ترويسة المشروع"
+      },
+      "pages": ["project"],
+      "fields": {
+        "cta": {
+          "kind": "link",
+          "label": {
+            "en": "Main button",
+            "ar": "الزر الرئيسي"
+          }
+        },
+        "showBrochure": {
+          "kind": "toggle",
+          "label": {
+            "en": "Brochure button",
+            "ar": "زر الكتيّب"
+          }
+        }
+      },
+      "defaults": {
+        "cta": {
+          "label": {
+            "en": "Register interest",
+            "ar": "سجّل اهتمامك"
+          },
+          "href": "#register"
+        },
+        "showBrochure": true
+      }
+    },
+    {
+      "type": "project-overview",
+      "label": {
+        "en": "Project overview",
+        "ar": "نظرة عامة على المشروع"
+      },
+      "pages": ["project"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "required": false,
+          "max": 120
+        },
+        "showAmenities": {
+          "kind": "toggle",
+          "label": {
+            "en": "Show amenities",
+            "ar": "إظهار المرافق"
+          }
+        }
+      },
+      "defaults": {
+        "eyebrow": {
+          "en": "Overview",
+          "ar": "نظرة عامة"
+        },
+        "title": {
+          "en": "A new address in the city",
+          "ar": "عنوان جديد في المدينة"
+        },
+        "showAmenities": true
+      }
+    },
+    {
+      "type": "project-gallery",
+      "label": {
+        "en": "Project gallery",
+        "ar": "معرض صور المشروع"
+      },
+      "pages": ["project"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "required": false,
+          "max": 120
+        }
+      },
+      "defaults": {
+        "eyebrow": {
+          "en": "Gallery",
+          "ar": "المعرض"
+        },
+        "title": {
+          "en": "Life inside",
+          "ar": "الحياة في الداخل"
+        }
+      }
+    },
+    {
+      "type": "masterplan",
+      "label": {
+        "en": "Interactive masterplan",
+        "ar": "المخطط العام التفاعلي"
+      },
+      "pages": ["project"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "required": false,
+          "max": 120
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "multiline": true,
+          "max": 400
+        },
+        "showLegend": {
+          "kind": "toggle",
+          "label": {
+            "en": "Show legend",
+            "ar": "إظهار الدليل"
+          }
+        }
+      },
+      "defaults": {
+        "eyebrow": {
+          "en": "Masterplan",
+          "ar": "المخطط العام"
+        },
+        "title": {
+          "en": "Choose your plot",
+          "ar": "اختر قطعتك"
+        },
+        "intro": {
+          "en": "Hover or tap a plot to see its details. Available plots can be reserved straight away.",
+          "ar": "مرّر أو اضغط على أي قطعة لعرض تفاصيلها. يمكن حجز القطع المتاحة مباشرة."
+        },
+        "showLegend": true
+      }
+    },
+    {
+      "type": "unit-types",
+      "label": {
+        "en": "Unit types and floor plans",
+        "ar": "أنواع الوحدات والمخططات"
+      },
+      "pages": ["project"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "required": false,
+          "max": 120
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "multiline": true,
+          "max": 400
+        },
+        "showUnitsTable": {
+          "kind": "toggle",
+          "label": {
+            "en": "Show the unit list",
+            "ar": "إظهار قائمة الوحدات"
+          }
+        }
+      },
+      "defaults": {
+        "eyebrow": {
+          "en": "Residences",
+          "ar": "الوحدات"
+        },
+        "title": {
+          "en": "Floor plans and availability",
+          "ar": "المخططات والتوفر"
+        },
+        "showUnitsTable": true
+      }
+    },
+    {
+      "type": "payment-plan",
+      "label": {
+        "en": "Payment plan calculator",
+        "ar": "حاسبة خطة الدفع"
+      },
+      "pages": ["project"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "required": false,
+          "max": 120
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "multiline": true,
+          "max": 400
+        },
+        "note": {
+          "kind": "text",
+          "label": {
+            "en": "Small print",
+            "ar": "ملاحظة"
+          },
+          "multiline": true,
+          "max": 300
+        }
+      },
+      "defaults": {
+        "eyebrow": {
+          "en": "Payment plan",
+          "ar": "خطة الدفع"
+        },
+        "title": {
+          "en": "Pay as it rises",
+          "ar": "ادفع مع ارتفاع البناء"
+        },
+        "intro": {
+          "en": "Choose a residence and a plan to see what is due at each stage.",
+          "ar": "اختر الوحدة والخطة لمعرفة المبلغ المستحق في كل مرحلة."
+        },
+        "note": {
+          "en": "Indicative amounts. Final prices are confirmed on booking.",
+          "ar": "المبالغ استرشادية، ويتم تأكيد الأسعار النهائية عند الحجز."
+        }
+      }
+    },
+    {
+      "type": "construction-progress",
+      "label": {
+        "en": "Construction progress",
+        "ar": "مراحل البناء"
+      },
+      "pages": ["project"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "required": false,
+          "max": 120
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "multiline": true,
+          "max": 400
+        }
+      },
+      "defaults": {
+        "eyebrow": {
+          "en": "Construction",
+          "ar": "الإنشاءات"
+        },
+        "title": {
+          "en": "Rising on schedule",
+          "ar": "يرتفع وفق الجدول"
+        }
+      }
+    },
+    {
+      "type": "brochures",
+      "label": {
+        "en": "Brochure downloads",
+        "ar": "تحميل الكتيّبات"
+      },
+      "pages": ["project"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "required": false,
+          "max": 120
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "multiline": true,
+          "max": 400
+        },
+        "form": {
+          "kind": "form",
+          "label": {
+            "en": "Form before download",
+            "ar": "النموذج قبل التحميل"
+          }
+        }
+      },
+      "defaults": {
+        "eyebrow": {
+          "en": "Brochure",
+          "ar": "الكتيّب"
+        },
+        "title": {
+          "en": "Take the details with you",
+          "ar": "خذ التفاصيل معك"
+        }
+      }
+    },
+    {
+      "type": "contact-details",
+      "label": {
+        "en": "Contact details",
+        "ar": "بيانات التواصل"
+      },
+      "pages": ["contact"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "required": false,
+          "max": 120
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "multiline": true,
+          "max": 400
+        }
+      },
+      "defaults": {
+        "eyebrow": {
+          "en": "Visit us",
+          "ar": "زورونا"
+        },
+        "title": {
+          "en": "Sales gallery",
+          "ar": "صالة المبيعات"
+        }
+      }
+    },
+    {
+      "type": "rich-text",
+      "label": {
+        "en": "Text block",
+        "ar": "كتلة نصية"
+      },
+      "pages": ["home", "about", "project"],
+      "repeatable": true,
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "required": false,
+          "max": 120
+        },
+        "body": {
+          "kind": "richtext",
+          "label": {
+            "en": "Text",
+            "ar": "النص"
+          },
+          "required": true
+        }
+      }
+    }
+  ]
+}

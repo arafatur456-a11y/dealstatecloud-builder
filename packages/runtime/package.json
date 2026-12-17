@@ -5,7 +5,11 @@
   "description": "Vanilla JS runtime shipped with every published site",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./build": "./scripts/build.mjs"
   },
-  "dependencies": {}
+  "dependencies": {},
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  }
 }

@@ -1,0 +1,42 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div>
+        <img src="{{site.logo.light}}" alt="{{site.name}}" height="40" width="160" loading="lazy">
+        {{#site.tagline}}<p style="margin-block-start: var(--space-4)">{{site.tagline}}</p>{{/site.tagline}}
+        {{#site.hasSocial}}
+        <ul class="social" aria-label="{{t.followUs}}">
+          {{#site.social}}
+          <li><a href="{{url}}" target="_blank" rel="noopener" aria-label="{{label}}"><svg class="icon" aria-hidden="true"><use href="#i-{{network}}"></use></svg></a></li>
+          {{/site.social}}
+        </ul>
+        {{/site.hasSocial}}
+      </div>
+      <div>
+        <h2>{{t.explore}}</h2>
+        <ul>
+          {{#site.nav}}
+          <li><a href="{{url}}">{{label}}</a></li>
+          {{/site.nav}}
+        </ul>
+      </div>
+      <div>
+        <h2>{{t.contact}}</h2>
+        <ul class="contact-list">
+          {{#site.contact}}
+          <li><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg><a href="{{phoneHref}}"><bdi class="num">{{phoneDisplay}}</bdi></a></li>
+          {{#whatsappHref}}<li><svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg><a href="{{whatsappHref}}" target="_blank" rel="noopener">{{t.whatsapp}}</a></li>{{/whatsappHref}}
+          <li><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg><a href="mailto:{{email}}"><bdi class="num">{{email}}</bdi></a></li>
+          {{#address}}<li><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg><span>{{address}}</span></li>{{/address}}
+          {{/site.contact}}
+        </ul>
+      </div>
+    </div>
+    <div class="site-footer__bottom">
+      <p>© {{site.year}} {{site.name}}. {{t.rights}}</p>
+      {{#site.licenses}}
+      <p class="site-footer__licenses">{{#fal}}<span>{{t.falLicense}} <bdi class="num">{{fal}}</bdi></span>{{/fal}}{{#cr}}<span>{{t.crNumber}} <bdi class="num">{{cr}}</bdi></span>{{/cr}}</p>
+      {{/site.licenses}}
+    </div>
+  </div>
+</footer>

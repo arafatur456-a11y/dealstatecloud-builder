@@ -1,0 +1,279 @@
+import { mkdirSync, readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import Mustache from 'mustache';
+import { RUNTIME_STRINGS } from '@dsb/runtime';
+import { directionOf, type Language, type PageKey, type SiteConfig, type SiteContent } from '@dsb/schema';
+import { compactCss, fonts, hash, runtimeBundle, tokensCss } from './assets';
+import { pageUrl, projectVM, propertyVM, type ProjectVM, type PropertyVM } from './content-vm';
+import { escapeHtml, inlineJson } from './html';
+import { MediaRegistry } from './media';
+import { sectionVM } from './section-vm';
+import { createLocale, type Locale } from './strings';
+import type { LoadedTemplate } from './template';
+
+// Mustache escapes "/" and "=" by default, which mangles every URL; HTML only needs these five.
+Mustache.escape = escapeHtml;
+
+export interface RenderOptions {
+  config: SiteConfig;
+  content: SiteContent;
+  template: LoadedTemplate;
+  /** Folder holding the site's media library ("media/…" paths are relative to its parent). */
+  mediaRoot?: string;
+  /** Year in the footer; fixed in tests. */
+  year?: number;
+}
+
+export interface RenderedFile {
+  path: string;
+  content: string | Buffer;
+}
+
+export interface RenderResult {
+  files: RenderedFile[];
+  /** Media paths used by the pages but not found under mediaRoot. */
+  missingMedia: string[];
+}
+
+const NAV_ORDER: PageKey[] = ['home', 'projects', 'listings', 'about', 'contact'];
+const PAGE_PATH: Record<PageKey, string> = {
+  home: '',
+  projects: 'projects',
+  listings: 'properties',
+  about: 'about',
+  contact: 'contact',
+  project: 'projects',
+  property: 'properties',
+};
+
+function absolute(config: SiteConfig, path: string): string {
+  return config.site.domain ? `${config.site.domain}${path}` : path;
+}
+
+/** "+966500000000" → "+966 50 000 0000"; other countries keep their E.164 form. */
+export function displayPhone(phone: string): string {
+  const saudi = /^\+966(5\d)(\d{3})(\d{4})$/.exec(phone) ?? /^\+966(1\d)(\d{3})(\d{4})$/.exec(phone);
+  if (saudi) return `+966 ${saudi[1]} ${saudi[2]} ${saudi[3]}`;
+  const toll = /^\+?(800|920)(\d{3})(\d{3,4})$/.exec(phone);
+  return toll ? `${toll[1]} ${toll[2]} ${toll[3]}` : phone;
+}
+
+function siteVM(config: SiteConfig, locale: Locale, media: MediaRegistry, currentKey: PageKey, year: number) {
+  const lang = locale.lang;
+  const { brand } = config;
+  const digitsOnly = (phone: string) => phone.replace(/[^\d]/g, '');
+  const nav = NAV_ORDER.filter((key) => config.pages[key]?.sections.some((s) => s.enabled)).map((key) => ({
+    key,
+    label: locale.t(`nav.${key}`),
+    url: pageUrl(lang, PAGE_PATH[key]),
+    current:
+      key === currentKey ||
+      (currentKey === 'project' && key === 'projects') ||
+      (currentKey === 'property' && key === 'listings'),
+  }));
+  const social = Object.entries(brand.contact.social).map(([network, url]) => ({ network, url, label: network }));
+  return {
+    name: brand.name[lang],
+    tagline: brand.tagline?.[lang] ?? '',
+    logo: { light: media.url(brand.logo.light), dark: media.url(brand.logo.dark ?? brand.logo.light) },
+    favicon: media.url(brand.favicon),
+    homeUrl: pageUrl(lang),
+    nav,
+    headerCta: config.pages.contact ? { label: locale.t('cta.header'), href: pageUrl(lang, 'contact') } : null,
+    contact: {
+      phone: brand.contact.phone,
+      phoneHref: `tel:${brand.contact.phone}`,
+      phoneDisplay: displayPhone(brand.contact.phone),
+      whatsappDisplay: brand.contact.whatsapp ? displayPhone(brand.contact.whatsapp) : '',
+      whatsappHref: brand.contact.whatsapp ? `https://wa.me/${digitsOnly(brand.contact.whatsapp)}` : '',
+      email: brand.contact.email,
+      address: brand.contact.address?.[lang] ?? '',
+      hours: brand.contact.hours?.[lang] ?? '',
+      mapUrl: brand.contact.mapUrl ?? '',
+    },
+    social,
+    hasSocial: social.length > 0,
+    licenses: brand.licenses.fal || brand.licenses.cr ? brand.licenses : null,
+    profile: brand.profile
+      ? { photo: media.url(brand.profile.photo), title: brand.profile.title[lang], bio: brand.profile.bio[lang] }
+      : null,
+    year: locale.number(year).replace(/[,٬]/g, ''),
+  };
+}
+
+interface PagePlan {
+  key: PageKey;
+  path: string;
+  project: SiteContent['projects'][number] | null;
+  property: SiteContent['properties'][number] | null;
+}
+
+/** Every page of the site for one language: fixed pages, plus one per project / property. */
+function plan(config: SiteConfig, content: SiteContent): PagePlan[] {
+  const pages: PagePlan[] = [];
+  for (const key of Object.keys(config.pages) as PageKey[]) {
+    if (key === 'project')
+      content.projects.forEach((project) =>
+        pages.push({ key, path: `projects/${project.slug}`, project, property: null }),
+      );
+    else if (key === 'property')
+      content.properties.forEach((property) =>
+        pages.push({ key, path: `properties/${property.slug}`, project: null, property }),
+      );
+    else pages.push({ key, path: PAGE_PATH[key], project: null, property: null });
+  }
+  return pages;
+}
+
+export async function renderSite(options: RenderOptions): Promise<RenderResult> {
+  const { config, content, template } = options;
+  const { manifest } = template;
+  const media = new MediaRegistry();
+  const files: RenderedFile[] = [];
+  const year = options.year ?? new Date().getFullYear();
+
+  const fontSet = fonts(manifest.tokens, config);
+  const css = compactCss([fontSet.css, ...template.css].join('\n'));
+  const cssPath = `assets/css/site.${hash(css)}.css`;
+  const js = await runtimeBundle();
+  const jsPath = `assets/js/dsb.${hash(js)}.js`;
+  files.push({ path: cssPath, content: css }, { path: jsPath, content: js });
+  files.push(...fontSet.files.map((file) => ({ path: file.path, content: file.content })));
+
+  const languages = config.site.languages.enabled;
+  const tokenCss = tokensCss(manifest.tokens, config);
+  const sectionDefs = new Map(manifest.sections.map((s) => [s.type, s]));
+  const pages = plan(config, content);
+  const motionClass =
+    manifest.tokens.motion === 'none' ? 'motion-none' : manifest.tokens.motion === 'reduced' ? 'motion-reduced' : '';
+
+  for (const lang of languages) {
+    const digits = lang === 'ar' ? config.site.languages.digits : 'latn';
+    const locale = createLocale(lang, digits, template.strings[lang]);
+    const other = languages.find((l) => l !== lang) as Language | undefined;
+    const runtimeStrings = {
+      ...RUNTIME_STRINGS[lang],
+      ...Object.fromEntries(Object.entries(template.strings[lang]).filter(([k]) => k in RUNTIME_STRINGS[lang])),
+    };
+
+    for (const page of pages) {
+      const project: ProjectVM | null = page.project ? projectVM(page.project, locale, media) : null;
+      const property: PropertyVM | null = page.property ? propertyVM(page.property, locale, media) : null;
+      const site = siteVM(config, locale, media, page.key, year);
+      const url = pageUrl(lang, page.path);
+      const pageConfig = config.pages[page.key]!;
+      const t = locale.strings;
+
+      const sectionsHtml = pageConfig.sections
+        .filter((section) => section.enabled)
+        .map((section) => {
+          const def = sectionDefs.get(section.type);
+          if (!def) return '';
+          const data = sectionVM(def, section.data, { locale, media, config, content, uid: section.uid, project });
+          const view = {
+            uid: section.uid,
+            data,
+            site,
+            project,
+            property,
+            t,
+            lang,
+            page: { key: page.key, lang, dir: directionOf(lang) },
+          };
+          return Mustache.render(template.sections[section.type]!, view, template.partials);
+        })
+        .join('\n');
+
+      const name = project?.name ?? property?.title ?? '';
+      const seoTitle = pageConfig.seo?.title?.[lang];
+      const title =
+        page.key === 'home'
+          ? config.seo.title[lang]
+          : `${seoTitle || name || locale.t(`nav.${page.key}`)} | ${site.name}`;
+      const description = pageConfig.seo?.description?.[lang] || project?.summary || config.seo.description[lang];
+      const ogImage = media.url(pageConfig.seo?.ogImage ?? (project ? page.project!.cover : config.seo.ogImage));
+      const view = {
+        page: {
+          key: page.key,
+          lang,
+          dir: directionOf(lang),
+          digits,
+          motionClass,
+          title,
+          description,
+          // Canonical, hreflang and og:url must be absolute; without a domain (drafts, ZIP before setup) they are left out.
+          canonical: config.site.domain ? absolute(config, url) : '',
+          alternates: languages.map((l) => ({ lang: l, href: absolute(config, pageUrl(l, page.path)) })),
+          xDefault: absolute(config, '/'),
+          ogLocale: lang === 'ar' ? 'ar_SA' : 'en_US',
+          ogImage: ogImage ? absolute(config, ogImage) : '',
+          themeColor: manifest.tokens.colors.surface,
+          tokensCss: tokenCss,
+          preload: fontSet.preload[lang].map((href) => ({ href, as: 'font', type: 'font/woff2', crossorigin: true })),
+          switch: other
+            ? {
+                lang: other,
+                href: pageUrl(other, page.path),
+                label: locale.t('otherLangLabel'),
+                title: locale.t('switchTo'),
+              }
+            : null,
+          jsonLd: page.key === 'home' ? inlineJson(organizationLd(config, site, lang)) : '',
+        },
+        site,
+        t,
+        assets: { css: `/${cssPath}`, js: `/${jsPath}` },
+        sectionsHtml,
+        runtimeStringsJson: inlineJson(runtimeStrings),
+      };
+      files.push({
+        path: `${lang}/${page.path ? `${page.path}/` : ''}index.html`,
+        content: Mustache.render(template.partials.layout!, view, template.partials),
+      });
+    }
+  }
+
+  files.push({ path: 'index.html', content: rootRedirect(config) });
+
+  const missingMedia: string[] = [];
+  for (const ref of [...media.used].sort()) {
+    const source = options.mediaRoot ? join(options.mediaRoot, ref) : '';
+    if (source && existsSync(source)) files.push({ path: ref, content: readFileSync(source) });
+    else missingMedia.push(ref);
+  }
+  return { files, missingMedia };
+}
+
+function organizationLd(config: SiteConfig, site: ReturnType<typeof siteVM>, lang: Language) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': config.site.category === 'agent' ? 'RealEstateAgent' : 'Organization',
+    name: site.name,
+    url: absolute(config, pageUrl(lang)),
+    logo: absolute(config, site.logo.light),
+    telephone: config.brand.contact.phone,
+    email: config.brand.contact.email,
+    ...(site.contact.address ? { address: site.contact.address } : {}),
+    sameAs: site.social.map((s) => s.url),
+  };
+}
+
+/** "/" sends visitors to their last chosen language, else the site's default language. */
+function rootRedirect(config: SiteConfig): string {
+  const { default: fallback, enabled } = config.site.languages;
+  const links = !config.site.domain
+    ? ''
+    : enabled
+        .map((lang) => `<link rel="alternate" hreflang="${lang}" href="${absolute(config, pageUrl(lang))}">`)
+        .join('');
+  return `<!doctype html><html lang="${fallback}" dir="${directionOf(fallback)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escapeHtml(config.brand.name[fallback])}</title><meta name="robots" content="noindex"><script>(function(){var l=${JSON.stringify(fallback)},e=${JSON.stringify(enabled)};try{var s=localStorage.getItem('dsb:lang');if(e.indexOf(s)>-1)l=s}catch(x){}location.replace('/'+l+'/'+location.search+location.hash)})()</script><noscript><meta http-equiv="refresh" content="0; url=/${fallback}/"></noscript>${links}</head><body><a href="/${fallback}/">${escapeHtml(config.brand.name[fallback])}</a></body></html>`;
+}
+
+export function writeSite(files: RenderedFile[], outDir: string): void {
+  rmSync(outDir, { recursive: true, force: true });
+  for (const file of files) {
+    const target = join(outDir, file.path);
+    mkdirSync(dirname(target), { recursive: true });
+    writeFileSync(target, file.content);
+  }
+}

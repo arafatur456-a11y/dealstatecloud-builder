@@ -1,0 +1,116 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { dirname, join } from 'node:path';
+import { build } from 'esbuild';
+// @ts-expect-error plain JS build script shared with the runtime package
+import { BUILD_OPTIONS, packageDir } from '@dsb/runtime/build';
+import type { DesignTokens, SiteConfig } from '@dsb/schema';
+import { templatesRoot } from './template';
+
+const require = createRequire(import.meta.url);
+
+export const hash = (content: string | Uint8Array) => createHash('sha256').update(content).digest('hex').slice(0, 10);
+
+const RADIUS: Record<DesignTokens['radius'], string> = { none: '0px', sm: '4px', md: '8px', lg: '14px', xl: '24px' };
+
+/** :root custom properties from the template's tokens with the customer's overrides on top. */
+export function tokensCss(tokens: DesignTokens, config: SiteConfig): string {
+  const colors = { ...tokens.colors, ...config.brand.colors };
+  const fonts = {
+    en: { ...tokens.fonts.en, ...(config.brand.fonts?.en ?? {}) },
+    ar: { ...tokens.fonts.ar, ...(config.brand.fonts?.ar ?? {}) },
+  };
+  const family = (name: string, fallback: string) => `'${name.replace(/'/g, '')}', ${fallback}`;
+  const vars = Object.entries(colors).map(([name, value]) => `--c-${name}:${value}`);
+  return [
+    `:root{${vars.join(';')};--radius:${RADIUS[tokens.radius]};--font-heading:${family(fonts.en.heading, 'Georgia, serif')};--font-body:${family(fonts.en.body, 'system-ui, sans-serif')}}`,
+    `:root:lang(ar){--font-heading:${family(fonts.ar.heading, 'Tahoma, sans-serif')};--font-body:${family(fonts.ar.body, 'Tahoma, sans-serif')}}`,
+  ].join('');
+}
+
+interface FontRegistry {
+  families: Record<string, { package: string; weight?: string; weights?: number[]; files: Record<string, string> }>;
+  unicodeRanges: Record<string, string>;
+}
+
+export interface FontFile {
+  path: string;
+  content: Buffer;
+}
+
+/** @font-face rules and the woff2 files they need, for the fonts this site uses. */
+export function fonts(
+  tokens: DesignTokens,
+  config: SiteConfig,
+): { css: string; files: FontFile[]; preload: Record<'en' | 'ar', string[]> } {
+  const registry = JSON.parse(readFileSync(join(templatesRoot(), '_core/fonts.json'), 'utf8')) as FontRegistry;
+  const chosen = {
+    en: { ...tokens.fonts.en, ...(config.brand.fonts?.en ?? {}) },
+    ar: { ...tokens.fonts.ar, ...(config.brand.fonts?.ar ?? {}) },
+  };
+  const languages = config.site.languages.enabled;
+  const wanted = new Map<string, Set<string>>();
+  for (const lang of languages) {
+    for (const name of [chosen[lang].heading, chosen[lang].body]) {
+      const subsets = wanted.get(name) ?? new Set<string>();
+      subsets.add('latin');
+      if (lang === 'ar') subsets.add('arabic');
+      wanted.set(name, subsets);
+    }
+  }
+  const rules: string[] = [];
+  const files = new Map<string, FontFile>();
+  for (const [name, subsets] of wanted) {
+    const family = registry.families[name];
+    if (!family) continue; // Not self-hosted: falls back to the system font stack.
+    const dir = join(dirname(require.resolve(`${family.package}/package.json`)), 'files');
+    for (const subset of subsets) {
+      const pattern = family.files[subset];
+      if (!pattern) continue;
+      const weights = family.weights ? family.weights.map(String) : [family.weight ?? '400'];
+      for (const weight of weights) {
+        const file = pattern.replace('{weight}', weight);
+        const content = readFileSync(join(dir, file));
+        const path = `assets/fonts/${file.replace('.woff2', '')}.${hash(content)}.woff2`;
+        files.set(path, { path, content });
+        rules.push(
+          `@font-face{font-family:'${name}';font-style:normal;font-display:swap;font-weight:${weight};src:url(/${path}) format('woff2');unicode-range:${registry.unicodeRanges[subset]}}`,
+        );
+      }
+    }
+  }
+  const fileFor = (name: string, subset: string) =>
+    [...files.keys()].find((p) =>
+      p.includes(`/${registry.families[name]?.files[subset]?.split('-{weight}')[0]?.replace('.woff2', '') ?? '§'}`),
+    );
+  const preload = {
+    en: [fileFor(chosen.en.heading, 'latin')].filter((p): p is string => Boolean(p)).map((p) => `/${p}`),
+    ar: [fileFor(chosen.ar.heading, 'arabic')].filter((p): p is string => Boolean(p)).map((p) => `/${p}`),
+  };
+  return { css: rules.join('\n'), files: [...files.values()], preload };
+}
+
+/** Strips comments and collapses whitespace; enough for hand-written CSS without a build tool. */
+export function compactCss(css: string): string {
+  return css
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/\s+/g, ' ')
+    .replace(/\s*([{};,>])\s*/g, '$1')
+    .replace(/;}/g, '}')
+    .trim();
+}
+
+let runtimeCache: string | null = null;
+
+/** The browser runtime (dsb.js), bundled once per process. */
+export async function runtimeBundle(): Promise<string> {
+  if (runtimeCache) return runtimeCache;
+  const result = await build({
+    ...BUILD_OPTIONS,
+    absWorkingDir: packageDir(require.resolve('@dsb/runtime/build')),
+    write: false,
+  });
+  runtimeCache = result.outputFiles![0]!.text;
+  return runtimeCache;
+}

@@ -1,0 +1,19 @@
+{{#project}}{{#hasGallery}}
+<section class="section sk-gallery" id="{{uid}}">
+  <div class="container">
+    <div class="section-head">
+      {{#data.eyebrow}}<p class="eyebrow" data-reveal>{{data.eyebrow}}</p>{{/data.eyebrow}}
+      {{#data.title}}<h2 data-reveal>{{data.title}}</h2>{{/data.title}}
+    </div>
+    <ul class="sk-gallery__grid" role="list">
+      {{#gallery}}
+      <li data-reveal="zoom" data-reveal-delay="{{index}}0">
+        <a class="sk-gallery__item" href="{{src}}" data-lightbox="{{uid}}" data-caption="{{caption}}">
+          <img src="{{src}}" alt="{{caption}}" loading="lazy" width="1600" height="1000">
+        </a>
+      </li>
+      {{/gallery}}
+    </ul>
+  </div>
+</section>
+{{/hasGallery}}{{/project}}

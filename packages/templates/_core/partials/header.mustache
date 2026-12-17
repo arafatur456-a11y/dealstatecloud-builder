@@ -1,0 +1,21 @@
+<header class="site-header" data-header>
+  <div class="container site-header__inner">
+    <a class="brand" href="{{site.homeUrl}}">
+      <img src="{{site.logo.light}}" alt="{{site.name}}" height="40" width="160">
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="{{t.mainNav}}">
+      <ul class="site-nav__list">
+        {{#site.nav}}
+        <li><a href="{{url}}"{{#current}} aria-current="page"{{/current}}>{{label}}</a></li>
+        {{/site.nav}}
+      </ul>
+      {{#site.headerCta}}
+      <a class="btn btn--sm" href="{{href}}">{{label}}</a>
+      {{/site.headerCta}}
+    </nav>
+    {{#page.switch}}
+    <a class="lang-switch" data-lang-switch hreflang="{{lang}}" lang="{{lang}}" href="{{href}}" title="{{title}}">{{label}}</a>
+    {{/page.switch}}
+    <button class="nav-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="{{t.menu}}"><span></span></button>
+  </div>
+</header>

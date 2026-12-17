@@ -22,10 +22,13 @@ describe('site config', () => {
     expect(codes(parseSiteConfig(input).problems)).toContain('dsb.defaultLanguageNotEnabled');
   });
 
-  it('rejects duplicate section ids across pages', () => {
+  it('rejects duplicate section ids within a page, but allows the same anchor on different pages', () => {
     const input = config();
-    input.pages.contact.sections[0].uid = 'hero';
-    expect(paths(parseSiteConfig(input).problems)).toEqual(['pages.contact.sections.0.uid']);
+    input.pages.home.sections[1].uid = 'hero';
+    expect(paths(parseSiteConfig(input).problems)).toEqual(['pages.home.sections.1.uid']);
+    const shared = config();
+    shared.pages.contact.sections[0].uid = 'register';
+    expect(parseSiteConfig(shared).ok).toBe(true);
   });
 
   it('rejects unknown fields (typos)', () => {

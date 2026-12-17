@@ -1,0 +1,28 @@
+{{#project}}
+<section class="section sk-overview" id="{{uid}}">
+  <div class="container sk-overview__grid">
+    <div>
+      {{#data.eyebrow}}<p class="eyebrow" data-reveal>{{data.eyebrow}}</p>{{/data.eyebrow}}
+      {{#data.title}}<h2 data-reveal>{{data.title}}</h2>{{/data.title}}
+      <div class="prose" data-reveal>{{{descriptionHtml}}}</div>
+      {{#data.showAmenities}}{{#hasAmenities}}
+      <h3 class="sk-overview__subhead" data-reveal>{{t.amenities}}</h3>
+      <ul class="sk-chips" data-reveal>
+        {{#amenities}}<li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>{{label}}</li>{{/amenities}}
+      </ul>
+      {{/hasAmenities}}{{/data.showAmenities}}
+    </div>
+    <aside class="glass sk-overview__facts" data-reveal="zoom" data-tilt data-tilt-max="4">
+      <h3>{{t.keyFacts}}</h3>
+      <dl>
+        <div><dt>{{t.status}}</dt><dd><span class="badge badge--{{status}}">{{statusLabel}}</span></dd></div>
+        <div><dt>{{t.location}}</dt><dd>{{location}}</dd></div>
+        {{#handover}}<div><dt>{{t.handoverLabel}}</dt><dd>{{handover}}</dd></div>{{/handover}}
+        {{#startingPrice}}<div><dt>{{t.startingFrom}}</dt><dd>{{startingPrice}}</dd></div>{{/startingPrice}}
+        {{#availability.total}}<div><dt>{{t.unitsAvailable}}</dt><dd>{{availability.label}}</dd></div>{{/availability.total}}
+      </dl>
+      {{#mapUrl}}<a class="link-arrow" href="{{mapUrl}}" target="_blank" rel="noopener">{{t.openMap}} <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{{/mapUrl}}
+    </aside>
+  </div>
+</section>
+{{/project}}

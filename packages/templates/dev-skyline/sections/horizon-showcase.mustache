@@ -1,0 +1,23 @@
+<section class="sk-horizon" id="{{uid}}" data-parallax>
+  <div class="sk-horizon__scene" aria-hidden="true">
+    {{#data.background}}<img class="sk-horizon__bg" src="{{data.background}}" alt="" data-depth="-0.35" loading="lazy">{{/data.background}}
+    {{#data.foreground}}<img class="sk-horizon__fg" src="{{data.foreground}}" alt="" data-depth="0.12" loading="lazy">{{/data.foreground}}
+    <div class="sk-horizon__veil"></div>
+  </div>
+  <div class="container sk-horizon__inner">
+    <div class="section-head">
+      {{#data.eyebrow}}<p class="eyebrow" data-reveal>{{data.eyebrow}}</p>{{/data.eyebrow}}
+      <h2 data-reveal>{{data.title}}</h2>
+      {{#data.body}}<p class="lead" data-reveal>{{data.body}}</p>{{/data.body}}
+    </div>
+    <ul class="sk-horizon__cards" role="list">
+      {{#data.cards}}
+      <li class="glass sk-glass-card" data-tilt data-reveal data-reveal-delay="{{index}}20">
+        <span class="sk-glass-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-{{icon}}"></use></svg></span>
+        <h3>{{title}}</h3>
+        {{#text}}<p>{{text}}</p>{{/text}}
+      </li>
+      {{/data.cards}}
+    </ul>
+  </div>
+</section>

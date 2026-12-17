@@ -306,7 +306,7 @@ Field `kind`s: `text`, `richtext`, `image`, `images`, `link`, `number`, `select`
 |---|---|---|---|
 | M0 | Scaffold | Workspaces, TypeScript, ESLint/Prettier, Vitest, CI on GitHub Actions | `npm test` and the build pass in CI |
 | M1 | `packages/schema` | zod schemas for §3, generated JSON Schema, 2 sample configs (developer, agent) | Samples validate; invalid samples fail with clear bilingual messages |
-| M2 | Runtime + `_core` + **reference design `dev-skyline`** | Language switch, effects, calculators, forms, masterplan; static pages in EN and AR | Visual review in both directions; Lighthouse ≥ 90; RTL screenshot check passes |
+| M2 | Runtime + `_core` + **reference design `dev-skyline`** | Language switch, effects, calculators, forms, masterplan; static pages in EN and AR | Visual review in both directions; Lighthouse ≥ 90; RTL screenshot check passes. **Done 2026-12-17:** Lighthouse mobile 97–100 on all four categories in EN and AR |
 | M3 | `bridge-php` + `tools/mock-erp` | Handshake, lead intake, SQLite queue, HMAC push, retry, health | PHP tests pass against the mock; then a **real** `sites/connect` + lead delivered on the ERP staging/production you choose |
 | M4 | `renderer` + ZIP export | `SiteConfig` → ZIP | **Milestone:** ZIP uploaded to a Hostinger test domain connects to the ERP and leads arrive |
 | M5 | Platform shell | Auth, onboarding wizard (category → template → brand → contact), dashboard, MySQL | A new user goes from sign-up to a previewable site |

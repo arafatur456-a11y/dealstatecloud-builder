@@ -147,7 +147,7 @@ export const seoSchema = z.strictObject({
 });
 
 export const sectionInstanceSchema = z.strictObject({
-  /** Stable id inside the site; also the HTML anchor. */
+  /** Stable id of the section within its page; also its HTML anchor (#uid). */
   uid: z.string().regex(/^[a-z][a-z0-9-]{0,31}$/, { error: 'dsb.uid' }),
   type: slugSchema,
   enabled: z.boolean().default(true),
@@ -206,8 +206,10 @@ export const siteConfigSchema = z
         params: { value: languages.enabled.join(', ') },
       });
     }
-    const uids = new Set<string>();
+    // Section ids are the page's HTML anchors (#register), so they are unique within a page;
+    // the same anchor on several pages is intended.
     for (const [page, value] of Object.entries(config.pages)) {
+      const uids = new Set<string>();
       value?.sections.forEach((section, index) => {
         if (uids.has(section.uid)) {
           ctx.addIssue({

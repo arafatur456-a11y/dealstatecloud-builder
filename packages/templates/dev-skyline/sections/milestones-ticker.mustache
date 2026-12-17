@@ -1,0 +1,10 @@
+<section class="sk-ticker sk-ticker--{{data.speed}}" id="{{uid}}" aria-label="{{t.milestones}}">
+  <div class="sk-ticker__track">
+    <ul class="sk-ticker__list" role="list">
+      {{#data.items}}<li><span class="sk-ticker__dot" aria-hidden="true"></span>{{text}}</li>{{/data.items}}
+    </ul>
+    <ul class="sk-ticker__list" aria-hidden="true">
+      {{#data.items}}<li><span class="sk-ticker__dot"></span>{{text}}</li>{{/data.items}}
+    </ul>
+  </div>
+</section>

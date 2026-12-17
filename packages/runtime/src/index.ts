@@ -1,11 +1,9 @@
 /**
- * @dsb/runtime: the browser code included in every published site (language switch, 3D tilt,
- * parallax, scroll reveal, calculators, search/filters, lead forms). Built in M2; budget
- * ≤ 25 KB gzipped per page (docs/ARCHITECTURE.md §4).
+ * @dsb/runtime: the browser code included in every published site. `src/main.ts` is the bundle entry
+ * (built to dist/dsb.js); this file exports the pieces for tests and for the renderer.
  */
-export const RUNTIME_VERSION = '0.0.0';
-
-/** True when the visitor asked for reduced motion: every effect checks this first. */
-export function prefersReducedMotion(win: Window = window): boolean {
-  return win.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-}
+export * from './core';
+export { monthlyPayment, mortgage, planAmounts } from './modules/calculators';
+export { buildPayload, captureUtm, DEFAULT_ENDPOINT, type LeadPayload } from './modules/forms';
+export { LANG_KEY } from './modules/language';
+export { RUNTIME_STRINGS } from './strings';

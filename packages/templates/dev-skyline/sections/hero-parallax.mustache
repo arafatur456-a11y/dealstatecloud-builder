@@ -1,0 +1,28 @@
+<section class="sk-hero" id="{{uid}}" data-parallax>
+  <div class="sk-hero__layers" aria-hidden="true">
+    {{#data.layers.0}}<img class="sk-hero__layer sk-hero__layer--back" src="{{src}}" alt="" data-depth="-0.5" fetchpriority="high" decoding="async">{{/data.layers.0}}
+    {{#data.layers.1}}<img class="sk-hero__layer sk-hero__layer--mid" src="{{src}}" alt="" data-depth="-0.3" decoding="async">{{/data.layers.1}}
+    {{#data.layers.2}}<img class="sk-hero__layer sk-hero__layer--front" src="{{src}}" alt="" data-depth="-0.08" decoding="async">{{/data.layers.2}}
+    <div class="sk-hero__veil"></div>
+  </div>
+  <div class="container sk-hero__inner">
+    <div class="sk-hero__content">
+      {{#data.eyebrow}}<p class="eyebrow" data-intro style="--i: 0">{{data.eyebrow}}</p>{{/data.eyebrow}}
+      <h1 class="sk-hero__title" data-intro style="--i: 1">{{data.headline}}</h1>
+      {{#data.subheadline}}<p class="lead sk-hero__lead" data-intro style="--i: 2">{{data.subheadline}}</p>{{/data.subheadline}}
+      <div class="btn-row" data-intro style="--i: 3">
+        {{#data.cta}}<a class="btn" href="{{href}}">{{label}} <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{{/data.cta}}
+        {{#data.secondaryCta}}<a class="btn btn--glass" href="{{href}}">{{label}}</a>{{/data.secondaryCta}}
+      </div>
+    </div>
+    {{#data.highlights.length}}
+    <ul class="sk-hero__highlights" data-intro style="--i: 4">
+      {{#data.highlights}}
+      <li class="glass sk-hero__highlight"><strong><bdi class="num">{{value}}</bdi></strong><span>{{label}}</span></li>
+      {{/data.highlights}}
+    </ul>
+    {{/data.highlights.length}}
+  </div>
+  <a class="sk-hero__cue" href="#main-after-hero" aria-label="{{t.scroll}}"><span></span></a>
+  <span id="main-after-hero"></span>
+</section>

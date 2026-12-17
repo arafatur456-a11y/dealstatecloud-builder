@@ -12,6 +12,6 @@
     "zod": "^4.1.0"
   },
   "scripts": {
-    "generate": "tsx scripts/generate-json-schema.ts"
+    "generate": "tsx scripts/generate-json-schema.ts && prettier --write json-schema"
   }
 }
