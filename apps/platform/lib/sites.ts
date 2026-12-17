@@ -8,6 +8,9 @@ import type { Db } from './db/index';
 import { siteMedia, sites } from './db/schema';
 import { faviconSvg, wordmarkSvg } from './logo';
 import { normalizePhone } from './phone';
+import { templateManifest } from './builder';
+import { assignUnitIds, erpRecords } from './erp-records';
+import { enqueue } from './erp-sync';
 import { listTemplates, starterBundle, type StarterJson } from './templates';
 
 const optionalText = (max: number) =>
@@ -187,7 +190,8 @@ export function buildStarterSite(
     ok: true,
     site: {
       config: checked.value.config,
-      content: checked.value.content,
+      // Units get their ERP ids now, so the starter's listings can be sent as they are.
+      content: assignUnitIds(checked.value.content),
       media: [
         {
           path: 'media/brand/logo-light.svg',
@@ -237,6 +241,13 @@ export async function createSite(
       updatedAt: now,
     });
     for (const file of built.site.media) await tx.insert(siteMedia).values({ siteId: id, ...file, createdAt: now });
+    // The ERP receives every listing once the site connects; until then they wait in the outbox.
+    const records = erpRecords(built.site.config, built.site.content, templateManifest(input.templateId).pages);
+    await enqueue(
+      tx,
+      id,
+      [...records].map(([erpId, record]) => ({ id: erpId, action: 'upsert' as const, record })),
+    );
   });
   return { ok: true, id };
 }

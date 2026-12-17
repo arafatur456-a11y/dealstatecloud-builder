@@ -9,13 +9,12 @@ import { keepLockedParts, mediaRefs } from './builder-model';
 import type { Db } from './db/index';
 import { siteMedia, sites } from './db/schema';
 import {
-  IMAGE_TYPES,
   isMediaPath,
   MAX_SITE_BYTES,
   MAX_SITE_FILES,
   MAX_UPLOAD_BYTES,
   MEDIA_MIME,
-  sniffImage,
+  sniffUpload,
   uploadPath,
 } from './media';
 import type { SiteRow } from './sites';
@@ -84,7 +83,7 @@ function designMedia(templateId: string): MediaItem[] {
       const full = join(folder, name);
       const stat = statSync(full);
       if (stat.isDirectory()) walk(full);
-      else if (/\.(jpe?g|png|webp|gif|avif|svg)$/i.test(name))
+      else if (/\.(jpe?g|png|webp|gif|avif|svg|pdf)$/i.test(name))
         out.push({ path: relative(root, full).split('\\').join('/'), size: stat.size, source: 'design' });
     }
   };
@@ -107,7 +106,7 @@ export type UploadResult = { ok: true; item: MediaItem } | { ok: false; code: 't
 
 export async function addMedia(db: Db, siteId: string, fileName: string, bytes: Uint8Array): Promise<UploadResult> {
   if (bytes.length > MAX_UPLOAD_BYTES) return { ok: false, code: 'size' };
-  const ext = sniffImage(bytes);
+  const ext = sniffUpload(bytes);
   if (!ext) return { ok: false, code: 'type' };
   const [usage] = await db
     .select({ files: sql<number>`COUNT(*)`, bytes: sql<number>`COALESCE(SUM(LENGTH(${siteMedia.bytes})), 0)` })
@@ -119,7 +118,7 @@ export async function addMedia(db: Db, siteId: string, fileName: string, bytes: 
   await db.insert(siteMedia).values({
     siteId,
     path,
-    mime: IMAGE_TYPES[ext]!,
+    mime: MEDIA_MIME[ext]!,
     bytes: Buffer.from(bytes),
     createdAt: new Date(),
   });

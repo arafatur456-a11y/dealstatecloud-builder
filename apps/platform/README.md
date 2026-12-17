@@ -1,8 +1,8 @@
 # @dsb/platform
 
 The DealState Cloud platform (Next.js): sign-up and sign-in, the onboarding wizard (category → design → brand →
-contact), the dashboard, the visual builder and a private preview of each site in English and Arabic. The projects
-manager (M7) and publishing (M8) come next.
+contact), the dashboard, the visual builder, the projects and listings manager with its sync to the ERP property
+store, and a private preview of each site in English and Arabic. Publishing (M8) comes next.
 
 ## Environment
 
@@ -10,6 +10,8 @@ manager (M7) and publishing (M8) come next.
 | -------------------- | ---------------------------------------------------------------------------------------------- |
 | `DATABASE_URL`       | `mysql://user:password@host:3306/database`. MySQL 8 or MariaDB 10.6+ (Hostinger uses MariaDB). |
 | `DSB_ENCRYPTION_KEY` | 32 random bytes in base64. Encrypts each site's ERP key in the database. Never change it once sites exist. |
+| `DSB_ERP_URL`        | The ERP's base address, e.g. `https://erp.example.com`. Listings and units are sent to its property store. Without it, changes wait in the outbox. |
+| `CRON_SECRET`        | 16+ random characters. Protects the scheduled job `/api/cron/erp-sync` (Vercel Cron sends it as `Authorization: Bearer …`). |
 
 Locally, copy `.env.example` to `.env.local` and fill it in. Make a key with:
 
@@ -41,11 +43,16 @@ npm run platform
 ## Deploying to Vercel (testing)
 
 1. Import the repository in Vercel and set **Root Directory** to `apps/platform` (framework: Next.js).
-2. Add `DATABASE_URL` and `DSB_ENCRYPTION_KEY` as environment variables. The database must be reachable from the
-   internet, for example Hostinger's remote MySQL with remote access allowed.
+2. Add `DATABASE_URL`, `DSB_ENCRYPTION_KEY`, `CRON_SECRET` and, once known, `DSB_ERP_URL` as environment
+   variables. The database must be reachable from the internet, for example Hostinger's remote MySQL with remote
+   access allowed.
 3. Run the migrations against that database once, from any machine: `DATABASE_URL=… npm run db:migrate -w @dsb/platform`.
 
-On Hostinger later, the same app runs as a Node.js app with the same two variables.
+`vercel.json` runs the ERP job once a day (the most the Hobby plan allows). Changes are normally sent right after
+each save; the job only retries what failed. On a Pro plan, `*/10 * * * *` retries every 10 minutes.
+
+On Hostinger later, the same app runs as a Node.js app with the same variables; any scheduler (cPanel cron with
+`curl -H "Authorization: Bearer $CRON_SECRET" https://…/api/cron/erp-sync`) can run the job.
 
 ## Builder
 
@@ -70,6 +77,42 @@ On Hostinger later, the same app runs as a Node.js app with the same two variabl
 Each save names the revision it started from (`PUT /api/sites/<id>/config`); if another tab saved in between, the
 save is refused and the builder offers to load the latest version. The site's ERP id, design, domain and ERP status
 are never taken from the browser. Builder requests must come from the platform's own origin.
+
+## Projects and listings
+
+`/sites/<site-id>/content`, opened from the dashboard with **Projects & listings**:
+
+- **Projects**: name, address on the site (renaming it updates the builder's sections and the listings that point
+  to it), summary, description, stage, location and map point, handover, starting price, cover and gallery,
+  amenities and **unit types**.
+- **Units**: a table with filters (code, type, status) and pages of 50, edited in place; one at a time or **many
+  at once** (prefix, first number, count, type, floor, area, price; codes in use are skipped); select several to
+  change their status or delete them. Up to 2000 per project.
+- **Payment plans** with a running total (it must reach 100%), **construction updates** (month or quarter, percent,
+  caption, photos), **brochures** (English and Arabic PDF, optionally behind a name-and-phone form), and the
+  **masterplan**: click the corners of a unit on the image to draw its zone; zones take the unit's status colour.
+- **Listings**: title, address, description, sale or rent (with a yearly or monthly period), price, type, status,
+  city and district, areas, rooms, parking, driver's room, near a park, features, featured, the project it belongs
+  to, photos, floor plans, video and map point.
+
+Items are saved with **Save** (or Ctrl+S); the whole site is checked again on the server, and problems are shown
+on the fields (and on the tabs that have some). Each save names the version it started from, so two tabs can edit
+different items, and a save over an item changed elsewhere is refused. The preview shows the item's page in English
+or Arabic. The media library accepts PDF brochures (by their content; they are served as downloads only).
+
+### ERP property store
+
+Every listing and every unit is a record of the ERP's property store (`POST {DSB_ERP_URL}/api/sync/wordpress`,
+`type: "property"`, signed with the site's own key exactly as its bridge signs leads). Each gets a `property_id`
+from the platform that never changes (units keep theirs while they keep their code). Texts carry both languages
+(`Riyadh · الرياض`) and types and statuses the words the ERP matches client requests with (`Villa · فيلا`,
+`For sale · للبيع · Off plan · على الخارطة · Available · متاح`).
+
+Changes go through an outbox in the database (one row per record; a newer change replaces one not yet sent) and are
+sent right after the save. A site not yet connected to the ERP keeps them until it is (401 → tried again every 10
+minutes); ERP errors and network problems are retried after 1, 5, 15, 60 minutes, then 3 and 6 hours; records the
+ERP refuses are marked and shown. The bar at the top of the manager shows the state, with **Send now** and **Send
+all again** (every record, e.g. after the ERP's copy was lost).
 
 ## Preview
 

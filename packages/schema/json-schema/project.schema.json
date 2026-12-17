@@ -254,6 +254,11 @@
           "type": "string",
           "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,23}$"
         },
+        "property_id": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
         "type": {
           "$ref": "#/$defs/__schema0"
         },

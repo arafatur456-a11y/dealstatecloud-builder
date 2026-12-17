@@ -23,6 +23,10 @@ export async function GET(request: NextRequest, context: { params: Promise<{ sit
       'Cache-Control': 'private, max-age=3600',
       'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; sandbox",
       'X-Content-Type-Options': 'nosniff',
+      // Browsers' PDF viewers do not run in a sandbox: brochures are downloaded instead.
+      ...(file.mime === 'application/pdf'
+        ? { 'Content-Disposition': `attachment; filename="${path[path.length - 1]!.replace(/[^\w.-]/g, '_')}"` }
+        : {}),
     },
   });
 }

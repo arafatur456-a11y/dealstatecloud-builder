@@ -89,6 +89,8 @@ export type Property = z.infer<typeof propertySchema>;
 
 export const unitSchema = z.strictObject({
   id: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9_-]{0,23}$/, { error: 'dsb.key' }),
+  /** The unit's property_id in the ERP property store; the platform assigns it (unique with the listings'). */
+  property_id: z.int().positive().optional(),
   /** Unit type label key, e.g. "2br", "townhouse-a"; listed in the project's unitTypes. */
   type: slugSchema,
   floor: z.int().min(-5).max(200).optional(),
@@ -232,6 +234,21 @@ export const siteContentSchema = z
     unique(content.properties, (p) => p.property_id, 'properties', 'property_id');
     unique(content.properties, (p) => p.slug, 'properties', 'slug');
     unique(content.projects, (p) => p.slug, 'projects', 'slug');
+    // Units go to the ERP property store too, so their ids must not collide with the listings'.
+    const erpIds = new Set(content.properties.map((p) => p.property_id));
+    content.projects.forEach((project, p) =>
+      project.units.forEach((unit, u) => {
+        if (unit.property_id === undefined) return;
+        if (erpIds.has(unit.property_id))
+          ctx.addIssue({
+            code: 'custom',
+            message: 'dsb.duplicate',
+            path: ['projects', p, 'units', u, 'property_id'],
+            params: { value: unit.property_id },
+          });
+        erpIds.add(unit.property_id);
+      }),
+    );
     const projects = new Set(content.projects.map((project) => project.slug));
     content.properties.forEach((property, index) => {
       if (property.project && !projects.has(property.project)) {

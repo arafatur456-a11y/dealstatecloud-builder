@@ -122,12 +122,13 @@ describe('with the database', () => {
   beforeAll(async () => {
     ({ db, pool } = createDb(url));
     await pool.query('SET FOREIGN_KEY_CHECKS = 0');
-    for (const table of ['site_media', 'sites', 'sessions', 'rate_limits', 'users', 'schema_migrations'])
+    for (const table of ['erp_outbox', 'site_media', 'sites', 'sessions', 'rate_limits', 'users', 'schema_migrations'])
       await pool.query(`DROP TABLE IF EXISTS ${table}`);
     await pool.query('SET FOREIGN_KEY_CHECKS = 1');
     expect(await migrate(pool, join(import.meta.dirname, '..', 'migrations'))).toEqual([
       '0001_init.sql',
       '0002_builder.sql',
+      '0003_erp_sync.sql',
     ]);
     expect(await migrate(pool, join(import.meta.dirname, '..', 'migrations'))).toEqual([]);
   });

@@ -59,6 +59,29 @@ describe('content', () => {
     ]);
   });
 
+  it('keeps ERP ids unique across listings and project units', () => {
+    const content = agent();
+    content.projects = [
+      {
+        slug: 'p',
+        name: { en: 'P', ar: 'ب' },
+        summary: { en: 'S', ar: 'س' },
+        description: { en: 'D', ar: 'و' },
+        status: 'off-plan',
+        city: { en: 'Riyadh', ar: 'الرياض' },
+        district: { en: 'Malqa', ar: 'الملقا' },
+        cover: 'media/p.jpg',
+        unitTypes: [{ id: '2br', label: { en: '2 BR', ar: 'غرفتان' }, bedrooms: 2 }],
+        units: [
+          { id: 'A-1', property_id: 9001, type: '2br', area_sqm: 120, price_sar: 900000 },
+          { id: 'A-2', property_id: 101, type: '2br', area_sqm: 120, price_sar: 900000 },
+          { id: 'A-3', type: '2br', area_sqm: 120, price_sar: 900000 },
+        ],
+      },
+    ];
+    expect(paths(parseSiteContent(content).problems)).toEqual(['content.projects.0.units.1.property_id']);
+  });
+
   it('uses the ERP property field names', () => {
     const result = parseSiteContent(agent());
     if (!result.ok) throw new Error('expected valid');

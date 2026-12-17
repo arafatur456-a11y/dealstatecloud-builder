@@ -86,6 +86,7 @@ const en = {
   'status.draft': 'Draft',
   'status.published': 'Published',
   'dashboard.edit': 'Edit website',
+  'dashboard.content': 'Projects & listings',
 } as const;
 
 export type Key = keyof typeof en;
@@ -174,6 +175,7 @@ const ar: Record<Key, string> = {
   'status.draft': 'مسودة',
   'status.published': 'منشور',
   'dashboard.edit': 'تعديل الموقع',
+  'dashboard.content': 'المشاريع والعقارات',
 };
 
 const dictionaries: Record<Lang, Record<Key, string>> = { en, ar };

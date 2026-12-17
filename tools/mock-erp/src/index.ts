@@ -3,10 +3,12 @@
  * (livix-crm-frontend: lib/site-registry.ts, lib/wordpress-push.ts, app/api/sync/wordpress/route.ts).
  *
  *   POST /api/sites/connect   {id, name, url, secret} → calls {url}/wp-json/livix-saas/v1/site/handshake
- *   POST /api/sync/wordpress  signed pushes: timestamp window, HMAC, single use, event rules
+ *   POST /api/sync/wordpress  signed pushes: timestamp window, HMAC, single use, event rules; contacts and
+ *                             deals stored as WordPress rows, properties as the ERP property store keeps them
  *
  * Differences on purpose: no ERP sign-in for connect, http:// and localhost sites are allowed, and the
- * state is in memory. Test controls: GET /__mock/state, POST /__mock/fail {status, times}, POST /__mock/reset.
+ * state is in memory. Test controls: GET /__mock/state, POST /__mock/fail {status, times}, POST /__mock/reset,
+ * POST /__mock/sites {id, secret} (register a site without the handshake).
  */
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
@@ -41,13 +43,23 @@ export interface MockState {
   /** site id → record id → record, as the ERP stores WordPress rows */
   contacts: Map<string, Map<number, Record<string, unknown>>>;
   deals: Map<string, Map<number, Record<string, unknown>>>;
+  /** site id → property_id → property (lib/property-store.ts) */
+  properties: Map<string, Map<number, StoredProperty>>;
   pushes: PushRecord[];
   nonces: Set<string>;
   failures: { status: number; code: string; times: number } | null;
 }
 
 export function emptyState(): MockState {
-  return { sites: new Map(), contacts: new Map(), deals: new Map(), pushes: [], nonces: new Set(), failures: null };
+  return {
+    sites: new Map(),
+    contacts: new Map(),
+    deals: new Map(),
+    properties: new Map(),
+    pushes: [],
+    nonces: new Set(),
+    failures: null,
+  };
 }
 
 class HttpError extends Error {
@@ -146,6 +158,62 @@ function parsePushEvents(payload: unknown): { events: PushEvent[]; pluginVersion
   };
 }
 
+export interface StoredProperty {
+  property_id: number;
+  property_title: string;
+  price_sar: number;
+  city: string;
+  district: string;
+  type: string;
+  status: string;
+  bedrooms: number;
+  master_bedrooms: number;
+  rooms: number;
+  bathrooms: number;
+  garage: number;
+  driver_room: number;
+  area_sqm: number;
+  land_area_sqm: number;
+  near_park?: boolean;
+  features: string;
+  url: string;
+  updated_at: string;
+}
+
+const text = (value: unknown, max = 200) => (typeof value === 'string' ? value.trim().slice(0, max) : '');
+const positive = (value: unknown) => {
+  const parsed = typeof value === 'number' ? value : Number(String(value ?? '').replace(/[^\d.]/g, ''));
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : 0;
+};
+
+/** The ERP's propertyFromPush (lib/property-store.ts): known fields only, anything else dropped. */
+export function propertyFromPush(record: Record<string, unknown>): StoredProperty | null {
+  const id = Number(record.property_id);
+  if (!Number.isInteger(id) || id <= 0) return null;
+  const url = text(record.url, 500);
+  return {
+    property_id: id,
+    property_title: text(record.property_title),
+    price_sar: positive(record.price_sar),
+    city: text(record.city, 80),
+    district: text(record.district, 80),
+    type: text(record.type, 120),
+    status: text(record.status, 120),
+    bedrooms: Math.round(positive(record.bedrooms)),
+    master_bedrooms: Math.round(positive(record.master_bedrooms)),
+    rooms: Math.round(positive(record.rooms)),
+    bathrooms: Math.round(positive(record.bathrooms)),
+    garage: Math.round(positive(record.garage)),
+    driver_room: Math.round(positive(record.driver_room)),
+    area_sqm: positive(record.area_sqm),
+    land_area_sqm: positive(record.land_area_sqm),
+    ...(typeof record.near_park === 'boolean' ? { near_park: record.near_park } : {}),
+    features: text(record.features, 1000),
+    url: /^https?:\/\//i.test(url) ? url : '',
+    updated_at: new Date().toISOString(),
+  };
+}
+
 function store(map: Map<string, Map<number, Record<string, unknown>>>, site: string, record: Record<string, unknown>) {
   const id = Number(record.id);
   if (!Number.isSafeInteger(id) || id <= 0 || id >= ERP_ID_BASE) return false;
@@ -185,7 +253,22 @@ async function handlePush(state: MockState, req: IncomingMessage, res: ServerRes
     record.client = client;
     let contacts = 0;
     let deals = 0;
+    let properties = 0;
+    if (!state.properties.has(site.id)) state.properties.set(site.id, new Map());
+    const siteProperties = state.properties.get(site.id)!;
     for (const event of events) {
+      if (event.type === 'property') {
+        // As applyPush: deletes always apply; upserts keep only the known fields.
+        if (event.action === 'delete') siteProperties.delete(event.id);
+        else {
+          const property = propertyFromPush(event.record!);
+          if (property) {
+            siteProperties.set(property.property_id, property);
+            properties += 1;
+          }
+        }
+        continue;
+      }
       if (event.action !== 'upsert' || !event.record) continue;
       if (event.type === 'contact' && store(state.contacts, site.id, event.record)) contacts += 1;
       if (event.type === 'deal' && store(state.deals, site.id, event.record)) deals += 1;
@@ -199,6 +282,7 @@ async function handlePush(state: MockState, req: IncomingMessage, res: ServerRes
       deals,
       deleted: 0,
       plugin_version: pluginVersion,
+      ...(properties ? { properties } : {}),
     });
   } catch (error) {
     const e = error instanceof HttpError ? error : new HttpError(503, 'error', 'The ERP could not apply the changes.');
@@ -281,6 +365,7 @@ export function stateSnapshot(state: MockState) {
     sites: [...state.sites.values()].map(({ secret: _secret, ...site }) => site),
     contacts: tables(state.contacts),
     deals: tables(state.deals),
+    properties: Object.fromEntries([...state.properties].map(([site, rows]) => [site, [...rows.values()]])),
     pushes: state.pushes,
   };
 }
@@ -306,6 +391,21 @@ export async function startMockErp(options: { port?: number; host?: string; log?
         const input = JSON.parse((await readBody(req)) || '{}') as { status?: number; times?: number; code?: string };
         state.failures = { status: input.status ?? 503, code: input.code ?? 'error', times: input.times ?? 1 };
         return json(res, 200, { success: true });
+      }
+      if (route === 'POST /__mock/sites') {
+        const input = JSON.parse((await readBody(req)) || '{}') as { id?: string; secret?: string; name?: string };
+        if (!SITE_ID_PATTERN.test(input.id ?? '') || (input.secret ?? '').length < 24)
+          return json(res, 422, { success: false, code: 'invalid', message: 'id and secret (24+) needed.' });
+        state.sites.set(input.id!, {
+          id: input.id!,
+          name: input.name ?? input.id!,
+          url: 'http://registered.invalid',
+          secret: input.secret!,
+          site_uid: crypto.randomUUID(),
+          plugin_version: '',
+          client: '',
+        });
+        return json(res, 201, { success: true });
       }
       if (route === 'POST /__mock/reset') {
         Object.assign(state, emptyState());

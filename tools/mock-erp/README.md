@@ -8,14 +8,16 @@ A local stand-in for the two ERP endpoints a published site talks to, written fr
   allowed.
 - `POST /api/sync/wordpress`: checks the signature, the 5-minute timestamp window, single use of each signature
   (409 on a replay), at most 200 events, and the ERP's record rules (ids below 10,000,000, `record.id` equal to the
-  event id). Accepted contacts and deals are kept in memory with the fields the ERP keeps.
+  event id). Accepted contacts and deals are kept in memory with the fields the ERP keeps; `property` events go to
+  a property store per site, upserts kept with the fields `lib/property-store.ts` keeps and deletes applied.
 
 Test controls: `GET /__mock/state`, `POST /__mock/fail {status, times, code}` (the next pushes fail),
+`POST /__mock/sites {id, secret, name?}` (the ERP knows a site without the handshake, as after a connection),
 `POST /__mock/reset`.
 
 ```bash
 npm run start -w @dsb/mock-erp -- --port 4180
 ```
 
-It is used by the bridge tests and by `npm run preview -- <design> --bridge`. It is not a substitute for testing
+It is used by the bridge and platform tests, `npm run qa:content` and `npm run preview -- <design> --bridge`. It is not a substitute for testing
 against the real ERP before a release.

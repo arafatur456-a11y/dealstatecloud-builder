@@ -2,7 +2,7 @@
   "name": "@dsb/platform",
   "version": "0.0.0",
   "private": true,
-  "description": "The platform: sign-up, onboarding, dashboard, site preview (later: builder, publish)",
+  "description": "The platform: sign-up, onboarding, dashboard, site preview, builder, projects and listings manager",
   "type": "module",
   "scripts": {
     "prepare-runtime": "npm run build -w @dsb/runtime",
@@ -26,6 +26,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@dsb/mock-erp": "0.0.0",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",

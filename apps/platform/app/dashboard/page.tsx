@@ -84,6 +84,9 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
                   <Link href={`/sites/${site.id}/edit`} className="btn !py-1.5 text-sm" data-edit-site>
                     {t('dashboard.edit')}
                   </Link>
+                  <Link href={`/sites/${site.id}/content`} className="btn-ghost !py-1.5 text-sm" data-manage-content>
+                    {t('dashboard.content')}
+                  </Link>
                   <span className="ms-1 text-sm text-muted">{t('dashboard.preview')}:</span>
                   <a href={`${base}/ar/`} target="_blank" rel="noopener" className="btn-ghost !py-1.5 text-sm">
                     {t('dashboard.previewAr')}

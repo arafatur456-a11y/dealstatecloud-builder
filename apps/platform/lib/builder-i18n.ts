@@ -88,9 +88,12 @@ const en = {
   'media.deleteConfirm': 'Delete this image from the library?',
   'media.inUse': 'This image is used on the site. Replace it there first.',
   'media.error.type': 'Only JPG, PNG, WebP, GIF and AVIF images can be uploaded.',
-  'media.error.size': 'This image is too large (4 MB at most).',
+  'media.error.size': 'This file is too large (4 MB at most).',
   'media.error.quota': 'The media library is full. Delete images you no longer use.',
   'media.error.generic': 'The upload failed. Please try again.',
+  'media.titlePdf': 'Brochures (PDF)',
+  'media.dropPdf': 'or drop PDF files here (4 MB at most).',
+  'media.error.typePdf': 'Only PDF files can be uploaded here.',
   'site.group.brand': 'Brand',
 } as const;
 
@@ -183,9 +186,12 @@ const ar: Record<BuilderKey, string> = {
   'media.deleteConfirm': 'حذف هذه الصورة من المكتبة؟',
   'media.inUse': 'هذه الصورة مستخدمة في الموقع. استبدلها هناك أولاً.',
   'media.error.type': 'يمكن رفع صور JPG وPNG وWebP وGIF وAVIF فقط.',
-  'media.error.size': 'الصورة كبيرة جداً (4 ميغابايت كحد أقصى).',
+  'media.error.size': 'الملف كبير جداً (4 ميغابايت كحد أقصى).',
   'media.error.quota': 'مكتبة الوسائط ممتلئة. احذف الصور غير المستخدمة.',
   'media.error.generic': 'فشل الرفع. حاول مرة أخرى.',
+  'media.titlePdf': 'الكتيبات (PDF)',
+  'media.dropPdf': 'أو أفلت ملفات PDF هنا (4 ميغابايت كحد أقصى).',
+  'media.error.typePdf': 'يمكن رفع ملفات PDF فقط هنا.',
   'site.group.brand': 'الهوية',
 };
 

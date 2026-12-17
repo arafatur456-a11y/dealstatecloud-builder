@@ -1,8 +1,11 @@
 'use client';
-/** The media library dialog: pick an image, upload new ones (large photos are resized first), delete unused ones. */
+/**
+ * The media library dialog: pick an image (or a PDF brochure), upload new ones (large photos are resized
+ * first), delete unused ones.
+ */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { BT } from '../../../lib/builder-i18n';
-import { mediaUrl } from './context';
+import { mediaUrl, type MediaKind } from './context';
 
 interface MediaItem {
   path: string;
@@ -12,11 +15,15 @@ interface MediaItem {
 
 const MAX_SIDE = 2400;
 const MAX_BYTES = 3.8 * 1024 * 1024;
-const ACCEPT = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif'];
+const ACCEPT: Record<MediaKind, string[]> = {
+  image: ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif'],
+  pdf: ['application/pdf'],
+};
+const isPdf = (path: string) => /\.pdf$/i.test(path);
 
 /** Photos larger than the site ever shows are scaled down in the browser before upload (also keeps under 4 MB). */
 async function prepare(file: File): Promise<Blob> {
-  if (file.type === 'image/gif' || file.type === 'image/avif') return file;
+  if (file.type === 'application/pdf' || file.type === 'image/gif' || file.type === 'image/avif') return file;
   let bitmap: ImageBitmap;
   try {
     bitmap = await createImageBitmap(file);
@@ -44,12 +51,14 @@ export function MediaLibrary({
   siteId,
   t,
   open,
+  kind = 'image',
   onPick,
   onClose,
 }: {
   siteId: string;
   t: BT;
   open: boolean;
+  kind?: MediaKind;
   onPick: (path: string) => void;
   onClose: () => void;
 }) {
@@ -78,8 +87,8 @@ export function MediaLibrary({
     setError(null);
     let last: string | null = null;
     for (const file of Array.from(files)) {
-      if (!ACCEPT.includes(file.type)) {
-        setError(t('media.error.type'));
+      if (!ACCEPT[kind].includes(file.type)) {
+        setError(kind === 'pdf' ? t('media.error.typePdf') : t('media.error.type'));
         continue;
       }
       setBusy(file.name);
@@ -92,7 +101,9 @@ export function MediaLibrary({
         const code = res ? (((await res.json().catch(() => ({}))) as { error?: string }).error ?? '') : '';
         setError(
           code === 'type'
-            ? t('media.error.type')
+            ? kind === 'pdf'
+              ? t('media.error.typePdf')
+              : t('media.error.type')
             : code === 'size'
               ? t('media.error.size')
               : code === 'quota'
@@ -114,8 +125,9 @@ export function MediaLibrary({
     await load();
   }
 
-  const own = items?.filter((i) => i.source === 'site') ?? [];
-  const design = items?.filter((i) => i.source === 'design') ?? [];
+  const shown = items?.filter((i) => isPdf(i.path) === (kind === 'pdf')) ?? [];
+  const own = shown.filter((i) => i.source === 'site');
+  const design = shown.filter((i) => i.source === 'design');
 
   const grid = (list: MediaItem[], deletable: boolean) => (
     <ul className="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-5">
@@ -130,8 +142,17 @@ export function MediaLibrary({
               onClose();
             }}
           >
-            {/* library thumbnails come from an API route */}
-            <img src={mediaUrl(siteId, item.path)} alt="" loading="lazy" className="aspect-[4/3] w-full object-cover" />
+            {isPdf(item.path) ? (
+              <span className="grid aspect-[4/3] w-full place-items-center text-2xl font-bold text-gold">PDF</span>
+            ) : (
+              // library thumbnails come from an API route
+              <img
+                src={mediaUrl(siteId, item.path)}
+                alt=""
+                loading="lazy"
+                className="aspect-[4/3] w-full object-cover"
+              />
+            )}
             <span className="block truncate px-2 py-1 text-[11px] text-muted" dir="ltr">
               {item.path.split('/').pop()}
             </span>
@@ -171,7 +192,7 @@ export function MediaLibrary({
       }}
     >
       <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-3">
-        <h2 className="text-lg font-semibold">{t('media.title')}</h2>
+        <h2 className="text-lg font-semibold">{kind === 'pdf' ? t('media.titlePdf') : t('media.title')}</h2>
         <button type="button" className="btn-ghost !px-3 !py-1.5 text-sm" onClick={onClose}>
           {t('close')}
         </button>
@@ -184,7 +205,7 @@ export function MediaLibrary({
             {t('media.upload')}
             <input
               type="file"
-              accept={ACCEPT.join(',')}
+              accept={ACCEPT[kind].join(',')}
               multiple
               className="sr-only"
               data-upload
@@ -195,7 +216,7 @@ export function MediaLibrary({
               }}
             />
           </label>
-          <p className="text-xs text-muted">{t('media.drop')}</p>
+          <p className="text-xs text-muted">{kind === 'pdf' ? t('media.dropPdf') : t('media.drop')}</p>
           {busy ? (
             <p role="status" className="text-sm text-gold">
               {t('media.uploading', { name: busy })}

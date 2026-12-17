@@ -13,9 +13,11 @@ export interface BuilderEnv {
   problems: Problem[];
   /** Section anchors on the current page, offered as link targets. */
   anchors: string[];
-  /** Opens the media library; the chosen file's path is passed to onPick. */
-  pickMedia: (onPick: (path: string) => void) => void;
+  /** Opens the media library (images, or PDF brochures); the chosen file's path is passed to onPick. */
+  pickMedia: (onPick: (path: string) => void, kind?: MediaKind) => void;
 }
+
+export type MediaKind = 'image' | 'pdf';
 
 export const BuilderContext = createContext<BuilderEnv | null>(null);
 

@@ -1,6 +1,7 @@
 /**
- * Media uploaded in the builder. Only raster images are accepted, recognised by their first bytes (never by
- * the name or the browser's type): files are served from the platform's own origin, so SVG and HTML are refused.
+ * Media uploaded in the builder. Only raster images and PDF brochures are accepted, recognised by their first
+ * bytes (never by the name or the browser's type): files are served from the platform's own origin, so SVG and
+ * HTML are refused.
  */
 
 export const MAX_UPLOAD_BYTES = 4 * 1024 * 1024; // Vercel functions take request bodies up to 4.5 MB
@@ -15,7 +16,12 @@ export const IMAGE_TYPES: Record<string, string> = {
   avif: 'image/avif',
 };
 
-export const MEDIA_MIME: Record<string, string> = { ...IMAGE_TYPES, jpeg: 'image/jpeg', svg: 'image/svg+xml' };
+export const MEDIA_MIME: Record<string, string> = {
+  ...IMAGE_TYPES,
+  jpeg: 'image/jpeg',
+  svg: 'image/svg+xml',
+  pdf: 'application/pdf',
+};
 
 const startsWith = (bytes: Uint8Array, sig: number[], offset = 0) => sig.every((b, i) => bytes[offset + i] === b);
 const ascii = (bytes: Uint8Array, from: number, to: number) => String.fromCharCode(...bytes.subarray(from, to));
@@ -30,6 +36,14 @@ export function sniffImage(bytes: Uint8Array): keyof typeof IMAGE_TYPES | null {
   if (ascii(bytes, 4, 8) === 'ftyp' && /^avi[fs]$/.test(ascii(bytes, 8, 12))) return 'avif';
   return null;
 }
+
+/** The type of an accepted upload: an image, or a PDF (brochures). */
+export function sniffUpload(bytes: Uint8Array): keyof typeof IMAGE_TYPES | 'pdf' | null {
+  if (bytes.length >= 8 && ascii(bytes, 0, 5) === '%PDF-') return 'pdf';
+  return sniffImage(bytes);
+}
+
+export const isPdfPath = (path: string) => /\.pdf$/i.test(path);
 
 /** media/uploads/<random>-<name>.<ext>, the name reduced to safe ASCII. */
 export function uploadPath(fileName: string, ext: string, random: string): string {

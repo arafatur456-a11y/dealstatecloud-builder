@@ -1,5 +1,15 @@
 /** Drizzle view of migrations/*.sql (the SQL files are the source of truth for the tables). */
-import { bigint, char, customType, datetime, int, mysqlTable, primaryKey, varchar } from 'drizzle-orm/mysql-core';
+import {
+  bigint,
+  char,
+  customType,
+  datetime,
+  int,
+  mysqlTable,
+  primaryKey,
+  smallint,
+  varchar,
+} from 'drizzle-orm/mysql-core';
 
 /** JSON kept as LONGTEXT: MariaDB's JSON is LONGTEXT anyway, and drivers differ in parsing it. */
 const jsonText = <T>() =>
@@ -44,6 +54,10 @@ export const sites = mysqlTable('sites', {
   domain: varchar('domain', { length: 200 }),
   status: varchar('status', { length: 16 }).$type<'draft' | 'published'>().notNull(),
   revision: int('revision', { unsigned: true }).notNull().default(0),
+  /** Last outcome of sending listings to the ERP (see lib/erp-sync.ts). */
+  erpState: varchar('erp_state', { length: 16 }).$type<ErpState>(),
+  erpSyncedAt: datetime('erp_synced_at', { fsp: 3 }),
+  erpError: varchar('erp_error', { length: 255 }),
   createdAt: datetime('created_at', { fsp: 3 }).notNull(),
   updatedAt: datetime('updated_at', { fsp: 3 }).notNull(),
 });
@@ -58,6 +72,27 @@ export const siteMedia = mysqlTable(
     createdAt: datetime('created_at', { fsp: 3 }).notNull(),
   },
   (table) => [primaryKey({ columns: [table.siteId, table.path] })],
+);
+
+export type ErpState = 'synced' | 'waiting' | 'retrying' | 'failed' | 'no-erp';
+
+export const erpOutbox = mysqlTable(
+  'erp_outbox',
+  {
+    siteId: varchar('site_id', { length: 24 }).notNull(),
+    kind: varchar('kind', { length: 16 }).$type<'property'>().notNull(),
+    erpId: int('erp_id', { unsigned: true }).notNull(),
+    action: varchar('action', { length: 8 }).$type<'upsert' | 'delete'>().notNull(),
+    record: jsonText<Record<string, unknown> | null>()('record'),
+    seq: int('seq', { unsigned: true }).notNull(),
+    attempts: int('attempts', { unsigned: true }).notNull(),
+    nextAt: datetime('next_at', { fsp: 3 }).notNull(),
+    lastStatus: smallint('last_status'),
+    lastError: varchar('last_error', { length: 255 }),
+    createdAt: datetime('created_at', { fsp: 3 }).notNull(),
+    updatedAt: datetime('updated_at', { fsp: 3 }).notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.siteId, table.kind, table.erpId] })],
 );
 
 export const rateLimits = mysqlTable('rate_limits', {

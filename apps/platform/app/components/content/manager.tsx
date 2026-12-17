@@ -1,0 +1,612 @@
+'use client';
+/**
+ * The projects and listings manager: a list of the site's projects and listings, an editor for one of them
+ * (saved with Save or Ctrl+S), a live preview of its page, and the state of the ERP sync.
+ */
+import Link from 'next/link';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import {
+  describeIssue,
+  projectSchema,
+  propertySchema,
+  type PageKey,
+  type Problem,
+  type Project,
+  type Property,
+  type SiteConfig,
+  type SiteContent,
+} from '@dsb/schema';
+import { builderT } from '../../../lib/builder-i18n';
+import { contentT, type CT } from '../../../lib/content-i18n';
+import { blankProject, blankProperty, itemPagePath, propertyTypeLabel } from '../../../lib/content-model';
+import type { Lang } from '../../../lib/i18n';
+import { BuilderContext, type BuilderEnv, type MediaKind } from '../builder/context';
+import { MediaLibrary } from '../builder/media-library';
+import { PreviewFrame } from '../builder/preview-frame';
+import { ProjectEditor } from './project-editor';
+import { PropertyEditor, type EditableProperty } from './property-editor';
+
+export interface SyncState {
+  state: 'synced' | 'waiting' | 'retrying' | 'failed' | 'no-erp' | null;
+  syncedAt: string | null;
+  error: string | null;
+  pending: number;
+  failed: number;
+  erpConfigured: boolean;
+}
+
+interface Props {
+  site: { id: string; name: string };
+  pages: PageKey[];
+  config: SiteConfig;
+  content: SiteContent;
+  sync: SyncState;
+  lang: Lang;
+  suggestions: { amenities: { key: string; label: string }[]; features: { key: string; label: string }[] };
+}
+
+type Kind = 'project' | 'property';
+interface Open {
+  kind: Kind;
+  /** Slug or property_id as stored; null for an item not saved yet. */
+  key: string | null;
+  etag: string | null;
+  original: string;
+  draft: Project | EditableProperty;
+}
+type SaveState = 'idle' | 'saving' | 'saved' | 'invalid' | 'conflict' | 'error';
+
+/** The same short hash the server uses (sha-256 of the item's JSON, 16 hex digits). */
+async function etagOf(item: unknown): Promise<string> {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(item)));
+  return [...new Uint8Array(digest)]
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('')
+    .slice(0, 16);
+}
+
+function localProblems(open: Open): Problem[] {
+  const parsed =
+    open.kind === 'project'
+      ? projectSchema.safeParse(open.draft)
+      : propertySchema.safeParse({ ...open.draft, property_id: (open.draft as EditableProperty).property_id ?? 1 });
+  return parsed.success ? [] : parsed.error.issues.map((issue) => describeIssue(issue));
+}
+
+export function ContentManager({ site, pages, config, content: initial, sync: initialSync, lang, suggestions }: Props) {
+  const ct = useMemo(() => contentT(lang), [lang]);
+  const t = useMemo(() => builderT(lang), [lang]);
+  const [content, setContent] = useState(initial);
+  const [tab, setTab] = useState<'projects' | 'properties'>(
+    initial.projects.length || !initial.properties.length ? 'projects' : 'properties',
+  );
+  const [search, setSearch] = useState('');
+  const [open, setOpen] = useState<Open | null>(null);
+  const [save, setSave] = useState<SaveState>('idle');
+  const [serverProblems, setServerProblems] = useState<Problem[]>([]);
+  const [attempted, setAttempted] = useState(false);
+  const [sync, setSync] = useState(initialSync);
+  const [syncBusy, setSyncBusy] = useState(false);
+  const [version, setVersion] = useState(0);
+  const [previewLang, setPreviewLang] = useState<'en' | 'ar'>(config.site.languages.default);
+  const [picking, setPicking] = useState<{ onPick: (path: string) => void; kind: MediaKind } | null>(null);
+
+  const dirty = open !== null && (open.key === null || JSON.stringify(open.draft) !== open.original);
+  const problems = useMemo(
+    () => (open ? [...serverProblems, ...(attempted ? localProblems(open) : [])] : []),
+    [open, serverProblems, attempted],
+  );
+
+  const pickMedia = useCallback(
+    (onPick: (path: string) => void, kind: MediaKind = 'image') => setPicking({ onPick, kind }),
+    [],
+  );
+  const env: BuilderEnv = { siteId: site.id, lang, t, config, content, problems, anchors: [], pickMedia };
+
+  /* --- choosing an item --- */
+  const leaveOk = () => !dirty || confirm(ct('edit.switch'));
+  const choose = async (kind: Kind, item: Project | Property) => {
+    if (!leaveOk()) return;
+    setOpen({
+      kind,
+      key: kind === 'project' ? (item as Project).slug : String((item as Property).property_id),
+      etag: await etagOf(item),
+      original: JSON.stringify(item),
+      draft: structuredClone(item),
+    });
+    setSave('idle');
+    setServerProblems([]);
+    setAttempted(false);
+  };
+  const create = (kind: Kind) => {
+    if (!leaveOk()) return;
+    const draft =
+      kind === 'project'
+        ? blankProject(content, content.projects[0]?.cover ?? '')
+        : (blankProperty(content) as EditableProperty);
+    setOpen({ kind, key: null, etag: null, original: JSON.stringify(draft), draft });
+    setSave('idle');
+    setServerProblems([]);
+    setAttempted(false);
+  };
+  const edit = (draft: Open['draft']) => {
+    setOpen((o) => (o ? { ...o, draft } : o));
+    setServerProblems([]);
+    if (save !== 'conflict') setSave('idle');
+  };
+
+  /* --- ERP status --- */
+  const refreshSync = useCallback(async () => {
+    const res = await fetch(`/api/sites/${site.id}/erp-sync`, { cache: 'no-store' }).catch(() => null);
+    if (res?.ok) setSync((await res.json()) as SyncState);
+  }, [site.id]);
+  const runSync = async (action: 'send' | 'resend') => {
+    if (action === 'resend' && !confirm(ct('erp.resendConfirm'))) return;
+    setSyncBusy(true);
+    const res = await fetch(`/api/sites/${site.id}/erp-sync`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action }),
+    }).catch(() => null);
+    if (res?.ok) setSync((await res.json()) as SyncState);
+    setSyncBusy(false);
+  };
+
+  /* --- saving --- */
+  const doSave = useCallback(async () => {
+    if (!open || save === 'saving') return;
+    setAttempted(true);
+    setSave('saving');
+    const base = `/api/sites/${site.id}/${open.kind === 'project' ? 'projects' : 'properties'}`;
+    const field = open.kind === 'project' ? 'project' : 'property';
+    const res = await fetch(open.key === null ? base : `${base}/${encodeURIComponent(open.key)}`, {
+      method: open.key === null ? 'POST' : 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ etag: open.etag, [field]: open.draft }),
+    }).catch(() => null);
+    if (!res) return setSave('error');
+    const body = (await res.json().catch(() => ({}))) as {
+      ok?: boolean;
+      key?: string;
+      etag?: string;
+      item?: Project | Property;
+      problems?: Problem[];
+    };
+    if (res.ok && body.item && body.key) {
+      const item = body.item;
+      setContent((c) => {
+        if (open.kind === 'project') {
+          const list = c.projects.filter((p) => p.slug !== open.key);
+          const at = open.key === null ? list.length : c.projects.findIndex((p) => p.slug === open.key);
+          list.splice(at, 0, item as Project);
+          // A renamed project: listings follow it (the server did the same).
+          const properties =
+            open.key && open.key !== body.key
+              ? c.properties.map((p) => (p.project === open.key ? { ...p, project: body.key } : p))
+              : c.properties;
+          return { projects: list, properties };
+        }
+        const list = c.properties.filter((p) => String(p.property_id) !== open.key);
+        const at = open.key === null ? list.length : c.properties.findIndex((p) => String(p.property_id) === open.key);
+        list.splice(at, 0, item as Property);
+        return { ...c, properties: list };
+      });
+      setOpen((o) =>
+        o === open
+          ? {
+              ...o,
+              key: body.key!,
+              etag: body.etag ?? null,
+              original: JSON.stringify(item),
+              draft: structuredClone(item),
+            }
+          : o && { ...o, key: body.key!, etag: body.etag ?? null, original: JSON.stringify(item) },
+      );
+      setServerProblems([]);
+      setAttempted(false);
+      setSave('saved');
+      setVersion((v) => v + 1);
+      setTimeout(() => void refreshSync(), 1500);
+      return;
+    }
+    if (res.status === 409 && body.etag !== undefined) return setSave('conflict');
+    if (res.status === 422) {
+      setServerProblems(body.problems ?? []);
+      return setSave('invalid');
+    }
+    setSave('error');
+  }, [open, save, site.id, refreshSync]);
+
+  const doDelete = async () => {
+    if (!open) return;
+    if (!confirm(ct(open.kind === 'project' ? 'edit.deleteProject' : 'edit.deleteProperty'))) return;
+    if (open.key !== null) {
+      const base = `/api/sites/${site.id}/${open.kind === 'project' ? 'projects' : 'properties'}`;
+      const res = await fetch(`${base}/${encodeURIComponent(open.key)}`, { method: 'DELETE' }).catch(() => null);
+      if (!res?.ok && res?.status !== 404) return setSave('error');
+      setContent((c) =>
+        open.kind === 'project'
+          ? {
+              projects: c.projects.filter((p) => p.slug !== open.key),
+              properties: c.properties.map((p) => {
+                if (p.project !== open.key) return p;
+                const { project: _gone, ...rest } = p;
+                return rest;
+              }),
+            }
+          : { ...c, properties: c.properties.filter((p) => String(p.property_id) !== open.key) },
+      );
+      setVersion((v) => v + 1);
+      setTimeout(() => void refreshSync(), 1500);
+    }
+    setOpen(null);
+    setSave('idle');
+  };
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+        e.preventDefault();
+        void doSave();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [doSave]);
+
+  useEffect(() => {
+    if (!dirty) return;
+    const onLeave = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = ct('edit.leave');
+    };
+    window.addEventListener('beforeunload', onLeave);
+    return () => window.removeEventListener('beforeunload', onLeave);
+  }, [dirty, ct]);
+
+  /* --- list --- */
+  const needle = search.trim().toLowerCase();
+  const projects = content.projects.filter(
+    (p) => !needle || `${p.name.en} ${p.name.ar} ${p.slug}`.toLowerCase().includes(needle),
+  );
+  const properties = content.properties.filter(
+    (p) => !needle || `${p.title.en} ${p.title.ar} ${p.slug} ${p.property_id}`.toLowerCase().includes(needle),
+  );
+
+  /* --- preview --- */
+  const previewPath =
+    open && open.key !== null
+      ? open.kind === 'project'
+        ? itemPagePath(pages, { kind: 'project', slug: open.key })
+        : itemPagePath(pages, {
+            kind: 'property',
+            slug: (JSON.parse(open.original) as Property).slug,
+            project: (JSON.parse(open.original) as Property).project,
+          })
+      : null;
+  const previewSrc = previewPath ? `/preview/${site.id}/${previewLang}/${previewPath}` : null;
+
+  return (
+    <BuilderContext.Provider value={env}>
+      <div className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-ink lg:overflow-hidden" data-manager>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line bg-panel px-4 py-2.5">
+          <Link href="/dashboard" className="text-sm text-muted hover:text-gold">
+            <span className="inline-block rtl:rotate-180">←</span> {ct('back')}
+          </Link>
+          <h1 className="text-lg font-semibold">
+            {ct('title')} <span className="text-sm font-normal text-muted">· {site.name}</span>
+          </h1>
+          <SyncPanel sync={sync} busy={syncBusy} ct={ct} lang={lang} onRun={runSync} />
+          <Link href={`/sites/${site.id}/edit`} className="btn-ghost !px-3 !py-1.5 text-sm">
+            {ct('openBuilder')}
+          </Link>
+        </div>
+
+        <div className="grid flex-1 lg:min-h-0 lg:grid-cols-[17rem_minmax(0,1fr)] xl:grid-cols-[16rem_minmax(0,1fr)_minmax(0,32rem)] 2xl:grid-cols-[17rem_minmax(0,1fr)_minmax(0,40%)]">
+          <aside className="grid content-start gap-3 border-b border-line p-4 lg:overflow-y-auto lg:border-e lg:border-b-0">
+            <div className="flex rounded-lg border border-line p-0.5 text-sm" role="tablist">
+              {(['projects', 'properties'] as const).map((id) => (
+                <button
+                  key={id}
+                  type="button"
+                  role="tab"
+                  aria-selected={tab === id}
+                  data-list-tab={id}
+                  className={`flex-1 rounded-md px-3 py-1.5 transition ${tab === id ? 'bg-raised text-fg' : 'text-muted hover:text-fg'}`}
+                  onClick={() => setTab(id)}
+                >
+                  {ct(id === 'projects' ? 'tab.projects' : 'tab.properties')}
+                  <span className="ms-1 text-xs text-muted">
+                    ({id === 'projects' ? content.projects.length : content.properties.length})
+                  </span>
+                </button>
+              ))}
+            </div>
+            <input
+              type="search"
+              aria-label={ct('list.search')}
+              placeholder={ct('list.search')}
+              className="w-full rounded-lg border border-line bg-raised px-3 py-1.5 text-sm outline-none focus:border-gold"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+            <ul className="grid gap-1" data-items={tab}>
+              {tab === 'projects'
+                ? projects.map((p) => (
+                    <ListItem
+                      key={p.slug}
+                      active={open?.kind === 'project' && open.key === p.slug}
+                      title={p.name[lang] || p.slug}
+                      sub={`${ct('list.units', { n: p.units.length })} · ${p.district[lang] || p.city[lang]}`}
+                      data={p.slug}
+                      onClick={() => void choose('project', p)}
+                    />
+                  ))
+                : properties.map((p) => (
+                    <ListItem
+                      key={p.property_id}
+                      active={open?.kind === 'property' && open.key === String(p.property_id)}
+                      title={p.title[lang] || p.slug}
+                      sub={`${propertyTypeLabel(p.type)[lang]} · ${new Intl.NumberFormat(lang === 'ar' ? 'ar-SA' : 'en-US').format(p.price_sar)}`}
+                      data={String(p.property_id)}
+                      onClick={() => void choose('property', p)}
+                    />
+                  ))}
+              {open?.key === null && open.kind === (tab === 'projects' ? 'project' : 'property') ? (
+                <ListItem active title={ct('list.unsaved')} sub="" data="new" onClick={() => undefined} />
+              ) : null}
+            </ul>
+            {(tab === 'projects' ? content.projects : content.properties).length ? null : (
+              <p className="text-sm text-muted">{ct(tab === 'projects' ? 'list.noProjects' : 'list.noProperties')}</p>
+            )}
+            <button
+              type="button"
+              className="btn justify-self-start !py-1.5 text-sm"
+              data-add={tab}
+              onClick={() => create(tab === 'projects' ? 'project' : 'property')}
+            >
+              + {ct(tab === 'projects' ? 'list.addProject' : 'list.addProperty')}
+            </button>
+          </aside>
+
+          <main className="min-w-0 p-4 pt-0 sm:px-6 lg:overflow-y-auto">
+            {open ? (
+              <div className="grid gap-5" data-editor={open.kind} data-key={open.key ?? 'new'}>
+                <div className="sticky top-0 z-20 -mx-4 flex flex-wrap items-center gap-2 border-b border-line bg-ink/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
+                  <h2 className="me-auto min-w-0 truncate text-lg font-semibold">
+                    {open.kind === 'project'
+                      ? (open.draft as Project).name[lang] || (open.draft as Project).slug
+                      : (open.draft as EditableProperty).title[lang] || (open.draft as EditableProperty).slug}
+                  </h2>
+                  <SaveNote state={save} dirty={dirty} count={problems.length} ct={ct} />
+                  <button type="button" className="text-sm text-danger hover:underline" onClick={doDelete} data-delete>
+                    {ct('edit.delete')}
+                  </button>
+                  <button
+                    type="button"
+                    className="btn !py-1.5 text-sm"
+                    data-save
+                    disabled={save === 'saving' || save === 'conflict' || (!dirty && save !== 'invalid')}
+                    onClick={() => void doSave()}
+                  >
+                    {save === 'saving' ? ct('edit.saving') : ct('edit.save')}
+                  </button>
+                </div>
+                {save === 'conflict' ? (
+                  <div role="alert" className="rounded-lg border border-danger/50 bg-danger/10 p-3 text-sm">
+                    <p>{ct('edit.conflict')}</p>
+                    <button type="button" className="mt-1 text-gold underline" onClick={() => location.reload()}>
+                      {ct('edit.reload')}
+                    </button>
+                  </div>
+                ) : null}
+                {open.kind === 'project' ? (
+                  <ProjectEditor
+                    key={open.key ?? 'new'}
+                    project={open.draft as Project}
+                    onChange={edit}
+                    ct={ct}
+                    amenities={suggestions.amenities}
+                  />
+                ) : (
+                  <PropertyEditor
+                    key={open.key ?? 'new'}
+                    property={open.draft as EditableProperty}
+                    projects={content.projects}
+                    onChange={edit}
+                    ct={ct}
+                    features={suggestions.features}
+                  />
+                )}
+              </div>
+            ) : (
+              <p className="mt-16 text-center text-muted">{ct('list.choose')}</p>
+            )}
+          </main>
+
+          <section
+            className="hidden min-h-0 flex-col gap-2 border-s border-line p-4 xl:flex"
+            aria-label={ct('preview.title')}
+          >
+            <div className="flex items-center gap-2">
+              <h2 className="me-auto text-sm font-semibold">{ct('preview.title')}</h2>
+              <div className="flex rounded-lg border border-line p-0.5 text-xs">
+                {(['en', 'ar'] as const)
+                  .filter((l) => config.site.languages.enabled.includes(l))
+                  .map((l) => (
+                    <button
+                      key={l}
+                      type="button"
+                      aria-pressed={previewLang === l}
+                      className={`rounded-md px-2 py-1 ${previewLang === l ? 'bg-raised text-fg' : 'text-muted'}`}
+                      onClick={() => setPreviewLang(l)}
+                    >
+                      {l === 'en' ? ct('english') : ct('arabic')}
+                    </button>
+                  ))}
+              </div>
+              {previewSrc ? (
+                <a href={previewSrc} target="_blank" rel="noopener" className="text-xs text-muted hover:text-gold">
+                  {ct('preview.open')}
+                </a>
+              ) : null}
+            </div>
+            <div className="relative flex-1">
+              {previewSrc ? (
+                <PreviewFrame
+                  src={previewSrc}
+                  version={version}
+                  device="desktop"
+                  title={ct('preview.title')}
+                  sectionIds={[]}
+                  selectedId={null}
+                  onNavigate={() => undefined}
+                  onSelect={() => undefined}
+                />
+              ) : open ? (
+                <p className="text-sm text-muted">{open.key === null ? ct('preview.save') : ct('preview.none')}</p>
+              ) : null}
+            </div>
+          </section>
+        </div>
+      </div>
+      <MediaLibrary
+        siteId={site.id}
+        t={t}
+        open={picking !== null}
+        kind={picking?.kind}
+        onPick={(path) => picking?.onPick(path)}
+        onClose={() => setPicking(null)}
+      />
+    </BuilderContext.Provider>
+  );
+}
+
+function ListItem({
+  active,
+  title,
+  sub,
+  data,
+  onClick,
+}: {
+  active: boolean;
+  title: string;
+  sub: string;
+  data: string;
+  onClick: () => void;
+}) {
+  return (
+    <li>
+      <button
+        type="button"
+        data-item-key={data}
+        aria-current={active || undefined}
+        className={`grid w-full gap-0.5 rounded-lg border px-3 py-2 text-start transition ${active ? 'border-gold bg-gold/10' : 'border-transparent hover:bg-raised'}`}
+        onClick={onClick}
+      >
+        <span className="truncate text-sm font-medium">{title}</span>
+        {sub ? <span className="truncate text-xs text-muted">{sub}</span> : null}
+      </button>
+    </li>
+  );
+}
+
+function SaveNote({ state, dirty, count, ct }: { state: SaveState; dirty: boolean; count: number; ct: CT }) {
+  const [text, tone] =
+    state === 'saving'
+      ? [ct('edit.saving'), 'text-muted']
+      : state === 'invalid'
+        ? [ct('edit.invalid', { n: count }), 'text-danger']
+        : state === 'error'
+          ? [ct('edit.error'), 'text-danger']
+          : state === 'conflict'
+            ? [ct('edit.conflict'), 'text-danger']
+            : dirty
+              ? [ct('edit.unsaved'), 'text-gold']
+              : state === 'saved'
+                ? [ct('edit.saved'), 'text-muted']
+                : ['', ''];
+  return (
+    <span role="status" className={`text-xs ${tone}`} data-save-state={dirty && state === 'idle' ? 'dirty' : state}>
+      {text}
+    </span>
+  );
+}
+
+function SyncPanel({
+  sync,
+  busy,
+  ct,
+  lang,
+  onRun,
+}: {
+  sync: SyncState;
+  busy: boolean;
+  ct: CT;
+  lang: Lang;
+  onRun: (action: 'send' | 'resend') => void;
+}) {
+  // A site whose changes were never tried yet (state null, or synced before these changes) has changes to send.
+  const state = !sync.erpConfigured
+    ? 'no-erp'
+    : sync.pending === 0
+      ? 'synced'
+      : sync.state === null || sync.state === 'synced'
+        ? 'pending'
+        : sync.state;
+  const time = sync.syncedAt
+    ? new Intl.DateTimeFormat(lang === 'ar' ? 'ar-SA' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' }).format(
+        new Date(sync.syncedAt),
+      )
+    : '';
+  const [label, tone, help] =
+    state === 'no-erp'
+      ? [ct('erp.noErp'), 'bg-muted', sync.pending ? ct('erp.noErpHelp', { n: sync.pending }) : '']
+      : state === 'synced'
+        ? [time ? ct('erp.syncedAt', { time }) : ct('erp.synced'), 'bg-ok', '']
+        : state === 'waiting'
+          ? [ct('erp.waiting'), 'bg-gold', ct('erp.waitingHelp', { n: sync.pending })]
+          : state === 'failed'
+            ? [ct('erp.failed'), 'bg-danger', sync.error ?? '']
+            : state === 'pending'
+              ? [ct('erp.pending', { n: sync.pending }), 'bg-gold', '']
+              : [ct('erp.retrying'), 'bg-gold', sync.error ?? ''];
+  return (
+    <div
+      className="ms-auto flex flex-wrap items-center gap-2 text-xs"
+      data-erp-state={state}
+      data-erp-pending={sync.pending}
+    >
+      <span className="font-semibold text-muted">{ct('erp.title')}</span>
+      <span className="inline-flex items-center gap-1.5" title={help || undefined}>
+        <span className={`inline-block size-2 rounded-full ${tone}`} />
+        {label}
+      </span>
+      {sync.pending && state !== 'no-erp' && state !== 'pending' ? (
+        <span className="text-muted">{ct('erp.pending', { n: sync.pending })}</span>
+      ) : null}
+      {sync.erpConfigured ? (
+        <>
+          <button
+            type="button"
+            className="btn-ghost !px-2.5 !py-1 text-xs"
+            disabled={busy || sync.pending === 0}
+            data-erp-send
+            onClick={() => onRun('send')}
+          >
+            {busy ? ct('erp.sending') : ct('erp.send')}
+          </button>
+          <button
+            type="button"
+            className="text-xs text-muted hover:text-gold disabled:opacity-40"
+            disabled={busy}
+            data-erp-resend
+            onClick={() => onRun('resend')}
+          >
+            {ct('erp.resend')}
+          </button>
+        </>
+      ) : null}
+    </div>
+  );
+}

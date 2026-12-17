@@ -24,7 +24,7 @@ import {
 } from '../lib/builder-model';
 import { createDb, type Db } from '../lib/db/index';
 import { migrate } from '../lib/db/migrate';
-import { sniffImage, uploadPath } from '../lib/media';
+import { sniffImage, sniffUpload, uploadPath } from '../lib/media';
 import { renderPreview } from '../lib/preview';
 import { buildStarterSite, createSite, onboardingSchema, siteForOwner, siteMediaFiles } from '../lib/sites';
 
@@ -153,6 +153,10 @@ describe('builder model', () => {
     expect(sniffImage(JPG)).toBe('jpg');
     expect(sniffImage(Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"></svg>'))).toBeNull();
     expect(sniffImage(Buffer.from('<html><script>alert(1)</script></html>'))).toBeNull();
+    // Brochures: PDF by its first bytes only.
+    expect(sniffUpload(Buffer.from('%PDF-1.7\n%âãÏÓ\n'))).toBe('pdf');
+    expect(sniffUpload(Buffer.from('<html>%PDF-1.7</html>'))).toBeNull();
+    expect(sniffImage(Buffer.from('%PDF-1.7\n%âãÏÓ\n'))).toBeNull();
     expect(uploadPath('My Villa (Front).JPEG', 'jpg', 'ab12')).toBe('media/uploads/ab12-my-villa-front.jpg');
     expect(uploadPath('صورة.png', 'png', 'ab12')).toBe('media/uploads/ab12-image.png');
   });
@@ -165,7 +169,7 @@ describe('builder with the database', () => {
   beforeAll(async () => {
     ({ db, pool } = createDb(url));
     await pool.query('SET FOREIGN_KEY_CHECKS = 0');
-    for (const table of ['site_media', 'sites', 'sessions', 'rate_limits', 'users', 'schema_migrations'])
+    for (const table of ['erp_outbox', 'site_media', 'sites', 'sessions', 'rate_limits', 'users', 'schema_migrations'])
       await pool.query(`DROP TABLE IF EXISTS ${table}`);
     await pool.query('SET FOREIGN_KEY_CHECKS = 1');
     await migrate(pool, join(import.meta.dirname, '..', 'migrations'));
@@ -218,16 +222,20 @@ describe('builder with the database', () => {
     expect(await saveConfig(db, fresh, 2, 'not a config')).toMatchObject({ ok: false, reason: 'invalid' });
   });
 
-  it('uploads images only, lists them with the design media, refuses to delete used files', async () => {
+  it('uploads images and PDFs only, lists them with the design media, refuses to delete used files', async () => {
     const { ownerId, id } = await newSite();
     expect((await addMedia(db, id, 'x.svg', Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"/>'))).ok).toBe(false);
     expect(await addMedia(db, id, 'big.png', Buffer.alloc(5 * 1024 * 1024))).toEqual({ ok: false, code: 'size' });
     const upload = await addMedia(db, id, 'Front.png', PNG);
     if (!upload.ok) throw new Error('upload');
     expect(upload.item.path).toMatch(/^media\/uploads\/[0-9a-f]{8}-front\.png$/);
+    const brochure = await addMedia(db, id, 'Price List.pdf', Buffer.from('%PDF-1.4\n%%EOF\n'));
+    expect(brochure.ok && brochure.item.path).toMatch(/^media\/uploads\/[0-9a-f]{8}-price-list\.pdf$/);
+    if (brochure.ok)
+      expect(await readMediaFile(db, id, 'dev-skyline', brochure.item.path)).toMatchObject({ mime: 'application/pdf' });
 
     const items = await listMedia(db, id, 'dev-skyline');
-    expect(items[0]).toMatchObject({ path: upload.item.path, source: 'site', size: PNG.length });
+    expect(items.find((m) => m.path === upload.item.path)).toMatchObject({ source: 'site', size: PNG.length });
     expect(items.some((m) => m.source === 'site' && m.path === 'media/brand/logo-light.svg')).toBe(true);
     expect(items.some((m) => m.source === 'design' && m.path === 'media/hero-city.svg')).toBe(true);
 
