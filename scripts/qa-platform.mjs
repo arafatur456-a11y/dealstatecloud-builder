@@ -22,7 +22,11 @@ const context = await browser.newContext({ locale: 'en-US', viewport: { width: 1
 const page = await context.newPage();
 page.on('console', (m) => m.type() === 'error' && fail(`console error on ${page.url()}: ${m.text()}`));
 page.on('pageerror', (e) => fail(`page error on ${page.url()}: ${e.message}`));
-page.on('requestfailed', (r) => fail(`request failed: ${r.url()} ${r.failure()?.errorText}`));
+// Next cancels its own prefetch / RSC requests when a navigation wins (net::ERR_ABORTED); that is not a fault.
+page.on(
+  'requestfailed',
+  (r) => r.failure()?.errorText !== 'net::ERR_ABORTED' && fail(`request failed: ${r.url()} ${r.failure()?.errorText}`),
+);
 page.on('response', (r) => r.status() >= 500 && fail(`HTTP ${r.status()} ${r.url()}`));
 const shot = async (name, target = page) =>
   shots && (await target.screenshot({ path: `${shots}/${name}.png`, fullPage: true }));
