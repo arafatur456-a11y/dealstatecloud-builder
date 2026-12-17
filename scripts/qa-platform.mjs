@@ -57,6 +57,7 @@ check(await page.getByText('This field is required.').isVisible(), 'the wizard a
 await page.getByText('Real estate developer').click();
 await page.getByRole('button', { name: 'Next' }).click();
 await page.getByRole('heading', { name: 'Choose a design' }).waitFor();
+await page.getByText('Skyline', { exact: true }).click();
 await shot('03-step-design');
 await page.getByRole('button', { name: 'Next' }).click();
 await page.getByLabel('Name in English').fill('Noura Homes');

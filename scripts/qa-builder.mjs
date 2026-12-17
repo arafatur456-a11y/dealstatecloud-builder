@@ -60,6 +60,7 @@ await page.waitForURL('**/onboarding');
 await page.getByText('Real estate developer').click();
 await page.getByRole('button', { name: 'Next', exact: true }).click();
 await page.getByRole('heading', { name: 'Choose a design' }).waitFor();
+await page.getByText('Skyline', { exact: true }).click();
 await page.getByRole('button', { name: 'Next', exact: true }).click();
 await page.getByLabel('Name in English').fill('Noura Homes');
 await page.getByLabel('Name in Arabic').fill('نورة هومز');
@@ -169,8 +170,15 @@ async function editField(field, kind, label) {
       return pickNewUpload();
     }
     case 'number': {
-      const value = 4000 + n;
-      await field.locator('input[type=number]').fill(String(value));
+      const input = field.locator('input[type=number]');
+      // Stay inside the field's bounds (a rating is 1-5) and change the value.
+      const [min, max, current] = await input.evaluate((el) => [el.min, el.max, el.value]);
+      let value = 4000 + n;
+      if (max !== '' && value > Number(max)) {
+        const low = min === '' ? 0 : Number(min);
+        value = Number(current) === Number(max) ? low : Number(max);
+      }
+      await input.fill(String(value));
       return [String(value), value.toLocaleString('en-US')];
     }
     case 'select':

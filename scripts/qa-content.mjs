@@ -84,6 +84,7 @@ await page.waitForURL('**/onboarding');
 await page.getByText('Real estate developer').click();
 await page.getByRole('button', { name: 'Next', exact: true }).click();
 await page.getByRole('heading', { name: 'Choose a design' }).waitFor();
+await page.getByText('Skyline', { exact: true }).click();
 await page.getByRole('button', { name: 'Next', exact: true }).click();
 await page.getByLabel('Name in English').fill('Noura Homes');
 await page.getByLabel('Name in Arabic').fill('نورة هومز');
