@@ -1,0 +1,220 @@
+{
+  "config": {
+    "$schema": "../json-schema/site-config.schema.json",
+    "schemaVersion": 1,
+    "site": {
+      "id": "al-noor-dev",
+      "category": "developer",
+      "template": { "id": "dev-fixture", "version": "1.0.0" },
+      "languages": { "default": "ar", "enabled": ["ar", "en"], "digits": "latn" },
+      "domain": "https://alnoor-dev.example"
+    },
+    "brand": {
+      "name": { "en": "Al Noor Development", "ar": "النور للتطوير العقاري" },
+      "tagline": { "en": "Homes built to last", "ar": "منازل تُبنى لتدوم" },
+      "logo": { "light": "media/logo-light.svg", "dark": "media/logo-dark.svg" },
+      "colors": { "primary": "#0F5C4D" },
+      "contact": {
+        "phone": "+966500000001",
+        "whatsapp": "+966500000001",
+        "email": "sales@alnoor-dev.example",
+        "address": { "en": "King Fahd Road, Riyadh", "ar": "طريق الملك فهد، الرياض" },
+        "social": { "instagram": "https://instagram.com/alnoor.example", "x": "https://x.com/alnoor_example" }
+      },
+      "licenses": { "cr": "1010000000" }
+    },
+    "seo": {
+      "title": {
+        "en": "Al Noor Development | New projects in Riyadh",
+        "ar": "النور للتطوير العقاري | مشاريع جديدة في الرياض"
+      },
+      "description": {
+        "en": "Off-plan apartments and townhouses in north Riyadh with flexible payment plans.",
+        "ar": "شقق وتاون هاوس على الخارطة في شمال الرياض بخطط دفع مرنة."
+      },
+      "ogImage": "media/og.jpg"
+    },
+    "pages": {
+      "home": {
+        "sections": [
+          {
+            "uid": "hero",
+            "type": "hero-parallax",
+            "data": {
+              "headline": { "en": "Live above it all", "ar": "عِش فوق الجميع" },
+              "subheadline": {
+                "en": "Noor Heights, now launching in Al Malqa",
+                "ar": "مرتفعات النور، الإطلاق الآن في الملقا"
+              },
+              "layers": ["media/hero-sky.jpg", "media/hero-tower.png"],
+              "cta": { "label": { "en": "Register interest", "ar": "سجّل اهتمامك" }, "href": "#register" }
+            }
+          },
+          {
+            "uid": "projects",
+            "type": "projects-grid",
+            "data": {
+              "title": { "en": "Our projects", "ar": "مشاريعنا" },
+              "source": { "filter": { "status": "launching" }, "limit": 6 }
+            }
+          },
+          {
+            "uid": "stats",
+            "type": "stats",
+            "data": {
+              "items": [
+                { "value": 12, "suffix": "+", "label": { "en": "Projects delivered", "ar": "مشروعاً مُسلَّماً" } },
+                { "value": 3400, "label": { "en": "Families housed", "ar": "عائلة سكنت معنا" } },
+                { "value": 18, "label": { "en": "Years of experience", "ar": "عاماً من الخبرة" } }
+              ]
+            }
+          },
+          { "uid": "register", "type": "lead-form", "data": { "form": "register-interest" } }
+        ]
+      },
+      "projects": {
+        "sections": [
+          {
+            "uid": "all-projects",
+            "type": "projects-grid",
+            "data": { "title": { "en": "All projects", "ar": "جميع المشاريع" } }
+          }
+        ]
+      },
+      "project": {
+        "sections": [
+          {
+            "uid": "masterplan",
+            "type": "masterplan",
+            "data": { "title": { "en": "Masterplan", "ar": "المخطط العام" }, "showLegend": true }
+          },
+          { "uid": "payment", "type": "payment-plan", "data": { "downPaymentDefault": 10 } },
+          { "uid": "project-register", "type": "lead-form", "data": { "form": "register-interest" } }
+        ]
+      },
+      "contact": {
+        "sections": [{ "uid": "contact-form", "type": "lead-form", "data": { "form": "contact" } }]
+      }
+    },
+    "forms": {
+      "register-interest": {
+        "purpose": "register-interest",
+        "title": { "en": "Register your interest", "ar": "سجّل اهتمامك" },
+        "fields": [
+          { "name": "name", "kind": "text", "required": true, "label": { "en": "Full name", "ar": "الاسم الكامل" } },
+          { "name": "phone", "kind": "phone", "required": true, "label": { "en": "Mobile", "ar": "الجوال" } },
+          {
+            "name": "unit_type",
+            "kind": "select",
+            "optionsFrom": "units.types",
+            "label": { "en": "Unit type", "ar": "نوع الوحدة" }
+          }
+        ],
+        "submitLabel": { "en": "Send", "ar": "إرسال" },
+        "success": { "en": "Thank you, we'll call you shortly.", "ar": "شكراً لك، سنتواصل معك قريباً." },
+        "consent": {
+          "en": "I agree to be contacted about this project.",
+          "ar": "أوافق على التواصل معي بخصوص هذا المشروع."
+        },
+        "erp": { "category": "buyer", "opportunity_stage": "interested", "tag": "noor-heights" }
+      },
+      "contact": {
+        "purpose": "contact",
+        "title": { "en": "Contact us", "ar": "تواصل معنا" },
+        "fields": [
+          { "name": "name", "kind": "text", "required": true, "label": { "en": "Full name", "ar": "الاسم الكامل" } },
+          { "name": "email", "kind": "email", "required": true, "label": { "en": "Email", "ar": "البريد الإلكتروني" } },
+          { "name": "phone", "kind": "phone", "label": { "en": "Mobile", "ar": "الجوال" } },
+          { "name": "message", "kind": "textarea", "label": { "en": "Message", "ar": "الرسالة" } }
+        ],
+        "submitLabel": { "en": "Send", "ar": "إرسال" },
+        "success": { "en": "Thanks, your message has been sent.", "ar": "شكراً، تم إرسال رسالتك." }
+      }
+    }
+  },
+  "content": {
+    "projects": [
+      {
+        "slug": "noor-heights",
+        "name": { "en": "Noor Heights", "ar": "مرتفعات النور" },
+        "summary": { "en": "Apartments and townhouses in Al Malqa", "ar": "شقق وتاون هاوس في حي الملقا" },
+        "description": {
+          "en": "A gated community of 240 homes with a central park and clubhouse.",
+          "ar": "مجتمع مسوّر من 240 وحدة سكنية مع حديقة مركزية ونادٍ اجتماعي."
+        },
+        "status": "launching",
+        "city": { "en": "Riyadh", "ar": "الرياض" },
+        "district": { "en": "Al Malqa", "ar": "الملقا" },
+        "geo": { "lat": 24.8121, "lng": 46.6115 },
+        "handover": "2028-Q4",
+        "cover": "media/noor-heights/cover.jpg",
+        "starting_price_sar": 980000,
+        "unitTypes": [
+          {
+            "id": "2br",
+            "label": { "en": "2-bedroom apartment", "ar": "شقة غرفتين" },
+            "bedrooms": 2,
+            "floorplan": "media/noor-heights/2br.svg"
+          },
+          { "id": "th-a", "label": { "en": "Townhouse A", "ar": "تاون هاوس أ" }, "bedrooms": 4 }
+        ],
+        "units": [
+          { "id": "A-101", "type": "2br", "floor": 1, "area_sqm": 135, "price_sar": 980000 },
+          { "id": "A-102", "type": "2br", "floor": 1, "area_sqm": 138, "price_sar": 995000, "status": "reserved" },
+          { "id": "T-01", "type": "th-a", "area_sqm": 310, "price_sar": 2450000, "status": "sold" }
+        ],
+        "masterplan": {
+          "image": "media/noor-heights/masterplan.jpg",
+          "zones": [
+            { "unit": "A-101", "polygon": "12,40 20,40 20,48 12,48" },
+            { "unit": "A-102", "polygon": "21,40 29,40 29,48 21,48" },
+            { "unit": "T-01", "polygon": "60,10 75,10 75,30 60,30" }
+          ]
+        },
+        "paymentPlans": [
+          {
+            "name": { "en": "10/50/40", "ar": "10/50/40" },
+            "milestones": [
+              { "label": { "en": "On booking", "ar": "عند الحجز" }, "percent": 10 },
+              { "label": { "en": "During construction", "ar": "أثناء البناء" }, "percent": 50 },
+              { "label": { "en": "On handover", "ar": "عند التسليم" }, "percent": 40 }
+            ]
+          }
+        ],
+        "progress": [
+          {
+            "date": "2026-09",
+            "percent": 35,
+            "caption": { "en": "Structure up to level 4", "ar": "اكتمال الهيكل حتى الدور الرابع" }
+          }
+        ],
+        "brochures": [
+          {
+            "label": { "en": "Project brochure", "ar": "كتيّب المشروع" },
+            "file": { "en": "media/noor-heights/brochure-en.pdf", "ar": "media/noor-heights/brochure-ar.pdf" }
+          }
+        ],
+        "amenities": ["pool", "gym", "park", "clubhouse"]
+      }
+    ],
+    "properties": [
+      {
+        "property_id": 1,
+        "slug": "noor-heights-a-101",
+        "title": { "en": "2-bedroom apartment A-101", "ar": "شقة غرفتين A-101" },
+        "description": { "en": "First-floor apartment facing the park.", "ar": "شقة في الدور الأول مطلة على الحديقة." },
+        "purpose": "sale",
+        "price_sar": 980000,
+        "type": "apartment",
+        "city": { "en": "Riyadh", "ar": "الرياض" },
+        "district": { "en": "Al Malqa", "ar": "الملقا" },
+        "bedrooms": 2,
+        "bathrooms": 2,
+        "area_sqm": 135,
+        "near_park": true,
+        "features": ["elevator", "parking"],
+        "project": "noor-heights"
+      }
+    ]
+  }
+}

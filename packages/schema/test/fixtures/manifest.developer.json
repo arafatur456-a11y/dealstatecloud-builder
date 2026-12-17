@@ -1,0 +1,102 @@
+{
+  "$schema": "../../json-schema/template-manifest.schema.json",
+  "id": "dev-fixture",
+  "version": "1.0.0",
+  "category": "developer",
+  "name": { "en": "Developer fixture", "ar": "قالب تجريبي للمطوّرين" },
+  "description": { "en": "Test manifest for schema tests", "ar": "قالب لاختبار المخطط" },
+  "tokens": {
+    "colors": { "primary": "#C8A24A", "surface": "#0E1116", "text": "#F4F1EA", "accent": "#5B8DEF" },
+    "fonts": {
+      "en": { "heading": "Playfair Display", "body": "Inter" },
+      "ar": { "heading": "Noto Kufi Arabic", "body": "IBM Plex Sans Arabic" }
+    }
+  },
+  "pages": ["home", "projects", "project", "about", "contact"],
+  "sections": [
+    {
+      "type": "hero-parallax",
+      "label": { "en": "Hero", "ar": "الواجهة" },
+      "pages": ["home"],
+      "fields": {
+        "headline": { "kind": "text", "label": { "en": "Headline", "ar": "العنوان" }, "required": true, "max": 80 },
+        "subheadline": { "kind": "text", "label": { "en": "Subheadline", "ar": "العنوان الفرعي" }, "max": 160 },
+        "layers": { "kind": "images", "label": { "en": "Layers", "ar": "الطبقات" }, "required": true, "max": 3 },
+        "cta": { "kind": "link", "label": { "en": "Button", "ar": "الزر" } }
+      },
+      "defaults": {
+        "headline": { "en": "Where the skyline begins", "ar": "حيث يبدأ الأفق" },
+        "cta": { "label": { "en": "Register interest", "ar": "سجّل اهتمامك" }, "href": "#register" }
+      }
+    },
+    {
+      "type": "projects-grid",
+      "label": { "en": "Projects", "ar": "المشاريع" },
+      "pages": ["home", "projects"],
+      "fields": {
+        "title": { "kind": "text", "label": { "en": "Title", "ar": "العنوان" }, "required": true },
+        "source": { "kind": "ref", "collection": "projects", "label": { "en": "Projects", "ar": "المشاريع" } }
+      },
+      "defaults": { "title": { "en": "Our projects", "ar": "مشاريعنا" } }
+    },
+    {
+      "type": "masterplan",
+      "label": { "en": "Masterplan", "ar": "المخطط العام" },
+      "pages": ["project"],
+      "fields": {
+        "title": { "kind": "text", "label": { "en": "Title", "ar": "العنوان" } },
+        "showLegend": { "kind": "toggle", "label": { "en": "Show legend", "ar": "إظهار الدليل" } }
+      }
+    },
+    {
+      "type": "payment-plan",
+      "label": { "en": "Payment plan", "ar": "خطة الدفع" },
+      "pages": ["project"],
+      "fields": {
+        "title": { "kind": "text", "label": { "en": "Title", "ar": "العنوان" } },
+        "downPaymentDefault": {
+          "kind": "number",
+          "label": { "en": "Default down payment %", "ar": "نسبة الدفعة الأولى الافتراضية" },
+          "min": 0,
+          "max": 100
+        }
+      }
+    },
+    {
+      "type": "stats",
+      "label": { "en": "Track record", "ar": "سجل الإنجازات" },
+      "pages": ["home", "about"],
+      "fields": {
+        "items": {
+          "kind": "list",
+          "label": { "en": "Figures", "ar": "الأرقام" },
+          "required": true,
+          "max": 6,
+          "item": {
+            "value": { "kind": "number", "label": { "en": "Value", "ar": "القيمة" }, "required": true, "min": 0 },
+            "suffix": { "kind": "text", "localized": false, "max": 4, "label": { "en": "Suffix", "ar": "اللاحقة" } },
+            "label": { "kind": "text", "label": { "en": "Label", "ar": "الوصف" }, "required": true, "max": 40 }
+          }
+        }
+      }
+    },
+    {
+      "type": "rich-text",
+      "label": { "en": "Text block", "ar": "نص" },
+      "pages": ["home", "about", "project"],
+      "repeatable": true,
+      "fields": {
+        "body": { "kind": "richtext", "label": { "en": "Text", "ar": "النص" }, "required": true }
+      }
+    },
+    {
+      "type": "lead-form",
+      "label": { "en": "Lead form", "ar": "نموذج التواصل" },
+      "pages": ["home", "project", "contact"],
+      "fields": {
+        "form": { "kind": "form", "label": { "en": "Form", "ar": "النموذج" }, "required": true },
+        "background": { "kind": "image", "label": { "en": "Background", "ar": "الخلفية" } }
+      }
+    }
+  ]
+}

@@ -5,9 +5,13 @@
   "description": "Bilingual site and template schemas (zod) and generated JSON Schema",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./json-schema/*": "./json-schema/*"
   },
   "dependencies": {
     "zod": "^4.1.0"
+  },
+  "scripts": {
+    "generate": "tsx scripts/generate-json-schema.ts"
   }
 }

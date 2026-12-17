@@ -141,6 +141,8 @@ The `record` follows the contact REST shape that `livix-saas/includes/rest-conta
 
 ## 3. Bilingual (EN / AR-RTL) JSON schema
 
+Implemented in `packages/schema` (M1). The examples below are a summary: the zod schemas in `packages/schema/src`, the generated files in `packages/schema/json-schema/` and the complete samples in `packages/schema/samples/` are the reference.
+
 ### 3.1 Rules
 - Every string a visitor sees has the type `LocalizedText = { "en": string, "ar": string }`. Builder forms show both languages side by side and flag empty translations.
 - Numbers, prices, dates and phone numbers are stored **raw** and formatted at render time with `Intl` (`en-US` / `ar-SA`, with a setting for Latin or Arabic-Indic digits).
@@ -152,7 +154,7 @@ The `record` follows the contact REST shape that `livix-saas/includes/rest-conta
 
 ```jsonc
 {
-  "$schema": "../../schema/dist/template-manifest.schema.json",
+  "$schema": "../../schema/json-schema/template-manifest.schema.json",
   "id": "dev-skyline",
   "version": "1.0.0",
   "category": "developer",                       // "developer" | "agent"
@@ -182,7 +184,7 @@ The `record` follows the contact REST shape that `livix-saas/includes/rest-conta
 }
 ```
 
-Field `kind`s: `text`, `richtext`, `image`, `images`, `link`, `number`, `select`, `toggle`, `color`, `list` (repeatable sub-fields), `ref` (points to listings, projects or units), `form` (a lead form definition).
+Field `kind`s: `text`, `richtext`, `image`, `images`, `link`, `number`, `select`, `toggle`, `color`, `list` (repeatable sub-fields, one level deep), `ref` (points to listings or projects, by id or by filter), `form` (names one of the site's lead forms).
 
 ### 3.3 Site config (`SiteConfig`, one per customer site, stored in MySQL as JSON)
 
@@ -216,7 +218,7 @@ Field `kind`s: `text`, `richtext`, `image`, `images`, `link`, `number`, `select`
           "data": { "headline": { "en": "Live above it all", "ar": "عِش فوق الجميع" },
                     "layers": ["media/hero-bg.jpg", "media/hero-tower.png"],
                     "cta": { "label": { "en": "Register interest", "ar": "سجّل اهتمامك" }, "href": "#register" } } },
-        { "uid": "s2", "type": "projects-grid", "enabled": true, "data": { "source": { "ref": "projects", "filter": { "status": "launching" } } } },
+        { "uid": "s2", "type": "projects-grid", "enabled": true, "data": { "source": { "filter": { "status": "launching" } } } },
         { "uid": "s3", "type": "lead-form", "enabled": true, "data": { "form": "register-interest" } }
       ]
     }
@@ -247,7 +249,7 @@ Field `kind`s: `text`, `richtext`, `image`, `images`, `link`, `number`, `select`
   "purpose": "sale",                    // sale | rent
   "price_sar": 3450000, "rent_period": null,
   "type": "villa", "status": "available",   // available | reserved | sold | rented
-  "city": "Riyadh", "district": "Al Malqa",
+  "city": { "en": "Riyadh", "ar": "الرياض" }, "district": { "en": "Al Malqa", "ar": "الملقا" },
   "bedrooms": 5, "bathrooms": 6, "area_sqm": 420, "land_area_sqm": 500,
   "features": ["pool", "driver_room"], "geo": { "lat": 24.81, "lng": 46.61 },
   "gallery": ["media/…"], "floorplans": ["media/…"], "featured": true }

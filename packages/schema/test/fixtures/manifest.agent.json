@@ -1,0 +1,108 @@
+{
+  "$schema": "../../json-schema/template-manifest.schema.json",
+  "id": "agent-fixture",
+  "version": "1.0.0",
+  "category": "agent",
+  "name": { "en": "Agent fixture", "ar": "قالب تجريبي للوسطاء" },
+  "description": { "en": "Test manifest for schema tests", "ar": "قالب لاختبار المخطط" },
+  "tokens": {
+    "colors": { "primary": "#111111", "surface": "#FFFFFF", "text": "#1A1A1A", "accent": "#C9A96E" },
+    "fonts": {
+      "en": { "heading": "Cormorant Garamond", "body": "Inter" },
+      "ar": { "heading": "Amiri", "body": "Tajawal" }
+    },
+    "radius": "md"
+  },
+  "pages": ["home", "listings", "property", "about", "contact"],
+  "sections": [
+    {
+      "type": "hero-bio",
+      "label": { "en": "Hero and bio", "ar": "الواجهة والنبذة" },
+      "pages": ["home"],
+      "fields": {
+        "headline": { "kind": "text", "label": { "en": "Headline", "ar": "العنوان" }, "required": true, "max": 80 },
+        "portrait": { "kind": "image", "label": { "en": "Portrait", "ar": "الصورة الشخصية" } },
+        "primaryCta": { "kind": "link", "label": { "en": "Main button", "ar": "الزر الرئيسي" } },
+        "showWhatsApp": { "kind": "toggle", "label": { "en": "WhatsApp button", "ar": "زر واتساب" } }
+      }
+    },
+    {
+      "type": "listings-search",
+      "label": { "en": "Listings with search", "ar": "العقارات مع البحث" },
+      "pages": ["home", "listings"],
+      "fields": {
+        "title": { "kind": "text", "label": { "en": "Title", "ar": "العنوان" } },
+        "source": {
+          "kind": "ref",
+          "collection": "properties",
+          "maxItems": 24,
+          "label": { "en": "Listings", "ar": "العقارات" }
+        },
+        "layout": {
+          "kind": "select",
+          "label": { "en": "Layout", "ar": "التخطيط" },
+          "options": [
+            { "value": "grid", "label": { "en": "Grid", "ar": "شبكة" } },
+            { "value": "map", "label": { "en": "Map", "ar": "خريطة" } }
+          ]
+        }
+      },
+      "defaults": { "title": { "en": "Featured listings", "ar": "عقارات مميزة" }, "layout": "grid" }
+    },
+    {
+      "type": "property-detail",
+      "label": { "en": "Property details", "ar": "تفاصيل العقار" },
+      "pages": ["property"],
+      "fields": {
+        "showMap": { "kind": "toggle", "label": { "en": "Show map", "ar": "إظهار الخريطة" } }
+      }
+    },
+    {
+      "type": "mortgage-calculator",
+      "label": { "en": "Mortgage calculator", "ar": "حاسبة التمويل" },
+      "pages": ["home", "property"],
+      "fields": {
+        "rate": {
+          "kind": "number",
+          "label": { "en": "Annual rate %", "ar": "النسبة السنوية ٪" },
+          "min": 0,
+          "max": 30,
+          "step": 0.05
+        },
+        "years": { "kind": "number", "label": { "en": "Years", "ar": "عدد السنوات" }, "min": 1, "max": 30 }
+      },
+      "defaults": { "rate": 5.5, "years": 25 }
+    },
+    {
+      "type": "testimonials",
+      "label": { "en": "Testimonials", "ar": "آراء العملاء" },
+      "pages": ["home", "about"],
+      "fields": {
+        "items": {
+          "kind": "list",
+          "label": { "en": "Testimonials", "ar": "الآراء" },
+          "max": 12,
+          "item": {
+            "quote": {
+              "kind": "text",
+              "multiline": true,
+              "max": 400,
+              "label": { "en": "Quote", "ar": "الرأي" },
+              "required": true
+            },
+            "author": { "kind": "text", "max": 60, "label": { "en": "Name", "ar": "الاسم" }, "required": true },
+            "photo": { "kind": "image", "label": { "en": "Photo", "ar": "الصورة" } }
+          }
+        }
+      }
+    },
+    {
+      "type": "lead-form",
+      "label": { "en": "Lead form", "ar": "نموذج التواصل" },
+      "pages": ["home", "property", "contact"],
+      "fields": {
+        "form": { "kind": "form", "label": { "en": "Form", "ar": "النموذج" }, "required": true }
+      }
+    }
+  ]
+}

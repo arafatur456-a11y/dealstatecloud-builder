@@ -1,0 +1,247 @@
+import { z } from 'zod';
+import {
+  count,
+  httpsUrlSchema,
+  keySchema,
+  localizedText,
+  localizedTextSchema,
+  mediaRefSchema,
+  nonNegative,
+  periodSchema,
+  slugSchema,
+} from './primitives';
+
+/**
+ * Listings and projects. They live in their own platform tables and are referenced from sections
+ * through "ref" fields; the renderer receives them together with the SiteConfig as a SiteContent.
+ *
+ * Property numbers and names follow the ERP property store (livix-crm-frontend lib/property-store.ts):
+ * property_id, price_sar, bedrooms, bathrooms, rooms, master_bedrooms, garage, driver_room, area_sqm,
+ * land_area_sqm, near_park. City and district are bilingual here; the ERP push (M7) sends one language.
+ */
+
+export const PROPERTY_TYPES = [
+  'apartment',
+  'villa',
+  'townhouse',
+  'duplex',
+  'penthouse',
+  'floor',
+  'land',
+  'building',
+  'office',
+  'shop',
+  'warehouse',
+  'chalet',
+  'farm',
+] as const;
+
+export const geoSchema = z.strictObject({
+  lat: z.number().min(-90).max(90),
+  lng: z.number().min(-180).max(180),
+});
+
+export const propertySchema = z
+  .strictObject({
+    /** Stable positive integer: the ERP's property_id for this site. */
+    property_id: z.int().positive(),
+    slug: slugSchema,
+    title: localizedText(150),
+    description: localizedText(5000),
+    purpose: z.enum(['sale', 'rent']),
+    price_sar: nonNegative(),
+    rent_period: z.enum(['yearly', 'monthly']).nullable().default(null),
+    type: z.enum(PROPERTY_TYPES),
+    status: z.enum(['available', 'reserved', 'sold', 'rented']).default('available'),
+    city: localizedText(80),
+    district: localizedText(80),
+    bedrooms: count(),
+    bathrooms: count(),
+    rooms: count().optional(),
+    master_bedrooms: count().optional(),
+    garage: count().optional(),
+    driver_room: count().optional(),
+    area_sqm: nonNegative(),
+    land_area_sqm: nonNegative().optional(),
+    near_park: z.boolean().optional(),
+    /** Feature keys (pool, elevator, …); labels come from the template's i18n strings. */
+    features: z.array(keySchema).max(40).default([]),
+    geo: geoSchema.optional(),
+    gallery: z.array(mediaRefSchema).max(60).default([]),
+    floorplans: z.array(mediaRefSchema).max(20).default([]),
+    video: httpsUrlSchema.optional(),
+    featured: z.boolean().default(false),
+    /** Set when the listing is a unit of one of the site's projects. */
+    project: slugSchema.optional(),
+  })
+  .superRefine((property, ctx) => {
+    if ((property.purpose === 'rent') !== (property.rent_period !== null)) {
+      ctx.addIssue({ code: 'custom', message: 'dsb.rentPeriod', path: ['rent_period'] });
+    }
+    if (
+      (property.status === 'sold' && property.purpose !== 'sale') ||
+      (property.status === 'rented' && property.purpose !== 'rent')
+    ) {
+      ctx.addIssue({ code: 'custom', message: 'dsb.statusPurpose', path: ['status'] });
+    }
+  });
+export type Property = z.infer<typeof propertySchema>;
+
+export const unitSchema = z.strictObject({
+  id: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9_-]{0,23}$/, { error: 'dsb.key' }),
+  /** Unit type label key, e.g. "2br", "townhouse-a"; listed in the project's unitTypes. */
+  type: slugSchema,
+  floor: z.int().min(-5).max(200).optional(),
+  area_sqm: nonNegative(),
+  price_sar: nonNegative(),
+  status: z.enum(['available', 'reserved', 'sold']).default('available'),
+  floorplan: mediaRefSchema.optional(),
+});
+
+export const unitTypeSchema = z.strictObject({
+  id: slugSchema,
+  label: localizedText(60),
+  bedrooms: count(),
+  floorplan: mediaRefSchema.optional(),
+});
+
+export const paymentPlanSchema = z
+  .strictObject({
+    name: localizedText(60),
+    milestones: z
+      .array(
+        z.strictObject({
+          label: localizedText(80),
+          percent: z.number().gt(0).max(100),
+        }),
+      )
+      .min(1)
+      .max(24),
+  })
+  .superRefine((plan, ctx) => {
+    const total = Math.round(plan.milestones.reduce((sum, milestone) => sum + milestone.percent, 0) * 100) / 100;
+    if (total !== 100)
+      ctx.addIssue({ code: 'custom', message: 'dsb.paymentPlanTotal', path: ['milestones'], params: { total } });
+  });
+export type PaymentPlan = z.infer<typeof paymentPlanSchema>;
+
+export const projectSchema = z
+  .strictObject({
+    slug: slugSchema,
+    name: localizedText(100),
+    summary: localizedText(300),
+    description: localizedText(5000),
+    status: z.enum(['off-plan', 'launching', 'under-construction', 'delivered']),
+    city: localizedText(80),
+    district: localizedText(80),
+    geo: geoSchema.optional(),
+    handover: periodSchema.optional(),
+    cover: mediaRefSchema,
+    gallery: z.array(mediaRefSchema).max(60).default([]),
+    starting_price_sar: nonNegative().optional(),
+    unitTypes: z.array(unitTypeSchema).max(30).default([]),
+    units: z.array(unitSchema).max(2000).default([]),
+    masterplan: z
+      .strictObject({
+        image: mediaRefSchema,
+        /** Polygons in percent of the image (0–100), so they scale with it: "x1,y1 x2,y2 …" */
+        zones: z
+          .array(
+            z.strictObject({
+              unit: z.string().min(1).max(24),
+              polygon: z.string().regex(/^(?:\d{1,3}(?:\.\d+)?,\d{1,3}(?:\.\d+)? ?){3,}$/, { error: 'dsb.polygon' }),
+            }),
+          )
+          .max(2000),
+      })
+      .optional(),
+    paymentPlans: z.array(paymentPlanSchema).max(8).default([]),
+    progress: z
+      .array(
+        z.strictObject({
+          date: periodSchema,
+          percent: z.number().min(0).max(100),
+          caption: localizedTextSchema,
+          media: z.array(mediaRefSchema).max(20).default([]),
+        }),
+      )
+      .max(60)
+      .default([]),
+    brochures: z
+      .array(
+        z.strictObject({
+          label: localizedText(60),
+          file: z.strictObject({ en: mediaRefSchema.optional(), ar: mediaRefSchema.optional() }),
+          /** Ask for name and phone (sent to the ERP) before the download. */
+          gated: z.boolean().default(true),
+        }),
+      )
+      .max(10)
+      .default([]),
+    amenities: z.array(keySchema).max(40).default([]),
+  })
+  .superRefine((project, ctx) => {
+    const unitIds = new Set<string>();
+    project.units.forEach((unit, index) => {
+      if (unitIds.has(unit.id))
+        ctx.addIssue({
+          code: 'custom',
+          message: 'dsb.duplicate',
+          path: ['units', index, 'id'],
+          params: { value: unit.id },
+        });
+      unitIds.add(unit.id);
+    });
+    const typeIds = new Set(project.unitTypes.map((type) => type.id));
+    project.units.forEach((unit, index) => {
+      if (!typeIds.has(unit.type))
+        ctx.addIssue({
+          code: 'custom',
+          message: 'dsb.unknownRef',
+          path: ['units', index, 'type'],
+          params: { id: unit.type, collection: 'unitTypes' },
+        });
+    });
+    project.masterplan?.zones.forEach((zone, index) => {
+      if (!unitIds.has(zone.unit))
+        ctx.addIssue({
+          code: 'custom',
+          message: 'dsb.unknownUnit',
+          path: ['masterplan', 'zones', index, 'unit'],
+          params: { unit: zone.unit },
+        });
+    });
+  });
+export type Project = z.infer<typeof projectSchema>;
+
+export const siteContentSchema = z
+  .strictObject({
+    properties: z.array(propertySchema).max(5000).default([]),
+    projects: z.array(projectSchema).max(200).default([]),
+  })
+  .superRefine((content, ctx) => {
+    const unique = <T>(items: T[], key: (item: T) => string | number, path: string, field: string) => {
+      const seen = new Set<string | number>();
+      items.forEach((item, index) => {
+        const value = key(item);
+        if (seen.has(value))
+          ctx.addIssue({ code: 'custom', message: 'dsb.duplicate', path: [path, index, field], params: { value } });
+        seen.add(value);
+      });
+    };
+    unique(content.properties, (p) => p.property_id, 'properties', 'property_id');
+    unique(content.properties, (p) => p.slug, 'properties', 'slug');
+    unique(content.projects, (p) => p.slug, 'projects', 'slug');
+    const projects = new Set(content.projects.map((project) => project.slug));
+    content.properties.forEach((property, index) => {
+      if (property.project && !projects.has(property.project)) {
+        ctx.addIssue({
+          code: 'custom',
+          message: 'dsb.unknownRef',
+          path: ['properties', index, 'project'],
+          params: { id: property.project, collection: 'projects' },
+        });
+      }
+    });
+  });
+export type SiteContent = z.infer<typeof siteContentSchema>;

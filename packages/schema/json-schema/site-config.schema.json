@@ -1,0 +1,746 @@
+{
+  "$id": "https://schemas.dealstate.cloud/site-config/1.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "schemaVersion": {
+      "$ref": "#/$defs/__schema1"
+    },
+    "site": {
+      "$ref": "#/$defs/__schema2"
+    },
+    "brand": {
+      "$ref": "#/$defs/__schema5"
+    },
+    "seo": {
+      "$ref": "#/$defs/__schema11"
+    },
+    "pages": {
+      "$ref": "#/$defs/__schema15"
+    },
+    "forms": {
+      "$ref": "#/$defs/__schema17"
+    },
+    "erp": {
+      "$ref": "#/$defs/__schema34"
+    }
+  },
+  "required": ["schemaVersion", "site", "brand", "seo", "pages"],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "string"
+    },
+    "__schema1": {
+      "type": "number",
+      "const": 1
+    },
+    "__schema2": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,31}$"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["developer", "agent"]
+        },
+        "template": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/__schema3"
+            },
+            "version": {
+              "type": "string",
+              "pattern": "^\\d+\\.\\d+\\.\\d+$"
+            }
+          },
+          "required": ["id", "version"],
+          "additionalProperties": false
+        },
+        "languages": {
+          "type": "object",
+          "properties": {
+            "default": {
+              "$ref": "#/$defs/__schema4"
+            },
+            "enabled": {
+              "minItems": 1,
+              "maxItems": 2,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema4"
+              }
+            },
+            "digits": {
+              "default": "latn",
+              "type": "string",
+              "enum": ["latn", "arab"]
+            }
+          },
+          "required": ["default", "enabled"],
+          "additionalProperties": false
+        },
+        "domain": {
+          "default": null,
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 200,
+              "pattern": "^https:\\/\\/[a-z0-9.-]+\\.[a-z]{2,}(?::\\d{2,5})?$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": ["id", "category", "template", "languages"],
+      "additionalProperties": false
+    },
+    "__schema3": {
+      "type": "string",
+      "maxLength": 80,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "__schema4": {
+      "type": "string",
+      "enum": ["en", "ar"]
+    },
+    "__schema5": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "object",
+          "properties": {
+            "en": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "ar": {
+              "type": "string",
+              "maxLength": 80
+            }
+          },
+          "required": ["en", "ar"],
+          "additionalProperties": false
+        },
+        "tagline": {
+          "type": "object",
+          "properties": {
+            "en": {
+              "type": "string",
+              "maxLength": 160
+            },
+            "ar": {
+              "type": "string",
+              "maxLength": 160
+            }
+          },
+          "required": ["en", "ar"],
+          "additionalProperties": false
+        },
+        "logo": {
+          "type": "object",
+          "properties": {
+            "light": {
+              "$ref": "#/$defs/__schema6"
+            },
+            "dark": {
+              "$ref": "#/$defs/__schema6"
+            }
+          },
+          "required": ["light"],
+          "additionalProperties": false
+        },
+        "favicon": {
+          "$ref": "#/$defs/__schema6"
+        },
+        "colors": {
+          "default": {},
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/__schema8"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+          }
+        },
+        "fonts": {
+          "default": null,
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "en": {
+                  "$ref": "#/$defs/__schema9"
+                },
+                "ar": {
+                  "$ref": "#/$defs/__schema9"
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "contact": {
+          "type": "object",
+          "properties": {
+            "phone": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "whatsapp": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "email": {
+              "type": "string",
+              "maxLength": 200,
+              "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$"
+            },
+            "address": {
+              "type": "object",
+              "properties": {
+                "en": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "ar": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              },
+              "required": ["en", "ar"],
+              "additionalProperties": false
+            },
+            "mapUrl": {
+              "$ref": "#/$defs/__schema7"
+            },
+            "hours": {
+              "type": "object",
+              "properties": {
+                "en": {
+                  "type": "string",
+                  "maxLength": 120
+                },
+                "ar": {
+                  "type": "string",
+                  "maxLength": 120
+                }
+              },
+              "required": ["en", "ar"],
+              "additionalProperties": false
+            },
+            "social": {
+              "default": {},
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "enum": ["instagram", "x", "linkedin", "facebook", "tiktok", "snapchat", "youtube"]
+              },
+              "additionalProperties": {
+                "$ref": "#/$defs/__schema7"
+              }
+            }
+          },
+          "required": ["phone", "email"],
+          "additionalProperties": false
+        },
+        "profile": {
+          "type": "object",
+          "properties": {
+            "photo": {
+              "$ref": "#/$defs/__schema6"
+            },
+            "title": {
+              "type": "object",
+              "properties": {
+                "en": {
+                  "type": "string",
+                  "maxLength": 80
+                },
+                "ar": {
+                  "type": "string",
+                  "maxLength": 80
+                }
+              },
+              "required": ["en", "ar"],
+              "additionalProperties": false
+            },
+            "bio": {
+              "type": "object",
+              "properties": {
+                "en": {
+                  "type": "string",
+                  "maxLength": 3000
+                },
+                "ar": {
+                  "type": "string",
+                  "maxLength": 3000
+                }
+              },
+              "required": ["en", "ar"],
+              "additionalProperties": false
+            }
+          },
+          "required": ["photo", "title", "bio"],
+          "additionalProperties": false
+        },
+        "licenses": {
+          "default": {},
+          "type": "object",
+          "properties": {
+            "fal": {
+              "type": "string",
+              "pattern": "^\\d{10}$"
+            },
+            "cr": {
+              "type": "string",
+              "pattern": "^\\d{10}$"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": ["name", "logo", "contact"],
+      "additionalProperties": false
+    },
+    "__schema6": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 300,
+          "pattern": "^media\\/(?!.*\\.\\.)[A-Za-z0-9._\\-/]+\\.[A-Za-z0-9]{2,5}$"
+        },
+        {
+          "$ref": "#/$defs/__schema7"
+        }
+      ]
+    },
+    "__schema7": {
+      "type": "string",
+      "maxLength": 500,
+      "pattern": "^https:\\/\\/[a-z0-9.-]+\\.[a-z]{2,}(?::\\d{2,5})?(?:[/?#]\\S*)?$"
+    },
+    "__schema8": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,39}$"
+    },
+    "__schema9": {
+      "type": "object",
+      "properties": {
+        "heading": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        }
+      },
+      "required": ["heading", "body"],
+      "additionalProperties": false
+    },
+    "__schema10": {
+      "type": "string",
+      "pattern": "^\\+[1-9]\\d{7,14}$"
+    },
+    "__schema11": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "$ref": "#/$defs/__schema12"
+        },
+        "description": {
+          "$ref": "#/$defs/__schema13"
+        },
+        "ogImage": {
+          "$ref": "#/$defs/__schema14"
+        }
+      },
+      "required": ["title", "description"],
+      "additionalProperties": false
+    },
+    "__schema12": {
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "string",
+          "maxLength": 70
+        },
+        "ar": {
+          "type": "string",
+          "maxLength": 70
+        }
+      },
+      "required": ["en", "ar"],
+      "additionalProperties": false
+    },
+    "__schema13": {
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "string",
+          "maxLength": 170
+        },
+        "ar": {
+          "type": "string",
+          "maxLength": 170
+        }
+      },
+      "required": ["en", "ar"],
+      "additionalProperties": false
+    },
+    "__schema14": {
+      "$ref": "#/$defs/__schema6"
+    },
+    "__schema15": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "enum": ["home", "listings", "property", "projects", "project", "about", "contact"]
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "sections": {
+            "maxItems": 60,
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/__schema16"
+            }
+          },
+          "seo": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "$ref": "#/$defs/__schema12"
+              },
+              "description": {
+                "$ref": "#/$defs/__schema13"
+              },
+              "ogImage": {
+                "$ref": "#/$defs/__schema14"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": ["sections"],
+        "additionalProperties": false
+      }
+    },
+    "__schema16": {
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,31}$"
+        },
+        "type": {
+          "$ref": "#/$defs/__schema3"
+        },
+        "enabled": {
+          "default": true,
+          "type": "boolean"
+        },
+        "data": {
+          "default": {},
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {}
+        }
+      },
+      "required": ["uid", "type"],
+      "additionalProperties": false
+    },
+    "__schema17": {
+      "default": {},
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/__schema3"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "purpose": {
+            "$ref": "#/$defs/__schema18"
+          },
+          "title": {
+            "$ref": "#/$defs/__schema19"
+          },
+          "intro": {
+            "$ref": "#/$defs/__schema20"
+          },
+          "fields": {
+            "$ref": "#/$defs/__schema21"
+          },
+          "submitLabel": {
+            "$ref": "#/$defs/__schema30"
+          },
+          "success": {
+            "$ref": "#/$defs/__schema31"
+          },
+          "consent": {
+            "$ref": "#/$defs/__schema32"
+          },
+          "erp": {
+            "$ref": "#/$defs/__schema33"
+          }
+        },
+        "required": ["purpose", "title", "fields", "submitLabel", "success"],
+        "additionalProperties": false
+      }
+    },
+    "__schema18": {
+      "type": "string",
+      "enum": ["register-interest", "viewing", "brochure", "contact", "valuation"]
+    },
+    "__schema19": {
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "ar": {
+          "type": "string",
+          "maxLength": 80
+        }
+      },
+      "required": ["en", "ar"],
+      "additionalProperties": false
+    },
+    "__schema20": {
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "ar": {
+          "type": "string",
+          "maxLength": 300
+        }
+      },
+      "required": ["en", "ar"],
+      "additionalProperties": false
+    },
+    "__schema21": {
+      "minItems": 1,
+      "maxItems": 20,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema22"
+      }
+    },
+    "__schema22": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/__schema8"
+        },
+        "kind": {
+          "$ref": "#/$defs/__schema23"
+        },
+        "required": {
+          "$ref": "#/$defs/__schema24"
+        },
+        "label": {
+          "$ref": "#/$defs/__schema25"
+        },
+        "placeholder": {
+          "$ref": "#/$defs/__schema26"
+        },
+        "options": {
+          "$ref": "#/$defs/__schema27"
+        },
+        "optionsFrom": {
+          "$ref": "#/$defs/__schema29"
+        }
+      },
+      "required": ["name", "kind", "label"],
+      "additionalProperties": false
+    },
+    "__schema23": {
+      "type": "string",
+      "enum": ["text", "email", "phone", "textarea", "select", "date", "checkbox"]
+    },
+    "__schema24": {
+      "default": false,
+      "type": "boolean"
+    },
+    "__schema25": {
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "ar": {
+          "type": "string",
+          "maxLength": 80
+        }
+      },
+      "required": ["en", "ar"],
+      "additionalProperties": false
+    },
+    "__schema26": {
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "ar": {
+          "type": "string",
+          "maxLength": 80
+        }
+      },
+      "required": ["en", "ar"],
+      "additionalProperties": false
+    },
+    "__schema27": {
+      "maxItems": 50,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema28"
+      }
+    },
+    "__schema28": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "label": {
+          "type": "object",
+          "properties": {
+            "en": {
+              "type": "string",
+              "maxLength": 60
+            },
+            "ar": {
+              "type": "string",
+              "maxLength": 60
+            }
+          },
+          "required": ["en", "ar"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["value", "label"],
+      "additionalProperties": false
+    },
+    "__schema29": {
+      "type": "string",
+      "enum": ["units.types", "properties.types", "properties.cities", "projects"]
+    },
+    "__schema30": {
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "ar": {
+          "type": "string",
+          "maxLength": 40
+        }
+      },
+      "required": ["en", "ar"],
+      "additionalProperties": false
+    },
+    "__schema31": {
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "ar": {
+          "type": "string",
+          "maxLength": 200
+        }
+      },
+      "required": ["en", "ar"],
+      "additionalProperties": false
+    },
+    "__schema32": {
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "ar": {
+          "type": "string",
+          "maxLength": 300
+        }
+      },
+      "required": ["en", "ar"],
+      "additionalProperties": false
+    },
+    "__schema33": {
+      "default": {
+        "category": "buyer"
+      },
+      "type": "object",
+      "properties": {
+        "category": {
+          "default": "buyer",
+          "type": "string",
+          "enum": ["buyer", "owner", "agent", "agency", "marketer", "developer", "development", "employee"]
+        },
+        "opportunity_stage": {
+          "type": "string",
+          "enum": ["new", "interested", "qualified", "hot"]
+        },
+        "tag": {
+          "$ref": "#/$defs/__schema3"
+        }
+      },
+      "additionalProperties": false
+    },
+    "__schema34": {
+      "default": {
+        "connected": false,
+        "verifiedAt": null
+      },
+      "type": "object",
+      "properties": {
+        "connected": {
+          "type": "boolean"
+        },
+        "verifiedAt": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": ["connected", "verifiedAt"],
+      "additionalProperties": false
+    }
+  }
+}

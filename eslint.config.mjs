@@ -16,5 +16,7 @@ export default tseslint.config(
   },
   // The runtime ships to browsers on customers' sites: browser globals only.
   { files: ['packages/runtime/**'], languageOptions: { globals: { ...globals.browser } } },
+  // Tests edit sample JSON in place to produce invalid inputs; typing every mutation adds nothing.
+  { files: ['**/test/**'], rules: { '@typescript-eslint/no-explicit-any': 'off' } },
   prettier,
 );

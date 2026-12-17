@@ -1,0 +1,184 @@
+{
+  "config": {
+    "$schema": "../json-schema/site-config.schema.json",
+    "schemaVersion": 1,
+    "site": {
+      "id": "sara-homes",
+      "category": "agent",
+      "template": { "id": "agent-fixture", "version": "1.0.0" },
+      "languages": { "default": "en", "enabled": ["en", "ar"], "digits": "latn" },
+      "domain": "https://sarahomes.example"
+    },
+    "brand": {
+      "name": { "en": "Sara Homes", "ar": "سارة للعقارات" },
+      "logo": { "light": "media/logo.svg" },
+      "contact": {
+        "phone": "+966500000002",
+        "whatsapp": "+966500000002",
+        "email": "hello@sarahomes.example",
+        "hours": { "en": "Sun–Thu, 9am–9pm", "ar": "الأحد–الخميس، 9 ص – 9 م" },
+        "social": { "instagram": "https://instagram.com/sarahomes.example" }
+      },
+      "profile": {
+        "photo": "media/sara.jpg",
+        "title": { "en": "Licensed real estate agent, Jeddah", "ar": "وسيطة عقارية مرخّصة، جدة" },
+        "bio": {
+          "en": "Ten years helping families buy and rent homes across north Jeddah.",
+          "ar": "عشر سنوات في مساعدة العائلات على شراء واستئجار المنازل في شمال جدة."
+        }
+      },
+      "licenses": { "fal": "1200000000" }
+    },
+    "seo": {
+      "title": {
+        "en": "Sara Homes | Homes for sale and rent in Jeddah",
+        "ar": "سارة للعقارات | منازل للبيع والإيجار في جدة"
+      },
+      "description": {
+        "en": "Villas and apartments for sale and rent in north Jeddah.",
+        "ar": "فلل وشقق للبيع والإيجار في شمال جدة."
+      }
+    },
+    "pages": {
+      "home": {
+        "sections": [
+          {
+            "uid": "hero",
+            "type": "hero-bio",
+            "data": {
+              "headline": { "en": "Find your next home in Jeddah", "ar": "اعثر على منزلك القادم في جدة" },
+              "portrait": "media/sara.jpg",
+              "primaryCta": { "label": { "en": "Book a viewing", "ar": "احجز معاينة" }, "href": "#viewing" },
+              "showWhatsApp": true
+            }
+          },
+          {
+            "uid": "featured",
+            "type": "listings-search",
+            "data": {
+              "title": { "en": "Featured listings", "ar": "عقارات مميزة" },
+              "source": { "filter": { "featured": true }, "sort": "newest", "limit": 6 },
+              "layout": "grid"
+            }
+          },
+          { "uid": "mortgage", "type": "mortgage-calculator", "data": { "rate": 5.5, "years": 25 } },
+          {
+            "uid": "testimonials",
+            "type": "testimonials",
+            "data": {
+              "items": [
+                {
+                  "quote": {
+                    "en": "Sara found us the perfect villa in two weeks.",
+                    "ar": "وجدت لنا سارة الفيلا المثالية خلال أسبوعين."
+                  },
+                  "author": { "en": "Ahmed and family", "ar": "أحمد وعائلته" }
+                }
+              ]
+            }
+          },
+          { "uid": "viewing", "type": "lead-form", "data": { "form": "viewing" } }
+        ]
+      },
+      "listings": {
+        "sections": [
+          { "uid": "search", "type": "listings-search", "data": { "source": { "sort": "price_asc" }, "layout": "map" } }
+        ]
+      },
+      "property": {
+        "sections": [
+          { "uid": "details", "type": "property-detail", "data": { "showMap": true } },
+          { "uid": "property-mortgage", "type": "mortgage-calculator", "data": {} },
+          { "uid": "property-viewing", "type": "lead-form", "data": { "form": "viewing" } }
+        ]
+      }
+    },
+    "forms": {
+      "viewing": {
+        "purpose": "viewing",
+        "title": { "en": "Schedule a viewing", "ar": "احجز موعد معاينة" },
+        "fields": [
+          { "name": "name", "kind": "text", "required": true, "label": { "en": "Full name", "ar": "الاسم الكامل" } },
+          { "name": "phone", "kind": "phone", "required": true, "label": { "en": "Mobile", "ar": "الجوال" } },
+          { "name": "preferred_date", "kind": "date", "label": { "en": "Preferred date", "ar": "التاريخ المفضل" } },
+          {
+            "name": "purpose",
+            "kind": "select",
+            "label": { "en": "I want to", "ar": "أرغب في" },
+            "options": [
+              { "value": "buy", "label": { "en": "Buy", "ar": "الشراء" } },
+              { "value": "rent", "label": { "en": "Rent", "ar": "الاستئجار" } }
+            ]
+          }
+        ],
+        "submitLabel": { "en": "Request viewing", "ar": "اطلب المعاينة" },
+        "success": {
+          "en": "Thanks! I'll confirm your viewing on WhatsApp.",
+          "ar": "شكراً! سأؤكد موعد المعاينة عبر واتساب."
+        },
+        "erp": { "category": "buyer", "opportunity_stage": "qualified" }
+      }
+    }
+  },
+  "content": {
+    "properties": [
+      {
+        "property_id": 101,
+        "slug": "obhur-villa-pool",
+        "title": { "en": "Villa with pool in Obhur", "ar": "فيلا بمسبح في أبحر" },
+        "description": {
+          "en": "Five-bedroom villa two minutes from the corniche.",
+          "ar": "فيلا من خمس غرف نوم على بعد دقيقتين من الكورنيش."
+        },
+        "purpose": "sale",
+        "price_sar": 3450000,
+        "type": "villa",
+        "city": { "en": "Jeddah", "ar": "جدة" },
+        "district": { "en": "Obhur Al Shamaliyah", "ar": "أبحر الشمالية" },
+        "bedrooms": 5,
+        "master_bedrooms": 2,
+        "bathrooms": 6,
+        "driver_room": 1,
+        "garage": 2,
+        "area_sqm": 420,
+        "land_area_sqm": 500,
+        "features": ["pool", "garden"],
+        "geo": { "lat": 21.7656, "lng": 39.1136 },
+        "gallery": ["media/obhur/1.jpg", "media/obhur/2.jpg"],
+        "featured": true
+      },
+      {
+        "property_id": 102,
+        "slug": "al-shati-apartment",
+        "title": { "en": "Sea-view apartment in Al Shati", "ar": "شقة بإطلالة بحرية في الشاطئ" },
+        "description": { "en": "Furnished three-bedroom apartment.", "ar": "شقة مفروشة من ثلاث غرف نوم." },
+        "purpose": "rent",
+        "rent_period": "yearly",
+        "price_sar": 95000,
+        "type": "apartment",
+        "city": { "en": "Jeddah", "ar": "جدة" },
+        "district": { "en": "Al Shati", "ar": "الشاطئ" },
+        "bedrooms": 3,
+        "bathrooms": 3,
+        "area_sqm": 190,
+        "features": ["elevator", "sea_view"],
+        "featured": true
+      },
+      {
+        "property_id": 103,
+        "slug": "al-zahra-villa-sold",
+        "title": { "en": "Family villa in Al Zahra", "ar": "فيلا عائلية في الزهراء" },
+        "description": { "en": "Sold in 2026.", "ar": "تم بيعها في 2026." },
+        "purpose": "sale",
+        "price_sar": 2800000,
+        "type": "villa",
+        "status": "sold",
+        "city": { "en": "Jeddah", "ar": "جدة" },
+        "district": { "en": "Al Zahra", "ar": "الزهراء" },
+        "bedrooms": 4,
+        "bathrooms": 5,
+        "area_sqm": 360
+      }
+    ]
+  }
+}
