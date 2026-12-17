@@ -263,9 +263,10 @@ async function handleConnect(state: MockState, req: IncomingMessage, res: Server
     const other = [...state.sites.values()].find((s) => s.site_uid === site.site_uid && s.id !== id);
     if (other) throw new HttpError(409, 'connected', `This website is already connected with the ID “${other.id}”.`);
     state.sites.set(id, site);
-    json(res, 200, {
+    // Same answer as app/api/sites/connect/route.ts.
+    json(res, 201, {
       success: true,
-      site: { id, name: site.name, url, site_uid: site.site_uid, plugin_version: site.plugin_version },
+      site: { id, name: site.name, host: new URL(url).host, verified_at: new Date().toISOString() },
     });
   } catch (error) {
     const e = error instanceof HttpError ? error : new HttpError(400, 'invalid', 'Invalid request.');

@@ -88,11 +88,11 @@ describe('bridge ↔ ERP (PHP built-in server + mock ERP)', () => {
     expect((await health()).last_push).toMatchObject({ ok: false, code: 'bad_signature' });
 
     const connected = await connect();
-    expect(connected).toMatchObject({
-      status: 200,
-      body: { success: true, site: { id: 'aurum', plugin_version: PLUGIN_COMPAT_VERSION } },
+    expect(connected).toMatchObject({ status: 201, body: { success: true, site: { id: 'aurum' } } });
+    expect(erp.state.sites.get('aurum')).toMatchObject({
+      site_uid: bridge.config.siteUid,
+      plugin_version: PLUGIN_COMPAT_VERSION,
     });
-    expect(erp.state.sites.get('aurum')?.site_uid).toBe(bridge.config.siteUid);
 
     const contact = await eventually(() => contacts()[0]);
     expect(contact).toMatchObject({
@@ -294,5 +294,67 @@ describe('config.php', () => {
       encoding: 'utf8',
     });
     expect(JSON.parse(out)).toMatchObject({ name: "O'Neil \\ Sons ?> <?php", erp_url: 'https://erp.example' });
+  });
+});
+
+describe('Vercel (vercel-php runtime: one worker, api/erp-bridge.php as router, secret in the environment)', () => {
+  let vErp: MockErp;
+  let site: RunningBridge;
+  const vContacts = () => [...(vErp.state.contacts.get('aurum')?.values() ?? [])];
+
+  beforeAll(async () => {
+    vErp = await startMockErp();
+    site = await startBridge(vErp.url, {}, 'vercel');
+  });
+
+  afterAll(async () => {
+    site?.stop();
+    await vErp?.close();
+  });
+
+  it('keeps the key out of config.php and reads it from the environment', async () => {
+    const { readFileSync } = await import('node:fs');
+    const config = readFileSync(join(site.dir, 'erp-bridge', 'config.php'), 'utf8');
+    expect(config).not.toContain(site.config.secret);
+    expect(config).toContain("'secret' => (string) getenv('DSB_BRIDGE_SECRET'),");
+    expect(config).toContain("'delivery' => 'before',");
+    expect((await site.fetch('/api/erp-bridge.php?route=health')).body).toMatchObject({
+      success: true,
+      configured: true,
+      storage: 'sqlite',
+    });
+  });
+
+  it('answers on the original and on the rewritten address', async () => {
+    const original = await site.fetch('/wp-json/livix-saas/v1/');
+    const rewritten = await site.fetch('/api/erp-bridge.php?route=');
+    expect(original.body.namespace).toBe('livix-saas/v1');
+    expect(rewritten.body).toEqual(original.body);
+  });
+
+  it('delivers a lead before answering once connected, and queued ones at the next call', async () => {
+    // Before the connection the ERP refuses the push; the lead is still received and kept.
+    const early = await site.lead({ name: 'Early Visitor', phone: '0551112222', consent: true });
+    expect(early.body).toEqual({ success: true, received: true });
+    expect(vContacts()).toHaveLength(0);
+
+    const started = Date.now();
+    const connected = await fetch(`${vErp.url}/api/sites/connect`, {
+      method: 'POST',
+      body: JSON.stringify({ id: 'aurum', name: 'Aurum', url: site.url, secret: site.config.secret }),
+    });
+    expect(connected.status).toBe(201);
+    // No waiting after the handshake: the ERP has a 10 s limit and Vercel would freeze the work anyway.
+    expect(Date.now() - started).toBeLessThan(2000);
+
+    // The handshake makes the queued lead due again; the next call (here the platform's health check) sends it.
+    const checked = await site.fetch('/api/erp-bridge.php?route=health');
+    expect(checked.body.queue).toMatchObject({ pending: 0, delivered: 1 });
+    expect(vContacts().map((c) => c.name)).toEqual(['Early Visitor']);
+
+    // Connected: the push happens inside the request, so the ERP has it when the visitor gets the answer.
+    const lead = await site.lead({ name: 'Second Visitor', phone: '0553334444', consent: true });
+    expect(lead.body).toEqual({ success: true, received: true });
+    expect(vContacts().map((c) => c.name)).toEqual(['Early Visitor', 'Second Visitor']);
   });
 });

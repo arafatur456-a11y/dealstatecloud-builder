@@ -15,7 +15,7 @@ The architecture, schemas and build plan are in [`docs/ARCHITECTURE.md`](docs/AR
 | `packages/runtime`     | Browser JS shipped with every site                                     | M2       |
 | `packages/bridge-php`  | `@dsb/bridge`: the PHP ERP bridge shipped in every site, and its writer | M3       |
 | `packages/renderer`    | SiteConfig + template → static EN/AR files, local preview              | M2, M4   |
-| `packages/publisher`   | ZIP export, FTP/SFTP deploy                                            | M4, M8   |
+| `packages/publisher`   | Site export for Vercel or Apache/LiteSpeed, ZIP; deploys later         | M4, M8   |
 | `tools/mock-erp`       | Local stand-in for the ERP's connect and sync endpoints                | M3       |
 | `wordpress/`           | WordPress theme + Elementor widgets (Phase 2)                          | Phase 2  |
 
@@ -65,6 +65,17 @@ npm run qa:site
 failed requests, broken links or images, text pushed off screen, sideways scrolling, or wrong `lang`/`dir`. It
 then drives the widgets: masterplan, payment plan, lead and brochure forms, language switch and lightbox. CI runs
 the same checks in the `site-qa` job and keeps the screenshots as an artifact.
+
+## Exporting a site
+
+```bash
+npm run export -- dev-skyline --domain https://aurum-demo.vercel.app --erp https://erp.example.com
+```
+
+This writes the site with its ERP bridge to `out/export/<site>-vercel/` and a ZIP of the same files. Add
+`--host apache` for Hostinger / cPanel. While the project is being tested, sites are deployed to Vercel first.
+Deploying and connecting to the ERP (`npm run connect -- <site>`) are described in
+[`packages/publisher/README.md`](packages/publisher/README.md).
 
 ## Designs
 

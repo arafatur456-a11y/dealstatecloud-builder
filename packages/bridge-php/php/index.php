@@ -43,6 +43,18 @@ function dsb_configured(array $config): bool
     return strlen($config['secret']) >= 24;
 }
 
+/**
+ * 'after' (default): answer first, then deliver (Apache/LiteSpeed keep running after the answer).
+ * 'before': deliver, then answer. Serverless hosts (Vercel) freeze the process once it has answered.
+ */
+function dsb_deliver_first(array $config): bool
+{
+    return ($config['delivery'] ?? 'after') === 'before';
+}
+
+/** Seconds a delivery may take while the visitor or the platform waits for the answer. */
+const DSB_INLINE_BUDGET = 8.0;
+
 function dsb_load_forms(): array
 {
     $spec = json_decode((string) @file_get_contents(__DIR__ . '/forms.json'), true);
@@ -103,8 +115,12 @@ function dsb_route_handshake(array $config, DsbStore $store): void
     ]);
     // Leads that arrived before the site was connected were refused by the ERP; send them now. The ERP saves
     // the connection only after it reads this answer, so wait a moment, and once more if it still does not
-    // know the key.
+    // know the key. Where work cannot go on after the answer, the next lead, health check or flush sends them.
     if ($store->counts()['pending'] === 0) {
+        return;
+    }
+    if (dsb_deliver_first($config)) {
+        $store->wake();
         return;
     }
     dsb_finish_response();
@@ -166,6 +182,12 @@ function dsb_route_lead(array $config, DsbStore $store): void
         return;
     }
     $store->enqueue($id, $result['lead'], $now);
+    if (dsb_deliver_first($config)) {
+        // The lead is queued either way, so the visitor's answer does not depend on the ERP.
+        dsb_flush($config, $spec, $store, DSB_INLINE_BUDGET);
+        dsb_ok(['received' => true]);
+        return;
+    }
     dsb_ok(['received' => true]);
     dsb_finish_response();
     dsb_flush($config, $spec, $store);
@@ -174,6 +196,10 @@ function dsb_route_lead(array $config, DsbStore $store): void
 function dsb_route_health(array $config, ?DsbStore $store): void
 {
     $configured = dsb_configured($config);
+    $inline = $configured && $store && dsb_deliver_first($config) && $store->counts()['pending'] > 0;
+    if ($inline) {
+        dsb_flush($config, dsb_load_forms(), $store, DSB_INLINE_BUDGET);
+    }
     $data = [
         'client' => DSB_BRIDGE_CLIENT,
         'plugin_version' => DSB_BRIDGE_PLUGIN_VERSION,
@@ -190,7 +216,7 @@ function dsb_route_health(array $config, ?DsbStore $store): void
         $data['last_push'] = $last ? ['at' => dsb_iso((int) $last['at']), 'ok' => (bool) $last['ok'], 'code' => (string) $last['code']] : null;
     }
     dsb_send_json($configured && $store ? 200 : 503, array_merge(['success' => $configured && $store !== null], $data));
-    if ($configured && $store && ($data['queue']['pending'] ?? 0) > 0) {
+    if (!$inline && $configured && $store && ($data['queue']['pending'] ?? 0) > 0 && !dsb_deliver_first($config)) {
         dsb_finish_response();
         dsb_flush($config, dsb_load_forms(), $store, 10.0);
     }

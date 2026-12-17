@@ -810,3 +810,18 @@ html.nav-open .site-header {
   inset-inline: 0;
   margin: 0;
 }
+
+/* 404 page */
+.not-found__inner {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+  padding-block: clamp(4rem, 12vw, 9rem);
+}
+.not-found__title {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+}
+.not-found__text {
+  max-inline-size: 40ch;
+  color: var(--c-muted);
+}

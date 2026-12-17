@@ -141,6 +141,7 @@ export async function renderSite(options: RenderOptions): Promise<RenderResult> 
   files.push(...fontSet.files.map((file) => ({ path: file.path, content: file.content })));
 
   const languages = config.site.languages.enabled;
+  const sitemap: { lang: Language; path: string }[] = [];
   const tokenCss = tokensCss(manifest.tokens, config);
   const sectionDefs = new Map(manifest.sections.map((s) => [s.type, s]));
   const pages = plan(config, content);
@@ -156,38 +157,42 @@ export async function renderSite(options: RenderOptions): Promise<RenderResult> 
       ...Object.fromEntries(Object.entries(template.strings[lang]).filter(([k]) => k in RUNTIME_STRINGS[lang])),
     };
 
-    for (const page of pages) {
+    const renderPage = (page: PagePlan, notFound = false): string => {
       const project: ProjectVM | null = page.project ? projectVM(page.project, locale, media) : null;
       const property: PropertyVM | null = page.property ? propertyVM(page.property, locale, media) : null;
-      const site = siteVM(config, locale, media, page.key, year);
+      // On the 404 page no menu item is the current page.
+      const site = siteVM(config, locale, media, notFound ? ('not-found' as PageKey) : page.key, year);
       const url = pageUrl(lang, page.path);
       const pageConfig = config.pages[page.key]!;
       const t = locale.strings;
 
-      const sectionsHtml = pageConfig.sections
-        .filter((section) => section.enabled)
-        .map((section) => {
-          const def = sectionDefs.get(section.type);
-          if (!def) return '';
-          const data = sectionVM(def, section.data, { locale, media, config, content, uid: section.uid, project });
-          const view = {
-            uid: section.uid,
-            data,
-            site,
-            project,
-            property,
-            t,
-            lang,
-            page: { key: page.key, lang, dir: directionOf(lang) },
-          };
-          return Mustache.render(template.sections[section.type]!, view, template.partials);
-        })
-        .join('\n');
+      const sectionsHtml = notFound
+        ? notFoundHtml(locale, site.homeUrl)
+        : pageConfig.sections
+            .filter((section) => section.enabled)
+            .map((section) => {
+              const def = sectionDefs.get(section.type);
+              if (!def) return '';
+              const data = sectionVM(def, section.data, { locale, media, config, content, uid: section.uid, project });
+              const view = {
+                uid: section.uid,
+                data,
+                site,
+                project,
+                property,
+                t,
+                lang,
+                page: { key: page.key, lang, dir: directionOf(lang) },
+              };
+              return Mustache.render(template.sections[section.type]!, view, template.partials);
+            })
+            .join('\n');
 
       const name = project?.name ?? property?.title ?? '';
       const seoTitle = pageConfig.seo?.title?.[lang];
-      const title =
-        page.key === 'home'
+      const title = notFound
+        ? `${locale.t('notFound.title')} | ${site.name}`
+        : page.key === 'home'
           ? config.seo.title[lang]
           : `${seoTitle || name || locale.t(`nav.${page.key}`)} | ${site.name}`;
       const description = pageConfig.seo?.description?.[lang] || project?.summary || config.seo.description[lang];
@@ -202,7 +207,8 @@ export async function renderSite(options: RenderOptions): Promise<RenderResult> 
           title,
           description,
           // Canonical, hreflang and og:url must be absolute; without a domain (drafts, ZIP before setup) they are left out.
-          canonical: config.site.domain ? absolute(config, url) : '',
+          canonical: config.site.domain && !notFound ? absolute(config, url) : '',
+          noindex: notFound,
           alternates: languages.map((l) => ({ lang: l, href: absolute(config, pageUrl(l, page.path)) })),
           xDefault: absolute(config, '/'),
           ogLocale: lang === 'ar' ? 'ar_SA' : 'en_US',
@@ -213,12 +219,12 @@ export async function renderSite(options: RenderOptions): Promise<RenderResult> 
           switch: other
             ? {
                 lang: other,
-                href: pageUrl(other, page.path),
+                href: pageUrl(other, notFound ? '' : page.path),
                 label: locale.t('otherLangLabel'),
                 title: locale.t('switchTo'),
               }
             : null,
-          jsonLd: page.key === 'home' ? inlineJson(organizationLd(config, site, lang)) : '',
+          jsonLd: page.key === 'home' && !notFound ? inlineJson(organizationLd(config, site, lang)) : '',
         },
         site,
         t,
@@ -226,14 +232,22 @@ export async function renderSite(options: RenderOptions): Promise<RenderResult> 
         sectionsHtml,
         runtimeStringsJson: inlineJson(runtimeStrings),
       };
-      files.push({
-        path: `${lang}/${page.path ? `${page.path}/` : ''}index.html`,
-        content: Mustache.render(template.partials.layout!, view, template.partials),
-      });
+      return Mustache.render(template.partials.layout!, view, template.partials);
+    };
+
+    for (const page of pages) {
+      files.push({ path: `${lang}/${page.path ? `${page.path}/` : ''}index.html`, content: renderPage(page) });
+      if (config.site.domain) sitemap.push({ lang, path: page.path });
     }
+    // Uses the home page's header and footer; hosts send unknown addresses under /<lang>/ to this page.
+    const notFoundPage = renderPage({ key: 'home', path: '', project: null, property: null }, true);
+    files.push({ path: `${lang}/404.html`, content: notFoundPage });
+    if (lang === config.site.languages.default) files.push({ path: '404.html', content: notFoundPage });
   }
 
   files.push({ path: 'index.html', content: rootRedirect(config) });
+  files.push({ path: 'robots.txt', content: robotsTxt(config) });
+  if (config.site.domain) files.push({ path: 'sitemap.xml', content: sitemapXml(config, sitemap, languages) });
 
   const missingMedia: string[] = [];
   for (const ref of [...media.used].sort()) {
@@ -242,6 +256,29 @@ export async function renderSite(options: RenderOptions): Promise<RenderResult> 
     else missingMedia.push(ref);
   }
   return { files, missingMedia };
+}
+
+function notFoundHtml(locale: Locale, homeUrl: string): string {
+  const e = escapeHtml;
+  return `<section class="section not-found"><div class="container not-found__inner"><p class="eyebrow">404</p><h1 class="not-found__title">${e(locale.t('notFound.title'))}</h1><p class="not-found__text">${e(locale.t('notFound.text'))}</p><a class="btn" href="${e(homeUrl)}">${e(locale.t('notFound.home'))}</a></div></section>`;
+}
+
+/** Every page in every language, with its translations (Google's hreflang sitemap form). */
+function sitemapXml(config: SiteConfig, pages: { lang: Language; path: string }[], languages: Language[]): string {
+  const e = escapeHtml;
+  const urls = pages.map(({ lang, path }) => {
+    const alternates = languages
+      .map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${e(absolute(config, pageUrl(l, path)))}"/>`)
+      .join('');
+    return `<url><loc>${e(absolute(config, pageUrl(lang, path)))}</loc>${alternates}</url>`;
+  });
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`;
+}
+
+function robotsTxt(config: SiteConfig): string {
+  const lines = ['User-agent: *', 'Disallow: /erp-bridge/', 'Disallow: /wp-json/'];
+  if (config.site.domain) lines.push('', `Sitemap: ${config.site.domain}/sitemap.xml`);
+  return `${lines.join('\n')}\n`;
 }
 
 function organizationLd(config: SiteConfig, site: ReturnType<typeof siteVM>, lang: Language) {

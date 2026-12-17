@@ -121,7 +121,27 @@ describe(`renderSite (${TEMPLATE} demo)`, () => {
     expect(page).toContain('<link rel="canonical" href="https://aurum.example/ar/about/">');
     expect(page).toContain('<link rel="alternate" hreflang="en" href="https://aurum.example/en/about/">');
     expect(page).toContain('hreflang="x-default" href="https://aurum.example/"');
+    const sitemap = text(withDomain, 'sitemap.xml');
+    expect(sitemap).toContain('<loc>https://aurum.example/ar/about/</loc>');
+    expect(sitemap).toContain(
+      '<xhtml:link rel="alternate" hreflang="en" href="https://aurum.example/ar/about/"/>'.replace('/ar/', '/en/'),
+    );
+    expect(text(withDomain, 'robots.txt')).toContain('Sitemap: https://aurum.example/sitemap.xml');
   }, 30_000);
+
+  it('renders a 404 page per language that is not indexed and links home', () => {
+    for (const lang of ['en', 'ar']) {
+      const page = text(result, `${lang}/404.html`);
+      expect(page).toContain('<meta name="robots" content="noindex">');
+      expect(page).toContain(`href="/${lang}/"`);
+      expect(page).not.toContain('rel="canonical"');
+      expect(page).not.toContain('aria-current="page"');
+    }
+    // The root 404 is the default language's (ar in the demo).
+    expect(text(result, '404.html')).toBe(text(result, 'ar/404.html'));
+    expect(result.files.some((f) => f.path === 'sitemap.xml')).toBe(false);
+    expect(text(result, 'robots.txt')).toContain('Disallow: /erp-bridge/');
+  });
 
   it('escapes user text', async () => {
     const config = structuredClone(demo.config);

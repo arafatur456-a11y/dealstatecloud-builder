@@ -21,7 +21,9 @@
     "lint:php": "node scripts/lint-php.mjs",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm run test && npm run lint:php",
     "preview": "npm run preview -w @dsb/renderer --",
-    "qa:site": "node scripts/qa-site.mjs && node scripts/qa-interactions.mjs"
+    "qa:site": "node scripts/qa-site.mjs && node scripts/qa-interactions.mjs",
+    "export": "npm run export -w @dsb/publisher --",
+    "connect": "npm run connect -w @dsb/publisher --"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",

@@ -13,3 +13,5 @@ packages/bridge-php/src/storage/*
 !packages/bridge-php/src/storage/.htaccess
 /.tmp/
 /qa-shots/
+# local site records from npm run export (hold ERP keys)
+/.dsb/

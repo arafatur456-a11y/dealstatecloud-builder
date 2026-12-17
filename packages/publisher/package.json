@@ -2,10 +2,22 @@
   "name": "@dsb/publisher",
   "version": "0.0.0",
   "private": true,
-  "description": "ZIP export and FTP/SFTP deploy of rendered sites",
+  "description": "Builds a site's export (pages, ERP bridge, host settings) as files or a ZIP, and deploys it",
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
   },
-  "dependencies": {}
+  "dependencies": {
+    "@dsb/bridge": "0.0.0",
+    "@dsb/renderer": "0.0.0",
+    "@dsb/schema": "0.0.0",
+    "fflate": "^0.8.4"
+  },
+  "devDependencies": {
+    "@dsb/mock-erp": "0.0.0"
+  },
+  "scripts": {
+    "export": "tsx scripts/export.ts",
+    "connect": "tsx scripts/connect.ts"
+  }
 }

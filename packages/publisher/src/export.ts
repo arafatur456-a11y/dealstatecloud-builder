@@ -1,0 +1,115 @@
+/**
+ * One site → every file to upload: the rendered pages in all languages, the ERP bridge, and the host's
+ * server settings. The same files go into the ZIP download and, later, the FTP/SFTP/Vercel deploys.
+ */
+import { bridgeFiles, VERCEL_SECRET_ENV, type BridgeConfig } from '@dsb/bridge';
+import { renderSite, type LoadedTemplate } from '@dsb/renderer';
+import { checkPublishReadiness, validateSite, type Problem, type SiteConfig, type SiteContent } from '@dsb/schema';
+import { hostFiles, type Host } from './hosts';
+
+export interface SiteIdentity {
+  /** The site's id in the ERP (defaults to config.site.id). */
+  siteId?: string;
+  /** Shared secret, 48 characters (newSecret()); kept by the platform, never in the pages. */
+  secret: string;
+  /** Generated once per site and kept across exports (newSiteUid()). */
+  siteUid: string;
+}
+
+export interface ExportOptions {
+  bundle: { config: unknown; content?: unknown };
+  template: LoadedTemplate;
+  mediaRoot?: string;
+  host: Host;
+  identity: SiteIdentity;
+  /** The ERP's origin. Empty keeps leads queued in the bridge until it is set. */
+  erpUrl: string;
+  year?: number;
+}
+
+export interface ConnectDetails {
+  /** What the ERP's "connect a website" form and POST /api/sites/connect take. */
+  id: string;
+  name: string;
+  url: string;
+  secret: string;
+}
+
+export interface ExportFile {
+  path: string;
+  content: string | Buffer;
+}
+
+export type ExportResult =
+  | { ok: false; problems: Problem[] }
+  | {
+      ok: true;
+      files: ExportFile[];
+      missingMedia: string[];
+      connect: ConnectDetails;
+      /** Environment variables the host must have (Vercel: the secret). */
+      env: Record<string, string>;
+    };
+
+export class ExportError extends Error {}
+
+export async function buildExport(options: ExportOptions): Promise<ExportResult> {
+  const { template, host, identity } = options;
+  const problems = checkPublishReadiness(options.bundle, template.manifest);
+  if (problems.length) return { ok: false, problems };
+  const checked = validateSite(options.bundle, template.manifest, 'publish');
+  if (!checked.ok) return { ok: false, problems: checked.problems };
+  const config: SiteConfig = checked.value.config;
+  const content: SiteContent = checked.value.content;
+  const url = config.site.domain!.replace(/\/+$/, '');
+
+  const rendered = await renderSite({ config, content, template, mediaRoot: options.mediaRoot, year: options.year });
+  const defaultLang = config.site.languages.default;
+  const bridge: BridgeConfig = {
+    siteId: identity.siteId ?? config.site.id,
+    secret: identity.secret,
+    siteUid: identity.siteUid,
+    // The ERP keeps at most 60 characters.
+    name: config.brand.name[defaultLang].slice(0, 60),
+    url,
+    erpUrl: options.erpUrl,
+  };
+  const files: ExportFile[] = [
+    ...rendered.files,
+    ...bridgeFiles({ config: bridge, site: config, content, host }),
+    ...hostFiles(host, config.site.languages.enabled),
+  ];
+  const seen = new Set<string>();
+  for (const file of files) {
+    if (seen.has(file.path)) throw new ExportError(`two files at ${file.path}`);
+    seen.add(file.path);
+  }
+  return {
+    ok: true,
+    files,
+    missingMedia: rendered.missingMedia,
+    connect: { id: bridge.siteId, name: bridge.name, url, secret: bridge.secret },
+    env: host === 'vercel' ? { [VERCEL_SECRET_ENV]: bridge.secret } : {},
+  };
+}
+
+/** The ERP's own connect page, filled in except for the key (app/connect/page.tsx reads site, name, url). */
+export function erpConnectLink(erpUrl: string, connect: ConnectDetails): string {
+  const params = new URLSearchParams({ site: connect.id, name: connect.name, url: connect.url });
+  return `${erpUrl.replace(/\/+$/, '')}/connect?${params}`;
+}
+
+/** Connects the site the way the ERP's connect page does: POST /api/sites/connect (public; the key is the proof). */
+export async function connectToErp(
+  erpUrl: string,
+  connect: ConnectDetails,
+): Promise<{ ok: boolean; status: number; body: Record<string, unknown> }> {
+  const response = await fetch(`${erpUrl.replace(/\/+$/, '')}/api/sites/connect`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify(connect),
+    signal: AbortSignal.timeout(30_000),
+  });
+  const body = (await response.json().catch(() => ({}))) as Record<string, unknown>;
+  return { ok: response.ok && body.success !== false, status: response.status, body };
+}

@@ -58,7 +58,10 @@
     "availableUnits.zero": "Sold out",
     "availableUnits.one": "1 unit available",
     "availableUnits.other": "{count} units available",
-    "cta.header": "Get in touch"
+    "cta.header": "Get in touch",
+    "notFound.title": "Page not found",
+    "notFound.text": "The page you are looking for has moved or no longer exists.",
+    "notFound.home": "Back to home"
   },
   "ar": {
     "skip": "انتقل إلى المحتوى",
@@ -124,6 +127,9 @@
     "availableUnits.few": "{count} وحدات متاحة",
     "availableUnits.many": "{count} وحدة متاحة",
     "availableUnits.other": "{count} وحدة متاحة",
-    "cta.header": "تواصل معنا"
+    "cta.header": "تواصل معنا",
+    "notFound.title": "الصفحة غير موجودة",
+    "notFound.text": "الصفحة التي تبحث عنها نُقلت أو لم تعد موجودة.",
+    "notFound.home": "العودة إلى الرئيسية"
   }
 }

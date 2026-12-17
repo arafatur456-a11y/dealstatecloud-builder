@@ -46,6 +46,29 @@ export interface BridgeConfig {
   clientIpHeader?: string;
   allowedOrigins?: string[];
   minElapsedMs?: number;
+  /** 'before' delivers leads before answering, for hosts that freeze the process after the answer. */
+  delivery?: 'after' | 'before';
+  /** Read the secret from this environment variable instead of writing it into config.php. */
+  secretEnv?: string;
+}
+
+/** Where the site is hosted: Apache/LiteSpeed (Hostinger, cPanel) or Vercel (vercel-php runtime). */
+export type BridgeHost = 'apache' | 'vercel';
+
+/** The environment variable that holds the secret on Vercel (Project → Settings → Environment Variables). */
+export const VERCEL_SECRET_ENV = 'DSB_BRIDGE_SECRET';
+
+/** Settings each host needs on top of the site's own. */
+export function hostDefaults(host: BridgeHost): Partial<BridgeConfig> {
+  if (host === 'apache') return {};
+  return {
+    delivery: 'before',
+    secretEnv: VERCEL_SECRET_ENV,
+    // The deployment is read-only; /tmp lasts as long as the function instance (see the README).
+    storageDir: '/tmp/dsb-bridge',
+    // Vercel sets this to the visitor's address; REMOTE_ADDR is the runtime's own proxy.
+    clientIpHeader: 'X-Real-IP',
+  };
 }
 
 /** 48 characters from [A-Za-z0-9], as livix-saas generates (wp_generate_password(48, false, false)). */
@@ -75,6 +98,8 @@ function check(config: BridgeConfig): void {
   if (!/^[a-f0-9-]{8,64}$/i.test(config.siteUid))
     problems.push('siteUid must be a UUID (the ERP checks ^[a-f0-9-]{8,64}$)');
   if (!/^https?:\/\/[^\s/]+$/.test(config.url)) problems.push('url must be an origin such as https://example.com');
+  if (config.secretEnv !== undefined && !/^[A-Z][A-Z0-9_]{0,63}$/.test(config.secretEnv))
+    problems.push('secretEnv must be an environment variable name such as DSB_BRIDGE_SECRET');
   if (config.erpUrl && !/^https?:\/\/[^\s]+$/.test(config.erpUrl)) problems.push('erpUrl must start with https://');
   if (problems.length) throw new BridgeConfigError(problems.join('; '));
 }
@@ -89,6 +114,7 @@ function phpValue(value: unknown): string {
   if (typeof value === 'number' && Number.isFinite(value)) return String(Math.trunc(value));
   if (typeof value === 'boolean') return value ? 'true' : 'false';
   if (Array.isArray(value)) return `[${value.map(phpValue).join(', ')}]`;
+  if (value && typeof value === 'object' && 'env' in value) return `(string) getenv(${phpString(String(value.env))})`;
   throw new BridgeConfigError(`cannot write ${typeof value} into config.php`);
 }
 
@@ -96,7 +122,7 @@ export function bridgeConfigPhp(config: BridgeConfig): string {
   check(config);
   const entries: [string, unknown][] = [
     ['site_id', config.siteId],
-    ['secret', config.secret],
+    ['secret', config.secretEnv ? { env: config.secretEnv } : config.secret],
     ['site_uid', config.siteUid],
     ['name', config.name],
     ['url', config.url],
@@ -107,9 +133,11 @@ export function bridgeConfigPhp(config: BridgeConfig): string {
   if (config.clientIpHeader) entries.push(['client_ip_header', config.clientIpHeader]);
   if (config.allowedOrigins?.length) entries.push(['allowed_origins', config.allowedOrigins]);
   if (config.minElapsedMs !== undefined) entries.push(['min_elapsed_ms', config.minElapsedMs]);
+  if (config.delivery) entries.push(['delivery', config.delivery]);
+  const where = config.secretEnv ? `the ${config.secretEnv} environment variable` : 'this file';
   return [
     '<?php',
-    `// Written by DealState for ${config.url.replace(/[^\w.:/-]/g, '')}. Keep it private: it holds the ERP key.`,
+    `// Written by DealState for ${config.url.replace(/[^\w.:/-]/g, '')}. The ERP key is in ${where}; keep it private.`,
     "if (!defined('DSB_BRIDGE')) {",
     '    http_response_code(404);',
     '    exit;',
@@ -217,8 +245,18 @@ function listFiles(dir: string): string[] {
   });
 }
 
-/** Every file of erp-bridge/ for one site. The sample config is left out. */
-export function bridgeFiles(options: { config: BridgeConfig; site: SiteConfig; content: SiteContent }): BridgeFile[] {
+/**
+ * Every file of erp-bridge/ for one site (the sample config is left out). For Vercel, also the function
+ * entry api/erp-bridge.php, and the host's settings (see hostDefaults) are applied to config.php.
+ */
+export function bridgeFiles(options: {
+  config: BridgeConfig;
+  site: SiteConfig;
+  content: SiteContent;
+  host?: BridgeHost;
+}): BridgeFile[] {
+  const host = options.host ?? 'apache';
+  const config = { ...hostDefaults(host), ...options.config };
   const files: BridgeFile[] = listFiles(phpDir())
     .filter((path) => !path.endsWith('config.sample.php'))
     .map((path) => ({
@@ -226,11 +264,13 @@ export function bridgeFiles(options: { config: BridgeConfig; site: SiteConfig; c
       content: readFileSync(path),
     }));
   files.push(
-    { path: 'erp-bridge/config.php', content: bridgeConfigPhp(options.config) },
+    { path: 'erp-bridge/config.php', content: bridgeConfigPhp(config) },
     {
       path: 'erp-bridge/forms.json',
       content: JSON.stringify(bridgeFormsSpec(options.site, options.content), null, 2) + '\n',
     },
   );
+  if (host === 'vercel')
+    files.push({ path: 'api/erp-bridge.php', content: readFileSync(join(bridgeRoot(), 'vercel', 'erp-bridge.php')) });
   return files;
 }

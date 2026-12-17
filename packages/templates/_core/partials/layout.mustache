@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{page.title}}</title>
 <meta name="description" content="{{page.description}}">
+{{#page.noindex}}
+<meta name="robots" content="noindex">
+{{/page.noindex}}
 {{#page.canonical}}
 <link rel="canonical" href="{{page.canonical}}">
 {{#page.alternates}}

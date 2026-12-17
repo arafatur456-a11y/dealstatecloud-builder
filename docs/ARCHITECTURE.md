@@ -79,8 +79,14 @@ public_html/
 │  ├─ forms.json                # the site's lead forms, for server-side validation
 │  ├─ .htaccess                 # only index.php is reachable
 │  └─ config.php                # site_id + secret; never served (.htaccess deny + PHP guard)
+├─ 404.html, en/404.html, ar/404.html, robots.txt, sitemap.xml
 └─ .htaccess                    # pretty URLs, caching, and the wp-json rewrite (§2.2)
 ```
+
+The **Vercel** export (used while testing; see decision 7) has the same pages and `erp-bridge/`, plus
+`api/erp-bridge.php` (the bridge as a `vercel-php` function) and `vercel.json` in place of the `.htaccess` files.
+The ERP key is the `DSB_BRIDGE_SECRET` environment variable there, not a file
+(`packages/publisher/README.md`, `packages/bridge-php/README.md`).
 
 ---
 
@@ -311,7 +317,7 @@ Field `kind`s: `text`, `richtext`, `image`, `images`, `link`, `number`, `select`
 | M1 | `packages/schema` | zod schemas for §3, generated JSON Schema, 2 sample configs (developer, agent) | Samples validate; invalid samples fail with clear bilingual messages |
 | M2 | Runtime + `_core` + **reference design `dev-skyline`** | Language switch, effects, calculators, forms, masterplan; static pages in EN and AR | Visual review in both directions; Lighthouse ≥ 90; RTL screenshot check passes. **Done 2026-12-17:** Lighthouse mobile 97–100 on all four categories in EN and AR |
 | M3 | `bridge-php` + `tools/mock-erp` | Handshake, lead intake, SQLite queue, HMAC push, retry, health | PHP tests pass against the mock; then a **real** `sites/connect` + lead delivered on the ERP staging/production you choose. **2026-12-17:** round trip passes against the mock (PHP 8.3 locally; CI runs 7.4 and 8.3); the real ERP test waits for decision 5 |
-| M4 | `renderer` + ZIP export | `SiteConfig` → ZIP | **Milestone:** ZIP uploaded to a Hostinger test domain connects to the ERP and leads arrive |
+| M4 | `renderer` + ZIP export | `SiteConfig` → export folder + ZIP for Vercel (testing) and Apache/LiteSpeed (Hostinger) | **Milestone:** an export deployed to a Vercel test project (Hostinger once the project is verified, decision 7) connects to the ERP and leads arrive. **2026-12-17:** both exports built; the Vercel export passes end to end against the mock ERP under a `vercel.json` emulator; the real deploy and ERP test wait for the ERP URL |
 | M5 | Platform shell | Auth, onboarding wizard (category → template → brand → contact), dashboard, MySQL | A new user goes from sign-up to a previewable site |
 | M6 | Visual builder | Live iframe preview, section add/reorder/toggle, side-by-side EN/AR fields, media upload, undo, autosave | Every field in the `dev-skyline` manifest is editable and previews live |
 | M7 | Listings and projects manager | Properties, projects, units, payment plans, progress, brochures + push to ERP | Edits show on the site and in the ERP property store |
@@ -331,3 +337,4 @@ Phase 2 (after M10): `wordpress/dealstate-theme` with the property post type mat
 4. **Language switch:** prerendered `/en` + `/ar` pages with `hreflang`, switched with a seamless View Transition.
 5. **ERP environment and base URL: still open.** The bridge reads the ERP base URL from its config, so this is needed by the end of M3 at the latest.
 6. **Version string reported by the bridge:** a `livix-saas`-compatible `plugin_version` (for example `1.24.0`) plus `client: "dsb-bridge/x.y.z"`. Reason: the ERP gates features on the `livix-saas` version (`lib/wordpress-check.ts:110` needs `1.19.0` or later) and its Websites page prints "livix-saas {version}". A one-line ERP change can label these sites correctly later.
+7. **Test hosting (2026-12-17):** sites are deployed and tested on **Vercel** first, and moved to the client's Hostinger once the project is complete and verified. The export supports both (`--host vercel|apache`); the bridge runs on the community `vercel-php` runtime there, with the limits listed in `packages/bridge-php/README.md` (queue in `/tmp`).

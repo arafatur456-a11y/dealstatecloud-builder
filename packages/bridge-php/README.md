@@ -80,9 +80,31 @@ location ^~ /erp-bridge/ { location = /erp-bridge/index.php { include fastcgi_pa
 location ^~ /wp-json/livix-saas/v1/ { rewrite ^/wp-json/livix-saas/v1/?(.*)$ /erp-bridge/index.php?route=$1 last; }
 ```
 
+## On Vercel
+
+The Vercel export (see `packages/publisher`) runs the same PHP on the community `vercel-php` runtime.
+`vercel/erp-bridge.php` is exported as `api/erp-bridge.php`, the function that `vercel.json` sends both
+addresses to. `bridgeFiles({ host: 'vercel' })` applies these settings (`hostDefaults('vercel')`):
+
+| Setting            | Value             | Why                                                                                   |
+| ------------------ | ----------------- | ------------------------------------------------------------------------------------- |
+| `secret`           | `getenv('DSB_BRIDGE_SECRET')` | Vercel serves any deployed file it is asked for unless a route stops it; the key stays out of files |
+| `delivery`         | `before`          | Vercel freezes a function as soon as it answers, so work after the answer never runs |
+| `storage_dir`      | `/tmp/dsb-bridge` | The deployment is read-only                                                           |
+| `client_ip_header` | `X-Real-IP`       | The visitor's address; `REMOTE_ADDR` is the runtime's own proxy                       |
+
+With `delivery: before`, a lead is pushed inside the request (at most 8 seconds) and the visitor gets the same
+answer whether the push worked or not. The handshake does not wait or push; it makes queued leads due, and the
+next lead, health check or flush sends them. A daily Vercel cron calls `flush`.
+
+`/tmp` belongs to one function instance and is lost when the instance is recycled. A lead the ERP refused or could
+not take (ERP down, site not connected yet) can be lost with it. Ids stay unique anyway (see Delivery). This is
+acceptable for testing. A Vercel production setup would need a database for the queue.
+
 ## Development
 
 - `npx vitest run --project bridge` serves the bridge with `php -S` (`dev/router.php` emulates the rewrite and the
-  deny rules) against `tools/mock-erp` and checks the whole round trip. CI runs it on PHP 7.4 and 8.3.
+  deny rules) against `tools/mock-erp` and checks the whole round trip, also in Vercel mode. CI runs it on PHP
+  7.4 and 8.3.
 - `npm run preview -- dev-skyline --bridge` serves a design with the real bridge and a mock ERP, connected
   automatically, so a form on the page goes all the way to the mock's push endpoint.
