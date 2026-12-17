@@ -1,0 +1,328 @@
+# DealState Cloud Builder: Architecture Proposal (Phase 1)
+
+Status: **proposal, waiting for confirmation**. Nothing gets built until the open decisions in §6 are settled.
+
+This proposal is based on the code in `livix-crm-frontend` (the ERP), not just the route names. The ERP findings that shape the design are in §2.1.
+
+---
+
+## 1. Tech stack and folder structure
+
+### 1.1 What runs where
+
+| Piece | Runs on | Stack |
+|---|---|---|
+| **Platform** (marketing site, sign-up and onboarding, dashboard, visual builder, publish API) | Hostinger **VPS** (recommended) or a Hostinger Business/Cloud plan that supports Node.js apps | Next.js 16 (App Router) + React 19 + Tailwind 4 + zod: the same stack as the ERP, so validation code and team skills carry over. MySQL (included with Hostinger) through Drizzle ORM. |
+| **Published sites** (Format A) | The customer's own shared hosting (Hostinger, any cPanel) | Static HTML/CSS + vanilla JS (no framework, about 20 KB gzipped) + a small **PHP 7.4+ ERP bridge**. It needs no Node, no database server and no build step on the customer's host. |
+| **WordPress sites** (Format B, Phase 2) | The customer's WordPress | Our theme + Elementor + the existing `livix-saas` plugin |
+
+Why a VPS for the platform: one-click FTP/SFTP deploy means the platform server opens outbound connections on ports 21 and 22 to customers' hosts. Shared and Node-app plans often block or throttle these. A VPS also gives us a real cron for retries and health checks.
+
+### 1.2 One source of markup for both formats (20 builds, 10 designs)
+
+The main risk with "10 designs × 2 formats" is that the two copies drift apart. To prevent that, each section of each design is written **once** as a logic-less **Mustache** partial plus one shared CSS file:
+
+- **Format A:** the Node renderer runs the partials at export time and produces static HTML.
+- **Format B:** each section becomes an **Elementor widget** whose PHP `render()` runs the *same* `.mustache` file with mustache.php, and the theme loads the *same* CSS.
+
+So a design change happens in one place and shows up in both formats. Elementor users still get native controls, because the widget controls map onto the same fields the builder edits.
+
+### 1.3 Repository layout (npm workspaces monorepo)
+
+```
+dealstatecloud-builder/
+├─ apps/
+│  └─ platform/                 # Next.js: onboarding, dashboard, builder UI, publish/connect APIs
+│     ├─ app/(marketing)/       # public landing and pricing pages
+│     ├─ app/(auth)/            # sign-up / sign-in / OTP
+│     ├─ app/(onboarding)/      # category → template → branding wizard
+│     ├─ app/(dashboard)/       # sites, listings, projects, leads, publish
+│     ├─ app/builder/[siteId]/  # visual editor (side panel + live iframe preview)
+│     ├─ app/api/               # sites, media, publish, erp-connect, preview
+│     └─ lib/                   # db (Drizzle), crypto (secret encryption), erp-client
+├─ packages/
+│  ├─ schema/                   # zod schemas: SiteConfig, TemplateManifest, Property, Project
+│  │                            #   + generated JSON Schema files (used by builder forms and PHP validation)
+│  ├─ templates/
+│  │  ├─ _core/                 # shared tokens, reset, RTL utilities, common partials (header, footer, forms)
+│  │  ├─ dev-skyline/           # one folder per design:
+│  │  │  ├─ manifest.json       #   sections, fields, defaults, presets (bilingual)
+│  │  │  ├─ sections/*.mustache #   the single markup source (Format A + Elementor)
+│  │  │  ├─ styles.css          #   design-specific CSS (logical properties, no left/right)
+│  │  │  ├─ i18n.json           #   template UI strings, en + ar
+│  │  │  └─ preview/            #   thumbnails for the template picker
+│  │  └─ … (10 designs)
+│  ├─ runtime/                  # vanilla JS shipped in every site: language switch, 3D tilt, parallax,
+│  │                            #   scroll reveal, search/filters, calculators, masterplan, floor plans, lead forms
+│  ├─ renderer/                 # SiteConfig + template → static files for /en and /ar (used by preview and export)
+│  ├─ bridge-php/               # the ERP bridge included in every export (handshake, leads, signed push, queue)
+│  └─ publisher/                # ZIP build (fflate), FTP (basic-ftp), SFTP (ssh2-sftp-client), incremental upload
+├─ wordpress/                   # Phase 2
+│  └─ dealstate-theme/          # theme + Elementor widgets + demo importer (requires livix-saas)
+├─ tools/mock-erp/              # local stand-in for /api/sync/wordpress and handshake calls, for tests
+└─ docs/
+```
+
+### 1.4 Shape of an exported site (ZIP or FTP)
+
+```
+public_html/
+├─ index.html                   # default language (setting: en or ar)
+├─ en/ …  ar/ …                 # both languages prerendered: index, listings, property/<slug>, projects/<slug>
+├─ assets/ (css, js, fonts, img)
+├─ data/properties.json         # listings for client-side search and filters
+├─ erp-bridge/
+│  ├─ index.php                 # router: handshake, lead, viewing, health
+│  ├─ lib/ (hmac, queue, validate)
+│  ├─ storage/  (.htaccess: deny all)   # SQLite queue (falls back to a JSON file)
+│  └─ config.php                # site_id + secret; never served (.htaccess deny + PHP guard)
+└─ .htaccess                    # pretty URLs, caching, and the wp-json rewrite (§2.2)
+```
+
+---
+
+## 2. Auto ERP connection
+
+### 2.1 What the ERP actually does today (from its code)
+
+1. **`POST /api/sites/connect`** takes `{ id, name, url, secret }`. `id` matches `^[a-z0-9][a-z0-9-]{0,31}$` and `secret` is at least 24 characters. The ERP then **calls the site back**: `POST {url}/wp-json/livix-saas/v1/site/handshake` with the `X-Internal-Secret` header. It expects `{ site_uid, erp_site_id, name, plugin_version }` back, and it does not follow redirects (`lib/site-registry.ts`).
+2. **`POST /api/sync/wordpress`** is the inbound channel for site data. Each request is signed with HMAC-SHA256 of `${timestamp}.${body}` using the same secret. The headers are `X-Livix-Site`, `X-Livix-Timestamp` (unix seconds, within 5 minutes) and `X-Livix-Signature: sha256=<hex>`, and each signature is accepted only once. The body is `{ plugin_version, events: [{ type: contact|deal|property, id, action: upsert|delete, change?, record? }] }`, with at most 200 events (`lib/wordpress-push.ts`).
+3. **`/api/contacts`** needs an ERP user session, so it is **not** usable from a public lead form. Public leads have to arrive through the signed sync channel.
+4. **`/api/properties`** forwards to the connected WordPress site's `livix-saas/v1/properties`. The ERP's own property store (`lib/property-store.ts`) is filled only by `property` push events with the record shape `{ property_id, property_title, price_sar, city, district, type, status, bedrooms, bathrooms, area_sqm, … , url }`.
+
+### 2.2 How a Format A (static) site joins the ERP with no ERP changes
+
+The bridge implements the **same contract as `livix-saas`**, so to the ERP a published static site looks like a connected WordPress site:
+
+- The site's `.htaccess` rewrites `^wp-json/livix-saas/v1/(.*)$` to `erp-bridge/index.php?route=$1`. Hostinger runs LiteSpeed, which honours `.htaccess`.
+- `site/handshake` answers exactly as `site-link.php` does: it checks `X-Internal-Secret` with `hash_equals`, rate-limits, and returns `site_uid` (generated at first export), `erp_site_id`, `name`, `url` and `plugin_version` (a `livix-saas`-compatible version; see decision 6).
+- Leads, viewing requests and listings are sent as **signed events to `/api/sync/wordpress`**, using the same HMAC scheme as `erp-push.php`.
+
+**The secret never reaches the browser.** "Embedding the token" means writing it into `erp-bridge/config.php` on the server, never into HTML or JS.
+
+### 2.3 End-to-end flows
+
+**A. Provisioning (automatic)**
+1. When a site is created, the platform generates `site_id` (from the brand name, made unique, and checked against the ERP's pattern) and a 48-byte random `secret`. It stores both encrypted (AES-256-GCM) in MySQL.
+2. Every export writes both into `erp-bridge/config.php`.
+3. **FTP/SFTP deploy:** after upload, the platform calls the ERP's `POST /api/sites/connect` itself. The ERP handshakes the bridge, and the dashboard shows **Connected ✓**. Nothing is left for the user to do.
+4. **ZIP download:** after the user uploads the files and enters their domain, they click **Verify and connect**, which makes the same call. The dashboard keeps polling the bridge's `health` route until it is reachable.
+5. **Reconnect or rotate the key:** the platform generates a new secret, re-deploys `config.php` and calls `sites/connect` again (the ERP supports reconnecting).
+
+**B. Leads** (Register Interest, Contact, Schedule a Viewing, brochure download)
+```
+browser form ──POST (same origin)──▶ erp-bridge/index.php?route=lead
+   honeypot + time trap + per-IP rate limit (+ optional Cloudflare Turnstile)
+   validate → save in the local SQLite queue (gives a local integer id) → reply "received" at once
+   ──signed POST──▶ ERP /api/sync/wordpress  {type:"contact", id, action:"upsert", change:"create", record:{…}}
+   on 5xx / 429: retry with backoff (a hosting cron hits ?route=flush; without cron, the queue is flushed on later visits)
+   on 4xx: mark the item failed and show it in the platform's "lead delivery" log
+```
+The `record` follows the contact REST shape that `livix-saas/includes/rest-contacts.php` returns, so the ERP stores it like a WordPress lead. It also carries source fields: form, page, project or unit, language, and UTM parameters. Because a lead is queued before the ERP call, **no lead is lost when the ERP is down.**
+
+**C. Listings and projects**
+- Phase 1 source of truth: the **platform** (listings, projects, units, payment plans are edited in the dashboard).
+- On publish, the platform renders the pages, uploads `data/properties.json` and sends each listing to the ERP as a `property` upsert or delete event. Property URLs point to the live site's pages, so ERP client-request matching links back to them.
+- See decision 2 in §6 if you want listings managed **in the ERP** instead.
+
+**D. The WordPress path (Phase 2) reuses `livix-saas` as-is**
+- The theme **requires** `livix-saas` (it shows an admin notice with an install link) and does **not** copy any of its sync, REST, security or WhatsApp code.
+- The theme registers the `property` post type, which is the `property_post_type` default in `livix-saas/settings.php`. It uses the meta keys that `rest-contact-extras.php` reads, so the plugin's existing property push and `/properties` REST work with no changes.
+- Theme lead forms submit to the plugin's existing contact flow, so `erp-push.php` delivers them.
+- Connecting a site uses the plugin's existing "Link this site" screen and `sites/connect`.
+
+### 2.4 Other endpoints
+- `auth/login`, `auth/register`, `auth/otp/*`: optional "link my ERP account" in the platform (decision 3).
+- `whatsapp/*`: published sites use `wa.me` deep links built from config; the ERP inbox integration is unchanged.
+- `visits/schedule`: Phase 1 sends viewing requests as contact events with a `viewing_request` block. Direct `visits/schedule` use comes later and needs a signed, site-authenticated variant of that route, because today it relies on a user session.
+- `media`, `files`: not used by published sites; media are stored by the platform and deployed with the site.
+
+---
+
+## 3. Bilingual (EN / AR-RTL) JSON schema
+
+### 3.1 Rules
+- Every string a visitor sees has the type `LocalizedText = { "en": string, "ar": string }`. Builder forms show both languages side by side and flag empty translations.
+- Numbers, prices, dates and phone numbers are stored **raw** and formatted at render time with `Intl` (`en-US` / `ar-SA`, with a setting for Latin or Arabic-Indic digits).
+- Layout direction is never stored in the data. CSS uses **logical properties only** (`margin-inline-start`, `inset-inline-end`, `text-align: start`). `<html lang dir>` drives everything else, and arrows or chevrons are flipped with `[dir=rtl]`.
+- Fonts are a pair per language and self-hosted in the export (for example Playfair Display + Inter for EN, Noto Kufi Arabic + IBM Plex Sans Arabic for AR).
+- **Language switch:** both languages are prerendered (`/en/…`, `/ar/…`, with `hreflang` tags for SEO). The toggle moves to the matching page using cross-document View Transitions and keeps the scroll position, so the switch looks instant with no reload flash. Things built at run time (search results, calculators, form messages) use the `i18n.json` dictionary. The choice is remembered in `localStorage`.
+
+### 3.2 Template manifest (`packages/templates/<id>/manifest.json`)
+
+```jsonc
+{
+  "$schema": "../../schema/dist/template-manifest.schema.json",
+  "id": "dev-skyline",
+  "version": "1.0.0",
+  "category": "developer",                       // "developer" | "agent"
+  "name": { "en": "Skyline", "ar": "سكاي لاين" },
+  "description": { "en": "Dark glass, gold accents, layered parallax hero", "ar": "…" },
+  "tokens": {                                     // defaults the user can override
+    "colors": { "primary": "#C8A24A", "surface": "#0E1116", "text": "#F4F1EA", "accent": "#5B8DEF" },
+    "fonts":  { "en": { "heading": "Playfair Display", "body": "Inter" },
+                "ar": { "heading": "Noto Kufi Arabic", "body": "IBM Plex Sans Arabic" } },
+    "radius": "lg", "motion": "full"              // motion: full | reduced | none
+  },
+  "pages": ["home", "projects", "project", "contact"],
+  "sections": [
+    {
+      "type": "hero-parallax",
+      "label": { "en": "Hero", "ar": "الواجهة" },
+      "pages": ["home"],
+      "fields": {
+        "headline":    { "kind": "text",  "localized": true, "max": 80 },
+        "subheadline": { "kind": "text",  "localized": true, "max": 160 },
+        "layers":      { "kind": "images", "min": 1, "max": 3 },
+        "cta":         { "kind": "link",  "localized": true }
+      },
+      "defaults": { "headline": { "en": "Where the skyline begins", "ar": "حيث يبدأ الأفق" } }
+    }
+  ]
+}
+```
+
+Field `kind`s: `text`, `richtext`, `image`, `images`, `link`, `number`, `select`, `toggle`, `color`, `list` (repeatable sub-fields), `ref` (points to listings, projects or units), `form` (a lead form definition).
+
+### 3.3 Site config (`SiteConfig`, one per customer site, stored in MySQL as JSON)
+
+```jsonc
+{
+  "$schema": "https://schemas.dealstate.cloud/site-config/1.json",
+  "schemaVersion": 1,
+  "site": {
+    "id": "al-noor-dev",                          // = ERP site id
+    "category": "developer",
+    "template": { "id": "dev-skyline", "version": "1.0.0" },
+    "languages": { "default": "ar", "enabled": ["ar", "en"], "digits": "latn" },
+    "domain": "https://alnoor-dev.sa"
+  },
+  "brand": {
+    "name": { "en": "Al Noor Development", "ar": "النور للتطوير" },
+    "logo": { "light": "media/logo-light.svg", "dark": "media/logo-dark.svg" },
+    "colors": { "primary": "#0F5C4D" },           // only the overrides
+    "fonts": null,                                // null = template default
+    "contact": {
+      "phone": "+966500000000", "whatsapp": "+966500000000", "email": "sales@alnoor-dev.sa",
+      "address": { "en": "King Fahd Rd, Riyadh", "ar": "طريق الملك فهد، الرياض" },
+      "social": { "instagram": "…", "x": "…", "linkedin": "…" }
+    }
+  },
+  "seo": { "title": { "en": "…", "ar": "…" }, "description": { "en": "…", "ar": "…" }, "ogImage": "media/og.jpg" },
+  "pages": {
+    "home": {
+      "sections": [
+        { "uid": "s1", "type": "hero-parallax", "enabled": true,
+          "data": { "headline": { "en": "Live above it all", "ar": "عِش فوق الجميع" },
+                    "layers": ["media/hero-bg.jpg", "media/hero-tower.png"],
+                    "cta": { "label": { "en": "Register interest", "ar": "سجّل اهتمامك" }, "href": "#register" } } },
+        { "uid": "s2", "type": "projects-grid", "enabled": true, "data": { "source": { "ref": "projects", "filter": { "status": "launching" } } } },
+        { "uid": "s3", "type": "lead-form", "enabled": true, "data": { "form": "register-interest" } }
+      ]
+    }
+  },
+  "forms": {
+    "register-interest": {
+      "title": { "en": "Register your interest", "ar": "سجّل اهتمامك" },
+      "fields": [
+        { "name": "name",  "kind": "text",  "required": true, "label": { "en": "Full name", "ar": "الاسم الكامل" } },
+        { "name": "phone", "kind": "phone", "required": true, "label": { "en": "Mobile", "ar": "الجوال" } },
+        { "name": "unit_type", "kind": "select", "optionsFrom": "units.types", "label": { "en": "Unit type", "ar": "نوع الوحدة" } }
+      ],
+      "erp": { "category": "buyer", "opportunity_stage": "new", "tag": "register-interest" },
+      "success": { "en": "Thank you, we'll call you shortly.", "ar": "شكراً لك، سنتواصل معك قريباً." }
+    }
+  },
+  "erp": { "connected": true, "verifiedAt": "2026-12-17T10:00:00Z" }   // the secret is NOT stored here
+}
+```
+
+### 3.4 Content collections (stored in their own tables, referenced by `ref`)
+
+```jsonc
+// Property: matches the ERP property-store shape, so pushing it needs no mapping
+{ "property_id": 1042, "slug": "palm-villa-12",
+  "title": { "en": "Palm Villa 12", "ar": "فيلا النخيل ١٢" },
+  "description": { "en": "…", "ar": "…" },
+  "purpose": "sale",                    // sale | rent
+  "price_sar": 3450000, "rent_period": null,
+  "type": "villa", "status": "available",   // available | reserved | sold | rented
+  "city": "Riyadh", "district": "Al Malqa",
+  "bedrooms": 5, "bathrooms": 6, "area_sqm": 420, "land_area_sqm": 500,
+  "features": ["pool", "driver_room"], "geo": { "lat": 24.81, "lng": 46.61 },
+  "gallery": ["media/…"], "floorplans": ["media/…"], "featured": true }
+
+// Project (developer templates)
+{ "id": "p-noor-heights", "name": { "en": "Noor Heights", "ar": "مرتفعات النور" },
+  "status": "off-plan",                 // off-plan | launching | under-construction | delivered
+  "handover": "2028-Q4",
+  "masterplan": { "image": "media/mp.jpg", "zones": [ { "unitId": "A-101", "polygon": "12,40 80,40 80,90 12,90" } ] },
+  "units": [ { "id": "A-101", "type": "2BR", "area_sqm": 135, "price_sar": 980000, "status": "available", "floorplan": "media/2br.svg" } ],
+  "paymentPlans": [ { "name": { "en": "60/40", "ar": "٦٠/٤٠" },
+                      "milestones": [ { "label": { "en": "Booking", "ar": "الحجز" }, "percent": 10 },
+                                      { "label": { "en": "During construction", "ar": "أثناء البناء" }, "percent": 50 },
+                                      { "label": { "en": "On handover", "ar": "عند التسليم" }, "percent": 40 } ] } ],
+  "progress": [ { "date": "2026-09", "percent": 35, "caption": { "en": "…", "ar": "…" }, "media": ["…"] } ],
+  "brochures": [ { "label": { "en": "Brochure", "ar": "الكتيّب" }, "file": { "en": "media/b-en.pdf", "ar": "media/b-ar.pdf" }, "gated": true } ],
+  "stats": [ { "value": 12, "suffix": "+", "label": { "en": "Projects delivered", "ar": "مشروع مُسلَّم" } } ] }
+```
+
+---
+
+## 4. The 10 designs
+
+| # | ID | Category | Look and feel |
+|---|---|---|---|
+| 1 | `dev-skyline` | Developer | Dark glass, gold, layered parallax tower hero |
+| 2 | `dev-oasis` | Developer | Warm sand tones, Arabesque geometric line work, soft 3D cards |
+| 3 | `dev-meridian` | Developer | Editorial white, large type, magazine grid |
+| 4 | `dev-vertex` | Developer | Architectural monochrome + one bold accent, angled sections |
+| 5 | `dev-lumiere` | Developer | Pastel 3D-render style, floating glass panels |
+| 6 | `agent-noir` | Agent | Black and champagne personal-brand portrait hero |
+| 7 | `agent-coast` | Agent | Light, airy, coastal blues, big imagery |
+| 8 | `agent-atelier` | Agent | Boutique, serif typography, muted earth tones |
+| 9 | `agent-metro` | Agent | Urban, high-contrast, data-forward listings |
+| 10 | `agent-heritage` | Agent | Classic Najdi-inspired textures, modern layout |
+
+**Shared feature sections:** developer designs include masterplan, units, payment plan, construction timeline, brochures, floor plans, register interest and track record. Agent designs include bio hero, search and filters, property detail with gallery and map, mortgage calculator, sold portfolio, testimonials, viewing and WhatsApp CTAs. Each section is built once in `_core` as behaviour and markup structure, and each design restyles it. Every design also gets at least two signature sections that only it has, so the 10 do not look like recolours of each other.
+
+**3D and performance budget:**
+- Card tilt uses CSS `perspective` and `transform`, driven by pointer events, and only runs on `(hover: hover) and (pointer: fine)` devices.
+- Parallax uses `transform: translate3d` on `requestAnimationFrame`. Reveals use IntersectionObserver.
+- Glass effects use `backdrop-filter` with a solid fallback.
+- `prefers-reduced-motion` turns all motion off.
+- No WebGL by default.
+- Budget per page: JS ≤ 25 KB gzipped, LCP < 2.5 s on mid-range mobile, Lighthouse mobile ≥ 90.
+
+**Maps:** Leaflet with OpenStreetMap tiles by default, loaded lazily. Google Maps is optional if the customer provides a key.
+
+---
+
+## 5. Phase 1 build plan (module by module, with a confirmation checkpoint after each)
+
+| # | Module | Output | Done when |
+|---|---|---|---|
+| M0 | Scaffold | Workspaces, TypeScript, ESLint/Prettier, Vitest, CI on GitHub Actions | `npm test` and the build pass in CI |
+| M1 | `packages/schema` | zod schemas for §3, generated JSON Schema, 2 sample configs (developer, agent) | Samples validate; invalid samples fail with clear bilingual messages |
+| M2 | Runtime + `_core` + **reference design `dev-skyline`** | Language switch, effects, calculators, forms, masterplan; static pages in EN and AR | Visual review in both directions; Lighthouse ≥ 90; RTL screenshot check passes |
+| M3 | `bridge-php` + `tools/mock-erp` | Handshake, lead intake, SQLite queue, HMAC push, retry, health | PHP tests pass against the mock; then a **real** `sites/connect` + lead delivered on the ERP staging/production you choose |
+| M4 | `renderer` + ZIP export | `SiteConfig` → ZIP | **Milestone:** ZIP uploaded to a Hostinger test domain connects to the ERP and leads arrive |
+| M5 | Platform shell | Auth, onboarding wizard (category → template → brand → contact), dashboard, MySQL | A new user goes from sign-up to a previewable site |
+| M6 | Visual builder | Live iframe preview, section add/reorder/toggle, side-by-side EN/AR fields, media upload, undo, autosave | Every field in the `dev-skyline` manifest is editable and previews live |
+| M7 | Listings and projects manager | Properties, projects, units, payment plans, progress, brochures + push to ERP | Edits show on the site and in the ERP property store |
+| M8 | Publisher | One-click FTP/SFTP (encrypted credentials, connection test, incremental upload by hash), auto `sites/connect`, health checks | Publish → Connected ✓ with no manual step |
+| M9 | Designs 2–10 | 4 developer + 5 agent designs on the proven pipeline | Each passes the M2 quality gates |
+| M10 | Hardening | Security review (bridge and secrets), accessibility, cross-host tests (Hostinger, generic cPanel, nginx notes), platform deploy on Hostinger | Release checklist signed off |
+
+Phase 2 (after M10): `wordpress/dealstate-theme` with the property post type matching `livix-saas`, Elementor widgets that render the same `.mustache` sections, a demo importer for the 10 designs, and the theme's search, agent and developer profiles.
+
+---
+
+## 6. Open decisions (please confirm)
+
+1. **Platform hosting:** a Hostinger **VPS** (recommended, for FTP/SFTP outbound, cron and long publish jobs) or a Hostinger Business/Cloud Node.js app?
+2. **Where listings live in Phase 1:** in the **platform**, pushed to the ERP (recommended; works today with no ERP changes), or **managed in the ERP** and pulled by sites? The second option needs a new signed read endpoint in the ERP, because `/api/properties` today proxies to a WordPress site.
+3. **Platform accounts:** our own accounts with an optional "link ERP account" (recommended), or sign in only through ERP `auth/*`?
+4. **Language switch:** prerendered `/en` + `/ar` pages with a seamless transition (recommended for SEO), or one page that swaps text in place?
+5. **Which ERP environment** do we test M3 and M4 against, and what is the ERP base URL that published bridges should push to?
+6. **Version string reported by the bridge:** the ERP *does* gate on the `livix-saas` version (`lib/wordpress-check.ts:110` needs `1.19.0` or later), and its Websites page prints "livix-saas {version}". Recommended: the bridge reports a compatible version (for example `1.24.0`) plus an extra `client: "dsb-bridge/1.0.0"` field that the ERP ignores today. Later, a one-line ERP change can label these sites correctly in its UI.
