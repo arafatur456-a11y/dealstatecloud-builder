@@ -84,7 +84,7 @@ export const siteMedia = mysqlTable(
 );
 
 /** connected: the bridge answers and the ERP has connected it; the others say what is wrong. */
-export type ConnectionState = 'connected' | 'not-connected' | 'unreachable' | 'no-bridge' | 'no-erp';
+export type ConnectionState = 'connected' | 'not-connected' | 'unreachable' | 'no-bridge' | 'no-erp' | 'exposed';
 
 export interface StoredHealth {
   status: number;

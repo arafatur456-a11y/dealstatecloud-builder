@@ -6,6 +6,8 @@ import { DeployError, joinRemote, networkError, type RemoteFiles } from './remot
 
 export interface FtpSettings {
   host: string;
+  /** The address to connect to, already resolved and checked by the caller; the certificate is still checked for host. */
+  address?: string;
   port?: number;
   user: string;
   password: string;
@@ -36,12 +38,16 @@ async function connect(settings: FtpSettings): Promise<{ client: Client; root: s
   const client = new Client(settings.timeoutMs ?? 30_000);
   try {
     await client.access({
-      host: settings.host,
+      host: settings.address || settings.host,
       port: settings.port ?? (settings.secure === 'implicit' ? 990 : 21),
       user: settings.user,
       password: settings.password,
       secure: settings.secure === 'none' ? false : settings.secure === 'implicit' ? 'implicit' : true,
-      secureOptions: settings.allowAnyCertificate ? { rejectUnauthorized: false } : undefined,
+      secureOptions: settings.allowAnyCertificate
+        ? { rejectUnauthorized: false }
+        : settings.address
+          ? { servername: settings.host }
+          : undefined,
     });
     const home = await client.pwd();
     const folder = settings.root.trim().replace(/\/+$/, '');

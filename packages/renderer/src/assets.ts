@@ -15,7 +15,8 @@ export function tokensCss(tokens: DesignTokens, config: SiteConfig): string {
     en: { ...tokens.fonts.en, ...(config.brand.fonts?.en ?? {}) },
     ar: { ...tokens.fonts.ar, ...(config.brand.fonts?.ar ?? {}) },
   };
-  const family = (name: string, fallback: string) => `'${name.replace(/'/g, '')}', ${fallback}`;
+  // The schema allows letters, digits, spaces and hyphens only; anything else never reaches the <style>.
+  const family = (name: string, fallback: string) => `'${name.replace(/[^A-Za-z0-9 -]/g, '')}', ${fallback}`;
   const vars = Object.entries(colors).map(([name, value]) => `--c-${name}:${value}`);
   return [
     `:root{${vars.join(';')};--radius:${RADIUS[tokens.radius]};--font-heading:${family(fonts.en.heading, 'Georgia, serif')};--font-body:${family(fonts.en.body, 'system-ui, sans-serif')}}`,

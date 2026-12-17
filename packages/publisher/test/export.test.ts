@@ -6,7 +6,17 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { newSecret, newSiteUid } from '@dsb/bridge';
 import { startMockErp, type MockErp } from '@dsb/mock-erp';
 import { loadTemplate, templatesRoot, type LoadedTemplate } from '@dsb/renderer';
-import { buildExport, erpConnectLink, connectToErp, zipFiles, type ExportResult, type Host } from '../src/index';
+import { createHash } from 'node:crypto';
+import { assertSecretContained, ExportError } from '../src/export';
+import {
+  buildExport,
+  erpConnectLink,
+  connectToErp,
+  inlineScriptHashes,
+  zipFiles,
+  type ExportResult,
+  type Host,
+} from '../src/index';
 import { emulateVercel, type VercelEmulator } from './vercel-emulator';
 
 const demoDir = join(templatesRoot(), 'dev-skyline', 'demo');
@@ -81,6 +91,49 @@ describe('buildExport', () => {
     expect(Object.keys(unzipped).sort()).toEqual(result.files.map((f) => f.path).sort());
     expect(new TextDecoder().decode(unzipped['.htaccess'])).toBe(fileText(result, '.htaccess'));
   }, 30_000);
+
+  it('apache: the key is only in erp-bridge/config.php', async () => {
+    const result = await exportFor('apache', 'https://erp.example');
+    const holders = result.files.filter((f) => String(f.content).includes(identity.secret)).map((f) => f.path);
+    expect(holders).toEqual(['erp-bridge/config.php']);
+  }, 30_000);
+
+  it('refuses to publish the key anywhere but the bridge config', () => {
+    const files = [
+      { path: 'erp-bridge/config.php', content: `<?php return ['secret' => 'k${'x'.repeat(40)}'];` },
+      { path: 'en/index.html', content: `<p>k${'x'.repeat(40)}</p>` },
+    ];
+    expect(() => assertSecretContained(files, `k${'x'.repeat(40)}`)).toThrow(ExportError);
+    expect(() => assertSecretContained(files.slice(0, 1), `k${'x'.repeat(40)}`)).not.toThrow();
+  });
+
+  it('sends a Content-Security-Policy that allows exactly the inline scripts the pages carry', async () => {
+    for (const host of ['apache', 'vercel'] as const) {
+      const result = await exportFor(host);
+      const csp =
+        host === 'apache'
+          ? /Content-Security-Policy "([^"]+)"/.exec(fileText(result, '.htaccess'))![1]!
+          : JSON.parse(fileText(result, 'vercel.json')).routes.find((r: any) => r.headers?.['Content-Security-Policy'])
+              .headers['Content-Security-Policy'];
+      const hashes = inlineScriptHashes(result.files);
+      expect(hashes.length).toBeGreaterThanOrEqual(2); // the no-js switch and the root language redirect
+      for (const hash of hashes) expect(csp).toContain(`'sha256-${hash}'`);
+      expect(csp).toContain("object-src 'none'");
+      expect(csp).toContain('frame-src https://www.openstreetmap.org');
+      expect(csp).not.toMatch(/script-src[^;]*unsafe-inline/);
+    }
+  }, 60_000);
+
+  it('hashes executable inline scripts only', () => {
+    const page = {
+      path: 'en/index.html',
+      content:
+        '<script>a()</script><script type="module">b()</script><script src="/x.js"></script>' +
+        '<script type="application/ld+json">{}</script><script type="application/json" id="i">{}</script>',
+    };
+    const hash = (code: string) => createHash('sha256').update(code).digest('base64');
+    expect(inlineScriptHashes([page]).sort()).toEqual([hash('a()'), hash('b()')].sort());
+  });
 
   it('links to the ERP connect page with everything but the key', () => {
     const link = erpConnectLink('https://erp.example/', {

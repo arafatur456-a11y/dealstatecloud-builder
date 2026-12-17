@@ -55,7 +55,11 @@ function FieldShell({
   const Label = htmlFor ? 'label' : 'p';
   return (
     <div className="grid gap-1.5" data-field={pathKey(path)} data-kind={def.kind}>
-      <Label htmlFor={htmlFor} className={nested ? 'text-xs font-medium text-muted' : 'text-sm font-medium'}>
+      <Label
+        id={nameId(path)}
+        htmlFor={htmlFor}
+        className={nested ? 'text-xs font-medium text-muted' : 'text-sm font-medium'}
+      >
         {def.label[lang]}
         {def.required ? <span className="text-gold"> *</span> : null}
       </Label>
@@ -69,6 +73,9 @@ function FieldShell({
 const inputClass =
   'w-full rounded-lg border border-line bg-raised px-3 py-2 text-sm text-fg outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/30 aria-invalid:border-danger';
 
+/** The id of a field's name, for inputs that are labelled by it plus their language. */
+const nameId = (path: Path) => `name-${pathKey(path).replace(/[^\w-]/g, '_')}`;
+
 function LocalizedInputs({
   value,
   path,
@@ -77,7 +84,10 @@ function LocalizedInputs({
   rows,
   onChange,
   idBase,
+  labelledBy,
 }: {
+  /** Ids of what names the field; each box adds its language ("Title English", "Title Arabic"). */
+  labelledBy: string;
   value: LocalizedText;
   path: Path;
   max: number;
@@ -100,7 +110,9 @@ function LocalizedInputs({
         return (
           <div key={l} className="grid gap-1">
             <div className="flex items-center justify-between gap-2 text-[11px] text-muted">
-              <span className="font-semibold tracking-wide uppercase">{l === 'en' ? t('english') : t('arabic')}</span>
+              <span id={`${idBase}-lang-${l}`} className="font-semibold tracking-wide uppercase">
+                {l === 'en' ? t('english') : t('arabic')}
+              </span>
               {missing ? (
                 <span className="text-gold" data-missing={l}>
                   {t('field.missingTranslation')}
@@ -111,6 +123,7 @@ function LocalizedInputs({
             </div>
             <Tag
               id={l === 'en' ? idBase : `${idBase}-ar`}
+              aria-labelledby={`${labelledBy} ${idBase}-lang-${l}`}
               data-lang={l}
               lang={l}
               dir={l === 'ar' ? 'rtl' : 'ltr'}
@@ -454,6 +467,7 @@ export function Field({ def, value, path, onChange, tokenDefault, nested }: Fiel
           <FieldShell def={def} path={path} htmlFor={id} nested={nested} own={localizedOwn}>
             <LocalizedInputs
               idBase={id}
+              labelledBy={nameId(path)}
               value={asText(value)}
               path={path}
               max={def.max}
@@ -499,10 +513,13 @@ export function Field({ def, value, path, onChange, tokenDefault, nested }: Fiel
       return (
         <FieldShell def={def} path={path} nested={nested} own={(p) => p.path.startsWith(`${pathKey(path)}.label.`)}>
           <div className="grid gap-2 rounded-lg border border-line p-3">
-            <p className="text-xs text-muted">{t('field.linkText')}</p>
+            <p id={`${id}-linktext`} className="text-xs text-muted">
+              {t('field.linkText')}
+            </p>
             {def.localized ? (
               <LocalizedInputs
                 idBase={`${id}-label`}
+                labelledBy={`${nameId(path)} ${id}-linktext`}
                 value={asText(link.label)}
                 path={[...path, 'label']}
                 max={60}
@@ -510,6 +527,7 @@ export function Field({ def, value, path, onChange, tokenDefault, nested }: Fiel
               />
             ) : (
               <input
+                aria-labelledby={`${nameId(path)} ${id}-linktext`}
                 className={inputClass}
                 dir="auto"
                 maxLength={60}

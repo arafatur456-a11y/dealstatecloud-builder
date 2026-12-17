@@ -5,7 +5,7 @@
 import { bridgeFiles, VERCEL_SECRET_ENV, type BridgeConfig } from '@dsb/bridge';
 import { renderSite, type LoadedTemplate } from '@dsb/renderer';
 import { checkPublishReadiness, validateSite, type Problem, type SiteConfig, type SiteContent } from '@dsb/schema';
-import { hostFiles, type Host } from './hosts';
+import { contentSecurityPolicy, hostFiles, inlineScriptHashes, type Host } from './hosts';
 
 export interface SiteIdentity {
   /** The site's id in the ERP (defaults to config.site.id). */
@@ -91,8 +91,9 @@ export async function buildExport(options: ExportOptions): Promise<ExportResult>
   const files: ExportFile[] = [
     ...rendered.files,
     ...bridgeFiles({ config: bridge, site: config, content, host }),
-    ...hostFiles(host, config.site.languages.enabled),
+    ...hostFiles(host, config.site.languages.enabled, contentSecurityPolicy(inlineScriptHashes(rendered.files))),
   ];
+  assertSecretContained(files, bridge.secret);
   const seen = new Set<string>();
   for (const file of files) {
     if (seen.has(file.path)) throw new ExportError(`two files at ${file.path}`);
@@ -105,6 +106,19 @@ export async function buildExport(options: ExportOptions): Promise<ExportResult>
     connect: { id: bridge.siteId, name: bridge.name, url, secret: bridge.secret },
     env: host === 'vercel' ? { [VERCEL_SECRET_ENV]: bridge.secret } : {},
   };
+}
+
+/** The only file that may hold the site's secret: the bridge's config, which is never served. */
+export const SECRET_FILES = new Set(['erp-bridge/config.php']);
+
+/** Fails the export if the secret would reach any other file (a page, an asset, forms.json, vercel.json). */
+export function assertSecretContained(files: ExportFile[], secret: string): void {
+  const needle = Buffer.from(secret, 'utf8');
+  for (const file of files) {
+    if (SECRET_FILES.has(file.path)) continue;
+    const content = typeof file.content === 'string' ? Buffer.from(file.content, 'utf8') : file.content;
+    if (content.includes(needle)) throw new ExportError(`the site secret would be published in ${file.path}`);
+  }
 }
 
 /** The ERP's own connect page, filled in except for the key (app/connect/page.tsx reads site, name, url). */

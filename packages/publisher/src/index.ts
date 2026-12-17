@@ -4,7 +4,17 @@
  */
 export { buildExport, connectToErp, erpConnectLink, ExportError } from './export';
 export type { ConnectDetails, ExportFile, ExportOptions, ExportResult, SiteIdentity } from './export';
-export { hostFiles, vercelConfig, VERCEL_PHP_RUNTIME, type Host, type HostFile, type VercelConfig } from './hosts';
+export {
+  contentSecurityPolicy,
+  hostFiles,
+  inlineScriptHashes,
+  vercelConfig,
+  VERCEL_PHP_RUNTIME,
+  type Host,
+  type HostFile,
+  type VercelConfig,
+} from './hosts';
+export { nginxConfig, type NginxOptions } from './nginx';
 export { zipFiles, type ZipEntry } from './zip';
 export { manifestOf, planDeploy, safeRemotePath, sha256, type DeployPlan, type Manifest } from './deploy/plan';
 export {
@@ -27,7 +37,7 @@ export {
   type VercelProject,
   type VercelSettings,
 } from './deploy/vercel';
-export { checkHealth, type BridgeHealth } from './deploy/health';
+export { checkHealth, configExposed, type BridgeHealth } from './deploy/health';
 
 export type DeployMethod = 'zip' | 'ftp' | 'sftp' | 'vercel';
 

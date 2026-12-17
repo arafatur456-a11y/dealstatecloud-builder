@@ -31,6 +31,14 @@ describe('site config', () => {
     expect(parseSiteConfig(shared).ok).toBe(true);
   });
 
+  it('accepts font family names only, so a name cannot break out of the page CSS', () => {
+    const input = config();
+    input.brand.fonts = { en: { heading: 'x</style><script>alert(1)</script>', body: 'Inter' } };
+    expect(parseSiteConfig(input).problems[0]).toMatchObject({ path: 'brand.fonts.en.heading', code: 'dsb.fontName' });
+    input.brand.fonts = { en: { heading: 'Noto Kufi Arabic', body: 'IBM Plex Sans Arabic' } };
+    expect(parseSiteConfig(input).ok).toBe(true);
+  });
+
   it('rejects unknown fields (typos)', () => {
     const input = config();
     input.brand.colour = '#000000';

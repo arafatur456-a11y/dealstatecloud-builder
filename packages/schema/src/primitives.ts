@@ -88,7 +88,14 @@ export const nonNegative = () => z.number().min(0);
 export const count = (max = 99) => z.int().min(0).max(max);
 
 /** A heading/body font pair (font family names). */
+/** A font family name. Written into the page's CSS, so only characters a family name needs. */
+export const fontNameSchema = z
+  .string()
+  .min(1)
+  .max(60)
+  .regex(/^[A-Za-z0-9][A-Za-z0-9 -]*$/, { error: 'dsb.fontName' });
+
 export const fontPairSchema = z.strictObject({
-  heading: z.string().min(1).max(60),
-  body: z.string().min(1).max(60),
+  heading: fontNameSchema,
+  body: fontNameSchema,
 });

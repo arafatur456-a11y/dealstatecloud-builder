@@ -6,6 +6,8 @@ import type { ConnectionReport } from './ftp';
 
 export interface SftpSettings {
   host: string;
+  /** The address to connect to, already resolved and checked by the caller. */
+  address?: string;
   port?: number;
   user: string;
   password?: string;
@@ -55,7 +57,7 @@ async function connect(settings: SftpSettings): Promise<Session> {
       conn.once('ready', () => resolve());
       conn.once('error', reject);
       conn.connect({
-        host: settings.host,
+        host: settings.address || settings.host,
         port: settings.port ?? 22,
         username: settings.user,
         password: settings.password || undefined,

@@ -13,6 +13,30 @@ export interface BridgeHealth {
   connectedAt?: string | null;
   queue?: { pending: number; failed?: number; sent?: number };
   lastPush?: { at: string; ok: boolean; code: string } | null;
+  /**
+   * The server hands out erp-bridge/config.php as text (PHP does not run there and nothing denies the folder,
+   * e.g. nginx without the site's server block): the site's key is public and must be replaced.
+   */
+  exposed?: boolean;
+}
+
+/** Whether the bridge's config.php is served as a file instead of being refused or run. */
+export async function configExposed(
+  url: string,
+  options: { fetch?: typeof fetch; timeoutMs?: number } = {},
+): Promise<boolean> {
+  try {
+    const response = await (options.fetch ?? fetch)(`${url.replace(/\/+$/, '')}/erp-bridge/config.php`, {
+      redirect: 'manual',
+      cache: 'no-store',
+      signal: AbortSignal.timeout(options.timeoutMs ?? 10_000),
+    });
+    if (response.status !== 200) return false;
+    const body = await response.text();
+    return body.includes('<?php') || /'secret'\s*=>/.test(body);
+  } catch {
+    return false;
+  }
 }
 
 export async function checkHealth(
@@ -35,8 +59,10 @@ export async function checkHealth(
     return { ok: false, status: response.status, problem: 'redirect' };
   const body = (await response.json().catch(() => null)) as Record<string, unknown> | null;
   if (!body || typeof body.configured !== 'boolean') return { ok: false, status: response.status, problem: 'missing' };
+  const exposed = await configExposed(url, options);
   return {
-    ok: response.ok && body.success === true,
+    ...(exposed ? { exposed } : {}),
+    ok: response.ok && body.success === true && !exposed,
     status: response.status,
     problem: body.success === true ? undefined : 'unconfigured',
     pluginVersion: typeof body.plugin_version === 'string' ? body.plugin_version : undefined,

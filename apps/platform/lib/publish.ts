@@ -9,7 +9,7 @@
  */
 import { createHash } from 'node:crypto';
 import { lookup } from 'node:dns/promises';
-import { isIP } from 'node:net';
+import { BlockList, isIP } from 'node:net';
 import { and, desc, eq, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import {
@@ -277,39 +277,79 @@ function vercelSettings(row: Stored, secrets: Secrets, apiUrl?: string): VercelS
   };
 }
 
-/** Loopback, private, link-local, carrier-grade NAT, unique-local and unspecified addresses. */
+/** Addresses the platform never connects to for a user: its own host and networks, and special ranges. */
+const BLOCKED_V4 = new BlockList();
+const BLOCKED_V6 = new BlockList();
+{
+  for (const [net, prefix] of [
+    ['0.0.0.0', 8], // "this network"
+    ['10.0.0.0', 8],
+    ['100.64.0.0', 10], // carrier-grade NAT
+    ['127.0.0.0', 8],
+    ['169.254.0.0', 16], // link-local, cloud metadata
+    ['172.16.0.0', 12],
+    ['192.0.0.0', 24],
+    ['192.0.2.0', 24],
+    ['192.168.0.0', 16],
+    ['198.18.0.0', 15],
+    ['198.51.100.0', 24],
+    ['203.0.113.0', 24],
+    ['224.0.0.0', 3], // multicast, reserved, broadcast
+  ] as const)
+    BLOCKED_V4.addSubnet(net, prefix, 'ipv4');
+  for (const [net, prefix] of [
+    ['::', 128],
+    ['::1', 128],
+    ['64:ff9b::', 96], // NAT64
+    ['2001:db8::', 32],
+    ['fc00::', 7], // unique local
+    ['fe80::', 10], // link-local
+    ['ff00::', 8], // multicast
+  ] as const)
+    BLOCKED_V6.addSubnet(net, prefix, 'ipv6');
+}
+// IPv4-mapped IPv6 (::ffff:a.b.c.d) is unpacked and checked as IPv4. The lists stay apart: BlockList matches
+// IPv4 addresses against IPv6 rules through their mapped form.
+
+/** The IPv4 address inside an IPv4-mapped IPv6 address (::ffff:7f00:1 or ::ffff:127.0.0.1), else null. */
+function mappedIpv4(address: string): string | null {
+  const m = /^(?:0{0,4}:){0,5}:?ffff:(.+)$/i.exec(address);
+  if (!m) return null;
+  const rest = m[1]!;
+  if (isIP(rest) === 4) return rest;
+  const hex = /^([0-9a-f]{1,4}):([0-9a-f]{1,4})$/i.exec(rest);
+  if (!hex) return null;
+  const high = parseInt(hex[1]!, 16);
+  const low = parseInt(hex[2]!, 16);
+  return [high >> 8, high & 255, low >> 8, low & 255].join('.');
+}
+
+/** Loopback, private, link-local, carrier-grade NAT, documentation, multicast, unique-local and unspecified. */
 export function isPrivateAddress(address: string): boolean {
-  const v4 = address.startsWith('::ffff:') ? address.slice(7) : address;
-  if (isIP(v4) === 4) {
-    const [a = 0, b = 0] = v4.split('.').map(Number);
-    return (
-      a === 0 ||
-      a === 10 ||
-      a === 127 ||
-      (a === 100 && b >= 64 && b <= 127) ||
-      (a === 169 && b === 254) ||
-      (a === 172 && b >= 16 && b <= 31) ||
-      (a === 192 && b === 168)
-    );
-  }
-  const v6 = address.toLowerCase();
-  return v6 === '::' || v6 === '::1' || /^f[cd]/.test(v6) || /^fe[89ab]/.test(v6);
+  const bare = address.replace(/^\[|\]$/g, '').replace(/%.*$/, '');
+  const v4 = isIP(bare) === 6 ? mappedIpv4(bare) : bare;
+  if (v4 && isIP(v4) === 4) return BLOCKED_V4.check(v4, 'ipv4');
+  if (isIP(bare) === 6) return BLOCKED_V6.check(bare, 'ipv6');
+  return true; // not an address at all
 }
 
 /**
  * The platform connects to the server the user names; it must not be pointed at the platform's own network
- * (its database, internal services). Tests and local runs allow it with DSB_ALLOW_PRIVATE_HOSTS=1.
+ * (its database, internal services). Resolves the name once and returns the address to connect to, so a
+ * second lookup cannot answer differently (DNS rebinding). Tests and local runs allow private addresses
+ * with DSB_ALLOW_PRIVATE_HOSTS=1.
  */
-async function checkHost(host: string): Promise<void> {
-  if (process.env.DSB_ALLOW_PRIVATE_HOSTS === '1') return;
+export async function checkHost(host: string): Promise<string> {
   let addresses: { address: string }[];
   try {
     addresses = isIP(host) ? [{ address: host }] : await lookup(host, { all: true });
   } catch (error) {
     throw new DeployError('unreachable', error instanceof Error ? error.message : String(error));
   }
-  if (addresses.some((a) => isPrivateAddress(a.address)))
+  if (!addresses.length) throw new DeployError('unreachable', `${host} has no address`);
+  if (process.env.DSB_ALLOW_PRIVATE_HOSTS !== '1' && addresses.some((a) => isPrivateAddress(a.address)))
     throw new DeployError('private-host', `${host} is a private address`);
+  return addresses[0]!.address;
 }
 
 async function pinHostKey(db: Db, row: Stored, hostKey: string) {
@@ -336,10 +376,10 @@ export async function testDeploy(db: Db, siteId: string): Promise<TestResult> {
   if (!row || row.method === 'zip') return { ok: false, code: 'no-settings', detail: '' };
   const secrets = readSecrets(row);
   try {
-    if (row.method !== 'vercel') await checkHost(String(row.settings.host));
-    if (row.method === 'ftp') return await testFtp(ftpSettings(row, secrets));
+    const address = row.method !== 'vercel' ? await checkHost(String(row.settings.host)) : undefined;
+    if (row.method === 'ftp') return await testFtp({ ...ftpSettings(row, secrets), address });
     if (row.method === 'sftp') {
-      const report = await testSftp(sftpSettings(row, secrets));
+      const report = await testSftp({ ...sftpSettings(row, secrets), address });
       await pinHostKey(db, row, report.hostKey);
       return report;
     }
@@ -426,6 +466,7 @@ async function setDomain(db: Db, siteId: string, domain: string): Promise<boolea
 /* ------------------------------------------------------------------ health and connection */
 
 function connectionOf(health: BridgeHealth, erpUrl: string | null): ConnectionState {
+  if (health.exposed) return 'exposed';
   if (health.problem === 'unreachable') return 'unreachable';
   if (health.problem === 'missing' || health.problem === 'redirect' || health.problem === 'unconfigured')
     return 'no-bridge';
@@ -455,7 +496,18 @@ export async function checkSiteHealth(
   const [site] = await db.select({ domain: sites.domain }).from(sites).where(eq(sites.id, siteId));
   if (!site?.domain) return null;
   const erpUrl = options.erpUrl === undefined ? erpBaseUrl() : options.erpUrl;
-  const health = await checkHealth(reachUrl(site.domain), { fetch: options.fetch });
+  const url = reachUrl(site.domain);
+  // The site's address is the user's to choose: never read from the platform's own network. (A fetch passed
+  // in by tests answers itself, so it needs no lookup.)
+  const allowed = options.fetch
+    ? true
+    : await checkHost(new URL(url).hostname).then(
+        () => true,
+        () => false,
+      );
+  const health: BridgeHealth = allowed
+    ? await checkHealth(url, { fetch: options.fetch })
+    : { ok: false, status: 0, problem: 'unreachable' };
   const connection = connectionOf(health, erpUrl);
   await db
     .update(sites)
@@ -706,14 +758,14 @@ export async function runPublish(db: Db, jobId: string, options: RunOptions = {}
         await db.update(siteDeploy).set({ manifest: null }).where(eq(siteDeploy.siteId, deploy.siteId));
         deploy.manifest = null;
       }
-      await checkHost(String(deploy.settings.host));
+      const address = await checkHost(String(deploy.settings.host));
       const previous: Manifest | null = deploy.manifest;
       const plan = planDeploy(built.files, previous);
       await update({ total: job.uploaded + plan.upload.length + plan.remove.length, done: job.uploaded });
       const remote =
         deploy.method === 'ftp'
-          ? await openFtp(ftpSettings(deploy, secrets))
-          : await openSftp(sftpSettings(deploy, secrets));
+          ? await openFtp({ ...ftpSettings(deploy, secrets), address })
+          : await openSftp({ ...sftpSettings(deploy, secrets), address });
       if ('hostKey' in remote) await pinHostKey(db, deploy, remote.hostKey as string);
       const base = { uploaded: job.uploaded, removed: job.removed };
       try {

@@ -387,3 +387,23 @@ describe('Vercel API', () => {
     expect(second.uploaded).toBe(1);
   });
 });
+
+describe('checkHealth: a server that hands out the bridge config', () => {
+  const answer = (configBody: string, configStatus = 200) =>
+    (async (url: string | URL | Request) =>
+      String(url).endsWith('/erp-bridge/config.php')
+        ? new Response(configBody, { status: configStatus })
+        : Response.json({ success: true, configured: true, connected_at: null })) as typeof fetch;
+
+  it('flags config.php served as text as exposed (the key is public)', async () => {
+    const health = await checkHealth('https://a.example', {
+      fetch: answer("<?php\nreturn ['secret' => 'k'];"),
+    });
+    expect(health).toMatchObject({ ok: false, exposed: true });
+  });
+
+  it('is fine when config.php is refused or runs (PHP answers nothing)', async () => {
+    for (const fetch of [answer('Forbidden', 403), answer('', 200), answer('Not found', 404)])
+      expect(await checkHealth('https://a.example', { fetch })).toMatchObject({ ok: true });
+  });
+});

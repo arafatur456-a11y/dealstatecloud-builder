@@ -6,6 +6,7 @@
  * served, fingerprinted assets are cached for a year, pages are revalidated, unknown addresses get the 404
  * page of their language, and /en/about gains its trailing slash.
  */
+import { createHash } from 'node:crypto';
 import { HTACCESS_RULES, type BridgeHost } from '@dsb/bridge';
 import type { Language } from '@dsb/schema';
 
@@ -16,21 +17,64 @@ export interface HostFile {
   content: string;
 }
 
-const SECURITY_HEADERS: Record<string, string> = {
+export const SECURITY_HEADERS: Record<string, string> = {
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
   'X-Frame-Options': 'SAMEORIGIN',
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
 };
-const ASSET_CACHE = 'public, max-age=31536000, immutable';
-const MEDIA_CACHE = 'public, max-age=604800';
-const PAGE_CACHE = 'public, max-age=0, must-revalidate';
+/**
+ * Content-Security-Policy for the exported pages. Scripts run only from the site itself plus the exact inline
+ * scripts the pages carry (by hash, collected from the export); the only third party is the OpenStreetMap
+ * frame a visitor asks for. style-src keeps 'unsafe-inline' for style attributes (animation delays, bar widths).
+ */
+export function contentSecurityPolicy(inlineScriptHashes: string[]): string {
+  const hashes = [...new Set(inlineScriptHashes)].sort().map((hash) => `'sha256-${hash}'`);
+  return [
+    "default-src 'self'",
+    `script-src 'self'${hashes.length ? ` ${hashes.join(' ')}` : ''}`,
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: blob: https:",
+    "font-src 'self' data:",
+    "connect-src 'self'",
+    'frame-src https://www.openstreetmap.org',
+    "frame-ancestors 'self'",
+    "form-action 'self'",
+    "base-uri 'self'",
+    "object-src 'none'",
+  ].join('; ');
+}
+
+/** sha256 (base64) of every executable inline <script> in the pages; data blocks (JSON, JSON-LD) do not run. */
+export function inlineScriptHashes(pages: { path: string; content: string | Buffer }[]): string[] {
+  const hashes = new Set<string>();
+  for (const page of pages) {
+    if (!page.path.endsWith('.html')) continue;
+    const html = page.content.toString();
+    for (const match of html.matchAll(/<script(\s[^>]*)?>([\s\S]*?)<\/script>/gi)) {
+      const attributes = match[1] ?? '';
+      if (/\ssrc=/i.test(attributes)) continue;
+      const type = /\stype=["']?([^"'\s>]+)/i.exec(attributes)?.[1]?.toLowerCase();
+      if (type && type !== 'module' && !type.includes('javascript')) continue;
+      hashes.add(createHash('sha256').update(match[2]!, 'utf8').digest('base64'));
+    }
+  }
+  return [...hashes];
+}
+
+export const ASSET_CACHE = 'public, max-age=31536000, immutable';
+export const MEDIA_CACHE = 'public, max-age=604800';
+export const PAGE_CACHE = 'public, max-age=0, must-revalidate';
 
 /** The vercel-php version: 0.7.x runs PHP 8.3, the newest version the bridge tests run on in CI. */
 export const VERCEL_PHP_RUNTIME = 'vercel-php@0.7.4';
 
-function htaccess(languages: Language[]): HostFile[] {
-  const headers = Object.entries(SECURITY_HEADERS)
+function securityHeaders(csp: string): Record<string, string> {
+  return { ...SECURITY_HEADERS, 'Content-Security-Policy': csp };
+}
+
+function htaccess(languages: Language[], csp: string): HostFile[] {
+  const headers = Object.entries(securityHeaders(csp))
     .map(([name, value]) => `  Header always set ${name} "${value}"`)
     .join('\n');
   const root = [
@@ -44,6 +88,9 @@ function htaccess(languages: Language[]): HostFile[] {
     '<IfModule mod_rewrite.c>',
     '  # Hidden files (.htaccess, .git, ...) are never served; .well-known stays open for SSL certificates.',
     '  RewriteRule (^|/)\\.(?!well-known/) - [F]',
+    "  # Only erp-bridge/index.php may be requested. The folder's own .htaccess says the same with Require; this",
+    '  # rewrite also holds on servers that read only the rewrite rules of .htaccess files (OpenLiteSpeed).',
+    '  RewriteRule ^erp-bridge/(?!index\\.php$) - [F]',
     '</IfModule>',
     '',
     '<IfModule mod_headers.c>',
@@ -84,7 +131,7 @@ export interface VercelConfig {
   routes: VercelRoute[];
 }
 
-export function vercelConfig(languages: Language[]): VercelConfig {
+export function vercelConfig(languages: Language[], csp = contentSecurityPolicy([])): VercelConfig {
   const langs = languages.join('|');
   return {
     $schema: 'https://openapi.vercel.sh/vercel.json',
@@ -107,7 +154,7 @@ export function vercelConfig(languages: Language[]): VercelConfig {
       { src: `^/((?:${langs})(?:/[^.]*[^/.])?)$`, status: 308, headers: { Location: '/$1/' } },
       { src: '^/assets/(.*)$', headers: { 'Cache-Control': ASSET_CACHE }, continue: true },
       { src: '^/media/(.*)$', headers: { 'Cache-Control': MEDIA_CACHE }, continue: true },
-      { src: '^/(.*)$', headers: SECURITY_HEADERS, continue: true },
+      { src: '^/(.*)$', headers: securityHeaders(csp), continue: true },
       { handle: 'filesystem' },
       ...languages.map((lang) => ({ src: `^/${lang}/.*$`, status: 404, dest: `/${lang}/404.html` })),
       { src: '^/.*$', status: 404, dest: '/404.html' },
@@ -115,7 +162,8 @@ export function vercelConfig(languages: Language[]): VercelConfig {
   };
 }
 
-export function hostFiles(host: Host, languages: Language[]): HostFile[] {
-  if (host === 'apache') return htaccess(languages);
-  return [{ path: 'vercel.json', content: `${JSON.stringify(vercelConfig(languages), null, 2)}\n` }];
+/** csp: contentSecurityPolicy(inlineScriptHashes(pages)) for the pages being exported. */
+export function hostFiles(host: Host, languages: Language[], csp = contentSecurityPolicy([])): HostFile[] {
+  if (host === 'apache') return htaccess(languages, csp);
+  return [{ path: 'vercel.json', content: `${JSON.stringify(vercelConfig(languages, csp), null, 2)}\n` }];
 }

@@ -15,6 +15,9 @@ const en = {
   'status.unreachableHelp': 'Check that the address points to this hosting and that it is up.',
   'status.no-bridge': 'The ERP bridge is missing at this address',
   'status.no-bridgeHelp': 'The address answers, but not with this site. Check the folder and the address.',
+  'status.exposed': 'Unsafe: the server shows the bridge settings',
+  'status.exposedHelp':
+    'This server sends erp-bridge/config.php as a file, so the site key is public. Turn on PHP for the site (or add the nginx settings from the export), then publish again with “Give the site a new ERP key” ticked.',
   'status.no-erp': 'Published · the ERP address is not set yet',
   'status.no-erpHelp': 'The platform connects the site as soon as the ERP address is configured.',
   'status.lastPublished': 'Last published',
@@ -139,6 +142,9 @@ const ar: Record<PublishKey, string> = {
   'status.unreachableHelp': 'تأكد من أن العنوان موجّه إلى هذه الاستضافة وأنها تعمل.',
   'status.no-bridge': 'وسيط ERP غير موجود على هذا العنوان',
   'status.no-bridgeHelp': 'العنوان يستجيب لكن ليس بهذا الموقع. تحقق من المجلد والعنوان.',
+  'status.exposed': 'غير آمن: الخادم يعرض إعدادات الوسيط',
+  'status.exposedHelp':
+    'هذا الخادم يرسل الملف erp-bridge/config.php كما هو، فأصبح مفتاح الموقع مكشوفاً. فعّل PHP للموقع (أو أضف إعدادات nginx المرفقة بالتصدير)، ثم انشر من جديد مع تحديد «أعطِ الموقع مفتاح ERP جديداً».',
   'status.no-erp': 'منشور · لم يُحدد عنوان نظام ERP بعد',
   'status.no-erpHelp': 'تربط المنصة الموقع فور إعداد عنوان نظام ERP.',
   'status.lastPublished': 'آخر نشر',

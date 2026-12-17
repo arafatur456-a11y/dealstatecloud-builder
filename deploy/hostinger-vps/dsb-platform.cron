@@ -1,0 +1,5 @@
+# /etc/cron.d/dsb-platform: the platform's scheduled job every 10 minutes (finishes paused publishes, checks
+# published sites, resends ERP changes that failed), straight to the app on this machine, and a nightly backup.
+SHELL=/bin/sh
+*/10 * * * * dsb  . /etc/dsb/platform.env && curl -fsS -m 290 -o /dev/null -H "Authorization: Bearer $CRON_SECRET" http://127.0.0.1:3000/api/cron/erp-sync
+23 2 * * *   root /srv/dsb/app/deploy/hostinger-vps/backup.sh

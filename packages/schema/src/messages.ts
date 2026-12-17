@@ -30,6 +30,11 @@ const catalog: Record<string, (p: Params) => LocalizedText> = {
       'Field names start with a lowercase English letter, then letters, digits or "_".',
       'اسم الحقل يبدأ بحرف إنجليزي صغير ثم أحرف أو أرقام أو "_".',
     ),
+  'dsb.fontName': () =>
+    t(
+      'Use a font name of letters, digits, spaces and hyphens, such as Noto Kufi Arabic.',
+      'استخدم اسم خط من أحرف إنجليزية وأرقام ومسافات وشرطات، مثل Noto Kufi Arabic.',
+    ),
   'dsb.hexColor': () => t('Enter a colour such as #0F5C4D.', 'أدخل لوناً مثل ‎#0F5C4D.'),
   'dsb.httpsUrl': () => t('Enter a full https:// address.', 'أدخل رابطاً كاملاً يبدأ بـ https://‎.'),
   'dsb.origin': () =>

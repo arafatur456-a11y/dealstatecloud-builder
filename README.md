@@ -3,7 +3,10 @@
 A real estate website builder that publishes bilingual (English / Arabic RTL) sites to the customer's own hosting
 (ZIP or one-click FTP/SFTP) and connects every published site to the ERP automatically.
 
-The architecture, schemas and build plan are in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+The architecture, schemas and build plan are in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). Hosting the
+published sites: [`docs/HOSTING.md`](docs/HOSTING.md); the platform on a VPS:
+[`deploy/hostinger-vps`](deploy/hostinger-vps/README.md); security review: [`docs/SECURITY.md`](docs/SECURITY.md);
+release checklist: [`docs/RELEASE-CHECKLIST.md`](docs/RELEASE-CHECKLIST.md).
 
 ## Layout
 

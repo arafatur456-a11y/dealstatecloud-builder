@@ -1,0 +1,41 @@
+# systemd unit for the DealState platform on the VPS: /etc/systemd/system/dsb-platform.service
+# Runs `next start` as the unprivileged user "dsb", listening on 127.0.0.1:3000 only (nginx is in front).
+[Unit]
+Description=DealState site builder platform
+After=network-online.target mariadb.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=dsb
+Group=dsb
+WorkingDirectory=/srv/dsb/app/apps/platform
+# DATABASE_URL, DSB_ENCRYPTION_KEY, CRON_SECRET, DSB_ERP_URL (see platform.env.example).
+EnvironmentFile=/etc/dsb/platform.env
+Environment=NODE_ENV=production
+Environment=HOSTNAME=127.0.0.1
+Environment=PORT=3000
+ExecStart=/usr/bin/env node /srv/dsb/app/node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3000
+Restart=on-failure
+RestartSec=5
+# Publishing renders sites in memory; a few hundred MB per job at most.
+MemoryMax=1536M
+
+# Hardening: the app needs to write nothing on disk (media and sites live in MariaDB).
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictNamespaces=true
+LockPersonality=true
+ReadWritePaths=/srv/dsb/app/apps/platform/.next/cache
+CapabilityBoundingSet=
+AmbientCapabilities=
+
+[Install]
+WantedBy=multi-user.target

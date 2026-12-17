@@ -8,9 +8,15 @@ import { getDb } from './db/index';
 
 export const SESSION_COOKIE = 'dsb_session';
 
+/**
+ * The visitor's address for rate limits. X-Real-IP is set by the proxy in front (Vercel, or nginx on the VPS:
+ * deploy/hostinger/nginx.conf). Without it, the last X-Forwarded-For entry is the one the nearest proxy added;
+ * earlier entries come from the client and could be anything.
+ */
 export async function clientIp(): Promise<string> {
   const h = await headers();
-  return (h.get('x-real-ip') ?? h.get('x-forwarded-for')?.split(',')[0] ?? '').trim() || 'unknown';
+  const forwarded = h.get('x-forwarded-for')?.split(',').at(-1);
+  return (h.get('x-real-ip') ?? forwarded ?? '').trim().slice(0, 64) || 'unknown';
 }
 
 /** The signed-in user, once per request. */

@@ -206,9 +206,22 @@ describe('publishing', () => {
         '::1',
         'fd00::1',
         '::ffff:127.0.0.1',
+        // Loopback and metadata written as IPv4-mapped IPv6 in hex, and other special ranges.
+        '::ffff:7f00:1',
+        '0:0:0:0:0:ffff:a9fe:a9fe',
+        '[::1]',
+        'fe80::1%eth0',
+        '0.0.0.0',
+        '198.18.0.1',
+        '224.0.0.1',
+        '255.255.255.255',
+        '64:ff9b::a00:1',
+        'not-an-address',
       ].every(isPrivateAddress),
     ).toBe(true);
-    expect(['8.8.8.8', '172.32.0.1', '2a00:1450::1', '100.128.0.1'].some(isPrivateAddress)).toBe(false);
+    expect(['8.8.8.8', '172.32.0.1', '2a00:1450::1', '100.128.0.1', '::ffff:808:808'].some(isPrivateAddress)).toBe(
+      false,
+    );
     process.env.DSB_ALLOW_PRIVATE_HOSTS = '';
     try {
       expect(await testDeploy(db, siteId)).toMatchObject({ ok: false, code: 'private-host' });

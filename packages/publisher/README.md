@@ -20,8 +20,14 @@ npm run export -- dev-skyline --domain https://aurum-demo.vercel.app --erp https
 ```
 
 Options: `--host vercel|apache` (default `vercel`), `--site path/to/site.json` (default: the design's demo),
-`--site-id id` (default: the site's id). It writes `out/export/<site-id>-<host>/` and the same files as
-`out/export/<site-id>-<host>.zip`, and prints the next steps.
+`--site-id id` (default: the site's id), `--site-url http://127.0.0.1:8081` (where the site answers when that is
+not its domain: local test servers; the pages keep the domain). It writes `out/export/<site-id>-<host>/` and the
+same files as `out/export/<site-id>-<host>.zip`, and prints the next steps. Apache exports also get
+`out/export/<site-id>-apache.nginx.conf`, the same rules as an nginx server block (`--nginx-root`, `--php-fpm`
+fill in its folder and PHP-FPM address; see `docs/HOSTING.md`).
+
+Every export sends a Content-Security-Policy built from the hashes of its pages' inline scripts, and fails if the
+site's key would end up in any file but `erp-bridge/config.php`.
 
 The ERP key and site uid are generated once and kept in `.dsb/sites/<site-id>.json` (git-ignored, standing in for
 the platform's database until M5), so re-exports keep the same identity. The ERP refuses a second site with the
@@ -56,7 +62,8 @@ the folder's `.vercel/` link.
 ### Upload to Hostinger / cPanel
 
 Export with `--host apache --domain https://www.example.sa`, then extract the ZIP into `public_html`. Hidden files
-(`.htaccess`) must come along; hPanel's and cPanel's file managers extract them. PHP 7.4 or later.
+(`.htaccess`) must come along; hPanel's and cPanel's file managers extract them. PHP 7.4 or later. Other servers
+(nginx, OpenLiteSpeed): `docs/HOSTING.md`.
 
 ### Connect to the ERP
 

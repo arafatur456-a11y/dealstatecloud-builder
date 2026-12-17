@@ -66,6 +66,42 @@ jobs:
       - run: npm ci
       - run: npx vitest run --project bridge
 
+  # The Apache export served by real web servers in Docker (Apache with PHP 7.4 as on cPanel, nginx + PHP-FPM 7.4
+  # with the generated server block, OpenLiteSpeed): pages, headers, nothing private served, and the ERP round
+  # trip with the mock ERP, a lead sent from the page in Chromium included.
+  cross-host:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        server: [apache, nginx, openlitespeed]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Start the mock ERP
+        run: |
+          npm run start -w @dsb/mock-erp -- --port 4180 > mock-erp.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf -o /dev/null http://127.0.0.1:4180/__mock/state && exit 0; sleep 1; done
+          cat mock-erp.log; exit 1
+      - run: scripts/cross-host.sh ${{ matrix.server }}
+        env:
+          DSB_HOSTS_SHOTS: qa-shots/hosts
+      - if: failure()
+        run: cat mock-erp.log
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hosts-${{ matrix.server }}
+          path: qa-shots
+          retention-days: 7
+          if-no-files-found: ignore
+
   # Renders every design's demo in EN/AR and checks it in a real browser at phone and desktop widths, then
   # drives its widgets: developer widgets on dev-skyline, listings, mortgage, map and viewing on each agent design.
   site-qa:
@@ -162,6 +198,7 @@ jobs:
           for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:3000/ && exit 0; sleep 1; done
           cat platform.log; exit 1
       - run: node scripts/qa-platform.mjs --shots qa-shots/platform
+      - run: node scripts/qa-a11y.mjs --shots qa-shots/a11y
       - run: node scripts/qa-builder.mjs --shots qa-shots/builder
       - run: node scripts/qa-content.mjs --shots qa-shots/content
       - run: node scripts/qa-publish.mjs --shots qa-shots/publish
