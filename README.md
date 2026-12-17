@@ -15,7 +15,7 @@ The architecture, schemas and build plan are in [`docs/ARCHITECTURE.md`](docs/AR
 | `packages/runtime`     | Browser JS shipped with every site                                     | M2       |
 | `packages/bridge-php`  | `@dsb/bridge`: the PHP ERP bridge shipped in every site, and its writer | M3       |
 | `packages/renderer`    | SiteConfig + template → static EN/AR files, local preview              | M2, M4   |
-| `packages/publisher`   | Site export for Vercel or Apache/LiteSpeed, ZIP; deploys later         | M4, M8   |
+| `packages/publisher`   | Site export for Vercel or Apache/LiteSpeed, ZIP; FTP/SFTP/Vercel deploy | M4, M8   |
 | `tools/mock-erp`       | Local stand-in for the ERP's connect and sync endpoints                | M3       |
 | `wordpress/`           | WordPress theme + Elementor widgets (Phase 2)                          | Phase 2  |
 
@@ -87,7 +87,8 @@ npm run platform
 ```
 
 Starts the platform (`apps/platform`) at http://localhost:3000: sign-up, the onboarding wizard, the dashboard, the
-visual builder, the projects and listings manager and a preview of each site. It needs a database and an
+visual builder, the projects and listings manager, a preview of each site and publishing (FTP/FTPS, SFTP, Vercel or
+a ZIP, then the ERP connection with no manual step). It needs a database and an
 encryption key; setup and deployment are in
 [`apps/platform/README.md`](apps/platform/README.md).
 
@@ -96,8 +97,10 @@ With the platform running, `npm run qa:platform` walks a new user from sign-up t
 preview shows the change in English and Arabic, and `npm run qa:content` edits every part of a project and a
 listing and checks each change in the preview and in the mock ERP's property store (start the mock ERP with
 `npm run start -w @dsb/mock-erp`, run the platform with `DSB_ERP_URL=http://127.0.0.1:4180`, and give the script
-`DATABASE_URL`, `DSB_ENCRYPTION_KEY` and `CRON_SECRET`). CI runs all three in the `platform-e2e` job and keeps the
-screenshots.
+`DATABASE_URL`, `DSB_ENCRYPTION_KEY` and `CRON_SECRET`). `npm run qa:publish` publishes a new site by FTP to a
+local FTP server that PHP serves like Apache and checks that it ends Connected ✓ with the mock ERP, that an enquiry
+from the published site reaches the ERP, and the ZIP's "Verify and connect" (run the platform with
+`DSB_TEST_SITE_URL=http://127.0.0.1:4280`). CI runs all four in the `platform-e2e` job and keeps the screenshots.
 
 ## Designs
 

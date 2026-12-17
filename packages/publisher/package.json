@@ -11,10 +11,14 @@
     "@dsb/bridge": "0.0.0",
     "@dsb/renderer": "0.0.0",
     "@dsb/schema": "0.0.0",
-    "fflate": "^0.8.4"
+    "basic-ftp": "^6.2.6",
+    "fflate": "^0.8.4",
+    "ssh2": "^1.17.0"
   },
   "devDependencies": {
-    "@dsb/mock-erp": "0.0.0"
+    "@dsb/mock-erp": "0.0.0",
+    "@types/ssh2": "^1.15.6",
+    "ftp-srv": "^4.6.3"
   },
   "scripts": {
     "export": "tsx scripts/export.ts",

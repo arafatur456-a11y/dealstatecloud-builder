@@ -5,13 +5,34 @@
  * and the root .htaccess rule that maps the ERP's WordPress-style calls to the bridge.
  */
 import { randomBytes, randomUUID } from 'node:crypto';
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { LocalizedText, SiteConfig, SiteContent } from '@dsb/schema';
 
+let rootCache: string | null = null;
+
+/**
+ * The package folder (with php/). Next.js bundles this file away from it, so the folder is also looked for
+ * from the working directory up (packages/bridge-php, node_modules/@dsb/bridge); DSB_BRIDGE_DIR overrides.
+ */
 export function bridgeRoot(): string {
-  return join(dirname(fileURLToPath(import.meta.url)), '..');
+  if (rootCache) return rootCache;
+  const candidates: string[] = [];
+  if (process.env.DSB_BRIDGE_DIR) candidates.push(process.env.DSB_BRIDGE_DIR);
+  try {
+    candidates.push(join(dirname(fileURLToPath(import.meta.url)), '..'));
+  } catch {
+    // Bundled without a file URL.
+  }
+  for (let dir = process.cwd(); ; dir = dirname(dir)) {
+    candidates.push(join(dir, 'packages', 'bridge-php'), join(dir, 'node_modules', '@dsb', 'bridge'));
+    if (dirname(dir) === dir) break;
+  }
+  const found = candidates.find((dir) => existsSync(join(dir, 'php', 'index.php')));
+  if (!found) throw new Error('The ERP bridge files (packages/bridge-php/php) were not found; set DSB_BRIDGE_DIR.');
+  rootCache = found;
+  return found;
 }
 
 const phpDir = () => join(bridgeRoot(), 'php');

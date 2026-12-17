@@ -1,6 +1,7 @@
 /** Drizzle view of migrations/*.sql (the SQL files are the source of truth for the tables). */
 import {
   bigint,
+  boolean,
   char,
   customType,
   datetime,
@@ -8,6 +9,7 @@ import {
   mysqlTable,
   primaryKey,
   smallint,
+  text,
   varchar,
 } from 'drizzle-orm/mysql-core';
 
@@ -58,6 +60,13 @@ export const sites = mysqlTable('sites', {
   erpState: varchar('erp_state', { length: 16 }).$type<ErpState>(),
   erpSyncedAt: datetime('erp_synced_at', { fsp: 3 }),
   erpError: varchar('erp_error', { length: 255 }),
+  /** Publishing (lib/publish.ts): the last finished deploy, and the site's connection as its bridge reports it. */
+  publishedAt: datetime('published_at', { fsp: 3 }),
+  publishedRevision: int('published_revision', { unsigned: true }),
+  connection: varchar('connection', { length: 16 }).$type<ConnectionState>(),
+  connectedAt: datetime('connected_at', { fsp: 3 }),
+  healthCheckedAt: datetime('health_checked_at', { fsp: 3 }),
+  health: jsonText<StoredHealth | null>()('health'),
   createdAt: datetime('created_at', { fsp: 3 }).notNull(),
   updatedAt: datetime('updated_at', { fsp: 3 }).notNull(),
 });
@@ -73,6 +82,53 @@ export const siteMedia = mysqlTable(
   },
   (table) => [primaryKey({ columns: [table.siteId, table.path] })],
 );
+
+/** connected: the bridge answers and the ERP has connected it; the others say what is wrong. */
+export type ConnectionState = 'connected' | 'not-connected' | 'unreachable' | 'no-bridge' | 'no-erp';
+
+export interface StoredHealth {
+  status: number;
+  problem?: string;
+  pluginVersion?: string;
+  erp?: boolean;
+  connectedAt?: string | null;
+  queue?: { pending: number; failed?: number };
+  lastPush?: { at: string; ok: boolean; code: string } | null;
+}
+
+export type DeployMethodName = 'zip' | 'ftp' | 'sftp' | 'vercel';
+export type JobStatus = 'queued' | 'running' | 'paused' | 'done' | 'failed';
+export type JobStep = 'build' | 'upload' | 'connect' | 'verify' | 'sync' | 'done';
+
+export const siteDeploy = mysqlTable('site_deploy', {
+  siteId: varchar('site_id', { length: 24 }).primaryKey(),
+  method: varchar('method', { length: 8 }).$type<DeployMethodName>().notNull(),
+  settings: jsonText<Record<string, unknown>>()('settings').notNull(),
+  secretEnc: text('secret_enc'),
+  target: varchar('target', { length: 64 }).notNull(),
+  manifest: jsonText<Record<string, string> | null>()('manifest'),
+  updatedAt: datetime('updated_at', { fsp: 3 }).notNull(),
+});
+
+export const publishJobs = mysqlTable('publish_jobs', {
+  id: varchar('id', { length: 24 }).primaryKey(),
+  siteId: varchar('site_id', { length: 24 }).notNull(),
+  method: varchar('method', { length: 8 }).$type<DeployMethodName>().notNull(),
+  status: varchar('status', { length: 12 }).$type<JobStatus>().notNull(),
+  step: varchar('step', { length: 12 }).$type<JobStep>().notNull(),
+  fullUpload: boolean('full_upload').notNull(),
+  newSecretEnc: varchar('new_secret_enc', { length: 255 }),
+  done: int('done', { unsigned: true }).notNull(),
+  total: int('total', { unsigned: true }).notNull(),
+  uploaded: int('uploaded', { unsigned: true }).notNull(),
+  removed: int('removed', { unsigned: true }).notNull(),
+  errorCode: varchar('error_code', { length: 32 }),
+  error: varchar('error', { length: 500 }),
+  revision: int('revision', { unsigned: true }).notNull(),
+  createdAt: datetime('created_at', { fsp: 3 }).notNull(),
+  heartbeatAt: datetime('heartbeat_at', { fsp: 3 }),
+  finishedAt: datetime('finished_at', { fsp: 3 }),
+});
 
 export type ErpState = 'synced' | 'waiting' | 'retrying' | 'failed' | 'no-erp';
 

@@ -64,9 +64,31 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
                       {t(site.category === 'agent' ? 'category.agent' : 'category.developer')}
                     </p>
                   </div>
-                  <span className="rounded-full border border-line px-3 py-1 text-xs text-muted">
-                    {t(site.status === 'published' ? 'status.published' : 'status.draft')}
-                  </span>
+                  <div className="flex flex-col items-end gap-1.5">
+                    <span className="rounded-full border border-line px-3 py-1 text-xs text-muted">
+                      {t(site.status === 'published' ? 'status.published' : 'status.draft')}
+                    </span>
+                    {site.publishedAt ? (
+                      <span
+                        data-connection={site.connection ?? 'not-connected'}
+                        className={`rounded-full border px-3 py-1 text-xs ${
+                          site.connection === 'connected'
+                            ? 'border-ok/50 bg-ok/10 text-ok'
+                            : site.connection === 'no-erp'
+                              ? 'border-line text-muted'
+                              : 'border-danger/40 bg-danger/10 text-danger'
+                        }`}
+                      >
+                        {t(
+                          site.connection === 'connected'
+                            ? 'connection.connected'
+                            : site.connection === 'no-erp'
+                              ? 'connection.no-erp'
+                              : 'connection.problem',
+                        )}
+                      </span>
+                    ) : null}
+                  </div>
                 </div>
                 <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
                   <dt className="text-muted">{t('dashboard.design')}</dt>
@@ -79,6 +101,22 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
                   </dd>
                   <dt className="text-muted">{t('dashboard.updated')}</dt>
                   <dd>{date.format(site.updatedAt)}</dd>
+                  {site.domain ? (
+                    <>
+                      <dt className="text-muted">{t('dashboard.site')}</dt>
+                      <dd>
+                        <a
+                          href={site.domain}
+                          target="_blank"
+                          rel="noopener"
+                          dir="ltr"
+                          className="text-gold hover:underline"
+                        >
+                          {site.domain.replace(/^https:\/\//, '')}
+                        </a>
+                      </dd>
+                    </>
+                  ) : null}
                 </dl>
                 <div className="flex flex-wrap items-center gap-2">
                   <Link href={`/sites/${site.id}/edit`} className="btn !py-1.5 text-sm" data-edit-site>
@@ -86,6 +124,9 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
                   </Link>
                   <Link href={`/sites/${site.id}/content`} className="btn-ghost !py-1.5 text-sm" data-manage-content>
                     {t('dashboard.content')}
+                  </Link>
+                  <Link href={`/sites/${site.id}/publish`} className="btn-ghost !py-1.5 text-sm" data-publish-site>
+                    {t('dashboard.publish')}
                   </Link>
                   <span className="ms-1 text-sm text-muted">{t('dashboard.preview')}:</span>
                   <a href={`${base}/ar/`} target="_blank" rel="noopener" className="btn-ghost !py-1.5 text-sm">

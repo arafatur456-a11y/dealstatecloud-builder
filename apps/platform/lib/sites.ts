@@ -264,6 +264,8 @@ export async function listSites(db: Db, ownerId: number) {
       templateId: sites.templateId,
       status: sites.status,
       domain: sites.domain,
+      connection: sites.connection,
+      publishedAt: sites.publishedAt,
       config: sites.config,
       updatedAt: sites.updatedAt,
     })

@@ -30,28 +30,32 @@ const securityHeaders = [
   ...(isDev ? [] : [{ key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains' }]),
 ];
 
+const renderFiles = [
+  '../../packages/templates/**/*',
+  '../../packages/runtime/dist/dsb.js',
+  '../../node_modules/@fontsource/*/files/*.woff2',
+  '../../node_modules/@fontsource-variable/*/files/*.woff2',
+  '../../node_modules/@fontsource*/*/package.json',
+];
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Previewed sites use /en/about/ addresses like the published ones; the preview route adds missing slashes.
   skipTrailingSlashRedirect: true,
   // Workspace packages are TypeScript source.
-  transpilePackages: ['@dsb/renderer', '@dsb/schema', '@dsb/runtime'],
+  transpilePackages: ['@dsb/renderer', '@dsb/schema', '@dsb/runtime', '@dsb/publisher', '@dsb/bridge'],
   // esbuild is a native binary; the renderer falls back to the prebuilt runtime bundle where it is missing.
-  serverExternalPackages: ['esbuild', 'mysql2'],
+  // ssh2 and basic-ftp (publishing) use Node's net/tls and optional native code; they load from node_modules.
+  serverExternalPackages: ['esbuild', 'mysql2', 'ssh2', 'basic-ftp'],
   outputFileTracingRoot: repoRoot,
   // The renderer reads designs, fonts and the prebuilt runtime from disk while it renders a preview.
   outputFileTracingIncludes: {
-    '/preview/**': [
-      '../../packages/templates/**/*',
-      '../../packages/runtime/dist/dsb.js',
-      '../../node_modules/@fontsource/*/files/*.woff2',
-      '../../node_modules/@fontsource-variable/*/files/*.woff2',
-      '../../node_modules/@fontsource*/*/package.json',
-    ],
+    '/preview/**': renderFiles,
     '/onboarding': ['../../packages/templates/**/*'],
     // The builder reads the design's manifest and sample media.
     '/sites/**': ['../../packages/templates/**/*'],
-    '/api/sites/**': ['../../packages/templates/**/*'],
+    // Publishing renders the whole site and adds the ERP bridge's PHP files.
+    '/api/sites/**': [...renderFiles, '../../packages/bridge-php/php/**/*'],
     '/api/cron/**': ['../../packages/templates/**/*'],
   },
   async headers() {

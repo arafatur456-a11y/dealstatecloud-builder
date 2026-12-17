@@ -41,7 +41,7 @@ jobs:
           tools: none
       - run: npm ci
       # The builder tests use a database of their own, next to the one the service creates.
-      - run: mysql -h 127.0.0.1 -uroot -proot -e "CREATE DATABASE dsb_test_builder; CREATE DATABASE dsb_test_erp; GRANT ALL ON dsb_test_builder.* TO 'dsb'@'%'; GRANT ALL ON dsb_test_erp.* TO 'dsb'@'%';"
+      - run: mysql -h 127.0.0.1 -uroot -proot -e "CREATE DATABASE dsb_test_builder; CREATE DATABASE dsb_test_erp; CREATE DATABASE dsb_test_publish; GRANT ALL ON dsb_test_builder.* TO 'dsb'@'%'; GRANT ALL ON dsb_test_erp.* TO 'dsb'@'%'; GRANT ALL ON dsb_test_publish.* TO 'dsb'@'%';"
       - run: npm run format:check
       - run: npm run lint
       - run: npm run typecheck
@@ -93,7 +93,8 @@ jobs:
           retention-days: 7
 
   # Builds the platform, walks a new user from sign-up to a previewable site, edits every field in the builder,
-  # then edits projects and listings and checks them in the preview and in the (mock) ERP property store.
+  # then edits projects and listings and checks them in the preview and in the (mock) ERP property store, and
+  # publishes by FTP to a local server that PHP 7.4 serves like Apache: Publish → Connected ✓ with the mock ERP.
   platform-e2e:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -113,12 +114,20 @@ jobs:
       DATABASE_URL: mysql://dsb:dsb@127.0.0.1:3306/dsb_e2e
       DSB_ERP_URL: http://127.0.0.1:4180
       CRON_SECRET: ci-cron-secret-not-for-production
+      # Test-only: where the published site answers (qa-publish.mjs serves it there), instead of its domain.
+      DSB_TEST_SITE_URL: http://127.0.0.1:4280
+      # Test-only: the local FTP server is on 127.0.0.1, which production refuses.
+      DSB_ALLOW_PRIVATE_HOSTS: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
           cache: npm
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '7.4'
+          extensions: curl, pdo_sqlite
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run db:migrate -w @dsb/platform
@@ -134,6 +143,7 @@ jobs:
       - run: node scripts/qa-platform.mjs --shots qa-shots/platform
       - run: node scripts/qa-builder.mjs --shots qa-shots/builder
       - run: node scripts/qa-content.mjs --shots qa-shots/content
+      - run: node scripts/qa-publish.mjs --shots qa-shots/publish
       - if: failure()
         run: cat platform.log mock-erp.log
       - if: always()

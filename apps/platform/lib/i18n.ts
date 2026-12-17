@@ -87,6 +87,11 @@ const en = {
   'status.published': 'Published',
   'dashboard.edit': 'Edit website',
   'dashboard.content': 'Projects & listings',
+  'dashboard.publish': 'Publish',
+  'dashboard.site': 'Site',
+  'connection.connected': 'Connected ✓',
+  'connection.problem': 'Not connected',
+  'connection.no-erp': 'Waiting for the ERP address',
 } as const;
 
 export type Key = keyof typeof en;
@@ -176,6 +181,11 @@ const ar: Record<Key, string> = {
   'status.published': 'منشور',
   'dashboard.edit': 'تعديل الموقع',
   'dashboard.content': 'المشاريع والعقارات',
+  'dashboard.publish': 'النشر',
+  'dashboard.site': 'الموقع',
+  'connection.connected': 'متصل ✓',
+  'connection.problem': 'غير متصل',
+  'connection.no-erp': 'بانتظار عنوان نظام ERP',
 };
 
 const dictionaries: Record<Lang, Record<Key, string>> = { en, ar };

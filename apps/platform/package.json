@@ -2,7 +2,7 @@
   "name": "@dsb/platform",
   "version": "0.0.0",
   "private": true,
-  "description": "The platform: sign-up, onboarding, dashboard, site preview, builder, projects and listings manager",
+  "description": "The platform: sign-up, onboarding, dashboard, site preview, builder, projects and listings manager, publishing",
   "type": "module",
   "scripts": {
     "prepare-runtime": "npm run build -w @dsb/runtime",
@@ -12,6 +12,8 @@
     "db:migrate": "tsx scripts/migrate.ts"
   },
   "dependencies": {
+    "@dsb/bridge": "0.0.0",
+    "@dsb/publisher": "0.0.0",
     "@dsb/renderer": "0.0.0",
     "@dsb/schema": "0.0.0",
     "@dsb/templates": "0.0.0",
@@ -30,6 +32,8 @@
     "@tailwindcss/postcss": "^4.3.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "fflate": "^0.8.4",
+    "ftp-srv": "^4.6.3",
     "tailwindcss": "^4.3.5"
   }
 }

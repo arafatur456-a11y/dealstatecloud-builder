@@ -20,10 +20,17 @@ export interface ExportOptions {
   bundle: { config: unknown; content?: unknown };
   template: LoadedTemplate;
   mediaRoot?: string;
+  /** Media kept elsewhere (the platform's database), asked before mediaRoot. */
+  readMedia?: (ref: string) => Buffer | undefined;
   host: Host;
   identity: SiteIdentity;
   /** The ERP's origin. Empty keeps leads queued in the bridge until it is set. */
   erpUrl: string;
+  /**
+   * Where the site answers when that is not its public address: tests and local runs serve it at
+   * http://127.0.0.1:<port>. The ERP connects to (and the bridge reports) this address; the pages keep the domain.
+   */
+  siteUrl?: string;
   year?: number;
 }
 
@@ -61,9 +68,16 @@ export async function buildExport(options: ExportOptions): Promise<ExportResult>
   if (!checked.ok) return { ok: false, problems: checked.problems };
   const config: SiteConfig = checked.value.config;
   const content: SiteContent = checked.value.content;
-  const url = config.site.domain!.replace(/\/+$/, '');
+  const url = (options.siteUrl || config.site.domain!).replace(/\/+$/, '');
 
-  const rendered = await renderSite({ config, content, template, mediaRoot: options.mediaRoot, year: options.year });
+  const rendered = await renderSite({
+    config,
+    content,
+    template,
+    mediaRoot: options.mediaRoot,
+    readMedia: options.readMedia,
+    year: options.year,
+  });
   const defaultLang = config.site.languages.default;
   const bridge: BridgeConfig = {
     siteId: identity.siteId ?? config.site.id,

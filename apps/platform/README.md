@@ -2,7 +2,7 @@
 
 The DealState Cloud platform (Next.js): sign-up and sign-in, the onboarding wizard (category → design → brand →
 contact), the dashboard, the visual builder, the projects and listings manager with its sync to the ERP property
-store, and a private preview of each site in English and Arabic. Publishing (M8) comes next.
+store, a private preview of each site in English and Arabic, and publishing with the automatic ERP connection.
 
 ## Environment
 
@@ -12,6 +12,8 @@ store, and a private preview of each site in English and Arabic. Publishing (M8)
 | `DSB_ENCRYPTION_KEY` | 32 random bytes in base64. Encrypts each site's ERP key in the database. Never change it once sites exist. |
 | `DSB_ERP_URL`        | The ERP's base address, e.g. `https://erp.example.com`. Listings and units are sent to its property store. Without it, changes wait in the outbox. |
 | `CRON_SECRET`        | 16+ random characters. Protects the scheduled job `/api/cron/erp-sync` (Vercel Cron sends it as `Authorization: Bearer …`). |
+| `DSB_TEST_SITE_URL`  | Tests only, never in production: the local address published sites answer at (`http://127.0.0.1:4280` in `qa-publish.mjs`). The ERP is pointed there instead of the site's domain. |
+| `DSB_ALLOW_PRIVATE_HOSTS` | Tests only: `1` lets FTP/SFTP servers be on private addresses (127.0.0.1 in the tests). Production refuses them, so the platform cannot be pointed at its own network. |
 
 Locally, copy `.env.example` to `.env.local` and fill it in. Make a key with:
 
@@ -19,7 +21,8 @@ Locally, copy `.env.example` to `.env.local` and fill it in. Make a key with:
 node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
 ```
 
-Each site's ERP key is made on the server, stored only encrypted, and never sent to the browser.
+Each site's ERP key is made on the server, stored only encrypted, and never sent to the browser. FTP and SFTP
+passwords, private keys and Vercel tokens are stored the same way and never sent back either.
 
 ## Local database
 
@@ -48,11 +51,34 @@ npm run platform
    access allowed.
 3. Run the migrations against that database once, from any machine: `DATABASE_URL=… npm run db:migrate -w @dsb/platform`.
 
-`vercel.json` runs the ERP job once a day (the most the Hobby plan allows). Changes are normally sent right after
-each save; the job only retries what failed. On a Pro plan, `*/10 * * * *` retries every 10 minutes.
+`vercel.json` runs the scheduled job once a day (the most the Hobby plan allows). Changes are normally sent right after
+each save; the job only retries what failed, finishes publishes that ran out of time, and checks the health
+of every published site. On a Pro plan, `*/10 * * * *` retries every 10 minutes.
 
 On Hostinger later, the same app runs as a Node.js app with the same variables; any scheduler (cPanel cron with
 `curl -H "Authorization: Bearer $CRON_SECRET" https://…/api/cron/erp-sync`) can run the job.
+
+## Publishing
+
+`/sites/<id>/publish` puts a site online and connects it to the ERP with no manual step.
+
+1. **Where:** FTP/FTPS (Hostinger, cPanel), SFTP, Vercel (a token and a project name) or a ZIP. Save and test
+   signs in and writes a test file in the folder; SFTP pins the server's host key on first use.
+2. **Publish** runs a job: build the export (pages, media, the ERP bridge; `.htaccess` for FTP/SFTP and the ZIP,
+   `vercel.json` with `DSB_BRIDGE_SECRET` in the project's environment for Vercel), upload only the files whose
+   hash changed (`site_deploy.manifest`), then call the ERP's `POST /api/sites/connect` itself. The ERP calls the
+   bridge's handshake back with the key; the platform reads the bridge's health, and the page and the dashboard
+   show **Connected ✓**. Listings waiting in the outbox are sent right after.
+3. Jobs run after the response (`after()`, up to 300 s). A long first upload stops at 240 s, keeps what is on the
+   server, and resumes from the page (or the scheduled job) where it stopped.
+4. **ZIP:** download, unpack in the site's folder on the hosting, then **Verify and connect** does step 2's
+   connection. The ZIP holds the site's key in `erp-bridge/config.php`; it is never served.
+5. **Check now** and the daily job read each site's health: connected, not answering, no bridge at the address,
+   or waiting for the ERP address. **Connect again** repeats the connection; **Give the site a new ERP key** (with
+   a publish) rotates it, and the new key replaces the old one once the ERP has it.
+
+PHP may cache the old `config.php` for a few seconds after an upload (opcache `revalidate_freq`), so the
+connection retries a refused key for up to 12 seconds.
 
 ## Builder
 

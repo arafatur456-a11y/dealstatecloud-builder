@@ -259,7 +259,17 @@ describe('ERP sync with the database', () => {
   beforeAll(async () => {
     ({ db, pool } = createDb(url));
     await pool.query('SET FOREIGN_KEY_CHECKS = 0');
-    for (const table of ['erp_outbox', 'site_media', 'sites', 'sessions', 'rate_limits', 'users', 'schema_migrations'])
+    for (const table of [
+      'publish_jobs',
+      'site_deploy',
+      'erp_outbox',
+      'site_media',
+      'sites',
+      'sessions',
+      'rate_limits',
+      'users',
+      'schema_migrations',
+    ])
       await pool.query(`DROP TABLE IF EXISTS ${table}`);
     await pool.query('SET FOREIGN_KEY_CHECKS = 1');
     await migrate(pool, join(import.meta.dirname, '..', 'migrations'));

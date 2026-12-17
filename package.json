@@ -27,7 +27,8 @@
     "platform": "npm run dev -w @dsb/platform",
     "qa:platform": "node scripts/qa-platform.mjs",
     "qa:builder": "node scripts/qa-builder.mjs",
-    "qa:content": "node scripts/qa-content.mjs"
+    "qa:content": "node scripts/qa-content.mjs",
+    "qa:publish": "node scripts/qa-publish.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
