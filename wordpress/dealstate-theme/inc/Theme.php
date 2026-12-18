@@ -26,6 +26,10 @@ final class Theme {
 		add_action( 'after_setup_theme', array( self::class, 'setup' ) );
 		add_action( 'wp_enqueue_scripts', array( self::class, 'assets' ) );
 		add_action( 'wp_head', array( self::class, 'js_class' ), 0 );
+		add_action( 'wp_head', array( self::class, 'head' ), 1 );
+		add_filter( 'pre_get_document_title', array( self::class, 'title' ) );
+		add_action( 'wp_enqueue_scripts', array( self::class, 'lean' ), 100 );
+		add_action( 'init', array( self::class, 'no_emoji' ) );
 		add_action( 'admin_notices', array( self::class, 'plugin_notice' ) );
 	}
 
@@ -65,14 +69,12 @@ final class Theme {
 	}
 
 	/**
-	 * The page's language. Until W3 adds /en/ and /ar/ addresses, ?lang=ar picks Arabic.
+	 * The page's language (from its address: /en/… or /ar/…).
 	 *
 	 * @return string "en" or "ar".
 	 */
 	public static function lang(): string {
-		// Read-only choice of language for display; no state changes, so no nonce.
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		return isset( $_GET['lang'] ) && 'ar' === $_GET['lang'] ? 'ar' : 'en';
+		return Site\Router::lang();
 	}
 
 	/**
@@ -85,55 +87,60 @@ final class Theme {
 	}
 
 	/**
-	 * The demo site of the current design, rendered by the PHP renderer from its config and content, with its
-	 * media served from the theme. W2–W3 replace the demo with the site's own content and settings.
+	 * The site: its settings (Site\Settings) and its listings and projects (Content\Store), rendered by the PHP
+	 * renderer with the chosen design.
 	 *
 	 * @return Render\Site|null
 	 */
 	public static function site(): ?Render\Site {
+		static $site = null;
+		if ( null !== $site ) {
+			return $site ? $site : null;
+		}
 		$design = self::design();
 		$dir    = DEALSTATE_DIST . '/designs/' . $design;
 		if ( ! is_readable( $dir . '/demo/site.json' ) ) {
+			$site = false;
 			return null;
 		}
-		$read  = static function ( string $file ): array {
+		$read = static function ( string $file ): array {
 			return (array) json_decode( (string) file_get_contents( $file ), true, 512, JSON_THROW_ON_ERROR );
 		};
-		$demo  = $read( $dir . '/demo/site.json' );
-		$base  = get_theme_file_uri( 'dist/designs/' . $design . '/demo/' );
-		return new Render\Site(
-			$demo['config'],
-			$demo['content'],
-			$read( $dir . '/manifest.json' ),
+		$site = new Render\Site(
+			Site\Settings::config(),
+			Content\Store::site_content(),
+			Site\Settings::manifest( $design ),
 			$read( $dir . '/strings.json' ),
 			$read( DEALSTATE_DIST . '/runtime-strings.json' ),
 			self::templates(),
 			array(
-				'media' => static function ( string $ref ) use ( $base ): string {
-					return $base . $ref;
-				},
+				'year'    => (int) wp_date( 'Y' ),
+				'preload' => Site\Settings::preload(),
+				'media'   => array( Site\Settings::class, 'media_url' ),
 			)
 		);
+		return $site;
 	}
 
 	/**
-	 * The current page: its layout view (for the header and footer, as a mustache.php view) and its sections'
-	 * HTML. Until W3 adds the theme's own addresses, this is the demo site's home page.
+	 * The current page: its layout view (for the header and footer, as a mustache.php view), its layout view
+	 * model, its sections' HTML and the design's tokens.
 	 *
-	 * @return array{layout: mixed, page: array, sections: string[], tokens: string}|null
+	 * @return array{layout: mixed, page: array, model: array, sections: string[], tokens: string}|null
 	 */
 	public static function page(): ?array {
 		if ( null === self::$page ) {
-			$site = self::site();
-			$home = $site ? $site->page( '' ) : null;
-			if ( ! $site || ! $home ) {
+			$site    = self::site();
+			$request = Site\Router::request();
+			if ( ! $site || ! $request || empty( $request['page'] ) ) {
 				self::$page = array();
 			} else {
-				$parts      = $site->page_view( self::lang(), $home );
+				$parts      = $site->page_view( $request['lang'], $request['page'], 'not-found' === $request['kind'] );
 				self::$page = array(
 					'layout'   => Render\Site::view( $parts['layout'] ),
 					'page'     => $parts['layout']['page'],
-					'sections' => $parts['sections'],
+					'model'    => $parts['layout'],
+					'sections' => 'wp' === $request['kind'] ? array() : $parts['sections'],
 					'tokens'   => $site->tokens_css(),
 				);
 			}
@@ -165,6 +172,86 @@ final class Theme {
 			(string) filemtime( DEALSTATE_DIST . '/js/dsb.js' ),
 			array( 'strategy' => 'defer' )
 		);
+	}
+
+	/**
+	 * The page's title, as the static site has it.
+	 *
+	 * @param string $title WordPress's title.
+	 * @return string
+	 */
+	public static function title( $title ) {
+		$page = self::page();
+		$kind = Site\Router::request()['kind'] ?? '';
+		return $page && 'wp' !== $kind ? (string) $page['page']['title'] : $title;
+	}
+
+	/**
+	 * Description, canonical and language alternates, Open Graph, theme colour, icon, font preloads and the
+	 * organisation's structured data: the static layout's head (packages/templates/_core/partials/layout.mustache).
+	 */
+	public static function head(): void {
+		$page = self::page();
+		$kind = Site\Router::request()['kind'] ?? '';
+		if ( ! $page || 'wp' === $kind ) {
+			return;
+		}
+		$p   = $page['model']['page'];
+		$out = array();
+		$out[] = sprintf( '<meta name="description" content="%s">', esc_attr( $p['description'] ) );
+		// noindex for the 404 page goes through wp_robots (Site\Router::robots), with WordPress's own directives.
+		if ( '' !== $p['canonical'] ) {
+			$out[] = sprintf( '<link rel="canonical" href="%s">', esc_url( $p['canonical'] ) );
+			foreach ( $p['alternates'] as $alternate ) {
+				$out[] = sprintf( '<link rel="alternate" hreflang="%s" href="%s">', esc_attr( $alternate['lang'] ), esc_url( $alternate['href'] ) );
+			}
+			$out[] = sprintf( '<link rel="alternate" hreflang="x-default" href="%s">', esc_url( $p['xDefault'] ) );
+			$out[] = sprintf( '<meta property="og:url" content="%s">', esc_url( $p['canonical'] ) );
+		}
+		$out[] = '<meta property="og:type" content="website">';
+		$out[] = sprintf( '<meta property="og:title" content="%s">', esc_attr( $p['title'] ) );
+		$out[] = sprintf( '<meta property="og:description" content="%s">', esc_attr( $p['description'] ) );
+		$out[] = sprintf( '<meta property="og:locale" content="%s">', esc_attr( $p['ogLocale'] ) );
+		if ( '' !== $p['ogImage'] ) {
+			$out[] = sprintf( '<meta property="og:image" content="%s">', esc_url( $p['ogImage'] ) );
+			$out[] = '<meta name="twitter:card" content="summary_large_image">';
+		}
+		$out[] = sprintf( '<meta name="theme-color" content="%s">', esc_attr( $p['themeColor'] ) );
+		$favicon = $page['model']['site']['favicon'] ?? '';
+		if ( '' !== (string) $favicon && ! has_site_icon() ) {
+			$out[] = sprintf( '<link rel="icon" href="%s">', esc_url( $favicon ) );
+		}
+		foreach ( $p['preload'] as $font ) {
+			$out[] = sprintf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>', esc_url( $font['href'] ) );
+		}
+		if ( '' !== $p['jsonLd'] ) {
+			// Built by Html::inline_json(): "<", ">" and "&" are escaped, so it cannot end the script element.
+			$out[] = '<script type="application/ld+json">' . $p['jsonLd'] . '</script>';
+		}
+		// Every value above is escaped where it is printed.
+		echo implode( "\n", $out ) . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	}
+
+	/**
+	 * The site's pages use no block styles: WordPress's block CSS is left out of them (it stays for WordPress's
+	 * own posts and pages).
+	 */
+	public static function lean(): void {
+		$kind = Site\Router::request()['kind'] ?? '';
+		if ( '' === $kind || 'wp' === $kind ) {
+			return;
+		}
+		foreach ( array( 'wp-block-library', 'wp-block-library-theme', 'classic-theme-styles', 'global-styles' ) as $handle ) {
+			wp_dequeue_style( $handle );
+		}
+	}
+
+	/**
+	 * No emoji script and styles: the designs use their own icons.
+	 */
+	public static function no_emoji(): void {
+		remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+		remove_action( 'wp_print_styles', 'print_emoji_styles' );
 	}
 
 	/**

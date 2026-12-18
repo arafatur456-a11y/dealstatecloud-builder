@@ -57,6 +57,8 @@ php -r '
 "$wp" config set AUTOMATIC_UPDATER_DISABLED true --raw --quiet
 ln -sfn "$root/wordpress/dealstate-theme" "$dir/core/wp-content/themes/dealstate-theme"
 "$wp" theme activate dealstate-theme --quiet
+# The theme serves /en/… and /ar/…, which need "pretty" permalinks (it switches a site to them on activation).
+"$wp" rewrite structure '/%postname%/' --quiet
 
 echo "WordPress $version at $url (theme dealstate-theme)"
 exec php -S "127.0.0.1:$port" -t "$dir/core"

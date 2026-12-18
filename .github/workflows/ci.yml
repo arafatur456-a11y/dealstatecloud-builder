@@ -107,7 +107,7 @@ jobs:
   wordpress:
     name: wordpress (php ${{ matrix.php }})
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -151,11 +151,10 @@ jobs:
           scripts/wordpress-test.sh 8090 > wordpress.log 2>&1 &
           for i in $(seq 1 90); do curl -sf -o /dev/null http://127.0.0.1:8090/ && exit 0; sleep 2; done
           cat wordpress.log; exit 1
-      - name: Every design in EN/AR
+      - name: Every page type of every design in EN/AR (the script picks the design and imports its demo)
         run: |
           for design in dev-skyline dev-oasis dev-meridian dev-vertex dev-lumiere \
                         agent-noir agent-coast agent-atelier agent-metro agent-heritage; do
-            .tmp/wordpress/wp theme mod set dealstate_design "$design"
             node scripts/qa-theme.mjs --design "$design" --shots qa-shots/theme
           done
       - name: Content round trip (every demo saved in WordPress and read back; ERP records = the platform's)
@@ -171,6 +170,11 @@ jobs:
         run: npx tsx scripts/wp-erp-test.ts wordpress/dealstate-theme/tests/livix-standin
       - name: Listing and project editors in wp-admin
         run: node scripts/qa-wp-admin.mjs --password ci-admin-pass --shots qa-shots/admin
+      - name: Lighthouse mobile ≥ 90 (a developer and an agent design, EN/AR)
+        if: matrix.php == '8.3'
+        run: |
+          node scripts/lighthouse-theme.mjs --design dev-skyline --out lighthouse
+          node scripts/lighthouse-theme.mjs --design agent-noir --out lighthouse
       - if: failure()
         run: cat wordpress.log
       - if: always()
@@ -179,6 +183,7 @@ jobs:
           name: theme-php-${{ matrix.php }}
           path: |
             qa-shots
+            lighthouse
             out/theme/dealstate-theme.zip
           retention-days: 7
           if-no-files-found: ignore

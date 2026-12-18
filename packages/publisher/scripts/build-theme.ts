@@ -84,6 +84,8 @@ for (const [name, family] of Object.entries(registry.families)) {
   }
 }
 write(join(distDir, 'fonts.css'), `${fontRules.join('\n')}\n`);
+// The registry, for the theme's font choices and font preloading (same rule as the renderer's assets.ts).
+write(join(distDir, 'fonts.json'), json(registry));
 write(join(distDir, 'js', 'dsb.js'), await runtimeBundle());
 write(join(distDir, 'runtime-strings.json'), json(RUNTIME_STRINGS));
 

@@ -378,6 +378,10 @@ final class Site {
 	 * @return string
 	 */
 	private function absolute( string $path ): string {
+		// Media in WordPress are already absolute (the static sites' are root-relative).
+		if ( preg_match( '#^https?://#i', $path ) ) {
+			return $path;
+		}
 		return ! empty( $this->config['site']['domain'] ) ? $this->config['site']['domain'] . $path : $path;
 	}
 

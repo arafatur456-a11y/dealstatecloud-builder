@@ -28,8 +28,13 @@ if ( ! is_readable( __DIR__ . '/vendor/autoload.php' ) || ! is_readable( DEALSTA
 require __DIR__ . '/vendor/autoload.php';
 require __DIR__ . '/inc/autoload.php';
 require __DIR__ . '/inc/Theme.php';
+require __DIR__ . '/inc/Site/Settings.php';
+require __DIR__ . '/inc/Site/Router.php';
+require __DIR__ . '/inc/Site/Sitemap.php';
 
 DealState\Theme::boot();
+DealState\Site\Settings::boot();
+DealState\Site\Router::boot();
 DealState\Content\Model::boot();
 DealState\Content\ErpRecord::boot();
 DealState\Content\Admin::boot();

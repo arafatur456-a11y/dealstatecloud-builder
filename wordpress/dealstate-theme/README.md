@@ -5,10 +5,32 @@ rendered from **the same Mustache templates** (with [mustache.php](https://githu
 and styled by the same CSS. It needs the **livix-saas** plugin, which connects the site to the ERP: properties,
 projects and leads reach the ERP through it. The plan is in [docs/ARCHITECTURE.md §7](../../docs/ARCHITECTURE.md).
 
-Status: **W2** (content model). `inc/Render` builds a page from a site's config and content (the same shapes
+Status: **W3** (theme pages). `inc/Render` builds a page from a site's config and content (the same shapes
 as the static sites, @dsb/schema) and renders it with the design's templates; `inc/Content` keeps listings and
-projects in WordPress and sends them to the ERP through livix-saas. The front page still shows the chosen
-design's demo home page; the theme's own pages, Elementor widgets, forms and demo importer follow in W3–W8.
+projects in WordPress and sends them to the ERP through livix-saas; `inc/Site` gives the site its addresses,
+settings and SEO tags. Elementor widgets, forms, the demo importer and search follow in W4–W8.
+
+## Pages and settings
+
+The site lives under `/en/` and `/ar/`, with the same page addresses as the static sites (`/en/projects/<slug>/`,
+`/ar/properties/<slug>/`, `/en/about/` …). The front page redirects to the main language; any other unknown
+address shows the design's 404 page (status 404, `noindex`). WordPress's own posts and pages still work at their
+usual addresses, in a plain text layout. The theme sets pretty permalinks (`/%postname%/`) when it is activated
+and none are set; the `/en` and `/ar` addresses need them.
+
+**Appearance → Customize → DealState** holds the design, the main language and whether both languages are shown,
+the digits (Latin or Arabic-Indic), and the brand: name and tagline in both languages, logos and favicon, FAL and
+CR numbers, colours (per design), fonts per language, phone, WhatsApp, email, address, hours, map link, social
+links, the agent profile (agent designs) and the SEO title, description and share image. A field left empty uses
+the design's demo value, so a fresh install looks like the demo.
+
+Every page has its title, description, canonical address, `hreflang` alternates (`en`, `ar`, `x-default`), Open
+Graph and Twitter tags and the design's JSON-LD. The WordPress sitemap (`/wp-sitemap.xml`) lists every page in
+both languages in place of the listing and project post types. On the site's pages the theme drops WordPress's
+block styles and emoji script, which the designs don't use.
+
+Until later modules: the sections of each page and their marketing texts come from the design's demo (W4 makes
+them editable in Elementor); lead forms are not yet wired to the plugin (W5); drafts have no preview on the site.
 
 ## Content and the ERP
 
@@ -75,14 +97,12 @@ php wordpress/dealstate-theme/tests/parity.php
 ```
 
 A throwaway WordPress (core from its GitHub mirror, WP-CLI, PHP's built-in server; needs a MariaDB/MySQL user
-`dsb`/`dsb` that may create the database `dsb_wp`) and a browser check of the front page in both languages:
+`dsb`/`dsb` that may create the database `dsb_wp`), and a browser check of every page type of a design (home,
+lists, a project, a property, about, contact, 404) in both languages; the check chooses the design and imports
+its demo content first:
 
 ```bash
 scripts/wordpress-test.sh 8090
-```
-
-```bash
-.tmp/wordpress/wp theme mod set dealstate_design agent-noir
 ```
 
 ```bash
@@ -116,7 +136,19 @@ npx tsx scripts/wp-erp-test.ts ../livix-crm-frontend/wordpress/livix-saas
 node scripts/qa-wp-admin.mjs --password "$WP_ADMIN_PASS"
 ```
 
-CI runs all of this on PHP 8.0 and 8.3 for the ten designs (job `wordpress`).
+Lighthouse on a mobile profile (home and a detail page, EN and AR; fails below 90 in any category). PHP's
+built-in server sends no compression or cache headers, so the script puts a small gzip proxy in front of it, as
+Apache or LiteSpeed would. It uses `npx lighthouse@12` unless `LIGHTHOUSE_BIN` names a Lighthouse binary:
+
+```bash
+node scripts/lighthouse-theme.mjs --design dev-skyline --out lighthouse
+```
+
+PHP's built-in server does not hand `.xml` addresses to WordPress, so `/wp-sitemap.xml` answers 404 there (it works
+on Apache, LiteSpeed and nginx).
+
+CI runs all of this on PHP 8.0 and 8.3 for the ten designs (job `wordpress`); Lighthouse runs on PHP 8.3 for
+`dev-skyline` and `agent-noir`.
 
 ## How the PHP renderer matches the Node renderer
 
