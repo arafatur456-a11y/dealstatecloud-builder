@@ -9,6 +9,7 @@
 # activates it and serves the site with PHP's built-in server on 127.0.0.1:<port> (default 8090) until
 # stopped. The theme must be built first: composer install in the theme folder and npm run build:theme.
 # Choose a design with: .tmp/wordpress/wp theme mod set dealstate_design <id>
+# The admin password is WP_ADMIN_PASS (user "admin"), random when unset.
 set -euo pipefail
 
 port="${1:-8090}"
@@ -48,7 +49,7 @@ php -r '
 "$wp" config set WP_DEBUG true --raw --quiet
 "$wp" config set WP_DEBUG_DISPLAY true --raw --quiet
 "$wp" core install --url="$url" --title="DealState theme test" --admin_user=admin \
-  --admin_password="admin-$RANDOM-$RANDOM" --admin_email=admin@example.test --skip-email --quiet
+  --admin_password="${WP_ADMIN_PASS:-admin-$RANDOM-$RANDOM}" --admin_email=admin@example.test --skip-email --quiet
 # Run outside a web server, the installer guesses the address from the folder ("/core"); set it as served.
 "$wp" option update siteurl "$url" --quiet
 "$wp" option update home "$url" --quiet

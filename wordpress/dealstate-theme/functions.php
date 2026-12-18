@@ -30,3 +30,6 @@ require __DIR__ . '/inc/autoload.php';
 require __DIR__ . '/inc/Theme.php';
 
 DealState\Theme::boot();
+DealState\Content\Model::boot();
+DealState\Content\ErpRecord::boot();
+DealState\Content\Admin::boot();

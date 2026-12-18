@@ -1,0 +1,124 @@
+/* DealState listing and project editors. */
+.dsb-form fieldset {
+  margin: 0 0 1em;
+  border: 0;
+  padding: 0;
+}
+.dsb-form legend,
+.dsb-media-label {
+  font-weight: 600;
+  margin-bottom: 0.3em;
+  display: block;
+}
+.dsb-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5em 1em;
+}
+.dsb-pair legend {
+  grid-column: 1 / -1;
+}
+.dsb-lang label {
+  display: block;
+  font-size: 12px;
+  color: #50575e;
+}
+.dsb-lang input,
+.dsb-lang textarea {
+  width: 100%;
+}
+.dsb-lang [dir='rtl'] {
+  text-align: right;
+}
+.dsb-req {
+  color: #d63638;
+}
+.dsb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12em, 1fr));
+  gap: 0 1em;
+  margin-bottom: 1em;
+}
+.dsb-field {
+  margin: 0 0 0.75em;
+}
+.dsb-field label {
+  display: block;
+  font-size: 12px;
+  color: #50575e;
+  margin-bottom: 0.2em;
+}
+.dsb-field input,
+.dsb-field select {
+  width: 100%;
+}
+.dsb-check {
+  align-self: center;
+}
+.dsb-checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14em, 1fr));
+  gap: 0.25em 1em;
+  margin-bottom: 0.5em;
+}
+.dsb-media {
+  margin: 0 0 1em;
+}
+.dsb-thumbs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  vertical-align: middle;
+}
+.dsb-thumb {
+  position: relative;
+  display: inline-block;
+  width: 64px;
+  height: 64px;
+  background: #f0f0f1;
+  border: 1px solid #dcdcde;
+}
+.dsb-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.dsb-thumb-remove {
+  position: absolute;
+  top: -8px;
+  inset-inline-end: -8px;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border-radius: 50%;
+  border: 0;
+  background: #d63638;
+  color: #fff;
+  cursor: pointer;
+  line-height: 20px;
+}
+.dsb-repeater table {
+  margin-bottom: 0.5em;
+}
+.dsb-repeater td {
+  vertical-align: top;
+}
+.dsb-repeater td input[type='text'] {
+  width: 100%;
+}
+.dsb-repeater .dsb-thumb {
+  width: 40px;
+  height: 40px;
+}
+.dsb-errors ul {
+  list-style: disc;
+  margin-inline-start: 1.5em;
+}
+@media (max-width: 782px) {
+  .dsb-pair {
+    grid-template-columns: 1fr;
+  }
+  .dsb-repeater {
+    overflow-x: auto;
+  }
+}

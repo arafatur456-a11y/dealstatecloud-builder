@@ -5,10 +5,33 @@ rendered from **the same Mustache templates** (with [mustache.php](https://githu
 and styled by the same CSS. It needs the **livix-saas** plugin, which connects the site to the ERP: properties,
 projects and leads reach the ERP through it. The plan is in [docs/ARCHITECTURE.md §7](../../docs/ARCHITECTURE.md).
 
-Status: **W1** (PHP renderer). `inc/Render` builds a page from a site's config and content (the same shapes
-as the static sites, @dsb/schema) and renders it with the design's templates. The front page shows the chosen
-design's demo home page this way; the theme's own pages, content model, Elementor widgets, forms and demo
-importer follow in W2–W8.
+Status: **W2** (content model). `inc/Render` builds a page from a site's config and content (the same shapes
+as the static sites, @dsb/schema) and renders it with the design's templates; `inc/Content` keeps listings and
+projects in WordPress and sends them to the ERP through livix-saas. The front page still shows the chosen
+design's demo home page; the theme's own pages, Elementor widgets, forms and demo importer follow in W3–W8.
+
+## Content and the ERP
+
+| What | Stored as |
+| --- | --- |
+| Listing | a `property` post (the plugin's post type). Numbers under the Houzez meta keys the plugin reads (`fave_property_price`, `fave_property_bedrooms`, `fave_property_size`, …); city, district, type, purpose (`for-sale`/`for-rent`) and features as the terms `property_city`, `property_area`, `property_type`, `property_status`, `property_feature`; texts in both languages, status, gallery and plans in `_dsb_*` meta |
+| Project | a `dsb_project` post with its fields (unit types, payment plans, progress, brochures, masterplan, amenities) in `_dsb_*` meta |
+| Unit | a `property` post of its own, linked to its project (`_dsb_unit_of`), so the ERP receives every unit as a property, as it does from a static site. Units are edited in the project's units table and are not listed under Properties |
+
+Each term keeps its English and Arabic names (term meta `dsb_name_en`, `dsb_name_ar`). Media are library
+attachments (`wp:<id>`), files of the design's demo (`media/…`) or https links. The post title holds the site's
+main language (Arabic unless the theme mod `dealstate_language` is `en`; W3 makes it a setting).
+
+**Editing.** *Properties* and *Projects* in wp-admin have English and Arabic side by side. A save is checked
+with the schema's rules (`inc/Content/Validate.php`); content the site could not show is kept as a draft and the
+editor lists what to fix.
+
+**ERP.** The plugin, unmodified, queues every saved, trashed or deleted `property` post and sends it to the ERP.
+Through its filter `livix_saas_erp_property_record` the theme gives it the same records as the platform sends
+for a static site (`apps/platform/lib/erp-records.ts`): texts in both languages ("Riyadh · الرياض"), and for
+units the project's name, stage, place and amenities. Publishing, unpublishing, trashing or deleting a project
+does the same to its units; removing a unit from the table deletes its post, which the ERP receives as a
+deletion.
 
 ## Requirements
 
@@ -64,6 +87,33 @@ scripts/wordpress-test.sh 8090
 
 ```bash
 node scripts/qa-theme.mjs --design agent-noir --shots qa-shots/theme
+```
+
+Content tests on the same WordPress (each deletes all listings and projects first):
+
+- `tests/content-roundtrip.php`: each demo's listings and projects saved through the store and read back must be
+  the same content; `scripts/wp-content-check.ts` checks what was read back against the schema and the theme's
+  ERP records against the platform's own records for that content.
+- `scripts/wp-erp-test.ts <plugin folder>`: imports content, runs the plugin's queue into the mock ERP, then edits
+  it (a unit sold, a unit removed, a project renamed, a listing trashed, a price changed) and checks that the
+  ERP holds exactly the theme's records each time. Locally, run it with the real livix-saas folder; CI uses
+  `tests/livix-standin`, a stand-in written from the plugin's push contract (the plugin is not public).
+- `scripts/qa-wp-admin.mjs`: the editors in a browser (start WordPress with `WP_ADMIN_PASS` set).
+
+```bash
+.tmp/wordpress/wp eval-file wordpress/dealstate-theme/tests/content-roundtrip.php dev-skyline out/wp-content/dev-skyline.json
+```
+
+```bash
+npx tsx scripts/wp-content-check.ts out/wp-content/dev-skyline.json
+```
+
+```bash
+npx tsx scripts/wp-erp-test.ts ../livix-crm-frontend/wordpress/livix-saas
+```
+
+```bash
+node scripts/qa-wp-admin.mjs --password "$WP_ADMIN_PASS"
 ```
 
 CI runs all of this on PHP 8.0 and 8.3 for the ten designs (job `wordpress`).

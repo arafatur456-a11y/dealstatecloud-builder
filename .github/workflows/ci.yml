@@ -145,6 +145,8 @@ jobs:
       - name: Template parity (mustache.php = mustache.js)
         run: php wordpress/dealstate-theme/tests/parity.php
       - name: Start WordPress with the theme
+        env:
+          WP_ADMIN_PASS: ci-admin-pass
         run: |
           scripts/wordpress-test.sh 8090 > wordpress.log 2>&1 &
           for i in $(seq 1 90); do curl -sf -o /dev/null http://127.0.0.1:8090/ && exit 0; sleep 2; done
@@ -156,6 +158,19 @@ jobs:
             .tmp/wordpress/wp theme mod set dealstate_design "$design"
             node scripts/qa-theme.mjs --design "$design" --shots qa-shots/theme
           done
+      - name: Content round trip (every demo saved in WordPress and read back; ERP records = the platform's)
+        run: |
+          mkdir -p out/wp-content
+          for design in dev-skyline dev-oasis dev-meridian dev-vertex dev-lumiere \
+                        agent-noir agent-coast agent-atelier agent-metro agent-heritage; do
+            .tmp/wordpress/wp eval-file wordpress/dealstate-theme/tests/content-roundtrip.php "$design" "out/wp-content/$design.json"
+          done
+          npx tsx scripts/wp-content-check.ts out/wp-content/*.json
+      # The livix-saas plugin is not public: CI uses a stand-in with its push contract (ARCHITECTURE §7.4, P3).
+      - name: Listings and units reach the mock ERP through the plugin contract
+        run: npx tsx scripts/wp-erp-test.ts wordpress/dealstate-theme/tests/livix-standin
+      - name: Listing and project editors in wp-admin
+        run: node scripts/qa-wp-admin.mjs --password ci-admin-pass --shots qa-shots/admin
       - if: failure()
         run: cat wordpress.log
       - if: always()
