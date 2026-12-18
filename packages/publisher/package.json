@@ -22,6 +22,7 @@
   },
   "scripts": {
     "export": "tsx scripts/export.ts",
-    "connect": "tsx scripts/connect.ts"
+    "connect": "tsx scripts/connect.ts",
+    "build:theme": "tsx scripts/build-theme.ts"
   }
 }

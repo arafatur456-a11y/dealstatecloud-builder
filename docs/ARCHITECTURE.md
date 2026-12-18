@@ -325,7 +325,7 @@ Field `kind`s: `text`, `richtext`, `image`, `images`, `link`, `number`, `select`
 | M9 | Designs 2–10 | 4 developer + 5 agent designs on the proven pipeline | Each passes the M2 quality gates. **2026-12-17:** done; a shared section library in `_core/sections` (28 types: developer, agent and generic) that each design restyles, plus two or more signature sections per design. Every design's EN/AR demo passes `qa-site` at 390 and 1440 px with Lighthouse mobile performance 96–100 and accessibility 100 on the home and detail pages checked; listings filters, mortgage, map and viewing requests are driven in a browser for every agent design (`site-qa` job, one run per design), and a renderer test renders all ten demos and checks their links |
 | M10 | Hardening | Security review (bridge and secrets), accessibility, cross-host tests (Hostinger, generic cPanel, nginx notes), platform deploy on Hostinger | Release checklist signed off. **2026-12-17:** review done (`docs/SECURITY.md`, 8 findings fixed with tests); exported sites send a CSP built from their inline scripts and the export refuses to put the key anywhere but the bridge config; 28 platform screens pass axe-core WCAG 2.1 AA in EN and AR (`qa-a11y.mjs`); exports are checked on Apache + PHP 7.4, nginx + PHP-FPM 7.4 (generated server block) and OpenLiteSpeed in CI (`cross-host`, `docs/HOSTING.md`); the VPS kit is in `deploy/hostinger-vps`. The checklist's live items (ERP, Vercel, Hostinger, VPS) wait for the ERP address and the accounts (`docs/RELEASE-CHECKLIST.md`) |
 
-Phase 2 (after M10): `wordpress/dealstate-theme` with the property post type matching `livix-saas`, Elementor widgets that render the same `.mustache` sections, a demo importer for the 10 designs, and the theme's search, agent and developer profiles.
+Phase 2 (after M10): `wordpress/dealstate-theme` with the property post type matching `livix-saas`, Elementor widgets that render the same `.mustache` sections, a demo importer for the 10 designs, and the theme's search, agent and developer profiles. The plan is in §7.
 
 ---
 
@@ -338,3 +338,63 @@ Phase 2 (after M10): `wordpress/dealstate-theme` with the property post type mat
 5. **ERP environment and base URL: still open.** The bridge reads the ERP base URL from its config, so this is needed by the end of M3 at the latest.
 6. **Version string reported by the bridge:** a `livix-saas`-compatible `plugin_version` (for example `1.24.0`) plus `client: "dsb-bridge/x.y.z"`. Reason: the ERP gates features on the `livix-saas` version (`lib/wordpress-check.ts:110` needs `1.19.0` or later) and its Websites page prints "livix-saas {version}". A one-line ERP change can label these sites correctly later.
 7. **Test hosting (2026-12-17):** sites are deployed and tested on **Vercel** first, and moved to the client's Hostinger once the project is complete and verified. The export supports both (`--host vercel|apache`); the bridge runs on the community `vercel-php` runtime there, with the limits listed in `packages/bridge-php/README.md` (queue in `/tmp`).
+
+---
+
+## 7. Phase 2: the WordPress theme (Format B)
+
+### 7.1 What the plugin already gives (read from `livix-saas` 1.24.0)
+
+- **Properties** are posts of the `property` type (setting `property_post_type`). `livix_saas_property_record()`
+  and `livix_saas_erp_property_record()` read the taxonomies `property_city`, `property_area`, `property_type`,
+  `property_status`, `property_feature` and Houzez-style meta (`fave_property_price`, `fave_property_bedrooms`,
+  `fave_property_bathrooms`, `fave_property_size`, `fave_property_land`, `fave_property_garage`, ...). Every save
+  of such a post is pushed to the ERP by `erp-push.php` (plus an hourly reconciliation). **The theme stores
+  properties exactly that way, so the plugin needs no change.**
+- **Contacts** live in the plugin's own table; a contact reaches the ERP when it is written there and logged with
+  `livix_saas_audit('contact', $id, 'create')`. The plugin has **no public form intake** (its `contacts` route is
+  for ERP staff), so the theme's forms call the plugin's PHP functions on the server (`livix_saas_contact_input`,
+  the contacts table, `livix_saas_audit`) with `source = website`, after the same validation and spam checks as
+  the static bridge.
+- **Connecting** a site is the plugin's own "Link this site" screen; the theme adds nothing there.
+- The plugin needs **PHP 8.0+** and WordPress 6.2+; the theme has the same floor.
+
+### 7.2 How the theme renders
+
+- The theme ships the **same** `_core` and design `.mustache` files, manifests, i18n strings, compiled CSS per
+  design, runtime JS and fonts, copied from `packages/` by a build script (`npm run build:theme`) into
+  `wordpress/dealstate-theme/dist/`. Nothing is edited by hand there.
+- A PHP port of the renderer's view model (number formatting, list indexes, facets, media URLs, rich text, the
+  same HTML escaping) feeds **mustache.php**. A **parity test** renders every section of all 10 demos with both
+  renderers and requires the same HTML, so the two formats cannot drift.
+- Each section type is an **Elementor widget** whose controls come from the manifest's fields (text and rich
+  text as EN/AR pairs, lists as repeaters, images, links, numbers, selects, toggles). Pages also render without
+  Elementor (sections stored by the importer), so a site never depends on Elementor being active.
+- Pages are served at `/en/...` and `/ar/...` from the same post (decision P1), with `hreflang`, the same
+  language switch and RTL as Format A.
+
+### 7.3 Build plan (module by module, with a confirmation checkpoint after each)
+
+| # | Module | Output | Done when |
+|---|---|---|---|
+| W0 | Scaffold | Theme skeleton (PHP 8.0+), mustache.php, `build:theme` (templates, CSS, runtime, fonts → `dist/`), theme ZIP, WordPress test environment (WP-CLI) locally and in CI | The theme activates on a fresh WordPress and renders one design's hero with its CSS and runtime; PHP lint on 8.0 and 8.3. **2026-12-18:** done; the front page renders each design's demo home in EN/AR inside WordPress (all 10 designs checked in a browser, CI job `wordpress` on PHP 8.0 and 8.3), and mustache.php already gives byte-identical HTML for all 1,186 views of the 10 demos (`tests/parity.php`), so W1 only has to port the view models |
+| W1 | PHP renderer + parity | View model in PHP, every `_core` and design section rendered through mustache.php | Parity test: all sections of all 10 demos give the same HTML as the Node renderer (CI) |
+| W2 | Content model | `property` type + the plugin's taxonomies and meta keys, `project` type with units (units are `property` posts linked to their project, so the ERP gets them like Phase 1), payment plans, progress, brochures; bilingual admin editing | Properties and units saved in WordPress reach the mock ERP through the unmodified plugin |
+| W3 | Theme pages | `/en` and `/ar` routing, header/footer, brand settings (colours, fonts, logo, contact) in the Customizer, design choice, property and project pages, listings archive, 404, SEO tags | Every page type of a developer and an agent design renders in both languages, Lighthouse mobile ≥ 90 |
+| W4 | Elementor widgets | One widget per section type, controls from the manifests, live preview in the editor | Every field of `dev-skyline` and one agent design is editable in Elementor and shows on the page |
+| W5 | Forms and leads | Lead, register-interest and viewing forms → plugin contacts (→ ERP), WhatsApp CTAs | A lead sent from the page reaches the mock ERP through the plugin; spam and rate limits hold |
+| W6 | Demo importer | One-click import of any of the 10 designs: pages, sections/Elementor data, properties, projects, media, menus, settings | Each design imports on a fresh WordPress and matches its Format A demo |
+| W7 | Search and profiles | Property search with filters (server-rendered for SEO, same JS filters), agent and developer profile pages | Search and both profile types work in EN/AR, linked from listings |
+| W8 | Hardening and release | Nonces, escaping and capability review, accessibility, PHP 8.0–8.3 matrix, Theme Check, packaging, docs | Release checklist for the theme signed off |
+
+### 7.4 Decisions for Phase 2 (proposed)
+
+- **P1. Languages:** the theme's own EN/AR (one post, both languages side by side, like the builder),
+  recommended; or Polylang/WPML (one post per language).
+- **P2. Elementor:** the free Elementor only (recommended; no Pro features needed); the theme also renders
+  without Elementor.
+- **P3. The plugin in tests:** CI cannot read the ERP repository. Recommended: CI runs against a small stand-in
+  with the same functions and tables (contract test), and the real plugin is tested locally and at the live
+  test.
+- **P4. PHP floor:** 8.0, the plugin's own requirement.
+

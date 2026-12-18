@@ -20,7 +20,7 @@ release checklist: [`docs/RELEASE-CHECKLIST.md`](docs/RELEASE-CHECKLIST.md).
 | `packages/renderer`    | SiteConfig + template → static EN/AR files, local preview              | M2, M4   |
 | `packages/publisher`   | Site export for Vercel or Apache/LiteSpeed, ZIP; FTP/SFTP/Vercel deploy | M4, M8   |
 | `tools/mock-erp`       | Local stand-in for the ERP's connect and sync endpoints                | M3       |
-| `wordpress/`           | WordPress theme + Elementor widgets (Phase 2)                          | Phase 2  |
+| `wordpress/`           | WordPress theme + Elementor widgets (Phase 2, see its README)          | Phase 2  |
 
 ## Requirements
 
@@ -82,6 +82,12 @@ This writes the site with its ERP bridge to `out/export/<site>-vercel/` and a ZI
 `--host apache` for Hostinger / cPanel. While the project is being tested, sites are deployed to Vercel first.
 Deploying and connecting to the ERP (`npm run connect -- <site>`) are described in
 [`packages/publisher/README.md`](packages/publisher/README.md).
+
+## The WordPress theme
+
+`wordpress/dealstate-theme` renders the same designs inside WordPress with the livix-saas plugin.
+`npm run build:theme -- --zip` builds it into `out/theme/dealstate-theme.zip`; see
+[its README](wordpress/dealstate-theme/README.md) for the build, the PHP/JS parity test and the WordPress test site.
 
 ## The platform
 

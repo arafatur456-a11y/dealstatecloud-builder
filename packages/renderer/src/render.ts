@@ -24,6 +24,21 @@ export interface RenderOptions {
   readMedia?: (ref: string) => Buffer | undefined;
   /** Year in the footer; fixed in tests. */
   year?: number;
+  /**
+   * Called with every view handed to Mustache and the HTML it gave. The WordPress theme's build records these
+   * to check that mustache.php renders the same templates the same way.
+   */
+  onRender?: (entry: RenderedView) => void;
+}
+
+export interface RenderedView {
+  lang: Language;
+  /** Page path ("" for home, "projects/x", …); "404" for the not-found page. */
+  path: string;
+  /** Section type, or "layout" for the page around the sections. */
+  template: string;
+  view: unknown;
+  html: string;
 }
 
 export interface RenderedFile {
@@ -226,7 +241,9 @@ export async function renderSite(options: RenderOptions): Promise<RenderResult> 
                 lang,
                 page: { key: page.key, lang, dir: directionOf(lang) },
               };
-              return Mustache.render(template.sections[section.type]!, view, template.partials);
+              const html = Mustache.render(template.sections[section.type]!, view, template.partials);
+              options.onRender?.({ lang, path: notFound ? '404' : page.path, template: section.type, view, html });
+              return html;
             })
             .join('\n');
 
@@ -280,7 +297,9 @@ export async function renderSite(options: RenderOptions): Promise<RenderResult> 
         sectionsHtml,
         runtimeStringsJson: inlineJson(runtimeStrings),
       };
-      return Mustache.render(template.partials.layout!, view, template.partials);
+      const html = Mustache.render(template.partials.layout!, view, template.partials);
+      options.onRender?.({ lang, path: notFound ? '404' : page.path, template: 'layout', view, html });
+      return html;
     };
 
     for (const page of pages) {

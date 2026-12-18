@@ -102,6 +102,72 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
+  # The WordPress theme (Format B): mustache.php must give mustache.js's HTML for every demo view, and every design
+  # must render in a real WordPress in EN/AR, on the oldest and newest PHP the theme supports.
+  wordpress:
+    name: wordpress (php ${{ matrix.php }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.0', '8.3']
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_ROOT_PASSWORD: root
+          MARIADB_DATABASE: dsb_wp
+          MARIADB_USER: dsb
+          MARIADB_PASSWORD: dsb
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mysqli, mbstring, json
+          tools: composer:v2
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: composer install --no-dev --no-interaction --working-dir=wordpress/dealstate-theme
+      - name: PHP syntax on PHP ${{ matrix.php }}
+        run: find wordpress/dealstate-theme -name '*.php' -not -path '*/vendor/*' -print0 | xargs -0 -n1 php -l
+      - run: npm run build:theme -- --zip
+      - name: Template parity (mustache.php = mustache.js)
+        run: php wordpress/dealstate-theme/tests/parity.php
+      - name: Start WordPress with the theme
+        run: |
+          scripts/wordpress-test.sh 8090 > wordpress.log 2>&1 &
+          for i in $(seq 1 90); do curl -sf -o /dev/null http://127.0.0.1:8090/ && exit 0; sleep 2; done
+          cat wordpress.log; exit 1
+      - name: Every design in EN/AR
+        run: |
+          for design in dev-skyline dev-oasis dev-meridian dev-vertex dev-lumiere \
+                        agent-noir agent-coast agent-atelier agent-metro agent-heritage; do
+            .tmp/wordpress/wp theme mod set dealstate_design "$design"
+            node scripts/qa-theme.mjs --design "$design" --shots qa-shots/theme
+          done
+      - if: failure()
+        run: cat wordpress.log
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: theme-php-${{ matrix.php }}
+          path: |
+            qa-shots
+            out/theme/dealstate-theme.zip
+          retention-days: 7
+          if-no-files-found: ignore
+
   # Renders every design's demo in EN/AR and checks it in a real browser at phone and desktop widths, then
   # drives its widgets: developer widgets on dev-skyline, listings, mortgage, map and viewing on each agent design.
   site-qa:

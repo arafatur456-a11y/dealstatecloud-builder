@@ -16,6 +16,7 @@ export {
 } from './hosts';
 export { nginxConfig, type NginxOptions } from './nginx';
 export { zipFiles, type ZipEntry } from './zip';
+export { templatesForPhp, standaloneTagsPerLine, inlinePartials } from './theme';
 export { manifestOf, planDeploy, safeRemotePath, sha256, type DeployPlan, type Manifest } from './deploy/plan';
 export {
   DeployError,

@@ -15,3 +15,5 @@ packages/bridge-php/src/storage/*
 /qa-shots/
 # local site records from npm run export (hold ERP keys)
 /.dsb/
+# WordPress theme: Composer packages (installed by composer install; shipped inside the release ZIP)
+wordpress/dealstate-theme/vendor/

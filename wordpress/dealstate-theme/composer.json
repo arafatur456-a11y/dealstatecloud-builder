@@ -1,0 +1,17 @@
+{
+  "name": "dealstate/dealstate-theme",
+  "description": "DealState real estate theme for WordPress (Format B of DealState Cloud)",
+  "type": "wordpress-theme",
+  "license": "GPL-2.0-or-later",
+  "require": {
+    "php": ">=8.0",
+    "mustache/mustache": "^3.2"
+  },
+  "config": {
+    "optimize-autoloader": true,
+    "platform": {
+      "php": "8.0.30"
+    },
+    "sort-packages": true
+  }
+}
