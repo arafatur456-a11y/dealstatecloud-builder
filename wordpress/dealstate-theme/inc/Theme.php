@@ -16,8 +16,8 @@ final class Theme {
 	/** The design used until one is chosen (W3 adds the choice to the Customizer). */
 	const DEFAULT_DESIGN = 'dev-skyline';
 
-	/** @var array<string, mixed>|null The demo home page's views for the current design, by language. */
-	private static $demo = null;
+	/** @var array|null The current page's layout view and sections (see page()). */
+	private static $page = null;
 
 	/**
 	 * Registers the theme's hooks.
@@ -85,24 +85,60 @@ final class Theme {
 	}
 
 	/**
-	 * The demo home page (layout view and section views) in the page's language, with demo media served from
-	 * the theme. W1–W3 replace this with views built from the site's own content.
+	 * The demo site of the current design, rendered by the PHP renderer from its config and content, with its
+	 * media served from the theme. W2–W3 replace the demo with the site's own content and settings.
 	 *
-	 * @return \stdClass|null
+	 * @return Render\Site|null
 	 */
-	public static function demo(): ?\stdClass {
-		if ( null === self::$demo ) {
-			$design = self::design();
-			$file   = DEALSTATE_DIST . '/designs/' . $design . '/demo/home.json';
-			$base   = get_theme_file_uri( 'dist/designs/' . $design . '/demo/' );
-			$map    = static function ( string $value ) use ( $base ): string {
-				return 0 === strpos( $value, '/media/' ) ? $base . substr( $value, 1 ) : $value;
-			};
-			self::$demo = is_readable( $file )
-				? (array) Templates::view_from_json( (string) file_get_contents( $file ), $map )
-				: array();
+	public static function site(): ?Render\Site {
+		$design = self::design();
+		$dir    = DEALSTATE_DIST . '/designs/' . $design;
+		if ( ! is_readable( $dir . '/demo/site.json' ) ) {
+			return null;
 		}
-		return self::$demo[ self::lang() ] ?? null;
+		$read  = static function ( string $file ): array {
+			return (array) json_decode( (string) file_get_contents( $file ), true, 512, JSON_THROW_ON_ERROR );
+		};
+		$demo  = $read( $dir . '/demo/site.json' );
+		$base  = get_theme_file_uri( 'dist/designs/' . $design . '/demo/' );
+		return new Render\Site(
+			$demo['config'],
+			$demo['content'],
+			$read( $dir . '/manifest.json' ),
+			$read( $dir . '/strings.json' ),
+			$read( DEALSTATE_DIST . '/runtime-strings.json' ),
+			self::templates(),
+			array(
+				'media' => static function ( string $ref ) use ( $base ): string {
+					return $base . $ref;
+				},
+			)
+		);
+	}
+
+	/**
+	 * The current page: its layout view (for the header and footer, as a mustache.php view) and its sections'
+	 * HTML. Until W3 adds the theme's own addresses, this is the demo site's home page.
+	 *
+	 * @return array{layout: mixed, page: array, sections: string[], tokens: string}|null
+	 */
+	public static function page(): ?array {
+		if ( null === self::$page ) {
+			$site = self::site();
+			$home = $site ? $site->page( '' ) : null;
+			if ( ! $site || ! $home ) {
+				self::$page = array();
+			} else {
+				$parts      = $site->page_view( self::lang(), $home );
+				self::$page = array(
+					'layout'   => Render\Site::view( $parts['layout'] ),
+					'page'     => $parts['layout']['page'],
+					'sections' => $parts['sections'],
+					'tokens'   => $site->tokens_css(),
+				);
+			}
+		}
+		return self::$page ? self::$page : null;
 	}
 
 	/**
@@ -117,10 +153,10 @@ final class Theme {
 			array( 'dealstate-fonts' ),
 			(string) filemtime( DEALSTATE_DIST . '/designs/' . $design . '/site.css' )
 		);
-		$demo = self::demo();
-		if ( $demo && isset( $demo->layout->page->tokensCss ) ) {
-			// Built by the renderer from colour values and font names the schema restricts; no markup can reach it.
-			wp_add_inline_style( 'dealstate-site', (string) $demo->layout->page->tokensCss );
+		$page = self::page();
+		if ( $page ) {
+			// Colour values and font names (letters, digits, spaces and hyphens only); no markup can reach it.
+			wp_add_inline_style( 'dealstate-site', $page['tokens'] );
 		}
 		wp_enqueue_script(
 			'dealstate-runtime',

@@ -1,0 +1,476 @@
+<?php
+/**
+ * Projects and properties as templates see them, matching packages/renderer/src/content-vm.ts.
+ *
+ * @package DealState
+ */
+
+namespace DealState\Render;
+
+defined( 'ABSPATH' ) || defined( 'DEALSTATE_CLI' ) || exit;
+
+/**
+ * One language, formatted numbers, ready URLs. Inputs are the site's content as decoded JSON (assoc arrays) in
+ * the shape of @dsb/schema's Project and Property.
+ */
+final class ContentViews {
+	/** Property types where bedroom and bathroom counts mean nothing. */
+	const NO_ROOMS = array( 'land', 'farm', 'warehouse', 'shop', 'building' );
+
+	/**
+	 * "/en/" or "/en/projects/x/".
+	 *
+	 * @param string $lang Language.
+	 * @param string $path Path inside the language.
+	 * @return string
+	 */
+	public static function page_url( string $lang, string $path = '' ): string {
+		$path = (string) preg_replace( '#^/|/$#', '', $path );
+		return '/' . $lang . '/' . ( '' !== $path ? $path . '/' : '' );
+	}
+
+	/**
+	 * "near_park" → "Near park".
+	 *
+	 * @param string $key Key.
+	 * @return string
+	 */
+	public static function humanize( string $key ): string {
+		$text = (string) preg_replace( '/[_-]+/', ' ', $key );
+		return (string) preg_replace_callback(
+			'/^[A-Za-z0-9_]/',
+			static function ( $m ) {
+				return strtoupper( $m[0] );
+			},
+			$text
+		);
+	}
+
+	/**
+	 * "district, city" in the language's list style.
+	 *
+	 * @param array  $item Project or property.
+	 * @param string $lang Language.
+	 * @return string
+	 */
+	private static function location( array $item, string $lang ): string {
+		$parts = array_values(
+			array_filter(
+				array( $item['district'][ $lang ] ?? '', $item['city'][ $lang ] ?? '' ),
+				static function ( $part ) {
+					return '' !== $part && null !== $part;
+				}
+			)
+		);
+		return implode( 'ar' === $lang ? '، ' : ', ', $parts );
+	}
+
+	/**
+	 * A project's view model.
+	 *
+	 * @param array  $project Project.
+	 * @param Locale $locale  Locale.
+	 * @param Media  $media   Media.
+	 * @return array
+	 */
+	public static function project( array $project, Locale $locale, Media $media ): array {
+		$lang       = $locale->lang;
+		$unit_types = array();
+		foreach ( $project['unitTypes'] as $type ) {
+			$units = array_values(
+				array_filter(
+					$project['units'],
+					static function ( $unit ) use ( $type ) {
+						return $unit['type'] === $type['id'];
+					}
+				)
+			);
+			$prices = array_values( array_filter( array_column( $units, 'price_sar' ), static function ( $p ) {
+				return $p > 0;
+			} ) );
+			$areas  = array_values( array_filter( array_column( $units, 'area_sqm' ), static function ( $a ) {
+				return $a > 0;
+			} ) );
+			$from      = $prices ? min( $prices ) : 0;
+			$available = count(
+				array_filter(
+					$units,
+					static function ( $unit ) {
+						return 'available' === $unit['status'];
+					}
+				)
+			);
+			$area_label = '';
+			if ( $areas ) {
+				$low        = min( $areas );
+				$high       = max( $areas );
+				$area_label = $locale->number( $low ) . ( $high != $low ? '–' . $locale->number( $high ) : '' ) . ' ' . $locale->t( 'sqm' ); // phpcs:ignore Universal.Operators.StrictComparisons
+			}
+			$unit_types[] = array(
+				'id'             => $type['id'],
+				'label'          => $type['label'][ $lang ],
+				'bedrooms'       => $type['bedrooms'],
+				'bedroomsLabel'  => 0 === $type['bedrooms'] ? $locale->t( 'studio' ) : $locale->plural( 'bedrooms', (int) $type['bedrooms'] ),
+				'floorplan'      => $media->url( $type['floorplan'] ?? null ),
+				'fromPrice'      => $from,
+				'fromPriceLabel' => $from ? $locale->t( 'from', array( 'price' => $locale->price( $from ) ) ) : '',
+				'areaLabel'      => $area_label,
+				'available'      => $available,
+				'availableLabel' => $locale->plural( 'availableUnits', $available ),
+				'soldOut'        => count( $units ) > 0 && 0 === $available,
+			);
+		}
+		$type_label = array_column( $unit_types, 'label', 'id' );
+		$counts     = array(
+			'available' => 0,
+			'reserved'  => 0,
+			'sold'      => 0,
+		);
+		$units      = array();
+		foreach ( $project['units'] as $unit ) {
+			$counts[ $unit['status'] ] = ( $counts[ $unit['status'] ] ?? 0 ) + 1;
+			$status_label              = $locale->t( 'unit.' . $unit['status'] );
+			$label                     = $type_label[ $unit['type'] ] ?? $unit['type'];
+			$parts                     = array(
+				$unit['id'],
+				$label,
+				$locale->number( $unit['area_sqm'] ) . ' ' . $locale->t( 'sqm' ),
+				'available' === $unit['status'] && ! empty( $unit['price_sar'] ) ? $locale->price( $unit['price_sar'] ) : $status_label,
+			);
+			$units[]                   = array(
+				'id'          => $unit['id'],
+				'type'        => $unit['type'],
+				'typeLabel'   => $label,
+				'status'      => $unit['status'],
+				'statusLabel' => $status_label,
+				'floor'       => $unit['floor'] ?? null,
+				'area'        => $locale->number( $unit['area_sqm'] ),
+				'price'       => ! empty( $unit['price_sar'] ) ? $locale->price( $unit['price_sar'] ) : '',
+				'label'       => implode( ' · ', array_map( array( Html::class, 'js_string' ), $parts ) ),
+				'floorplan'   => $media->url( $unit['floorplan'] ?? null ),
+			);
+		}
+		$unit_by_id = array_column( $units, null, 'id' );
+		$progress   = array();
+		$steps      = count( $project['progress'] );
+		foreach ( $project['progress'] as $index => $step ) {
+			$progress[] = array(
+				'date'         => $locale->period( $step['date'] ),
+				'percent'      => $step['percent'],
+				'percentLabel' => $locale->number( $step['percent'] ) . '%',
+				'caption'      => $step['caption'][ $lang ],
+				'media'        => array_map( array( $media, 'url' ), $step['media'] ),
+				'cover'        => $media->url( $step['media'][0] ?? null ),
+				'latest'       => $index === $steps - 1,
+			);
+		}
+		if ( isset( $project['starting_price_sar'] ) ) {
+			$starting = $project['starting_price_sar'];
+		} elseif ( $unit_types ) {
+			$from_prices = array_values( array_filter( array_column( $unit_types, 'fromPrice' ) ) );
+			$starting    = $from_prices ? min( $from_prices ) : INF;
+		} else {
+			$starting = 0;
+		}
+		$finite      = is_finite( (float) $starting );
+		$has_price   = $finite && $starting > 0;
+		$plan_config = array(
+			'defaultPrice' => $finite ? $starting : 0,
+			'plans'        => array_map(
+				static function ( $plan ) use ( $lang ) {
+					return array(
+						'name'       => $plan['name'][ $lang ],
+						'milestones' => array_map(
+							static function ( $m ) use ( $lang ) {
+								return array(
+									'label'   => $m['label'][ $lang ],
+									'percent' => $m['percent'],
+								);
+							},
+							$plan['milestones']
+						),
+					);
+				},
+				$project['paymentPlans']
+			),
+		);
+		$name       = $project['name'][ $lang ];
+		$gallery    = array();
+		foreach ( $project['gallery'] as $index => $ref ) {
+			$gallery[] = array(
+				'src'     => $media->url( $ref ),
+				'index'   => $index + 1,
+				'caption' => $name . ' ' . $locale->number( $index + 1 ),
+			);
+		}
+		$other_lang = 'ar' === $lang ? 'en' : 'ar';
+		$brochures  = array();
+		foreach ( $project['brochures'] as $brochure ) {
+			$file = $media->url( $brochure['file'][ $lang ] ?? $brochure['file'][ $other_lang ] ?? null );
+			if ( '' !== $file ) {
+				$brochures[] = array(
+					'label' => $brochure['label'][ $lang ],
+					'file'  => $file,
+					'gated' => $brochure['gated'],
+				);
+			}
+		}
+		$total = count( $units );
+		$geo   = $project['geo'] ?? null;
+		return array(
+			'slug'               => $project['slug'],
+			'url'                => self::page_url( $lang, 'projects/' . $project['slug'] ),
+			'name'               => $name,
+			'summary'            => $project['summary'][ $lang ],
+			'descriptionHtml'    => Html::rich_text( $project['description'][ $lang ] ),
+			'status'             => $project['status'],
+			'statusLabel'        => $locale->t( 'status.' . $project['status'] ),
+			'city'               => $project['city'][ $lang ],
+			'district'           => $project['district'][ $lang ],
+			'location'           => self::location( $project, $lang ),
+			'mapUrl'             => $geo ? 'https://www.google.com/maps/search/?api=1&query=' . Html::js_string( $geo['lat'] ) . ',' . Html::js_string( $geo['lng'] ) : '',
+			'handover'           => ! empty( $project['handover'] ) ? $locale->period( $project['handover'] ) : '',
+			'handoverLabel'      => ! empty( $project['handover'] ) ? $locale->t( 'handover', array( 'date' => $locale->period( $project['handover'] ) ) ) : '',
+			'cover'              => $media->url( $project['cover'] ?? null ),
+			'gallery'            => $gallery,
+			'hasGallery'         => count( $project['gallery'] ) > 0,
+			'startingPrice'      => $has_price ? $locale->price( $starting ) : '',
+			'startingPriceLabel' => $has_price ? $locale->t( 'from', array( 'price' => $locale->price( $starting ) ) ) : '',
+			'unitTypes'          => $unit_types,
+			'hasUnitTypes'       => count( $unit_types ) > 0,
+			'units'              => $units,
+			'hasUnits'           => $total > 0,
+			'statusLabels'       => array(
+				'available' => $locale->t( 'unit.available' ),
+				'reserved'  => $locale->t( 'unit.reserved' ),
+				'sold'      => $locale->t( 'unit.sold' ),
+			),
+			'availability'       => array_merge(
+				$counts,
+				array(
+					'total'          => $total,
+					'availableLabel' => $locale->number( $counts['available'] ),
+					'reservedLabel'  => $locale->number( $counts['reserved'] ),
+					'soldLabel'      => $locale->number( $counts['sold'] ),
+					'totalLabel'     => $locale->number( $total ),
+					'label'          => $locale->plural( 'availableUnits', $counts['available'] ),
+					'soldPercent'    => $total ? (int) round( $counts['sold'] / $total * 100 ) : 0,
+				)
+			),
+			'masterplan'         => ! empty( $project['masterplan'] )
+				? array(
+					'image' => $media->url( $project['masterplan']['image'] ),
+					'zones' => array_map(
+						static function ( $zone ) use ( $unit_by_id ) {
+							$unit = $unit_by_id[ $zone['unit'] ] ?? null;
+							return array(
+								'unit'   => $zone['unit'],
+								'points' => $zone['polygon'],
+								'status' => $unit['status'] ?? 'sold',
+								'label'  => $unit['label'] ?? $zone['unit'],
+							);
+						},
+						$project['masterplan']['zones']
+					),
+				)
+				: null,
+			'paymentPlans'       => array_map(
+				static function ( $plan, $index ) use ( $lang, $locale ) {
+					return array(
+						'index'      => $index,
+						'name'       => $plan['name'][ $lang ],
+						'milestones' => array_map(
+							static function ( $m ) use ( $lang, $locale ) {
+								return array(
+									'label'        => $m['label'][ $lang ],
+									'percent'      => $m['percent'],
+									'percentLabel' => $locale->number( $m['percent'], 2 ) . '%',
+								);
+							},
+							$plan['milestones']
+						),
+					);
+				},
+				$project['paymentPlans'],
+				array_keys( $project['paymentPlans'] )
+			),
+			'hasPaymentPlans'    => count( $project['paymentPlans'] ) > 0,
+			'planConfigJson'     => Html::inline_json( $plan_config ),
+			'priceOptions'       => array_values(
+				array_map(
+					static function ( $type ) {
+						return array(
+							'label' => $type['label'] . ' · ' . $type['fromPriceLabel'],
+							'value' => $type['fromPrice'],
+						);
+					},
+					array_filter(
+						$unit_types,
+						static function ( $type ) {
+							return $type['fromPrice'] > 0;
+						}
+					)
+				)
+			),
+			'progress'           => $progress,
+			'hasProgress'        => count( $progress ) > 0,
+			'latestProgress'     => $progress ? $progress[ count( $progress ) - 1 ] : null,
+			'brochures'          => $brochures,
+			'amenities'          => array_map(
+				static function ( $key ) use ( $locale ) {
+					return array(
+						'key'   => $key,
+						'label' => $locale->strings[ 'amenity.' . $key ] ?? self::humanize( $key ),
+					);
+				},
+				$project['amenities']
+			),
+			'hasAmenities'       => count( $project['amenities'] ) > 0,
+		);
+	}
+
+	/**
+	 * A property's view model.
+	 *
+	 * @param array  $property Property.
+	 * @param Locale $locale   Locale.
+	 * @param Media  $media    Media.
+	 * @return array
+	 */
+	public static function property( array $property, Locale $locale, Media $media ): array {
+		$lang     = $locale->lang;
+		$sqm      = ' ' . $locale->t( 'sqm' );
+		$type     = $property['type'];
+		$rooms    = ! in_array( $type, self::NO_ROOMS, true );
+		$land     = $property['land_area_sqm'] ?? null;
+		$gallery  = $property['gallery'];
+		$facts    = array(
+			array(
+				'label' => $locale->t( 'fact.type' ),
+				'value' => $locale->t( 'type.' . $type ),
+			),
+			array(
+				'label' => $locale->t( 'fact.purpose' ),
+				'value' => $locale->t( 'purpose.' . $property['purpose'] ),
+			),
+		);
+		if ( $rooms ) {
+			$facts[] = array(
+				'label' => $locale->t( 'fact.bedrooms' ),
+				'value' => $locale->number( $property['bedrooms'] ),
+			);
+			$facts[] = array(
+				'label' => $locale->t( 'fact.bathrooms' ),
+				'value' => $locale->number( $property['bathrooms'] ),
+			);
+		}
+		$facts[] = array(
+			'label' => $locale->t( 'fact.area' ),
+			'value' => $locale->number( $property['area_sqm'] ) . $sqm,
+		);
+		if ( $land ) {
+			$facts[] = array(
+				'label' => $locale->t( 'fact.land' ),
+				'value' => $locale->number( $land ) . $sqm,
+			);
+		}
+		if ( ! empty( $property['garage'] ) ) {
+			$facts[] = array(
+				'label' => $locale->t( 'fact.garage' ),
+				'value' => $locale->number( $property['garage'] ),
+			);
+		}
+		$facts[] = array(
+			'label' => $locale->t( 'fact.status' ),
+			'value' => $locale->t( 'unit.' . $property['status'] ),
+		);
+		$images = static function ( array $refs, int $first ) use ( $media ) {
+			$out = array();
+			foreach ( array_values( $refs ) as $index => $ref ) {
+				$out[] = array(
+					'src'   => $media->url( $ref ),
+					'index' => $index + $first,
+				);
+			}
+			return $out;
+		};
+		$geo = $property['geo'] ?? null;
+		$map = null;
+		if ( $geo ) {
+			$box = array_map(
+				static function ( $n ) {
+					return Html::to_fixed( $n, 5 );
+				},
+				array( $geo['lng'] - 0.01, $geo['lat'] - 0.006, $geo['lng'] + 0.01, $geo['lat'] + 0.006 )
+			);
+			$lat = Html::js_string( $geo['lat'] );
+			$lng = Html::js_string( $geo['lng'] );
+			$map = array(
+				'embed' => 'https://www.openstreetmap.org/export/embed.html?bbox=' . implode( '%2C', $box ) . '&layer=mapnik&marker=' . Html::to_fixed( $geo['lat'], 5 ) . '%2C' . Html::to_fixed( $geo['lng'], 5 ),
+				'link'  => "https://www.openstreetmap.org/?mlat={$lat}&mlon={$lng}#map=15/{$lat}/{$lng}",
+			);
+		}
+		$period = $property['rent_period'] ?? null;
+		return array(
+			'id'              => $property['property_id'],
+			'slug'            => $property['slug'],
+			'url'             => self::page_url( $lang, 'properties/' . $property['slug'] ),
+			'title'           => $property['title'][ $lang ],
+			'descriptionHtml' => Html::rich_text( $property['description'][ $lang ] ),
+			'purpose'         => $property['purpose'],
+			'purposeLabel'    => $locale->t( 'purpose.' . $property['purpose'] ),
+			'price'           => $locale->price( $property['price_sar'] ),
+			'priceSuffix'     => $period ? $locale->t( 'rent.' . $period ) : '',
+			'type'            => $type,
+			'typeLabel'       => $locale->t( 'type.' . $type ),
+			'status'          => $property['status'],
+			'statusLabel'     => $locale->t( 'unit.' . $property['status'] ),
+			'location'        => self::location( $property, $lang ),
+			'bedrooms'        => $property['bedrooms'],
+			'bedroomsLabel'   => 0 === $property['bedrooms'] ? $locale->t( 'studio' ) : $locale->plural( 'bedrooms', (int) $property['bedrooms'] ),
+			'bathrooms'       => $locale->number( $property['bathrooms'] ),
+			'area'            => $locale->number( $property['area_sqm'] ) . $sqm,
+			'cover'           => $media->url( $gallery[0] ?? null ),
+			'gallery'         => $images( $gallery, 1 ),
+			'featured'        => $property['featured'],
+			'project'         => $property['project'] ?? '',
+			'priceValue'      => $property['price_sar'],
+			'areaValue'       => $property['area_sqm'],
+			'cityKey'         => $property['city']['en'],
+			'city'            => $property['city'][ $lang ],
+			'purposeIs'       => array( $property['purpose'] => true ),
+			'statusIs'        => array( $property['status'] => true ),
+			'closed'          => 'sold' === $property['status'] || 'rented' === $property['status'],
+			'hasRooms'        => $rooms,
+			'bathroomsLabel'  => $locale->plural( 'bathrooms', (int) $property['bathrooms'] ),
+			'landArea'        => $land ? $locale->number( $land ) . $sqm : '',
+			'facts'           => $facts,
+			'features'        => array_map(
+				static function ( $key ) use ( $locale ) {
+					return array(
+						'key'   => $key,
+						'label' => $locale->strings[ 'feature.' . $key ] ?? self::humanize( $key ),
+					);
+				},
+				$property['features']
+			),
+			'hasFeatures'     => count( $property['features'] ) > 0,
+			'floorplans'      => $images( $property['floorplans'], 1 ),
+			'hasFloorplans'   => count( $property['floorplans'] ) > 0,
+			'galleryCount'    => count( $gallery ),
+			'galleryLabel'    => $locale->t( 'photos', array( 'count' => $locale->number( count( $gallery ) ) ) ),
+			'galleryRest'     => $images( array_slice( $gallery, 1, 4 ), 2 ),
+			'whatsappText'    => Html::encode_uri_component(
+				$locale->t(
+					'whatsappAbout',
+					array(
+						'title' => $property['title'][ $lang ],
+						'id'    => Html::js_string( $property['property_id'] ),
+					)
+				)
+			),
+			'video'           => $property['video'] ?? '',
+			'map'             => $map,
+		);
+	}
+}

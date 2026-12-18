@@ -378,7 +378,7 @@ Phase 2 (after M10): `wordpress/dealstate-theme` with the property post type mat
 | # | Module | Output | Done when |
 |---|---|---|---|
 | W0 | Scaffold | Theme skeleton (PHP 8.0+), mustache.php, `build:theme` (templates, CSS, runtime, fonts → `dist/`), theme ZIP, WordPress test environment (WP-CLI) locally and in CI | The theme activates on a fresh WordPress and renders one design's hero with its CSS and runtime; PHP lint on 8.0 and 8.3. **2026-12-18:** done; the front page renders each design's demo home in EN/AR inside WordPress (all 10 designs checked in a browser, CI job `wordpress` on PHP 8.0 and 8.3), and mustache.php already gives byte-identical HTML for all 1,186 views of the 10 demos (`tests/parity.php`), so W1 only has to port the view models |
-| W1 | PHP renderer + parity | View model in PHP, every `_core` and design section rendered through mustache.php | Parity test: all sections of all 10 demos give the same HTML as the Node renderer (CI) |
+| W1 | PHP renderer + parity | View model in PHP, every `_core` and design section rendered through mustache.php | Parity test: all sections of all 10 demos give the same HTML as the Node renderer (CI) **2026-12-18:** done; `inc/Render` (locale, projects, properties, forms, sections, site and layout) builds every page from a site's config and content, and all 264 pages of the 10 demos (both languages, 404s, and two designs again with Arabic-Indic digits) match the Node renderer byte for byte, as do 528 number, price, date and plural cases; formatting is plain PHP (no intl extension needed) |
 | W2 | Content model | `property` type + the plugin's taxonomies and meta keys, `project` type with units (units are `property` posts linked to their project, so the ERP gets them like Phase 1), payment plans, progress, brochures; bilingual admin editing | Properties and units saved in WordPress reach the mock ERP through the unmodified plugin |
 | W3 | Theme pages | `/en` and `/ar` routing, header/footer, brand settings (colours, fonts, logo, contact) in the Customizer, design choice, property and project pages, listings archive, 404, SEO tags | Every page type of a developer and an agent design renders in both languages, Lighthouse mobile ≥ 90 |
 | W4 | Elementor widgets | One widget per section type, controls from the manifests, live preview in the editor | Every field of `dev-skyline` and one agent design is editable in Elementor and shows on the page |
@@ -387,7 +387,7 @@ Phase 2 (after M10): `wordpress/dealstate-theme` with the property post type mat
 | W7 | Search and profiles | Property search with filters (server-rendered for SEO, same JS filters), agent and developer profile pages | Search and both profile types work in EN/AR, linked from listings |
 | W8 | Hardening and release | Nonces, escaping and capability review, accessibility, PHP 8.0–8.3 matrix, Theme Check, packaging, docs | Release checklist for the theme signed off |
 
-### 7.4 Decisions for Phase 2 (proposed)
+### 7.4 Decisions for Phase 2 (accepted 2026-12-18 as recommended)
 
 - **P1. Languages:** the theme's own EN/AR (one post, both languages side by side, like the builder),
   recommended; or Polylang/WPML (one post per language).

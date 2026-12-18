@@ -1,0 +1,580 @@
+<?php
+/**
+ * A whole site's pages, matching packages/renderer/src/render.ts.
+ *
+ * @package DealState
+ */
+
+namespace DealState\Render;
+
+use DealState\Templates;
+
+defined( 'ABSPATH' ) || defined( 'DEALSTATE_CLI' ) || exit;
+
+/**
+ * Renders a site (SiteConfig and SiteContent as decoded JSON, the shapes of @dsb/schema) with a design's
+ * templates, giving the same HTML as the Node renderer. The theme builds config and content from WordPress
+ * (W2–W3) and uses page_view() for the parts between its header and footer.
+ */
+final class Site {
+	const NAV_ORDER = array( 'home', 'projects', 'listings', 'about', 'contact' );
+
+	const PAGE_PATH = array(
+		'home'     => '',
+		'projects' => 'projects',
+		'listings' => 'properties',
+		'about'    => 'about',
+		'contact'  => 'contact',
+		'project'  => 'projects',
+		'property' => 'properties',
+	);
+
+	const RADIUS = array(
+		'none' => '0px',
+		'sm'   => '4px',
+		'md'   => '8px',
+		'lg'   => '14px',
+		'xl'   => '24px',
+	);
+
+	/** @var array */
+	private $config;
+
+	/** @var array */
+	private $content;
+
+	/** @var array The design's manifest. */
+	private $manifest;
+
+	/** @var array<string, array<string, string>> UI strings by language. */
+	private $strings;
+
+	/** @var array<string, array<string, string>> The runtime's strings by language. */
+	private $runtime_strings;
+
+	/** @var Templates */
+	private $templates;
+
+	/** @var array Options: year, assets {css, js}, preload {en: [], ar: []}, media (callable), endpoint. */
+	private $options;
+
+	/** @var Media */
+	private $media;
+
+	/**
+	 * @param array     $config          Site config.
+	 * @param array     $content         Site content.
+	 * @param array     $manifest        The design's manifest (dist/designs/<id>/manifest.json).
+	 * @param array     $strings         The design's UI strings by language (strings.json).
+	 * @param array     $runtime_strings The runtime's strings by language (dist/runtime-strings.json).
+	 * @param Templates $templates       The design's templates.
+	 * @param array     $options         See $options.
+	 */
+	public function __construct( array $config, array $content, array $manifest, array $strings, array $runtime_strings, Templates $templates, array $options = array() ) {
+		$this->config          = $config;
+		$this->content         = $content;
+		$this->manifest        = $manifest;
+		$this->strings         = $strings;
+		$this->runtime_strings = $runtime_strings;
+		$this->templates       = $templates;
+		$this->options         = $options;
+		$this->media           = new Media( $options['media'] ?? null );
+	}
+
+	/**
+	 * The languages the site is published in.
+	 *
+	 * @return string[]
+	 */
+	public function languages(): array {
+		return $this->config['site']['languages']['enabled'];
+	}
+
+	/**
+	 * Every page of the site: fixed pages, plus one per project and property.
+	 *
+	 * @return array[] key, path, project (content) or null, property (content) or null.
+	 */
+	public function pages(): array {
+		$pages = array();
+		foreach ( array_keys( $this->config['pages'] ) as $key ) {
+			if ( 'project' === $key ) {
+				foreach ( $this->content['projects'] as $project ) {
+					$pages[] = array( 'key' => $key, 'path' => 'projects/' . $project['slug'], 'project' => $project, 'property' => null ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing
+				}
+			} elseif ( 'property' === $key ) {
+				foreach ( $this->content['properties'] as $property ) {
+					$pages[] = array( 'key' => $key, 'path' => 'properties/' . $property['slug'], 'project' => null, 'property' => $property ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing
+				}
+			} else {
+				$pages[] = array( 'key' => $key, 'path' => self::PAGE_PATH[ $key ] ?? $key, 'project' => null, 'property' => null ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing
+			}
+		}
+		return $pages;
+	}
+
+	/**
+	 * The page for a path ("", "projects", "projects/x", …), or null.
+	 *
+	 * @param string $path Path inside a language.
+	 * @return array|null
+	 */
+	public function page( string $path ): ?array {
+		foreach ( $this->pages() as $page ) {
+			if ( $page['path'] === trim( $path, '/' ) ) {
+				return $page;
+			}
+		}
+		return null;
+	}
+
+	/**
+	 * The not-found page (the home page's header and footer, nothing current in the menu).
+	 *
+	 * @return array
+	 */
+	public static function not_found(): array {
+		return array(
+			'key'      => 'home',
+			'path'     => '',
+			'project'  => null,
+			'property' => null,
+		);
+	}
+
+	/**
+	 * A whole HTML page, as the static site has it.
+	 *
+	 * @param string $lang      Language.
+	 * @param array  $page      From pages() or not_found().
+	 * @param bool   $not_found The 404 page.
+	 * @return string
+	 */
+	public function render_page( string $lang, array $page, bool $not_found = false ): string {
+		$parts                       = $this->page_view( $lang, $page, $not_found );
+		$parts['layout']['sectionsHtml'] = implode( "\n", $parts['sections'] );
+		return $this->templates->partial( 'layout', self::view( $parts['layout'] ) );
+	}
+
+	/**
+	 * The page's layout view (without sectionsHtml) and its sections' HTML.
+	 *
+	 * @param string $lang      Language.
+	 * @param array  $page      From pages() or not_found().
+	 * @param bool   $not_found The 404 page.
+	 * @return array{layout: array, sections: string[]}
+	 */
+	public function page_view( string $lang, array $page, bool $not_found = false ): array {
+		$config    = $this->config;
+		$languages = $this->languages();
+		$digits    = 'ar' === $lang ? $config['site']['languages']['digits'] : 'latn';
+		$locale    = new Locale( $lang, $digits, $this->strings[ $lang ] ?? array() );
+		$media     = $this->media;
+		$project   = $page['project'] ? ContentViews::project( $page['project'], $locale, $media ) : null;
+		$property  = $page['property'] ? ContentViews::property( $page['property'], $locale, $media ) : null;
+		$site      = $this->site_view( $locale, $not_found ? 'not-found' : $page['key'] );
+		$url       = ContentViews::page_url( $lang, $page['path'] );
+		$page_conf = $config['pages'][ $page['key'] ];
+		$t         = $locale->strings;
+		$facets    = $this->facets( $locale );
+		$defs      = array_column( $this->manifest['sections'], null, 'type' );
+
+		$sections = array();
+		if ( $not_found ) {
+			$sections[] = $this->not_found_html( $locale, $site['homeUrl'] );
+		} else {
+			foreach ( $page_conf['sections'] as $section ) {
+				if ( empty( $section['enabled'] ) ) {
+					continue;
+				}
+				$def = $defs[ $section['type'] ] ?? null;
+				if ( ! $def ) {
+					$sections[] = '';
+					continue;
+				}
+				$data       = SectionView::build(
+					$def,
+					(array) ( $section['data'] ?? array() ),
+					array(
+						'locale'   => $locale,
+						'media'    => $media,
+						'config'   => $config,
+						'content'  => $this->content,
+						'uid'      => $section['uid'],
+						'project'  => $project,
+						'property' => $property ? $property['slug'] : null,
+						'endpoint' => $this->options['endpoint'] ?? FormView::LEAD_ENDPOINT,
+					)
+				);
+				$view       = array(
+					'uid'      => $section['uid'],
+					'data'     => $data ? $data : new \stdClass(),
+					'site'     => $site,
+					'project'  => $project,
+					'property' => $property,
+					'facets'   => $facets,
+					't'        => $t,
+					'lang'     => $lang,
+					'page'     => array(
+						'key'  => $page['key'],
+						'lang' => $lang,
+						'dir'  => 'ar' === $lang ? 'rtl' : 'ltr',
+					),
+				);
+				$sections[] = $this->templates->section( $section['type'], self::view( $view ) );
+			}
+		}
+
+		$name = $project['name'] ?? $property['title'] ?? '';
+		$seo  = $page_conf['seo'] ?? array();
+		if ( $not_found ) {
+			$title = $locale->t( 'notFound.title' ) . ' | ' . $site['name'];
+		} elseif ( 'home' === $page['key'] ) {
+			$title = $config['seo']['title'][ $lang ];
+		} else {
+			$own   = ( $seo['title'][ $lang ] ?? '' ) ?: $name;
+			$title = ( '' !== $own ? $own : $locale->t( 'nav.' . $page['key'] ) ) . ' | ' . $site['name'];
+		}
+		$summary     = $page['property']
+			? implode( ' · ', array( $property['typeLabel'], $property['purposeLabel'], $property['location'], $property['price'] ) )
+			: '';
+		$description = ( $seo['description'][ $lang ] ?? '' ) ?: ( ( $project['summary'] ?? '' ) ?: ( $summary ?: $config['seo']['description'][ $lang ] ) );
+		$og_ref      = $seo['ogImage'] ?? ( $page['project'] ? ( $page['project']['cover'] ?? null ) : ( $page['property']['gallery'][0] ?? $config['seo']['ogImage'] ?? null ) );
+		$og_image    = $media->url( $og_ref );
+		$other       = null;
+		foreach ( $languages as $l ) {
+			if ( $l !== $lang ) {
+				$other = $l;
+				break;
+			}
+		}
+		$tokens = $this->manifest['tokens'];
+		$motion = $tokens['motion'] ?? '';
+		$layout = array(
+			'page'               => array(
+				'key'          => $page['key'],
+				'lang'         => $lang,
+				'dir'          => 'ar' === $lang ? 'rtl' : 'ltr',
+				'digits'       => $digits,
+				'motionClass'  => 'none' === $motion ? 'motion-none' : ( 'reduced' === $motion ? 'motion-reduced' : '' ),
+				'title'        => $title,
+				'description'  => $description,
+				'canonical'    => ! empty( $config['site']['domain'] ) && ! $not_found ? $this->absolute( $url ) : '',
+				'noindex'      => $not_found,
+				'alternates'   => array_map(
+					function ( $l ) use ( $page ) {
+						return array(
+							'lang' => $l,
+							'href' => $this->absolute( ContentViews::page_url( $l, $page['path'] ) ),
+						);
+					},
+					$languages
+				),
+				'xDefault'     => $this->absolute( '/' ),
+				'ogLocale'     => 'ar' === $lang ? 'ar_SA' : 'en_US',
+				'ogImage'      => '' !== $og_image ? $this->absolute( $og_image ) : '',
+				'themeColor'   => $tokens['colors']['surface'],
+				'tokensCss'    => $this->tokens_css(),
+				'preload'      => array_map(
+					static function ( $href ) {
+						return array(
+							'href'        => $href,
+							'as'          => 'font',
+							'type'        => 'font/woff2',
+							'crossorigin' => true,
+						);
+					},
+					$this->options['preload'][ $lang ] ?? array()
+				),
+				'switch'       => $other
+					? array(
+						'lang'  => $other,
+						'href'  => ContentViews::page_url( $other, $not_found ? '' : $page['path'] ),
+						'label' => $locale->t( 'otherLangLabel' ),
+						'title' => $locale->t( 'switchTo' ),
+					)
+					: null,
+				'jsonLd'       => 'home' === $page['key'] && ! $not_found ? Html::inline_json( $this->organization( $site, $lang ) ) : '',
+			),
+			'site'               => $site,
+			't'                  => $t,
+			'assets'             => $this->options['assets'] ?? array(
+				'css' => '',
+				'js'  => '',
+			),
+			'runtimeStringsJson' => Html::inline_json( $this->runtime_strings( $lang ) ),
+		);
+		return array(
+			'layout'   => $layout,
+			'sections' => $sections,
+		);
+	}
+
+	/**
+	 * A view model → a mustache.php view (through JSON, so lists, objects and values behave as in mustache.js).
+	 *
+	 * @param array $view View model.
+	 * @return mixed
+	 */
+	public static function view( array $view ) {
+		return Templates::view_from_json( Html::json( $view ) );
+	}
+
+	/**
+	 * :root custom properties from the design's tokens with the brand's colours and fonts on top.
+	 *
+	 * @return string
+	 */
+	public function tokens_css(): string {
+		$tokens = $this->manifest['tokens'];
+		$brand  = $this->config['brand'];
+		$colors = array_merge( $tokens['colors'], $brand['colors'] ?? array() );
+		$fonts  = array(
+			'en' => array_merge( $tokens['fonts']['en'], $brand['fonts']['en'] ?? array() ),
+			'ar' => array_merge( $tokens['fonts']['ar'], $brand['fonts']['ar'] ?? array() ),
+		);
+		$family = static function ( $name, $fallback ) {
+			return "'" . preg_replace( '/[^A-Za-z0-9 -]/', '', (string) $name ) . "', " . $fallback;
+		};
+		$vars   = array();
+		foreach ( $colors as $name => $value ) {
+			$vars[] = "--c-{$name}:{$value}";
+		}
+		return ':root{' . implode( ';', $vars ) . ';--radius:' . self::RADIUS[ $tokens['radius'] ]
+			. ';--font-heading:' . $family( $fonts['en']['heading'], 'Georgia, serif' )
+			. ';--font-body:' . $family( $fonts['en']['body'], 'system-ui, sans-serif' ) . '}'
+			. ':root:lang(ar){--font-heading:' . $family( $fonts['ar']['heading'], 'Tahoma, sans-serif' )
+			. ';--font-body:' . $family( $fonts['ar']['body'], 'Tahoma, sans-serif' ) . '}';
+	}
+
+	/**
+	 * "+966500000000" → "+966 50 000 0000"; other numbers keep their form.
+	 *
+	 * @param string $phone Phone number.
+	 * @return string
+	 */
+	public static function display_phone( string $phone ): string {
+		if ( preg_match( '/^\+966(5\d)(\d{3})(\d{4})$/', $phone, $m ) || preg_match( '/^\+966(1\d)(\d{3})(\d{4})$/', $phone, $m ) ) {
+			return "+966 {$m[1]} {$m[2]} {$m[3]}";
+		}
+		return preg_match( '/^\+?(800|920)(\d{3})(\d{3,4})$/', $phone, $m ) ? "{$m[1]} {$m[2]} {$m[3]}" : $phone;
+	}
+
+	/**
+	 * The language's runtime strings, with the design's overrides of the same keys.
+	 *
+	 * @param string $lang Language.
+	 * @return array
+	 */
+	private function runtime_strings( string $lang ): array {
+		$base = $this->runtime_strings[ $lang ] ?? array();
+		return array_merge( $base, array_intersect_key( $this->strings[ $lang ] ?? array(), $base ) );
+	}
+
+	/**
+	 * Absolute URL when the site has a domain.
+	 *
+	 * @param string $path Path.
+	 * @return string
+	 */
+	private function absolute( string $path ): string {
+		return ! empty( $this->config['site']['domain'] ) ? $this->config['site']['domain'] . $path : $path;
+	}
+
+	/**
+	 * Brand, menu and contact details every template may use.
+	 *
+	 * @param Locale $locale  Locale.
+	 * @param string $current Current page key ("not-found" for none).
+	 * @return array
+	 */
+	private function site_view( Locale $locale, string $current ): array {
+		$lang   = $locale->lang;
+		$config = $this->config;
+		$brand  = $config['brand'];
+		$media  = $this->media;
+		$nav    = array();
+		foreach ( self::NAV_ORDER as $key ) {
+			$sections = $config['pages'][ $key ]['sections'] ?? null;
+			if ( ! $sections || ! array_filter( array_column( $sections, 'enabled' ) ) ) {
+				continue;
+			}
+			$nav[] = array(
+				'key'     => $key,
+				'label'   => $locale->t( 'nav.' . $key ),
+				'url'     => ContentViews::page_url( $lang, self::PAGE_PATH[ $key ] ),
+				'current' => $key === $current || ( 'project' === $current && 'projects' === $key ) || ( 'property' === $current && 'listings' === $key ),
+			);
+		}
+		$contact = $brand['contact'];
+		$social  = array();
+		foreach ( (array) ( $contact['social'] ?? array() ) as $network => $url ) {
+			$social[] = array(
+				'network' => $network,
+				'url'     => $url,
+				'label'   => $network,
+			);
+		}
+		$whatsapp = $contact['whatsapp'] ?? '';
+		$licenses = $brand['licenses'] ?? array();
+		$profile  = $brand['profile'] ?? null;
+		$year     = (int) ( $this->options['year'] ?? gmdate( 'Y' ) );
+		return array(
+			'name'        => $brand['name'][ $lang ],
+			'tagline'     => $brand['tagline'][ $lang ] ?? '',
+			'logo'        => array(
+				'light' => $media->url( $brand['logo']['light'] ),
+				'dark'  => $media->url( $brand['logo']['dark'] ?? $brand['logo']['light'] ),
+			),
+			'favicon'     => $media->url( $brand['favicon'] ?? null ),
+			'homeUrl'     => ContentViews::page_url( $lang ),
+			'listingsUrl' => isset( $config['pages']['listings'] ) ? ContentViews::page_url( $lang, 'properties' ) : '',
+			'nav'         => $nav,
+			'headerCta'   => isset( $config['pages']['contact'] )
+				? array(
+					'label' => $locale->t( 'cta.header' ),
+					'href'  => ContentViews::page_url( $lang, 'contact' ),
+				)
+				: null,
+			'contact'     => array(
+				'phone'           => $contact['phone'],
+				'phoneHref'       => 'tel:' . $contact['phone'],
+				'phoneDisplay'    => self::display_phone( $contact['phone'] ),
+				'whatsappDisplay' => $whatsapp ? self::display_phone( $whatsapp ) : '',
+				'whatsappHref'    => $whatsapp ? 'https://wa.me/' . preg_replace( '/[^\d]/', '', $whatsapp ) : '',
+				'email'           => $contact['email'],
+				'address'         => $contact['address'][ $lang ] ?? '',
+				'hours'           => $contact['hours'][ $lang ] ?? '',
+				'mapUrl'          => $contact['mapUrl'] ?? '',
+			),
+			'social'      => $social,
+			'hasSocial'   => count( $social ) > 0,
+			'licenses'    => ! empty( $licenses['fal'] ) || ! empty( $licenses['cr'] ) ? $licenses : null,
+			'profile'     => $profile
+				? array(
+					'photo' => $media->url( $profile['photo'] ?? null ),
+					'title' => $profile['title'][ $lang ],
+					'bio'   => $profile['bio'][ $lang ],
+				)
+				: null,
+			'year'        => str_replace( array( ',', '٬' ), '', $locale->number( $year ) ),
+		);
+	}
+
+	/**
+	 * Choices for listing search forms, from the listings the site has.
+	 *
+	 * @param Locale $locale Locale.
+	 * @return array
+	 */
+	private function facets( Locale $locale ): array {
+		$lang       = $locale->lang;
+		$properties = $this->content['properties'];
+		$types      = array_values( array_unique( array_column( $properties, 'type' ) ) );
+		$purposes   = array_values( array_unique( array_column( $properties, 'purpose' ) ) );
+		$cities     = array();
+		foreach ( $properties as $p ) {
+			$cities[ '#' . $p['city']['en'] ] = array(
+				'value' => $p['city']['en'],
+				'label' => $p['city'][ $lang ],
+			);
+		}
+		$top = 0;
+		foreach ( $properties as $p ) {
+			if ( 'sale' === $p['purpose'] ) {
+				$top = max( $top, $p['price_sar'] );
+			}
+		}
+		$steps = array_values(
+			array_filter(
+				array( 500000, 1000000, 2000000, 3000000, 5000000, 10000000, 20000000 ),
+				static function ( $step ) use ( $top ) {
+					return $step < $top;
+				}
+			)
+		);
+		$count = count( $properties );
+		return array(
+			'has'         => $count > 0,
+			'types'       => array_map(
+				static function ( $value ) use ( $locale ) {
+					return array(
+						'value' => $value,
+						'label' => $locale->t( 'type.' . $value ),
+					);
+				},
+				$types
+			),
+			'cities'      => array_values( $cities ),
+			'purposes'    => array_map(
+				static function ( $value ) use ( $locale ) {
+					return array(
+						'value' => $value,
+						'label' => $locale->t( 'purpose.' . $value ),
+					);
+				},
+				$purposes
+			),
+			'hasPurposes' => count( $purposes ) > 1,
+			'beds'        => array_map(
+				static function ( $value ) use ( $locale ) {
+					return array(
+						'value' => $value,
+						'label' => $locale->t( 'beds.min', array( 'count' => $locale->number( $value ) ) ),
+					);
+				},
+				array( 1, 2, 3, 4, 5 )
+			),
+			'prices'      => array_map(
+				static function ( $value ) use ( $locale ) {
+					return array(
+						'value' => $value,
+						'label' => $locale->t( 'price.max', array( 'price' => $locale->price( $value ) ) ),
+					);
+				},
+				$steps
+			),
+			'count'       => $count,
+			'countLabel'  => 1 === $count ? $locale->t( 'listings.one' ) : $locale->t( 'listings.count', array( 'count' => $locale->number( $count ) ) ),
+		);
+	}
+
+	/**
+	 * Schema.org organisation for the home page.
+	 *
+	 * @param array  $site Site view.
+	 * @param string $lang Language.
+	 * @return array
+	 */
+	private function organization( array $site, string $lang ): array {
+		$contact = $this->config['brand']['contact'];
+		$data    = array(
+			'@context'  => 'https://schema.org',
+			'@type'     => 'agent' === $this->config['site']['category'] ? 'RealEstateAgent' : 'Organization',
+			'name'      => $site['name'],
+			'url'       => $this->absolute( ContentViews::page_url( $lang ) ),
+			'logo'      => $this->absolute( $site['logo']['light'] ),
+			'telephone' => $contact['phone'],
+			'email'     => $contact['email'],
+		);
+		if ( '' !== $site['contact']['address'] ) {
+			$data['address'] = $site['contact']['address'];
+		}
+		$data['sameAs'] = array_column( $site['social'], 'url' );
+		return $data;
+	}
+
+	/**
+	 * The 404 page's content.
+	 *
+	 * @param Locale $locale   Locale.
+	 * @param string $home_url Home page URL.
+	 * @return string
+	 */
+	private function not_found_html( Locale $locale, string $home_url ): string {
+		$e = array( Html::class, 'escape' );
+		return '<section class="section not-found"><div class="container not-found__inner"><p class="eyebrow">404</p><h1 class="not-found__title">'
+			. $e( $locale->t( 'notFound.title' ) ) . '</h1><p class="not-found__text">' . $e( $locale->t( 'notFound.text' ) )
+			. '</p><a class="btn" href="' . $e( $home_url ) . '">' . $e( $locale->t( 'notFound.home' ) ) . '</a></div></section>';
+	}
+}

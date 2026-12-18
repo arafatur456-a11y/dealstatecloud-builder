@@ -26,9 +26,7 @@ if ( ! is_readable( __DIR__ . '/vendor/autoload.php' ) || ! is_readable( DEALSTA
 }
 
 require __DIR__ . '/vendor/autoload.php';
-require __DIR__ . '/inc/ViewList.php';
-require __DIR__ . '/inc/ViewString.php';
-require __DIR__ . '/inc/Templates.php';
+require __DIR__ . '/inc/autoload.php';
 require __DIR__ . '/inc/Theme.php';
 
 DealState\Theme::boot();
