@@ -732,8 +732,14 @@ final class Admin {
 			return (string) $url;
 		}
 		if ( 0 === strpos( $ref, 'media/' ) ) {
-			// The demo content's files, shipped with the design.
-			return get_theme_file_uri( 'dist/designs/' . Theme::design() . '/demo/' . $ref );
+			// A demo's file, shipped with its design: the active design's first, else the design whose demo has it.
+			$designs = array_unique( array_merge( array( Theme::design() ), Theme::designs() ) );
+			foreach ( $designs as $design ) {
+				if ( is_file( DEALSTATE_DIST . '/designs/' . $design . '/demo/' . $ref ) ) {
+					return get_theme_file_uri( 'dist/designs/' . $design . '/demo/' . $ref );
+				}
+			}
+			return '';
 		}
 		return $ref;
 	}
@@ -789,9 +795,9 @@ final class Admin {
 	private static function thumb( string $ref ): void {
 		$url = self::media_preview( $ref );
 		printf(
-			'<span class="dsb-thumb" data-ref="%s" title="%1$s"><img src="%s" alt=""><button type="button" class="dsb-thumb-remove" aria-label="%s">×</button></span>',
+			'<span class="dsb-thumb" data-ref="%s" title="%1$s">%s<button type="button" class="dsb-thumb-remove" aria-label="%s">×</button></span>',
 			esc_attr( $ref ),
-			esc_url( $url ),
+			'' !== $url ? '<img src="' . esc_url( $url ) . '" alt="">' : '',
 			esc_attr__( 'Remove', 'dealstate' )
 		);
 	}
