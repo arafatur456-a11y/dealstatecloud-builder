@@ -1,0 +1,11 @@
+/* Elementor editor: Arabic texts are typed right to left; ids and links left to right. */
+.elementor-control.dsb-rtl input,
+.elementor-control.dsb-rtl textarea {
+  direction: rtl;
+  text-align: right;
+}
+.elementor-control.dsb-ltr input,
+.elementor-control.dsb-ltr textarea {
+  direction: ltr;
+  text-align: left;
+}

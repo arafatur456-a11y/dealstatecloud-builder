@@ -44,5 +44,30 @@ function start(): void {
   }
 }
 
+/**
+ * Starts the section scripts inside an element added after the page loaded (a section that a page editor such
+ * as Elementor draws again while it is edited): exposed as `window.dsb.refresh(element)`.
+ */
+function refresh(root: ParentNode): void {
+  const ctx = pageContext();
+  for (const el of root.querySelectorAll<HTMLElement>('[data-reveal]')) el.classList.add('is-visible');
+  const modules: [string, () => void][] = [
+    ['mortgage', () => initMortgage(ctx, root)],
+    ['payment-plans', () => initPaymentPlans(ctx, root)],
+    ['masterplans', () => initMasterplans(root)],
+    ['listings', () => initListings(ctx, root)],
+    ['maps', () => initMaps(root)],
+  ];
+  for (const [name, init] of modules) {
+    try {
+      init();
+    } catch (error) {
+      console.error(`[dsb] ${name} failed`, error);
+    }
+  }
+}
+
+(window as unknown as { dsb: { refresh: typeof refresh } }).dsb = { refresh };
+
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
 else start();

@@ -177,8 +177,14 @@ final class Site {
 		$page_conf = $config['pages'][ $page['key'] ];
 		$t         = $locale->strings;
 		$facets    = $this->facets( $locale );
-		$defs      = array_column( $this->manifest['sections'], null, 'type' );
 
+		$context  = array(
+			'locale'   => $locale,
+			'site'     => $site,
+			'project'  => $project,
+			'property' => $property,
+			'facets'   => $facets,
+		);
 		$sections = array();
 		if ( $not_found ) {
 			$sections[] = $this->not_found_html( $locale, $site['homeUrl'] );
@@ -187,41 +193,7 @@ final class Site {
 				if ( empty( $section['enabled'] ) ) {
 					continue;
 				}
-				$def = $defs[ $section['type'] ] ?? null;
-				if ( ! $def ) {
-					$sections[] = '';
-					continue;
-				}
-				$data       = SectionView::build(
-					$def,
-					(array) ( $section['data'] ?? array() ),
-					array(
-						'locale'   => $locale,
-						'media'    => $media,
-						'config'   => $config,
-						'content'  => $this->content,
-						'uid'      => $section['uid'],
-						'project'  => $project,
-						'property' => $property ? $property['slug'] : null,
-						'endpoint' => $this->options['endpoint'] ?? FormView::LEAD_ENDPOINT,
-					)
-				);
-				$view       = array(
-					'uid'      => $section['uid'],
-					'data'     => $data ? $data : new \stdClass(),
-					'site'     => $site,
-					'project'  => $project,
-					'property' => $property,
-					'facets'   => $facets,
-					't'        => $t,
-					'lang'     => $lang,
-					'page'     => array(
-						'key'  => $page['key'],
-						'lang' => $lang,
-						'dir'  => 'ar' === $lang ? 'rtl' : 'ltr',
-					),
-				);
-				$sections[] = $this->templates->section( $section['type'], self::view( $view ) );
+				$sections[] = $this->section_in( $context, $page, $section );
 			}
 		}
 
@@ -308,6 +280,85 @@ final class Site {
 			'layout'   => $layout,
 			'sections' => $sections,
 		);
+	}
+
+	/**
+	 * One section's HTML on a page, as page_view() gives it (the Elementor widgets' preview).
+	 *
+	 * @param string $lang    Language.
+	 * @param array  $page    From pages().
+	 * @param array  $section Section instance: uid, type, data.
+	 * @return string
+	 */
+	public function section_html( string $lang, array $page, array $section ): string {
+		$digits   = 'ar' === $lang ? $this->config['site']['languages']['digits'] : 'latn';
+		$locale   = new Locale( $lang, $digits, $this->strings[ $lang ] ?? array() );
+		$project  = $page['project'] ? ContentViews::project( $page['project'], $locale, $this->media ) : null;
+		$property = $page['property'] ? ContentViews::property( $page['property'], $locale, $this->media ) : null;
+		return $this->section_in(
+			array(
+				'locale'   => $locale,
+				'site'     => $this->site_view( $locale, $page['key'] ),
+				'project'  => $project,
+				'property' => $property,
+				'facets'   => $this->facets( $locale ),
+			),
+			$page,
+			$section
+		);
+	}
+
+	/**
+	 * A section's HTML in a page context (locale, site, project, property and facets views).
+	 *
+	 * @param array $context Context.
+	 * @param array $page    The page.
+	 * @param array $section Section instance.
+	 * @return string
+	 */
+	private function section_in( array $context, array $page, array $section ): string {
+		$def = null;
+		foreach ( $this->manifest['sections'] as $candidate ) {
+			if ( $candidate['type'] === $section['type'] ) {
+				$def = $candidate;
+				break;
+			}
+		}
+		if ( ! $def ) {
+			return '';
+		}
+		$locale = $context['locale'];
+		$lang   = $locale->lang;
+		$data   = SectionView::build(
+			$def,
+			(array) ( $section['data'] ?? array() ),
+			array(
+				'locale'   => $locale,
+				'media'    => $this->media,
+				'config'   => $this->config,
+				'content'  => $this->content,
+				'uid'      => $section['uid'],
+				'project'  => $context['project'],
+				'property' => $context['property'] ? $context['property']['slug'] : null,
+				'endpoint' => $this->options['endpoint'] ?? FormView::LEAD_ENDPOINT,
+			)
+		);
+		$view   = array(
+			'uid'      => $section['uid'],
+			'data'     => $data ? $data : new \stdClass(),
+			'site'     => $context['site'],
+			'project'  => $context['project'],
+			'property' => $context['property'],
+			'facets'   => $context['facets'],
+			't'        => $locale->strings,
+			'lang'     => $lang,
+			'page'     => array(
+				'key'  => $page['key'],
+				'lang' => $lang,
+				'dir'  => 'ar' === $lang ? 'rtl' : 'ltr',
+			),
+		);
+		return $this->templates->section( $section['type'], self::view( $view ) );
 	}
 
 	/**

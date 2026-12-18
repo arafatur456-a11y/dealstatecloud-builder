@@ -94,19 +94,27 @@ final class Theme {
 	 */
 	public static function site(): ?Render\Site {
 		static $site = null;
-		if ( null !== $site ) {
-			return $site ? $site : null;
+		if ( null === $site ) {
+			$site = self::build_site() ?? false;
 		}
+		return $site ? $site : null;
+	}
+
+	/**
+	 * The site as it is now (site() keeps the first one for the request).
+	 *
+	 * @return Render\Site|null
+	 */
+	public static function build_site(): ?Render\Site {
 		$design = self::design();
 		$dir    = DEALSTATE_DIST . '/designs/' . $design;
 		if ( ! is_readable( $dir . '/demo/site.json' ) ) {
-			$site = false;
 			return null;
 		}
 		$read = static function ( string $file ): array {
 			return (array) json_decode( (string) file_get_contents( $file ), true, 512, JSON_THROW_ON_ERROR );
 		};
-		$site = new Render\Site(
+		return new Render\Site(
 			Site\Settings::config(),
 			Content\Store::site_content(),
 			Site\Settings::manifest( $design ),
@@ -119,7 +127,6 @@ final class Theme {
 				'media'   => array( Site\Settings::class, 'media_url' ),
 			)
 		);
-		return $site;
 	}
 
 	/**
@@ -140,7 +147,7 @@ final class Theme {
 					'layout'   => Render\Site::view( $parts['layout'] ),
 					'page'     => $parts['layout']['page'],
 					'model'    => $parts['layout'],
-					'sections' => 'wp' === $request['kind'] ? array() : $parts['sections'],
+					'sections' => in_array( $request['kind'], array( 'wp', 'edit' ), true ) ? array() : $parts['sections'],
 					'tokens'   => $site->tokens_css(),
 				);
 			}

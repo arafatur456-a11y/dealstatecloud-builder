@@ -1,7 +1,7 @@
 <?php
 /**
- * Every page: the site's pages (/en/…, /ar/…) with their sections, the 404 page, and WordPress's own posts and
- * pages inside the design's header and footer.
+ * Every page: the site's pages (/en/…, /ar/…) with their sections, the 404 page, Elementor's preview of a site
+ * page, and WordPress's own posts and pages inside the design's header and footer.
  *
  * @package DealState
  */
@@ -12,7 +12,13 @@ get_header();
 
 $dealstate_page    = DealState\Theme::page();
 $dealstate_request = DealState\Site\Router::request();
-if ( $dealstate_page && 'wp' !== ( $dealstate_request['kind'] ?? '' ) ) {
+if ( $dealstate_page && 'edit' === ( $dealstate_request['kind'] ?? '' ) ) {
+	// Elementor's preview of a site page: Elementor draws the page's widgets here.
+	while ( have_posts() ) {
+		the_post();
+		the_content();
+	}
+} elseif ( $dealstate_page && 'wp' !== ( $dealstate_request['kind'] ?? '' ) ) {
 	// Rendered by mustache.php from the design's templates, which escape every value they print.
 	// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	echo implode( "\n", $dealstate_page['sections'] ) . "\n";

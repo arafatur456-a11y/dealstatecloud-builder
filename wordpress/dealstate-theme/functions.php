@@ -31,10 +31,17 @@ require __DIR__ . '/inc/Theme.php';
 require __DIR__ . '/inc/Site/Settings.php';
 require __DIR__ . '/inc/Site/Router.php';
 require __DIR__ . '/inc/Site/Sitemap.php';
+require __DIR__ . '/inc/Site/Pages.php';
+require __DIR__ . '/inc/Site/PagesAdmin.php';
+require __DIR__ . '/inc/Editor/Document.php';
+require __DIR__ . '/inc/Editor/Elementor.php';
 
 DealState\Theme::boot();
 DealState\Site\Settings::boot();
 DealState\Site\Router::boot();
+DealState\Site\Pages::boot();
+DealState\Site\PagesAdmin::boot();
+DealState\Editor\Elementor::boot();
 DealState\Content\Model::boot();
 DealState\Content\ErpRecord::boot();
 DealState\Content\Admin::boot();

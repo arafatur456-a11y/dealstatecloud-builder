@@ -1,0 +1,32 @@
+/* Elementor preview of a site page: sections edge to edge, as the site shows them. */
+.elementor-section.elementor-section-full_width > .elementor-container {
+  max-width: none;
+}
+.elementor-column-gap-no > .elementor-column > .elementor-element-populated,
+.elementor-widget-wrap {
+  padding: 0;
+}
+.elementor-element[class*='elementor-widget-dsb-'] {
+  width: 100%;
+  margin: 0 !important;
+  --widget-spacing: 0px;
+  --kit-widget-spacing: 0px;
+}
+[data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+.dsb-hidden-section {
+  opacity: 0.45;
+  outline: 2px dashed #b42318;
+  outline-offset: -2px;
+}
+.dsb-hidden-section__note {
+  margin: 0;
+  padding: 0.5rem 1rem;
+  background: #b42318;
+  color: #fff;
+  font:
+    600 14px/1.4 system-ui,
+    sans-serif;
+}

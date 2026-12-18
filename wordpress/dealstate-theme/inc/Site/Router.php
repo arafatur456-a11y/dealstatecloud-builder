@@ -8,6 +8,7 @@
 namespace DealState\Site;
 
 use DealState\Content\Model;
+use DealState\Editor\Elementor;
 use DealState\Render\ContentViews;
 use DealState\Theme;
 
@@ -24,7 +25,8 @@ final class Router {
 	const RULES_VERSION = '1';
 
 	/**
-	 * The current request: kind "site" (a page of the site), "not-found" or "wp" (WordPress's own content).
+	 * The current request: kind "site" (a page of the site), "not-found", "edit" (Elementor's preview of a site
+	 * page) or "wp" (WordPress's own content).
 	 *
 	 * @var array{kind: string, lang: string, page: array}|null
 	 */
@@ -158,6 +160,24 @@ final class Router {
 			);
 			self::rebase();
 			return;
+		}
+		if ( is_singular( Pages::TYPE ) ) {
+			$of = Pages::of( (int) get_queried_object_id() );
+			// Elementor's preview: the page in the site's header and footer, its content drawn by Elementor.
+			if ( $of && $of['design'] === Theme::design() && Elementor::is_preview() ) {
+				self::$request = array(
+					'kind' => 'edit',
+					'lang' => Elementor::edit_lang(),
+					'page' => Elementor::sample_page( $of['key'] ),
+				);
+				status_header( 200 );
+				nocache_headers();
+				self::rebase();
+				return;
+			}
+			$sample = $of ? Elementor::sample_page( $of['key'] ) : null;
+			wp_safe_redirect( self::url( $main, $sample ? $sample['path'] : '' ), 302 );
+			exit;
 		}
 		if ( is_singular( array( Model::PROPERTY, Model::PROJECT ) ) && ! is_preview() ) {
 			$target = get_permalink();

@@ -325,6 +325,12 @@ final class Settings {
 		$config['brand']['licenses']          = (array) ( $config['brand']['licenses'] ?? array() );
 		$config['brand']['colors']            = self::colors( $design );
 		$config['brand']['fonts']             = self::chosen_fonts( $design );
+		// The pages' sections: the site pages edited in WordPress (Pages), else the demo's.
+		foreach ( Pages::published( $design ) as $key => $sections ) {
+			if ( isset( $config['pages'][ $key ] ) ) {
+				$config['pages'][ $key ]['sections'] = $sections;
+			}
+		}
 		return $config;
 	}
 

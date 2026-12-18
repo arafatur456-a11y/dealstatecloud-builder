@@ -107,7 +107,7 @@ jobs:
   wordpress:
     name: wordpress (php ${{ matrix.php }})
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
@@ -144,9 +144,12 @@ jobs:
       - run: npm run build:theme -- --zip
       - name: Template parity (mustache.php = mustache.js)
         run: php wordpress/dealstate-theme/tests/parity.php
-      - name: Start WordPress with the theme
+      - name: Every demo section as Elementor settings and back
+        run: php wordpress/dealstate-theme/tests/editor-fields.php
+      - name: Start WordPress with the theme and the free Elementor
         env:
           WP_ADMIN_PASS: ci-admin-pass
+          WP_ELEMENTOR: '4.4.3'
         run: |
           scripts/wordpress-test.sh 8090 > wordpress.log 2>&1 &
           for i in $(seq 1 90); do curl -sf -o /dev/null http://127.0.0.1:8090/ && exit 0; sleep 2; done
@@ -165,6 +168,13 @@ jobs:
             .tmp/wordpress/wp eval-file wordpress/dealstate-theme/tests/content-roundtrip.php "$design" "out/wp-content/$design.json"
           done
           npx tsx scripts/wp-content-check.ts out/wp-content/*.json
+      - name: Site pages (made editable, read back from the Elementor layout, edited) for every design
+        run: |
+          for design in dev-skyline dev-oasis dev-meridian dev-vertex dev-lumiere \
+                        agent-noir agent-coast agent-atelier agent-metro agent-heritage; do
+            .tmp/wordpress/wp eval-file wordpress/dealstate-theme/tests/content-roundtrip.php "$design"
+            .tmp/wordpress/wp eval-file wordpress/dealstate-theme/tests/site-pages.php "$design"
+          done
       # The livix-saas plugin is not public: CI uses a stand-in with its push contract (ARCHITECTURE §7.4, P3).
       - name: Listings and units reach the mock ERP through the plugin contract
         run: npx tsx scripts/wp-erp-test.ts wordpress/dealstate-theme/tests/livix-standin
@@ -175,6 +185,10 @@ jobs:
         run: |
           node scripts/lighthouse-theme.mjs --design dev-skyline --out lighthouse
           node scripts/lighthouse-theme.mjs --design agent-noir --out lighthouse
+      - name: Every field of a developer and an agent design edited in Elementor
+        run: |
+          node scripts/qa-elementor.mjs --design dev-skyline --password ci-admin-pass --shots qa-shots/elementor
+          node scripts/qa-elementor.mjs --design agent-noir --password ci-admin-pass --shots qa-shots/elementor
       - if: failure()
         run: cat wordpress.log
       - if: always()

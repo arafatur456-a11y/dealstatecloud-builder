@@ -10,6 +10,7 @@
 # stopped. The theme must be built first: composer install in the theme folder and npm run build:theme.
 # Choose a design with: .tmp/wordpress/wp theme mod set dealstate_design <id>
 # The admin password is WP_ADMIN_PASS (user "admin"), random when unset.
+# WP_ELEMENTOR=<version> also installs and activates that version of the free Elementor (from wordpress.org).
 set -euo pipefail
 
 port="${1:-8090}"
@@ -57,6 +58,20 @@ php -r '
 "$wp" config set AUTOMATIC_UPDATER_DISABLED true --raw --quiet
 ln -sfn "$root/wordpress/dealstate-theme" "$dir/core/wp-content/themes/dealstate-theme"
 "$wp" theme activate dealstate-theme --quiet
+if [ -n "${WP_ELEMENTOR:-}" ]; then
+  zip="$dir/elementor-$WP_ELEMENTOR.zip"
+  if [ ! -f "$zip" ]; then
+    curl -sSfL --retry 3 -o "$zip.part" "https://downloads.wordpress.org/plugin/elementor.$WP_ELEMENTOR.zip"
+    mv "$zip.part" "$zip"
+  fi
+  rm -rf "$dir/core/wp-content/plugins/elementor"
+  unzip -q "$zip" -d "$dir/core/wp-content/plugins"
+  "$wp" plugin activate elementor --quiet
+  # No onboarding screen or usage question in the editor.
+  "$wp" option update elementor_onboarded 1 --quiet
+  "$wp" option update elementor_tracker_notice 1 --quiet
+  "$wp" option update elementor_allow_tracking no --quiet
+fi
 # The theme serves /en/… and /ar/…, which need "pretty" permalinks (it switches a site to them on activation).
 "$wp" rewrite structure '/%postname%/' --quiet
 

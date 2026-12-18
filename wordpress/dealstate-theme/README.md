@@ -5,10 +5,11 @@ rendered from **the same Mustache templates** (with [mustache.php](https://githu
 and styled by the same CSS. It needs the **livix-saas** plugin, which connects the site to the ERP: properties,
 projects and leads reach the ERP through it. The plan is in [docs/ARCHITECTURE.md §7](../../docs/ARCHITECTURE.md).
 
-Status: **W3** (theme pages). `inc/Render` builds a page from a site's config and content (the same shapes
-as the static sites, @dsb/schema) and renders it with the design's templates; `inc/Content` keeps listings and
-projects in WordPress and sends them to the ERP through livix-saas; `inc/Site` gives the site its addresses,
-settings and SEO tags. Elementor widgets, forms, the demo importer and search follow in W4–W8.
+Status: **W4** (Elementor widgets). `inc/Render` builds a page from a site's config and content (the same
+shapes as the static sites, @dsb/schema) and renders it with the design's templates; `inc/Content` keeps listings
+and projects in WordPress and sends them to the ERP through livix-saas; `inc/Site` gives the site its addresses,
+settings, SEO tags and editable pages; `inc/Editor` makes each section an Elementor widget. Forms, the demo
+importer and search follow in W5–W8.
 
 ## Pages and settings
 
@@ -29,8 +30,28 @@ Graph and Twitter tags and the design's JSON-LD. The WordPress sitemap (`/wp-sit
 both languages in place of the listing and project post types. On the site's pages the theme drops WordPress's
 block styles and emoji script, which the designs don't use.
 
-Until later modules: the sections of each page and their marketing texts come from the design's demo (W4 makes
-them editable in Elementor); lead forms are not yet wired to the plugin (W5); drafts have no preview on the site.
+Until later modules: lead forms are not yet wired to the plugin (W5); drafts have no preview on the site.
+
+## Editing pages in Elementor
+
+**Appearance → Site pages** lists the chosen design's pages (home, projects, about, contact …, and the project
+and property pages, which every project and listing uses). A page shows the design's demo until **Make
+editable** gives it a site page post (`dsb_page`) made from the demo; **Edit with Elementor** then opens it.
+**Back to the demo** moves the post to the trash.
+
+In the free Elementor (no Pro features), each section of the page is a widget in the "DealState" category, one
+widget per section type of the design, with the section's fields from the design's manifest as its controls:
+every text in English and Arabic (Arabic typed right to left), lists as repeaters, images and galleries from the
+media library, links, numbers, choices, switches, colours, chosen listings or projects (or a filter, order and
+count), and forms. A field longer than the design allows is cut when the page is saved; short fields say their
+limit. Each widget also has the section's id (its `#` anchor) and whether it shows on the site. The panel offers
+only the sections that page can have. The preview draws each section with the theme's own renderer, so it
+looks as the site will; **Page settings → DealState → Preview language** switches it between English and Arabic.
+
+When Elementor saves a published page, its DealState widgets become the page's sections, kept in the post's
+`_dsb_sections` (the static sites' shape). The site renders those sections itself, so pages look the same with
+Elementor switched off; Elementor's stylesheets and script files stay off them (it adds only its generator tag and
+a small inline script). Other Elementor widgets placed on a site page are not shown on the site. Pages belong to their design: choosing another design shows that design's pages.
 
 ## Content and the ERP
 
@@ -59,6 +80,7 @@ deletion.
 
 - WordPress 6.2 or later, PHP 8.0 or later (the plugin's own floor)
 - The livix-saas plugin, activated and linked to the ERP from its "Link this site" screen
+- To edit pages: the free Elementor plugin (tested with 4.4.3); the site works without it
 
 ## Install
 
@@ -136,6 +158,36 @@ npx tsx scripts/wp-erp-test.ts ../livix-crm-frontend/wordpress/livix-saas
 node scripts/qa-wp-admin.mjs --password "$WP_ADMIN_PASS"
 ```
 
+Site pages and Elementor:
+
+- `tests/editor-fields.php` (no WordPress needed): every section of the ten demos (and every section's defaults)
+  turned into Elementor settings and back gives the same data and the same HTML in both languages; with every
+  field emptied, no default shows through; every setting has a control.
+- `tests/site-pages.php <design>` (`wp eval-file`, no Elementor needed): making every page editable changes no
+  page, nor does reading the sections back from the Elementor layout as a save does; an edited text, a hidden
+  section and a section id reach the page, and "back to the demo" restores it.
+- `scripts/qa-elementor.mjs --design <id>`: in the Elementor editor, every control of every widget on every page
+  gets a new value through Elementor's own commands; the preview shows the new texts (and works in both
+  languages), calculators the editor redraws work again, and after **Publish** the site shows every text in
+  English and Arabic and the page's stored sections hold every value. Start WordPress with `WP_ELEMENTOR` (an
+  Elementor version from wordpress.org) and `WP_ADMIN_PASS`.
+
+```bash
+php wordpress/dealstate-theme/tests/editor-fields.php
+```
+
+```bash
+.tmp/wordpress/wp eval-file wordpress/dealstate-theme/tests/site-pages.php dev-skyline
+```
+
+```bash
+WP_ELEMENTOR=4.4.3 WP_ADMIN_PASS=admin-test-pass scripts/wordpress-test.sh 8090
+```
+
+```bash
+node scripts/qa-elementor.mjs --design dev-skyline --password admin-test-pass --shots qa-shots/elementor
+```
+
 Lighthouse on a mobile profile (home and a detail page, EN and AR; fails below 90 in any category). PHP's
 built-in server sends no compression or cache headers, so the script puts a small gzip proxy in front of it, as
 Apache or LiteSpeed would. It uses `npx lighthouse@12` unless `LIGHTHOUSE_BIN` names a Lighthouse binary:
@@ -147,8 +199,8 @@ node scripts/lighthouse-theme.mjs --design dev-skyline --out lighthouse
 PHP's built-in server does not hand `.xml` addresses to WordPress, so `/wp-sitemap.xml` answers 404 there (it works
 on Apache, LiteSpeed and nginx).
 
-CI runs all of this on PHP 8.0 and 8.3 for the ten designs (job `wordpress`); Lighthouse runs on PHP 8.3 for
-`dev-skyline` and `agent-noir`.
+CI runs all of this on PHP 8.0 and 8.3 for the ten designs (job `wordpress`), with Elementor 4.4.3 active; the
+Elementor editor test runs for `dev-skyline` and `agent-noir`, and Lighthouse on PHP 8.3 for the same two.
 
 ## How the PHP renderer matches the Node renderer
 
