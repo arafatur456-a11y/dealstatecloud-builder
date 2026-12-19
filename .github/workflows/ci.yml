@@ -146,6 +146,8 @@ jobs:
         run: php wordpress/dealstate-theme/tests/parity.php
       - name: Every demo section as Elementor settings and back
         run: php wordpress/dealstate-theme/tests/editor-fields.php
+      - name: Lead checks (theme = static site's ERP bridge)
+        run: php wordpress/dealstate-theme/tests/lead-parity.php
       - name: Start WordPress with the theme and the free Elementor
         env:
           WP_ADMIN_PASS: ci-admin-pass
@@ -178,6 +180,8 @@ jobs:
       # The livix-saas plugin is not public: CI uses a stand-in with its push contract (ARCHITECTURE §7.4, P3).
       - name: Listings and units reach the mock ERP through the plugin contract
         run: npx tsx scripts/wp-erp-test.ts wordpress/dealstate-theme/tests/livix-standin
+      - name: Leads sent from the pages reach the mock ERP through the plugin contract; spam and limits hold
+        run: npx tsx scripts/wp-lead-test.ts wordpress/dealstate-theme/tests/livix-standin --shots qa-shots/leads
       - name: Listing and project editors in wp-admin
         run: node scripts/qa-wp-admin.mjs --password ci-admin-pass --shots qa-shots/admin
       - name: Lighthouse mobile ≥ 90 (a developer and an agent design, EN/AR)

@@ -35,6 +35,8 @@ require __DIR__ . '/inc/Site/Pages.php';
 require __DIR__ . '/inc/Site/PagesAdmin.php';
 require __DIR__ . '/inc/Editor/Document.php';
 require __DIR__ . '/inc/Editor/Elementor.php';
+require __DIR__ . '/inc/Leads/Plugin.php';
+require __DIR__ . '/inc/Leads/Intake.php';
 
 DealState\Theme::boot();
 DealState\Site\Settings::boot();
@@ -42,6 +44,7 @@ DealState\Site\Router::boot();
 DealState\Site\Pages::boot();
 DealState\Site\PagesAdmin::boot();
 DealState\Editor\Elementor::boot();
+DealState\Leads\Intake::boot();
 DealState\Content\Model::boot();
 DealState\Content\ErpRecord::boot();
 DealState\Content\Admin::boot();

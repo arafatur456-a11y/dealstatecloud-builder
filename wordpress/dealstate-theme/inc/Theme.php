@@ -122,9 +122,10 @@ final class Theme {
 			$read( DEALSTATE_DIST . '/runtime-strings.json' ),
 			self::templates(),
 			array(
-				'year'    => (int) wp_date( 'Y' ),
-				'preload' => Site\Settings::preload(),
-				'media'   => array( Site\Settings::class, 'media_url' ),
+				'year'     => (int) wp_date( 'Y' ),
+				'preload'  => Site\Settings::preload(),
+				'media'    => array( Site\Settings::class, 'media_url' ),
+				'endpoint' => Leads\Intake::endpoint(),
 			)
 		);
 	}

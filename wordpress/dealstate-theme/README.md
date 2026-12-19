@@ -5,11 +5,11 @@ rendered from **the same Mustache templates** (with [mustache.php](https://githu
 and styled by the same CSS. It needs the **livix-saas** plugin, which connects the site to the ERP: properties,
 projects and leads reach the ERP through it. The plan is in [docs/ARCHITECTURE.md §7](../../docs/ARCHITECTURE.md).
 
-Status: **W4** (Elementor widgets). `inc/Render` builds a page from a site's config and content (the same
+Status: **W5** (forms and leads). `inc/Render` builds a page from a site's config and content (the same
 shapes as the static sites, @dsb/schema) and renders it with the design's templates; `inc/Content` keeps listings
 and projects in WordPress and sends them to the ERP through livix-saas; `inc/Site` gives the site its addresses,
-settings, SEO tags and editable pages; `inc/Editor` makes each section an Elementor widget. Forms, the demo
-importer and search follow in W5–W8.
+settings, SEO tags and editable pages; `inc/Editor` makes each section an Elementor widget; `inc/Leads` takes the
+site's lead forms into livix-saas. The demo importer and search follow in W6–W8.
 
 ## Pages and settings
 
@@ -30,7 +30,7 @@ Graph and Twitter tags and the design's JSON-LD. The WordPress sitemap (`/wp-sit
 both languages in place of the listing and project post types. On the site's pages the theme drops WordPress's
 block styles and emoji script, which the designs don't use.
 
-Until later modules: lead forms are not yet wired to the plugin (W5); drafts have no preview on the site.
+Until later modules: drafts have no preview on the site.
 
 ## Editing pages in Elementor
 
@@ -75,6 +75,36 @@ for a static site (`apps/platform/lib/erp-records.ts`): texts in both languages 
 units the project's name, stage, place and amenities. Publishing, unpublishing, trashing or deleting a project
 does the same to its units; removing a unit from the table deletes its post, which the ERP receives as a
 deletion.
+
+## Forms and leads
+
+Every lead form of a design (register interest, brochure, contact, viewing, valuation …, as the site config
+defines them) posts to the theme's route `POST /wp-json/dealstate/v1/lead`. The route applies the same rules as
+a static site's ERP bridge (`packages/bridge-php`):
+
+- only pages of this site may post (the browser's `Origin`; more hosts through the filter `dealstate_lead_origins`);
+- at most 8 requests per visitor in ten minutes and 300 for the whole site in an hour (429 after that; filter
+  `dealstate_lead_limits`). The visitor is `REMOTE_ADDR`; behind a proxy or CDN, give the real address with the
+  filter `dealstate_lead_client_ip`;
+- a body of at most 32 KB;
+- bots (the hidden `website` field filled, or the form sent in under 1.5 seconds) get the same answer as people,
+  and nothing is stored; the count is in the option `dealstate_lead_spam`;
+- each field is checked as the bridge checks it (`inc/Leads/Lead.php`: required fields, consent, Saudi and
+  international phone numbers in E.164, email, the select's options, dates, lengths); errors come back per field
+  and the page shows them at the field, in the page's language.
+
+An accepted lead becomes a **contact** in livix-saas (`source` "website", the form's ERP category, the visitor's
+name, phone and email, tags `website,<purpose>,<form>,<ERP tag>,<project>`, and notes in the site's main
+language with the form, page, language, project, unit, the other answers and the campaign), written through the
+plugin's own `livix_saas_contact_input()`. A form with an ERP stage also makes a **deal** at that stage, linked to
+the contact. The plugin's audit queues both, and the plugin sends them to the ERP like contacts and deals entered
+in WordPress; the theme never talks to the ERP and never holds its key. New contacts and deals belong to the
+plugin's "registration owner" user. A phone number the plugin does not accept for contacts (not a Saudi mobile)
+goes into the notes. Without the plugin, the route answers 503 and the visitor sees the form's error message, so
+no lead is lost without anyone knowing.
+
+**WhatsApp.** The WhatsApp button, footer and contact links use the number in the Customizer
+(`https://wa.me/<number>`); on a property page the message names the property in the page's language.
 
 ## Requirements
 
@@ -141,6 +171,28 @@ Content tests on the same WordPress (each deletes all listings and projects firs
   ERP holds exactly the theme's records each time. Locally, run it with the real livix-saas folder; CI uses
   `tests/livix-standin`, a stand-in written from the plugin's push contract (the plugin is not public).
 - `scripts/qa-wp-admin.mjs`: the editors in a browser (start WordPress with `WP_ADMIN_PASS` set).
+
+Leads:
+
+- `tests/lead-parity.php` (no WordPress needed, after `npm run build:theme`): the theme's lead checks against the
+  static sites' ERP bridge: each demo's forms equal the bridge's `forms.json`, phone numbers normalise the same,
+  and for every form of every demo a valid submission and broken ones (empty, too long, wrong kinds, bad phone,
+  email, date or option, control characters, invalid UTF-8, no consent, unknown form) give the same errors, or
+  the same lead, notes, tags and deal title (about 2,500 checks).
+- `scripts/wp-lead-test.ts <plugin folder>`: in a browser, every lead form on the pages of `dev-skyline` and
+  `agent-noir` is filled and sent, plus one in Arabic with Arabic-Indic digits; each must be a contact (and a deal
+  at the form's stage) in the plugin and reach the mock ERP through the plugin's push. Then: a filled honeypot
+  and a too-fast form are answered but not stored, a phone the server refuses shows at its field, another
+  site's origin gets 403, the 9th request in ten minutes 429, and without the plugin the visitor sees an error
+  (503). It also checks the WhatsApp links. Run it with the real livix-saas folder locally; CI uses the stand-in.
+
+```bash
+php wordpress/dealstate-theme/tests/lead-parity.php
+```
+
+```bash
+npx tsx scripts/wp-lead-test.ts ../livix-crm-frontend/wordpress/livix-saas --shots qa-shots/leads
+```
 
 ```bash
 .tmp/wordpress/wp eval-file wordpress/dealstate-theme/tests/content-roundtrip.php dev-skyline out/wp-content/dev-skyline.json

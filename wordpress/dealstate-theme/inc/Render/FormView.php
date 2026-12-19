@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || defined( 'DEALSTATE_CLI' ) || exit;
  * A form's fields, options and hidden values for {{> lead-form}}.
  */
 final class FormView {
-	/** Where a static site's forms send leads; the theme passes its own endpoint (W5). */
+	/** Where a static site's forms send leads; the theme passes its own (Leads\Intake::endpoint()). */
 	const LEAD_ENDPOINT = '/erp-bridge/index.php?route=lead';
 
 	/** Same as the renderer's PHONE_PATTERN (compiled by browsers with the v flag). */

@@ -19,6 +19,8 @@
  *   out/theme-fixtures/<id>.json        every view of the demo site with the HTML mustache.js gave for it
  *   out/theme-fixtures/<id>.pages.json  the demo site, and every page the Node renderer made of it
  *   out/theme-fixtures/formats.json     numbers, prices, dates and plurals as the Node renderer formats them
+ *   out/theme-fixtures/leads/specs.json each demo's lead forms as a static site's ERP bridge checks them
+ *                                       (tests/lead-parity.php holds the theme's lead checks to the bridge's)
  *
  * --zip also needs the theme's PHP dependencies (composer install --no-dev in the theme folder) and writes
  * out/theme/dealstate-theme.zip.
@@ -39,6 +41,7 @@ import {
 } from '@dsb/renderer';
 import { RUNTIME_STRINGS } from '@dsb/runtime';
 import { formatProblems, validateSite } from '@dsb/schema';
+import { bridgeFormsSpec } from '@dsb/bridge';
 import { templatesForPhp, zipFiles, type ZipEntry } from '../src/index';
 import { repoRoot } from './identity';
 
@@ -93,6 +96,7 @@ const ids = readdirSync(templates)
   .filter((name) => !name.startsWith('_') && existsSync(join(templates, name, 'manifest.json')))
   .sort();
 const designs: { id: string; category: string; name: unknown }[] = [];
+const leadSpecs: Record<string, unknown> = {};
 
 for (const id of ids) {
   const template = loadTemplate(id);
@@ -114,6 +118,7 @@ for (const id of ids) {
     throw new Error(`${id}: the demo site is invalid`);
   }
   write(join(out, 'demo', 'site.json'), json(checked.value));
+  leadSpecs[id] = bridgeFormsSpec(checked.value.config, checked.value.content);
   cpSync(join(demoDir, 'media'), join(out, 'demo', 'media'), { recursive: true });
 
   // The fixtures are rendered with a domain, so canonical, hreflang and og:image links are checked too. One
@@ -190,6 +195,7 @@ const formats = (
   };
 });
 write(join(fixturesDir, 'formats.json'), json(formats));
+write(join(fixturesDir, 'leads', 'specs.json'), json(leadSpecs));
 write(join(distDir, 'designs.json'), json(designs));
 
 if (args.includes('--zip')) {
