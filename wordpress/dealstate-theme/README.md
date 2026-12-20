@@ -5,11 +5,12 @@ rendered from **the same Mustache templates** (with [mustache.php](https://githu
 and styled by the same CSS. It needs the **livix-saas** plugin, which connects the site to the ERP: properties,
 projects and leads reach the ERP through it. The plan is in [docs/ARCHITECTURE.md §7](../../docs/ARCHITECTURE.md).
 
-Status: **W5** (forms and leads). `inc/Render` builds a page from a site's config and content (the same
+Status: **W6** (demo importer). `inc/Render` builds a page from a site's config and content (the same
 shapes as the static sites, @dsb/schema) and renders it with the design's templates; `inc/Content` keeps listings
 and projects in WordPress and sends them to the ERP through livix-saas; `inc/Site` gives the site its addresses,
 settings, SEO tags and editable pages; `inc/Editor` makes each section an Elementor widget; `inc/Leads` takes the
-site's lead forms into livix-saas. The demo importer and search follow in W6–W8.
+site's lead forms into livix-saas; `Site\Importer` turns a fresh site into any of the ten demos. Search and
+profiles follow in W7, hardening in W8.
 
 ## Pages and settings
 
@@ -106,6 +107,46 @@ no lead is lost without anyone knowing.
 **WhatsApp.** The WhatsApp button, footer and contact links use the number in the Customizer
 (`https://wa.me/<number>`); on a property page the message names the property in the page's language.
 
+## Importing a demo
+
+**Appearance → Import a demo** shows the ten designs. **Import** (after a confirmation) makes the site that
+design's demo, the same site as its static demo (Format A), in English and Arabic:
+
+- **media**: every image and brochure the demo uses is copied from the theme into the media library (SVG
+  included: the importer adds the files itself, so WordPress's upload filter does not refuse them; size from the
+  `viewBox`). The pages, listings and settings then point to the library (`wp:<id>`), so each image can be
+  replaced there;
+- **projects, units and listings** of the demo, in the demo's order;
+- **pages**: every page of the design as a site page, with its sections as Elementor widgets (editable at once in
+  Elementor, Appearance → Site pages). A page already made for the design is replaced by the demo's;
+- **settings**: the design, languages and digits, the brand (name, logo, contacts, social links, as the demo's),
+  the site title and tagline; the design's own colour and font changes are cleared.
+
+The import runs in short steps in the browser (20 images per step), so it finishes on shared hosting with short
+time limits; it shows its progress and a link to the site when it is done. Importing again first removes the
+earlier demo's listings, projects and units (only those the importer made, marked `_dsb_demo`) and reuses the
+images already in the library, so nothing is duplicated. Listings and projects you made yourself are kept.
+
+**Remove the demo listings and projects** (same screen) deletes what the importer made, so the demo never
+reaches a linked ERP for long: the livix-saas plugin sends every published listing to the ERP, and the screen says
+so when the plugin is active. Import the demo before linking the site, or remove it before going live.
+
+**Menus** need no import: the header menu follows the design's pages (home, projects, listings, about, contact)
+as on the static sites, so it matches the demo without a WordPress menu.
+
+From the command line (for example on a new server):
+
+```bash
+wp dealstate import dev-skyline
+```
+
+`--map=<file>` writes the media that were imported (`{"media/…": {"id": …, "url": …}}`). The hook
+`dealstate_demo_imported` (design, media map) runs at the end. Importing needs `edit_theme_options`,
+`publish_pages` and `upload_files`.
+
+On the theme's pages, the theme switches off Elementor's "optimized image loading" output buffer, which would
+add a second `loading` attribute to images the templates already mark; Elementor's own pages keep it.
+
 ## Requirements
 
 - WordPress 6.2 or later, PHP 8.0 or later (the plugin's own floor)
@@ -192,6 +233,23 @@ php wordpress/dealstate-theme/tests/lead-parity.php
 
 ```bash
 npx tsx scripts/wp-lead-test.ts ../livix-crm-frontend/wordpress/livix-saas --shots qa-shots/leads
+```
+
+Demo import:
+
+- `scripts/wp-import-test.ts --password <admin password> [design …]`: for each design, WordPress is reinstalled
+  (database reset), the demo imported with `wp dealstate import`, and then: every media file is in the library,
+  every page is a site page with Elementor data, the projects and listings are the demo's, the settings name the
+  design and the library's logo, and **every page of the demo (EN/AR, and the 404) is compared with the static
+  demo's**: the body byte for byte and the head's title, description, social tags, canonical/alternate links
+  and JSON-LD (after mapping the media addresses, the site address and the year; on a property page the
+  WhatsApp message names the post ID, the static site the demo's number). Importing again must add nothing.
+  Then, on a fresh site with a listing of its own, the admin screen imports `agent-noir` and then `dev-oasis` in a
+  browser, and "Remove the demo listings and projects" must leave only the own listing. It reinstalls WordPress,
+  so run it last.
+
+```bash
+npx tsx scripts/wp-import-test.ts --password admin-test-pass --shots qa-shots/import
 ```
 
 ```bash

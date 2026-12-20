@@ -129,7 +129,7 @@ final class Settings {
 	 * @param string $path "a.b.c".
 	 * @return mixed
 	 */
-	private static function get( array $data, string $path ) {
+	public static function get( array $data, string $path ) {
 		foreach ( explode( '.', $path ) as $part ) {
 			if ( ! is_array( $data ) || ! array_key_exists( $part, $data ) ) {
 				return null;

@@ -193,6 +193,9 @@ jobs:
         run: |
           node scripts/qa-elementor.mjs --design dev-skyline --password ci-admin-pass --shots qa-shots/elementor
           node scripts/qa-elementor.mjs --design agent-noir --password ci-admin-pass --shots qa-shots/elementor
+      # Last: it reinstalls WordPress for each design.
+      - name: Every demo imported on a fresh WordPress matches its static demo; admin import and removal
+        run: npx tsx scripts/wp-import-test.ts --password ci-admin-pass --shots qa-shots/import
       - if: failure()
         run: cat wordpress.log
       - if: always()

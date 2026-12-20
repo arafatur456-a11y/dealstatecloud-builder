@@ -218,11 +218,12 @@ final class Pages {
 	 * Creates a design's page post from the demo's sections (with its Elementor layout), or returns the one
 	 * there is.
 	 *
-	 * @param string $design Design id.
-	 * @param string $key    Page key.
+	 * @param string     $design   Design id.
+	 * @param string     $key      Page key.
+	 * @param array|null $sections The sections to start from (the demo's by default).
 	 * @return int Post id, 0 when the design has no such page.
 	 */
-	public static function create( string $design, string $key ): int {
+	public static function create( string $design, string $key, ?array $sections = null ): int {
 		$existing = self::find( $design, $key );
 		if ( $existing ) {
 			return $existing;
@@ -245,7 +246,7 @@ final class Pages {
 		}
 		update_post_meta( $id, self::META_DESIGN, $design );
 		update_post_meta( $id, self::META_KEY, $key );
-		$sections = self::clean( (array) $demo['sections'] );
+		$sections = self::clean( $sections ?? (array) $demo['sections'] );
 		self::store( $id, $sections );
 		Document::write_layout( $id, $design, $sections );
 		return (int) $id;

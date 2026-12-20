@@ -35,6 +35,29 @@ final class Elementor {
 		add_action( 'elementor/editor/after_enqueue_scripts', array( self::class, 'editor_assets' ) );
 		add_action( 'elementor/preview/enqueue_styles', array( self::class, 'preview_assets' ) );
 		add_action( 'wp_ajax_dsb_edit_lang', array( self::class, 'set_lang' ) );
+		add_action( 'template_redirect', array( self::class, 'keep_images' ), 5 );
+	}
+
+	/**
+	 * On the site's pages, Elementor's "optimized image loading" is switched off: it rewrites every <img> of the
+	 * page and gives images that already have a loading attribute a second one. The renderer has already set
+	 * loading and fetchpriority as the static sites do. Elementor's preview and WordPress's own posts keep it.
+	 */
+	public static function keep_images(): void {
+		$kind = (string) ( \DealState\Site\Router::request()['kind'] ?? '' );
+		if ( ! self::active() || '' === $kind || 'wp' === $kind || 'edit' === $kind ) {
+			return;
+		}
+		$module = \Elementor\Plugin::$instance->modules_manager->get_modules( 'image-loading-optimization' );
+		if ( ! is_object( $module ) ) {
+			return;
+		}
+		remove_filter( 'wp_template_enhancement_output_buffer', array( $module, 'handle_buffer_content' ) );
+		remove_action( 'get_header', array( $module, 'set_buffer' ) );
+		remove_filter( 'the_content', array( $module, 'flush_header_buffer' ), 0 );
+		remove_action( 'get_footer', array( $module, 'flush_header_buffer' ), 0 );
+		remove_action( 'wp_footer', array( $module, 'flush_header_buffer' ), 0 );
+		remove_filter( 'wp_content_img_tag', array( $module, 'loading_optimization_image' ) );
 	}
 
 	/**

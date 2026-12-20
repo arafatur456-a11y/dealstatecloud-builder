@@ -24,7 +24,8 @@ if ( $dealstate_page ) {
 	$dealstate_templates = DealState\Theme::templates();
 	// Rendered by mustache.php from the design's templates, which escape every value they print.
 	// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped
-	echo '<a class="skip-link" href="#main">' . esc_html( (string) $dealstate_page['layout']->t->skip ) . '</a>';
+	// The same bytes as the static sites' layout (core/layout), line breaks included.
+	echo '<a class="skip-link" href="#main">' . esc_html( (string) $dealstate_page['layout']->t->skip ) . "</a>\n";
 	echo $dealstate_templates->partial( 'core/sprite', $dealstate_page['layout'] );
 	echo $dealstate_templates->partial( 'header', $dealstate_page['layout'] );
 	// phpcs:enable

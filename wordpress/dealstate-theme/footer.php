@@ -18,14 +18,14 @@ if ( $dealstate_page ) {
 	$dealstate_whatsapp = (string) ( $dealstate_page['model']['site']['contact']['whatsappHref'] ?? '' );
 	if ( '' !== $dealstate_whatsapp ) {
 		printf(
-			'<a class="fab-whatsapp" href="%s" target="_blank" rel="noopener" aria-label="%s"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg></a>',
+			"<a class=\"fab-whatsapp\" href=\"%s\" target=\"_blank\" rel=\"noopener\" aria-label=\"%s\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-whatsapp\"></use></svg></a>\n",
 			esc_url( $dealstate_whatsapp ),
 			esc_attr( (string) ( $dealstate_page['model']['t']['whatsapp'] ?? '' ) )
 		);
 	}
 	// Built by Html::inline_json(): "<", ">" and "&" are escaped, so it cannot end the script element.
 	// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-	echo '<script type="application/json" id="dsb-i18n">' . $dealstate_page['layout']->runtimeStringsJson . '</script>';
+	echo '<script type="application/json" id="dsb-i18n">' . $dealstate_page['layout']->runtimeStringsJson . "</script>\n";
 }
 wp_footer();
 ?>
