@@ -63,7 +63,7 @@ final class Templates {
 		if ( ! isset( self::$loaded[ $design ] ) ) {
 			$file = $dist . '/designs/' . $design . '/templates.json';
 			if ( ! is_readable( $file ) ) {
-				throw new \RuntimeException( "Design {$design} is not built (npm run build:theme)" );
+				throw new \RuntimeException( "Design {$design} is not built (npm run build:theme)" ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- developer message about bundled templates; this class also runs outside WordPress (parity tests).
 			}
 			$data                     = json_decode( (string) file_get_contents( $file ), true, 512, JSON_THROW_ON_ERROR );
 			self::$loaded[ $design ] = new self( $data['sections'], $data['partials'] );
@@ -91,7 +91,7 @@ final class Templates {
 	 */
 	public function section( string $type, $view ): string {
 		if ( ! isset( $this->sections[ $type ] ) ) {
-			throw new \RuntimeException( "No markup for section {$type}" );
+			throw new \RuntimeException( "No markup for section {$type}" ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- developer message about bundled templates; this class also runs outside WordPress (parity tests).
 		}
 		return $this->engine->render( $this->sections[ $type ], $view );
 	}
@@ -106,7 +106,7 @@ final class Templates {
 	 */
 	public function partial( string $name, $view ): string {
 		if ( ! isset( $this->partials[ $name ] ) ) {
-			throw new \RuntimeException( "No partial {$name}" );
+			throw new \RuntimeException( "No partial {$name}" ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- developer message about bundled templates; this class also runs outside WordPress (parity tests).
 		}
 		return $this->engine->render( $this->partials[ $name ], $view );
 	}
@@ -145,7 +145,7 @@ final class Templates {
 			if ( floor( $value ) === $value && abs( $value ) < 1e15 ) {
 				return (string) (int) $value;
 			}
-			return (string) json_encode( $value );
+			return (string) json_encode( $value ); // phpcs:ignore WordPress.WP.AlternativeFunctions.json_encode_json_encode -- runs outside WordPress too (parity tests); output must match the JS runtime byte for byte.
 		}
 		return (string) $value;
 	}

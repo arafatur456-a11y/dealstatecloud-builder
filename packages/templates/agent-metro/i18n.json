@@ -5,13 +5,15 @@
     "marketDistrict": "District",
     "marketPrice": "SAR / m²",
     "marketChange": "12 months",
-    "marketDays": "Days on market"
+    "marketDays": "Days on market",
+    "marketTable": "Prices by district"
   },
   "ar": {
     "cta.header": "احصل على تقييم",
     "marketDistrict": "الحي",
     "marketPrice": "ريال / م²",
     "marketChange": "12 شهراً",
-    "marketDays": "أيام في السوق"
+    "marketDays": "أيام في السوق",
+    "marketTable": "الأسعار حسب الحي"
   }
 }

@@ -48,7 +48,7 @@ final class PagesAdmin {
 			return;
 		}
 		$design  = Theme::design();
-		$name    = Settings::manifest( $design )['name'][ 0 === strpos( get_user_locale(), 'ar' ) ? 'ar' : 'en' ] ?? $design;
+		$name    = Settings::manifest( $design )['name'][ str_starts_with( get_user_locale(), 'ar' ) ? 'ar' : 'en' ] ?? $design;
 		$names   = Pages::page_names();
 		$lang    = 0 === strpos( get_user_locale(), 'ar' ) ? 'ar' : 'en';
 		$pages   = Pages::active();

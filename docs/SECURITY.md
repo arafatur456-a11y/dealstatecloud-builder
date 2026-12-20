@@ -65,3 +65,53 @@ publishing) and every secret they hold. Each finding below was fixed in M10 with
   checklist checks it.
 - **The health check's request can still be re-resolved by `fetch`** after the address check (a narrower rebinding
   window than before; the answer is only parsed for a few known fields).
+
+# WordPress theme review (W8, 2026-12-20)
+
+Scope: `wordpress/dealstate-theme` (everything the release ZIP ships except `vendor/` and `dist/`).
+
+## Automated: PHPCS
+
+`tools/phpcs/phpcs.xml.dist` runs WordPress Coding Standards 3 (`WordPress.Security`, `WordPress.DB`,
+`WordPress.PHP`, `WordPress.WP`, i18n with the `dealstate` text domain, global prefixes) and PHPCompatibilityWP
+for PHP 8.0 and later. CI runs it in the `wordpress` job; it reports 0 errors and 0 warnings. Layout-only sniffs
+are left out. Run it locally:
+
+```bash
+cd tools/phpcs && composer install && vendor/bin/phpcs
+```
+
+Excluded on purpose, with the reason in the ruleset: `file_get_contents` (only the theme's own bundled JSON is
+read), `SlowDBQuery` (performance hints; listing and profile lookups need meta queries), unused callback parameters
+(hook signatures). Each remaining `phpcs:ignore` in the theme gives its reason on the same line.
+
+Fixed in W8: four comparisons rewritten in Yoda order, two mixed `&&`/`||` conditions given explicit parentheses,
+a `for` loop with a function call in its test rewritten as a `while`, and `strpos() === 0` replaced by
+`str_starts_with()`. None of these changed behaviour (parity 264/264 and the lead parity checks still pass).
+
+Exception messages are not HTML-escaped on purpose: the importer shows them with `textContent` and WP-CLI prints
+them as text, so escaping would show entities. The template exceptions name bundled files only.
+
+## Manual review of entry points
+
+| Entry point | Guard |
+| --- | --- |
+| `POST /wp-json/dealstate/v1/lead` (public by design) | Same validation as the bridge (lead parity checks), rate limits per visitor and for the site, honeypot and too-fast checks, body size limit; writes through `$wpdb->insert` (prepared) into the livix-saas tables. |
+| `wp_ajax_dsb_import` | `check_ajax_referer( 'dsb_import' )`, then `edit_theme_options` + `publish_pages` + `upload_files`; design id through `sanitize_key` and checked against the built designs. |
+| `admin_post_dsb_demo_remove` | `check_admin_referer`, same capabilities; removes only posts marked as demo content. |
+| `admin_post_dsb_page_create` / `dsb_page_reset` | `check_admin_referer( action:key )`, `edit_pages`; reset also needs `delete_post` on the page. |
+| Listing and project editor save | Per-post nonce `dsb_save_<id>`, `edit_post`; every field validated by `Content\Validate` (the schema's rules) before it is stored. |
+| Agent and developer box | Per-post nonce `dsb_people_<id>`, `edit_post`, ids through `absint` and checked to be an account of that role. |
+| Profile fields on the user screen | Per-user nonce `dsb_profile_<id>`, `edit_user`; text sanitised and cut to length, phone and FAL number by pattern, photo only an image attachment and only for `upload_files`. A pending (unapproved) account is never public. |
+| Elementor editor language (`wp_ajax_dsb_edit_lang`) | `check_ajax_referer`, `edit_pages`. |
+| Customizer settings | `sanitize_hex_color` for colours, fonts only from the bundled list, text through `sanitize_text_field` / `sanitize_textarea_field` and the field's pattern (phone, email, https URL, licence). |
+| Router redirects | `wp_safe_redirect` only, to URLs the theme builds itself; `?s=` is passed on URL-encoded. |
+| Search query (`?q=`, filters, sort) | Read-only; values matched against the page's own options, `q` cut and printed escaped by the templates. |
+
+Output: pages are rendered by mustache.php from the design templates, which escape every value. The few raw
+(`{{{…}}}`) values are built by the theme itself: rich text (`Html::rich_text` escapes and then adds `<p>`/`<br>`),
+inline JSON (`Html::inline_json` escapes `<`, `>` and `&`), and the tokens CSS (colours must match a hex pattern,
+font names are stripped to letters, digits, spaces and hyphens). Admin screens escape with `esc_html`,
+`esc_attr`, `esc_url` and `esc_textarea`.
+
+The theme stores no ERP secret and no password: the ERP connection belongs to the livix-saas plugin.

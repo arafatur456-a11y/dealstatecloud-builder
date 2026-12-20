@@ -111,7 +111,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php: ['8.0', '8.3']
+        php: ['8.0', '8.1', '8.2', '8.3']
     services:
       mariadb:
         image: mariadb:10.11
@@ -156,7 +156,7 @@ jobs:
           scripts/wordpress-test.sh 8090 > wordpress.log 2>&1 &
           for i in $(seq 1 90); do curl -sf -o /dev/null http://127.0.0.1:8090/ && exit 0; sleep 2; done
           cat wordpress.log; exit 1
-      - name: Every page type of every design in EN/AR (the script picks the design and imports its demo)
+      - name: Every page type of every design in EN/AR, with axe WCAG 2.1 AA (the script picks the design and imports its demo)
         run: |
           for design in dev-skyline dev-oasis dev-meridian dev-vertex dev-lumiere \
                         agent-noir agent-coast agent-atelier agent-metro agent-heritage; do
@@ -182,7 +182,7 @@ jobs:
         run: npx tsx scripts/wp-erp-test.ts wordpress/dealstate-theme/tests/livix-standin
       - name: Leads sent from the pages reach the mock ERP through the plugin contract; spam and limits hold
         run: npx tsx scripts/wp-lead-test.ts wordpress/dealstate-theme/tests/livix-standin --shots qa-shots/leads
-      - name: Listing and project editors in wp-admin
+      - name: Listing and project editors in wp-admin; axe WCAG 2.1 AA on the theme's admin screens
         run: node scripts/qa-wp-admin.mjs --password ci-admin-pass --shots qa-shots/admin
       - name: Lighthouse mobile ≥ 90 (a developer and an agent design, EN/AR)
         if: matrix.php == '8.3'
@@ -195,6 +195,11 @@ jobs:
           node scripts/qa-elementor.mjs --design agent-noir --password ci-admin-pass --shots qa-shots/elementor
       - name: Listing search (server page = script, EN/AR) and agent and developer profiles
         run: npx tsx scripts/wp-search-test.ts --password ci-admin-pass --shots qa-shots/search
+      - name: Theme Check on the release ZIP (no REQUIRED result beyond the accepted ones)
+        if: matrix.php == '8.3'
+        run: scripts/theme-check.sh
+      - name: The release ZIP installs in its own theme folder and serves its pages
+        run: scripts/wp-zip-test.sh
       # Last: it reinstalls WordPress for each design.
       - name: Every demo imported on a fresh WordPress matches its static demo; admin import and removal
         run: npx tsx scripts/wp-import-test.ts --password ci-admin-pass --shots qa-shots/import
@@ -210,6 +215,22 @@ jobs:
             out/theme/dealstate-theme.zip
           retention-days: 7
           if-no-files-found: ignore
+
+  # WordPress Coding Standards (security, database, i18n) and PHP 8.0+ compatibility of the theme's code.
+  theme-standards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer:v2
+          coverage: none
+      - run: composer install --no-interaction --working-dir=tools/phpcs
+      - name: PHPCS (tools/phpcs/phpcs.xml.dist)
+        working-directory: tools/phpcs
+        run: vendor/bin/phpcs
 
   # Renders every design's demo in EN/AR and checks it in a real browser at phone and desktop widths, then
   # drives its widgets: developer widgets on dev-skyline, listings, mortgage, map and viewing on each agent design.

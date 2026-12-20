@@ -171,7 +171,7 @@ final class Router {
 		if ( is_singular( Pages::TYPE ) ) {
 			$of = Pages::of( (int) get_queried_object_id() );
 			// Elementor's preview: the page in the site's header and footer, its content drawn by Elementor.
-			if ( $of && $of['design'] === Theme::design() && Elementor::is_preview() ) {
+			if ( $of && Theme::design() === $of['design'] && Elementor::is_preview() ) {
 				self::$request = array(
 					'kind' => 'edit',
 					'lang' => Elementor::edit_lang(),

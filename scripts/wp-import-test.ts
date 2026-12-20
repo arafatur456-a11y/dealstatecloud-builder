@@ -125,7 +125,8 @@ const head = (html: string) => {
     ...(part.match(/<meta (?:name|property)="(?:description|og:[^"]+|twitter:[^"]+)"[^>]*>/g) ?? []),
     // WordPress writes the robots tag itself (wp_robots), in its own form: only noindex matters.
     ...(/<meta name=["']robots["'] content=["'][^"']*noindex/.test(part) ? ['robots: noindex'] : []),
-    ...(part.match(/<link rel="(?:canonical|alternate)"[^>]*>/g) ?? []),
+    // The language versions; WordPress's own feed links (automatic-feed-links) have no static counterpart.
+    ...(part.match(/<link rel="(?:canonical|alternate)"(?![^>]*application\/rss\+xml)[^>]*>/g) ?? []),
     ...(part.match(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g) ?? []),
   ];
   return tags.map((t) => t.replace(/\s+/g, ' '));

@@ -8,11 +8,13 @@
  * the 404 page, in English and Arabic: every page at phone width, the home and detail pages at desktop width
  * too. Checks that the page is the design's (its stylesheet and colour tokens applied, the runtime started),
  * lang/dir, the status, title, canonical and hreflang links, an h1, and that there are no PHP warnings, console
- * errors, failed requests, broken images or sideways scrolling. Exits 1 on any failure.
+ * errors, failed requests, broken images or sideways scrolling. At phone width each page is also checked with
+ * axe-core against WCAG 2.1 A and AA. Exits 1 on any failure.
  */
 import { chromium } from 'playwright';
 import { execFileSync } from 'node:child_process';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { join, resolve } from 'node:path';
 
 const args = process.argv.slice(2);
@@ -42,6 +44,7 @@ for (const p of all) if (!pages.some((q) => q.key === p.key)) pages.push(p);
 pages.push({ key: 'not-found', path: 'no-such-page' });
 const detail = new Set(['home', 'project', 'property']);
 
+const axeSource = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
 const browser = await chromium.launch();
 const failures = [];
 
@@ -136,6 +139,20 @@ for (const lang of ['en', 'ar']) {
       if (info.php) problems.push('PHP warning or error in the page');
       for (const src of info.brokenImages) problems.push(`broken image: ${src}`);
       if (info.overflow > 1) problems.push(`scrolls sideways by ${info.overflow}px`);
+
+      if (viewport.name === 'mobile') {
+        await page.evaluate(axeSource);
+        const axe = await page.evaluate(() =>
+          axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } }),
+        );
+        for (const v of axe.violations) {
+          const where = v.nodes
+            .slice(0, 3)
+            .map((n) => n.target.join(' '))
+            .join(', ');
+          problems.push(`axe ${v.id} (${v.impact}) ${v.help} ×${v.nodes.length}: ${where}`);
+        }
+      }
 
       const label = `${design} ${lang} ${target.key} ${viewport.name}`;
       if (shots) await page.screenshot({ path: join(shots, `${label.replaceAll(' ', '-')}.png`), fullPage: false });

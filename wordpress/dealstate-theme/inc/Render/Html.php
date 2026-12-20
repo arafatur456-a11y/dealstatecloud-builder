@@ -88,7 +88,7 @@ final class Html {
 	public static function json( $value ): string {
 		return self::shortest_floats(
 			static function () use ( $value ) {
-				return (string) json_encode(
+				return (string) json_encode( // phpcs:ignore WordPress.WP.AlternativeFunctions.json_encode_json_encode -- runs outside WordPress too (parity tests); output must match the JS runtime byte for byte.
 					$value,
 					JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_LINE_TERMINATORS | JSON_THROW_ON_ERROR
 				);
@@ -142,7 +142,7 @@ final class Html {
 			// Shortest round-trip form, which is what JavaScript prints.
 			$text = self::shortest_floats(
 				static function () use ( $value ) {
-					return (string) json_encode( $value );
+					return (string) json_encode( $value ); // phpcs:ignore WordPress.WP.AlternativeFunctions.json_encode_json_encode -- runs outside WordPress too (parity tests); output must match the JS runtime byte for byte.
 				}
 			);
 			if ( preg_match( '/^(-?[\d.]+)[eE]([+-]?)(\d+)$/', $text, $m ) ) {

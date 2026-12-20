@@ -11,7 +11,7 @@ $dealstate_page = DealState\Theme::page();
 $dealstate_meta = $dealstate_page ? $dealstate_page['page'] : null;
 ?>
 <!doctype html>
-<html lang="<?php echo esc_attr( DealState\Theme::lang() ); ?>" dir="<?php echo 'ar' === DealState\Theme::lang() ? 'rtl' : 'ltr'; ?>" class="no-js<?php echo $dealstate_meta && $dealstate_meta['motionClass'] ? ' ' . esc_attr( $dealstate_meta['motionClass'] ) : ''; ?>"<?php echo $dealstate_meta ? ' data-digits="' . esc_attr( $dealstate_meta['digits'] ) . '"' : ''; ?>>
+<html <?php language_attributes(); ?> class="no-js<?php echo $dealstate_meta && $dealstate_meta['motionClass'] ? ' ' . esc_attr( $dealstate_meta['motionClass'] ) : ''; ?>"<?php echo $dealstate_meta ? ' data-digits="' . esc_attr( $dealstate_meta['digits'] ) . '"' : ''; ?>>
 <head>
 <meta charset="<?php bloginfo( 'charset' ); ?>">
 <meta name="viewport" content="width=device-width, initial-scale=1">

@@ -39,7 +39,7 @@ final class Validate {
 		self::in( $e, 'type', $p['type'] ?? null, array_keys( Model::TYPES ) );
 		self::in( $e, 'status', $p['status'] ?? null, Model::LISTING_STATUSES );
 		$rent = 'rent' === ( $p['purpose'] ?? '' );
-		if ( $rent !== in_array( $p['rent_period'] ?? null, array( 'yearly', 'monthly' ), true ) ) {
+		if ( in_array( $p['rent_period'] ?? null, array( 'yearly', 'monthly' ), true ) !== $rent ) {
 			$e[] = 'rent_period: ' . __( 'Rentals need a rent period; sales have none.', 'dealstate' );
 		}
 		if ( ( 'sold' === ( $p['status'] ?? '' ) && $rent ) || ( 'rented' === ( $p['status'] ?? '' ) && ! $rent ) ) {
@@ -139,7 +139,7 @@ final class Validate {
 			foreach ( $milestones as $m => $milestone ) {
 				self::text( $e, "paymentPlans.$i.milestones.$m.label", $milestone['label'] ?? null, 80, true );
 				$percent = $milestone['percent'] ?? null;
-				if ( ! is_int( $percent ) && ! is_float( $percent ) || $percent <= 0 || $percent > 100 ) {
+				if ( ( ! is_int( $percent ) && ! is_float( $percent ) ) || $percent <= 0 || $percent > 100 ) {
 					$e[] = "paymentPlans.$i.milestones.$m.percent: " . __( 'Use a percentage above 0 and up to 100.', 'dealstate' );
 				} else {
 					$total += $percent;
@@ -157,7 +157,7 @@ final class Validate {
 				$e[] = "progress.$i.date: " . __( 'Use a year and month (2027-06) or quarter (2027-Q2).', 'dealstate' );
 			}
 			$percent = $step['percent'] ?? null;
-			if ( ! is_int( $percent ) && ! is_float( $percent ) || $percent < 0 || $percent > 100 ) {
+			if ( ( ! is_int( $percent ) && ! is_float( $percent ) ) || $percent < 0 || $percent > 100 ) {
 				$e[] = "progress.$i.percent: " . __( 'Use a percentage from 0 to 100.', 'dealstate' );
 			}
 			self::text( $e, "progress.$i.caption", $step['caption'] ?? null, 500 );

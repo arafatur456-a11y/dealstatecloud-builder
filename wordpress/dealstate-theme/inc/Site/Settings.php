@@ -294,7 +294,7 @@ final class Settings {
 		$design = Theme::design();
 		$config = self::demo( $design )['config'];
 
-		$config['site']['id']        = 'wordpress';
+		$config['site']['id']        = 'wp-site';
 		$config['site']['languages'] = array(
 			'default' => self::main_lang(),
 			'enabled' => self::languages(),

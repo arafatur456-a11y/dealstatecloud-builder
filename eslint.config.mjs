@@ -13,6 +13,7 @@ export default tseslint.config(
       '**/next-env.d.ts',
       'out/**',
       '.tmp/**',
+      'tools/phpcs/vendor/**',
     ],
   },
   js.configs.recommended,

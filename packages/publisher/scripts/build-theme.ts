@@ -203,7 +203,7 @@ if (args.includes('--zip')) {
     throw new Error('Run "composer install --no-dev" in wordpress/dealstate-theme first');
   }
   // What a WordPress site needs; tests, Composer files and the like stay out.
-  const skip = /^(tests|node_modules|\.[^/]*|composer\.(json|lock)|phpunit[^/]*|vendor\/bin)(\/|$)/;
+  const skip = /^(tests|node_modules|\.[^/]*|README\.md|composer\.(json|lock)|phpunit[^/]*|vendor\/bin)(\/|$)/;
   const files: ZipEntry[] = [];
   const walk = (dir: string) => {
     for (const name of readdirSync(dir)) {

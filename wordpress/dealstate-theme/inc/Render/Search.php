@@ -198,7 +198,7 @@ final class Search {
 		preg_match_all( '~<li class="c-listing"[^>]*>(.*?)</li>~s', $html, $m );
 		return array_map(
 			static function ( $inner ) {
-				return html_entity_decode( strip_tags( $inner ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+				return html_entity_decode( strip_tags( $inner ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.strip_tags_strip_tags -- text of the theme's own rendered card markup, for matching only; never output.
 			},
 			$m[1]
 		);

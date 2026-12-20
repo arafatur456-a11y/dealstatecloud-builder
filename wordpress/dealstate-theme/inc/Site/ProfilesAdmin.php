@@ -88,7 +88,7 @@ final class ProfilesAdmin {
 		echo '<table class="form-table" role="presentation"><tbody>';
 		$url = Router::url( Settings::main_lang(), Profiles::PATH[ $kind ] . '/' . $user->user_nicename );
 		printf(
-			'<tr><th scope="row">%s</th><td><label><input type="checkbox" name="dsb_profile[public]" value="1"%s> %s</label><p class="description">%s <code>%s</code></p></td></tr>',
+			'<tr><th scope="row">%s</th><td><label><input type="checkbox" name="dsb_profile[public]" value="1"%s> %s</label><p class="description">%s <span dir="ltr">%s</span></p></td></tr>',
 			esc_html( self::both( 'Show', 'إظهار' ) ),
 			checked( '1', $meta( Profiles::META_PUBLIC ), false ),
 			esc_html( self::both( 'Show a public profile page on the site, linked from my listings and projects', 'إظهار صفحة ملف عامة في الموقع مرتبطة بعقاراتي ومشاريعي' ) ),

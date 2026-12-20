@@ -181,7 +181,7 @@ final class Store {
 		$post = wp_slash( $post );
 		$id   = $post['ID'] ? wp_update_post( $post, true ) : wp_insert_post( $post, true );
 		if ( is_wp_error( $id ) ) {
-			throw new \RuntimeException( $id->get_error_message() );
+			throw new \RuntimeException( $id->get_error_message() ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- plain text: shown with textContent in the importer and by WP-CLI, never as HTML.
 		}
 		return (int) $id;
 	}

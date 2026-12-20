@@ -65,3 +65,57 @@ release is signed off at the end.
 | Who | Date | Notes |
 | --- | --- | --- |
 | | | |
+
+# Release checklist: WordPress theme 1.0.0 (Phase 2)
+
+W8's "done when". The same marks: ✅ verified (where), ⏳ needs the live setup.
+
+## T1. Automated (every push, GitHub Actions)
+
+| | Item | Where |
+| --- | --- | --- |
+| ✅ | Same HTML as the static sites: 1,186 template views, 264 pages and 528 formatted values byte for byte | `wordpress` → `tests/parity.php` |
+| ✅ | Every page type of all 10 designs in EN/AR at phone and desktop width: design applied, runtime started, SEO tags, no PHP warnings, console errors or broken images | `wordpress` → `qa-theme.mjs` |
+| ✅ | Accessibility: axe WCAG 2.1 A/AA, no violations, on every page type of all 10 designs (EN/AR) and the theme's admin screens (EN/AR admin) | `qa-theme.mjs`, `qa-wp-admin.mjs` |
+| ✅ | Lighthouse mobile ≥ 90 in all four categories (dev-skyline, agent-noir; EN/AR) | `wordpress` (PHP 8.3) |
+| ✅ | PHP 8.0, 8.1, 8.2 and 8.3: `php -l`, parity, lead checks and every browser test | `wordpress` matrix |
+| ✅ | Content round trip of every demo; ERP records equal to the platform's; units and leads reach the mock ERP through the plugin contract | `wordpress` |
+| ✅ | Elementor 4.4.3: every field of a developer and an agent design edited and saved | `qa-elementor.mjs` |
+| ✅ | Listing search equal to the runtime's (about 440 searches), works without JavaScript; profiles in EN/AR | `wp-search-test.ts` |
+| ✅ | Every demo imported on a fresh WordPress equals its static demo; admin import and removal | `wp-import-test.ts` |
+| ✅ | Theme Check: no REQUIRED result beyond the accepted ones (see T2) | `scripts/theme-check.sh` (PHP 8.3) |
+| ✅ | The release ZIP installs in its own folder, serves a demo, holds readme, screenshot and autoloader, no tests | `scripts/wp-zip-test.sh` |
+
+## T2. Security and review (docs/SECURITY.md, "WordPress theme review")
+
+| | Item |
+| --- | --- |
+| ✅ | PHPCS (WordPress security, database, i18n; PHP 8.0+ compatibility): 0 errors, 0 warnings (`theme-standards`) |
+| ✅ | Every entry point reviewed: lead REST route (public, rate-limited), importer AJAX, demo removal, site pages, editors, profile fields, Elementor language, Customizer, redirects |
+| ✅ | No ERP key or password stored by the theme |
+| ✅ | Accepted on purpose, written down: own content types, taxonomies and roles (not for the WordPress.org directory); `ini_set( 'serialize_precision' )` around one `json_encode`; the ZIP's folder (`dealstate-theme`) differs from the text domain (`dealstate`) |
+
+## T3. Package
+
+| | Item |
+| --- | --- |
+| ✅ | Version 1.0.0 in `style.css`, `functions.php` and `readme.txt`; changelog |
+| ✅ | Licence GPLv2 or later with copyright notice; credits: mustache.php (MIT), 15 fonts (OFL 1.1, via Fontsource), demo art original |
+| ✅ | `screenshot.jpg` 1200 × 900 |
+| ✅ | ZIP: `npm run build:theme -- --zip`, about 3.4 MB, nothing downloaded at run time |
+
+## T4. Live (needs the real plugin, the ERP and the client's hosting)
+
+| | Item |
+| --- | --- |
+| ⏳ | With the real livix-saas plugin (not CI's stand-in) linked to the ERP: a listing and a project's units saved in WordPress appear in the ERP's property store |
+| ⏳ | A lead from a theme page appears in the ERP as a contact and a deal with its source |
+| ⏳ | Agent and developer accounts created by livix-saas show their profiles once approved |
+| ⏳ | On the client's hosting (Hostinger): upload the ZIP, import the chosen design, Lighthouse mobile ≥ 90 on the live address (EN and AR home) |
+| ⏳ | Demo listings removed before the site is linked to the live ERP |
+
+## Sign-off (theme)
+
+| Who | Date | Notes |
+| --- | --- | --- |
+| | | |

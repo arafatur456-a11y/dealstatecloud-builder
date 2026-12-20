@@ -114,7 +114,7 @@ final class Importer {
 	 */
 	public static function start( string $design ): array {
 		if ( ! in_array( $design, Theme::designs(), true ) ) {
-			throw new \InvalidArgumentException( "Unknown design $design" );
+			throw new \InvalidArgumentException( "Unknown design $design" ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- plain text: shown with textContent in the importer and by WP-CLI, never as HTML.
 		}
 		self::remove_demo_content();
 		$demo = Settings::demo( $design );
@@ -249,14 +249,14 @@ final class Importer {
 		$type   = wp_check_filetype( basename( $ref ), self::MIMES );
 		$upload = wp_upload_dir();
 		if ( '' === $source || ! $type['type'] || ! empty( $upload['error'] ) ) {
-			throw new \RuntimeException( "Cannot import $ref: " . ( $upload['error'] ? $upload['error'] : 'unknown file type' ) );
+			throw new \RuntimeException( "Cannot import $ref: " . ( $upload['error'] ? $upload['error'] : 'unknown file type' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- plain text: shown with textContent in the importer and by WP-CLI, never as HTML.
 		}
 		// The theme's own files, copied as they are (WordPress's upload checks refuse SVG, which the demos use).
 		wp_mkdir_p( $upload['path'] );
 		$name = wp_unique_filename( $upload['path'], sanitize_file_name( $design . '-' . basename( $ref ) ) );
 		$path = $upload['path'] . '/' . $name;
 		if ( ! copy( $source, $path ) ) {
-			throw new \RuntimeException( "Cannot copy $ref to the uploads folder" );
+			throw new \RuntimeException( "Cannot copy $ref to the uploads folder" ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- plain text: shown with textContent in the importer and by WP-CLI, never as HTML.
 		}
 		$id = wp_insert_attachment(
 			array(
@@ -270,7 +270,7 @@ final class Importer {
 			true
 		);
 		if ( is_wp_error( $id ) ) {
-			throw new \RuntimeException( "Cannot import $ref: " . $id->get_error_message() );
+			throw new \RuntimeException( "Cannot import $ref: " . $id->get_error_message() ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- plain text: shown with textContent in the importer and by WP-CLI, never as HTML.
 		}
 		$meta = array( 'file' => _wp_relative_upload_path( $path ) );
 		if ( in_array( $type['type'], array( 'image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif' ), true ) ) {

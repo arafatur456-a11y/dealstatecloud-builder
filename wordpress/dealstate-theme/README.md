@@ -5,13 +5,13 @@ rendered from **the same Mustache templates** (with [mustache.php](https://githu
 and styled by the same CSS. It needs the **livix-saas** plugin, which connects the site to the ERP: properties,
 projects and leads reach the ERP through it. The plan is in [docs/ARCHITECTURE.md §7](../../docs/ARCHITECTURE.md).
 
-Status: **W7** (search and profiles). `inc/Render` builds a page from a site's config and content (the same
+Status: **W8, release 1.0.0** (hardening and release). `inc/Render` builds a page from a site's config and content (the same
 shapes as the static sites, @dsb/schema) and renders it with the design's templates; `inc/Content` keeps listings
 and projects in WordPress and sends them to the ERP through livix-saas; `inc/Site` gives the site its addresses,
 settings, SEO tags and editable pages; `inc/Editor` makes each section an Elementor widget; `inc/Leads` takes the
 site's lead forms into livix-saas; `Site\Importer` turns a fresh site into any of the ten demos;
-`Render\Search` and `Site\Profiles` give the listing search and the agent and developer profiles. Hardening and
-release follow in W8.
+`Render\Search` and `Site\Profiles` give the listing search and the agent and developer profiles. W8 reviewed
+security and accessibility and packaged the release: see "Release" below and docs/RELEASE-CHECKLIST.md.
 
 ## Pages and settings
 
@@ -374,8 +374,40 @@ node scripts/lighthouse-theme.mjs --design dev-skyline --out lighthouse
 PHP's built-in server does not hand `.xml` addresses to WordPress, so `/wp-sitemap.xml` answers 404 there (it works
 on Apache, LiteSpeed and nginx).
 
-CI runs all of this on PHP 8.0 and 8.3 for the ten designs (job `wordpress`), with Elementor 4.4.3 active; the
-Elementor editor test runs for `dev-skyline` and `agent-noir`, and Lighthouse on PHP 8.3 for the same two.
+CI runs all of this on PHP 8.0, 8.1, 8.2 and 8.3 for the ten designs (job `wordpress`), with Elementor 4.4.3
+active; the Elementor editor test runs for `dev-skyline` and `agent-noir`, and Lighthouse on PHP 8.3 for the same
+two.
+
+## Release
+
+`npm run build:theme -- --zip` writes `out/theme/dealstate-theme.zip` (version in `style.css`, `functions.php`
+and `readme.txt`; changelog and credits in `readme.txt`). Before a release:
+
+- **Accessibility**: `qa-theme.mjs` runs axe-core (WCAG 2.1 A and AA) on every page type of the design in both
+  languages, and `qa-wp-admin.mjs` on the theme's admin markup (listing and project editor boxes, "Site pages",
+  "Import a demo", an agent's profile fields) with the admin in English and in Arabic. No violations allowed.
+- **Coding standards and security**: `tools/phpcs` (WordPress Coding Standards security, database and i18n
+  sniffs, PHP 8.0+ compatibility); CI job `theme-standards`. The review of every entry point is in
+  docs/SECURITY.md.
+
+  ```bash
+  cd tools/phpcs && composer install && vendor/bin/phpcs
+  ```
+
+- **Theme Check**: `scripts/theme-check.sh` runs the WordPress.org review plugin on the unpacked ZIP and fails
+  on any REQUIRED result except the accepted ones: the theme registers its own content types, taxonomies and
+  the agent and developer roles (it is set up by DealState, not offered in the WordPress.org directory), and
+  sets `serialize_precision` for one `json_encode` call so numbers match the JavaScript runtime.
+- **The ZIP itself**: `scripts/wp-zip-test.sh` unpacks it into a theme folder of its own on the test WordPress
+  (never the `dealstate-theme` folder, which links to the source), activates it with no settings, imports a demo
+  with WP-CLI and fetches its pages, stylesheet, fonts and runtime. It also checks that the ZIP holds `readme.txt`,
+  the screenshot and Composer's autoloader, and no tests or Composer files.
+
+```bash
+npm run build:theme -- --zip
+scripts/theme-check.sh
+scripts/wp-zip-test.sh
+```
 
 ## How the PHP renderer matches the Node renderer
 

@@ -1,0 +1,16 @@
+{
+  "name": "dealstate/phpcs-tools",
+  "description": "Static checks of the WordPress theme: WordPress Coding Standards (security, escaping, nonces, SQL) and PHP 8.0+ compatibility. Not shipped.",
+  "license": "GPL-2.0-or-later",
+  "require-dev": {
+    "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+    "phpcompatibility/phpcompatibility-wp": "^2.1",
+    "wp-coding-standards/wpcs": "^3.1"
+  },
+  "config": {
+    "allow-plugins": {
+      "dealerdirect/phpcodesniffer-composer-installer": true
+    },
+    "sort-packages": true
+  }
+}

@@ -208,8 +208,9 @@ final class Pages {
 		}
 		$uid  = rtrim( substr( $uid, 0, 32 ), '-' );
 		$base = rtrim( substr( $uid, 0, 29 ), '-' );
-		for ( $n = 2; in_array( $uid, $used, true ); $n++ ) {
-			$uid = $base . '-' . $n;
+		$n = 2;
+		while ( in_array( $uid, $used, true ) ) {
+			$uid = $base . '-' . $n++;
 		}
 		return $uid;
 	}

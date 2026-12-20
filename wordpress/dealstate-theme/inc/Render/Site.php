@@ -138,7 +138,7 @@ final class Site {
 	 */
 	public function page( string $path ): ?array {
 		foreach ( $this->pages() as $page ) {
-			if ( $page['path'] === trim( $path, '/' ) ) {
+			if ( trim( $path, '/' ) === $page['path'] ) {
 				return $page;
 			}
 		}

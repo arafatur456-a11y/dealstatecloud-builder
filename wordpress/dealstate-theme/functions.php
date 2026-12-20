@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'DEALSTATE_VERSION', '0.1.0' );
+define( 'DEALSTATE_VERSION', '1.0.0' );
 define( 'DEALSTATE_DIR', __DIR__ );
 define( 'DEALSTATE_DIST', __DIR__ . '/dist' );
 

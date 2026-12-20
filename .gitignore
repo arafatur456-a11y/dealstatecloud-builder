@@ -18,3 +18,6 @@ packages/bridge-php/src/storage/*
 /.dsb/
 # WordPress theme: Composer packages (installed by composer install; shipped inside the release ZIP)
 wordpress/dealstate-theme/vendor/
+# PHPCS tools (composer install in tools/phpcs)
+/tools/phpcs/vendor/
+/tools/phpcs/.phpcs-cache

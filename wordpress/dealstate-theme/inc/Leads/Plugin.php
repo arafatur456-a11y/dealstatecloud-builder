@@ -79,7 +79,7 @@ final class Plugin {
 			'created_at' => $now,
 			'updated_at' => $now,
 		);
-		if ( ! $wpdb->insert( \livix_saas_table( 'contacts' ), $row ) ) {
+		if ( ! $wpdb->insert( \livix_saas_table( 'contacts' ), $row ) ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- writes a row into the livix-saas CRM table, the same way the plugin does; nothing to cache.
 			return new \WP_Error( 'db', 'The contact could not be saved.' );
 		}
 		$contact = (int) $wpdb->insert_id;
@@ -95,7 +95,7 @@ final class Plugin {
 		if ( function_exists( 'livix_saas_pipeline_stages' ) && ! array_key_exists( $stage, (array) \livix_saas_pipeline_stages() ) ) {
 			$stage = 'new';
 		}
-		$inserted = $wpdb->insert(
+		$inserted = $wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- writes a row into the livix-saas CRM table, the same way the plugin does; nothing to cache.
 			\livix_saas_table( 'deals' ),
 			array(
 				'title'          => Lead::cut( sanitize_text_field( Lead::deal_title( $lead, $spec ) ), 255 ),

@@ -107,7 +107,7 @@ h1 {
 
 .badge--reserved,
 .badge--under-construction {
-  color: #a8651c;
+  color: #965a18;
 }
 
 .badge--sold,
@@ -142,6 +142,11 @@ h1 {
 
 .section:nth-of-type(even):not(.oa-court) {
   background: var(--surface-alt);
+}
+
+/* The sand band is darker than the page: links on it take a deeper terracotta to keep 4.5:1. */
+.section:nth-of-type(even):not(.oa-court) .link-arrow {
+  color: color-mix(in srgb, var(--c-primary) 85%, var(--c-text));
 }
 
 .card {

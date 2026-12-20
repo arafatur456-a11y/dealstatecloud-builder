@@ -1,0 +1,56 @@
+<?xml version="1.0"?>
+<ruleset name="DealState theme">
+	<description>Security, database, i18n and PHP 8.0+ compatibility checks for wordpress/dealstate-theme. Layout-only sniffs are left out: the theme keeps its own formatting.</description>
+
+	<file>../../wordpress/dealstate-theme</file>
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/dist/*</exclude-pattern>
+	<exclude-pattern>*/tests/*</exclude-pattern>
+	<arg name="extensions" value="php"/>
+	<arg value="sp"/>
+	<arg name="cache" value=".phpcs-cache"/>
+
+	<config name="installed_paths" value="vendor/wp-coding-standards/wpcs,vendor/phpcompatibility/php-compatibility,vendor/phpcompatibility/phpcompatibility-wp,vendor/phpcompatibility/phpcompatibility-paragonie,vendor/phpcsstandards/phpcsextra,vendor/phpcsstandards/phpcsutils"/>
+	<config name="testVersion" value="8.0-"/>
+	<config name="minimum_wp_version" value="6.4"/>
+
+	<!-- Escaping, nonces, input sanitising, SQL. -->
+	<rule ref="WordPress.Security"/>
+	<rule ref="WordPress.DB">
+		<!-- Performance hints, not security: listing and profile lookups need meta queries. -->
+		<exclude name="WordPress.DB.SlowDBQuery"/>
+	</rule>
+
+	<!-- Unsafe or discouraged PHP and WordPress functions. -->
+	<rule ref="WordPress.PHP"/>
+	<rule ref="WordPress.WP">
+		<!-- The theme reads its own bundled JSON files from disk, never URLs. -->
+		<exclude name="WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents"/>
+	</rule>
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="dealstate"/>
+			</property>
+		</properties>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="dealstate"/>
+				<element value="DealState"/>
+			</property>
+		</properties>
+	</rule>
+	<rule ref="WordPress.CodeAnalysis"/>
+	<rule ref="Generic.CodeAnalysis">
+		<!-- Hook and parent-class callbacks must keep their full signatures. -->
+		<exclude name="Generic.CodeAnalysis.UnusedFunctionParameter"/>
+	</rule>
+	<rule ref="Generic.PHP.BacktickOperator"/>
+	<rule ref="Generic.PHP.DeprecatedFunctions"/>
+	<rule ref="Squiz.PHP.Eval"/>
+
+	<!-- PHP 8.0 to the latest release. -->
+	<rule ref="PHPCompatibilityWP"/>
+</ruleset>

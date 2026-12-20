@@ -8,11 +8,15 @@
  * - a new listing in English and Arabic is published and reads back as entered;
  * - a rental without a rent period stays a draft and the editor says why;
  * - a unit added to a project in the units table becomes a property post of its own, and removing it deletes it.
+ * Then the theme's own admin markup is checked with axe-core (WCAG 2.1 A and AA), with the admin in English and
+ * in Arabic: the listing and project editor boxes, "Site pages", "Import a demo" and an agent's profile fields.
+ * (WordPress's own screens around them are WordPress's.)
  * Fails on PHP warnings, console errors or failed requests. Exits 1 on any failure.
  */
 import { chromium } from 'playwright';
 import { execFileSync } from 'node:child_process';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { join, resolve } from 'node:path';
 
 const args = process.argv.slice(2);
@@ -166,6 +170,46 @@ await page
   .click();
 await Promise.all([page.waitForURL(/post\.php\?post=\d+&action=edit/), page.click('#publish')]);
 check(php(`echo wp_json_encode( null === get_post( ${unitPost} ) );`), 'removing the unit deletes its post');
+
+// 4. Accessibility of the theme's admin markup, English and Arabic admin.
+const axeSource = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
+const audit = async (label, url, include) => {
+  await page.goto(`${base}${url}`, { waitUntil: 'networkidle' });
+  await page.evaluate(axeSource);
+  const result = await page.evaluate(
+    ([selectors]) =>
+      // eslint-disable-next-line no-undef
+      axe.run(
+        { include: selectors.filter((s) => document.querySelector(s)).map((s) => [s]) },
+        { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } },
+      ),
+    [include],
+  );
+  const found = await page.evaluate((selectors) => selectors.filter((s) => document.querySelector(s)), include);
+  const issues = result.violations.map(
+    (v) => `${v.id} (${v.impact}) ${v.help} ×${v.nodes.length}: ${v.nodes[0].target.join(' ')}`,
+  );
+  check(
+    found.length === include.length && issues.length === 0,
+    `${label}: axe WCAG 2.1 AA on ${found.length}/${include.length} theme parts${issues.length ? `: ${issues.join('; ')}` : ''}`,
+  );
+};
+const agentId = php(
+  "$u = get_user_by( 'login', 'qa-agent' ); echo $u ? $u->ID : wp_insert_user( array( 'user_login' => 'qa-agent', 'user_email' => 'qa-agent@example.com', 'user_pass' => wp_generate_password(), 'role' => 'houzez_agent' ) );",
+);
+const adminId = wp('user', 'get', 'admin', '--field=ID');
+const editors = ['#dsb-listing', '#dsb-listing-media', '#dsb-people'];
+const projectBoxes = ['#dsb-project', '#dsb-units', '#dsb-plans', '#dsb-masterplan', '#dsb-people'];
+for (const locale of ['en_US', 'ar']) {
+  wp('user', 'meta', 'update', adminId, 'locale', locale);
+  const lang = locale === 'ar' ? 'ar' : 'en';
+  await audit(`${lang} new listing`, '/wp-admin/post-new.php?post_type=property', editors);
+  await audit(`${lang} project`, `/wp-admin/post.php?post=${projectId}&action=edit`, projectBoxes);
+  await audit(`${lang} site pages`, '/wp-admin/themes.php?page=dealstate-pages', ['#wpbody-content .wrap']);
+  await audit(`${lang} import a demo`, '/wp-admin/themes.php?page=dealstate-import', ['#wpbody-content .wrap']);
+  await audit(`${lang} agent profile fields`, `/wp-admin/user-edit.php?user_id=${agentId}`, ['#dsb-profile']);
+}
+wp('user', 'meta', 'delete', adminId, 'locale');
 
 check(problems.length === 0, `no browser errors${problems.length ? `: ${problems.slice(0, 3).join('; ')}` : ''}`);
 await browser.close();

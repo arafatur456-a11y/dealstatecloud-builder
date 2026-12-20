@@ -1,7 +1,7 @@
 <section class="section mt-market" id="{{uid}}">
   <div class="container">
     {{> section-head}}
-    <div class="mt-market__wrap" data-reveal>
+    <div class="mt-market__wrap" tabindex="0" role="region" aria-label="{{t.marketTable}}" data-reveal>
       <table class="mt-market__table" style="--max: {{data.max}}">
         <thead>
           <tr><th scope="col">{{t.marketDistrict}}</th><th scope="col">{{t.marketPrice}}</th><th scope="col">{{t.marketChange}}</th><th scope="col">{{t.marketDays}}</th></tr>

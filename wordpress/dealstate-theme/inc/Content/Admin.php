@@ -803,6 +803,30 @@ final class Admin {
 	}
 
 	/**
+	 * A row's cells, each field named after its column (a table cell has no <label> of its own).
+	 *
+	 * @param callable $cells   Renders the cells.
+	 * @param string   $prefix  Name prefix.
+	 * @param array    $row     Row.
+	 * @param string[] $headers Column headings.
+	 * @return string
+	 */
+	private static function labelled_cells( callable $cells, string $prefix, array $row, array $headers ): string {
+		ob_start();
+		$cells( $prefix, $row );
+		$parts = explode( '<td', (string) ob_get_clean() );
+		foreach ( $parts as $column => &$part ) {
+			if ( 0 === $column || ! isset( $headers[ $column - 1 ] ) ) {
+				continue;
+			}
+			$label = esc_attr( $headers[ $column - 1 ] );
+			$part  = (string) preg_replace( '/<(input|select|textarea)\b(?![^>]*\baria-label=)(?![^>]*type="hidden")/', '<$1 aria-label="' . $label . '"', $part );
+		}
+		unset( $part );
+		return implode( '<td', $parts );
+	}
+
+	/**
 	 * Rows that can be added and removed; a <template> holds the empty row ("__i__" becomes a fresh index).
 	 *
 	 * @param string   $key     Field under dsb[].
@@ -818,11 +842,11 @@ final class Admin {
 		echo '<th><span class="screen-reader-text">' . esc_html__( 'Remove', 'dealstate' ) . '</span></th></tr></thead><tbody>';
 		foreach ( array_values( $rows ) as $i => $row ) {
 			echo '<tr>';
-			$cells( "dsb[$key][$i]", (array) $row );
+			echo self::labelled_cells( $cells, "dsb[$key][$i]", (array) $row, $headers ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the cells escape their values; labels escaped in labelled_cells().
 			echo '<td><button type="button" class="button-link dsb-row-remove">' . esc_html__( 'Remove', 'dealstate' ) . '</button></td></tr>';
 		}
 		echo '</tbody></table><template><tr>';
-		$cells( "dsb[$key][__i__]", array() );
+		echo self::labelled_cells( $cells, "dsb[$key][__i__]", array(), $headers ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- as above.
 		echo '<td><button type="button" class="button-link dsb-row-remove">' . esc_html__( 'Remove', 'dealstate' ) . '</button></td></tr></template>';
 		echo '<p><button type="button" class="button dsb-row-add">' . esc_html__( 'Add a row', 'dealstate' ) . '</button></p></div>';
 	}

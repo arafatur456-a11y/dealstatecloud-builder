@@ -28,6 +28,7 @@ final class Theme {
 		add_action( 'wp_head', array( self::class, 'js_class' ), 0 );
 		add_action( 'wp_head', array( self::class, 'head' ), 1 );
 		add_filter( 'pre_get_document_title', array( self::class, 'title' ) );
+		add_filter( 'language_attributes', array( self::class, 'language_attributes' ) );
 		add_action( 'wp_enqueue_scripts', array( self::class, 'lean' ), 100 );
 		add_action( 'init', array( self::class, 'no_emoji' ) );
 		add_action( 'admin_notices', array( self::class, 'plugin_notice' ) );
@@ -39,6 +40,9 @@ final class Theme {
 	public static function setup(): void {
 		load_theme_textdomain( 'dealstate', DEALSTATE_DIR . '/languages' );
 		add_theme_support( 'title-tag' );
+		add_theme_support( 'automatic-feed-links' );
+		// No comments on these sites: only the posts feed is linked.
+		add_filter( 'feed_links_show_comments_feed', '__return_false' );
 		add_theme_support( 'post-thumbnails' );
 		add_theme_support( 'custom-logo' );
 		add_theme_support( 'html5', array( 'search-form', 'gallery', 'caption', 'style', 'script' ) );
@@ -75,6 +79,19 @@ final class Theme {
 	 */
 	public static function lang(): string {
 		return Site\Router::lang();
+	}
+
+	/**
+	 * The <html> element's lang and dir on the site's pages: the page's language (/en/ or /ar/), not the admin's.
+	 *
+	 * @param string $output What WordPress would print.
+	 * @return string
+	 */
+	public static function language_attributes( $output ) {
+		if ( is_admin() || ! did_action( 'template_redirect' ) ) {
+			return $output;
+		}
+		return 'lang="' . esc_attr( self::lang() ) . '" dir="' . ( 'ar' === self::lang() ? 'rtl' : 'ltr' ) . '"';
 	}
 
 	/**
