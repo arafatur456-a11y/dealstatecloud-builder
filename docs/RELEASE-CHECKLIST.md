@@ -118,4 +118,4 @@ W8's "done when". The same marks: ✅ verified (where), ⏳ needs the live setup
 
 | Who | Date | Notes |
 | --- | --- | --- |
-| | | |
+| Project owner | 2026-12-20 | W8 signed off after reviewing the changes (commit e6d6d3d, CI run 50637508680 green on all 21 jobs). T4 live items stay open until the real livix-saas, the ERP address and the client's hosting are available. |
