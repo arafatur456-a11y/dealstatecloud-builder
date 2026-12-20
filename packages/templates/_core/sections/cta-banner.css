@@ -4,7 +4,8 @@
   overflow: hidden;
   isolation: isolate;
   text-align: center;
-  color: var(--hero-ink);
+  /* The veil is made from the page colour, so the page's text colour reads on it (light and dark designs alike). */
+  color: var(--c-text);
   background: var(--surface-alt);
 }
 .c-cta__bg {
