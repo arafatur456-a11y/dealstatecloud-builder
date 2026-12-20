@@ -58,6 +58,33 @@
   padding-block-start: var(--space-5);
   border-block-start: 1px solid var(--panel-line);
 }
+/* WordPress sites: the listing's agent (Format A sites have one agent: the site itself). */
+.c-pdetail__agent {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-block-start: var(--space-5);
+  padding-block-start: var(--space-5);
+  border-block-start: 1px solid var(--panel-line);
+}
+.c-pdetail__agent img {
+  inline-size: 56px;
+  block-size: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+}
+.c-pdetail__agent p {
+  display: grid;
+  margin: 0;
+}
+.c-pdetail__agent small,
+.c-pdetail__agent span {
+  color: var(--c-muted);
+}
+.c-pdetail__agent a {
+  font-weight: 600;
+}
 .c-map {
   position: relative;
   display: grid;

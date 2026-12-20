@@ -752,7 +752,7 @@ final class Admin {
 	 * @param string $ref   Reference.
 	 * @param string $kind  "image" or "file".
 	 */
-	private static function media_single( string $name, string $label, string $ref, string $kind = 'image' ): void {
+	public static function media_single( string $name, string $label, string $ref, string $kind = 'image' ): void {
 		echo '<div class="dsb-media" data-multiple="0" data-kind="' . esc_attr( $kind ) . '">';
 		if ( '' !== $label ) {
 			echo '<span class="dsb-media-label">' . esc_html( $label ) . '</span>';

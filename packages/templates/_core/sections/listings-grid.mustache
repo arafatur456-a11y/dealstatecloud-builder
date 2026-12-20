@@ -7,14 +7,14 @@
     {{#data.filters}}
     <form class="c-filters" data-filters role="search" aria-label="{{t.filterTitle}}">
       {{#facets.hasPurposes}}
-      <div class="field"><label for="{{uid}}-purpose">{{t.filterPurpose}}</label><select id="{{uid}}-purpose" name="purpose"><option value="">{{t.filterAny}}</option>{{#facets.purposes}}<option value="{{value}}">{{label}}</option>{{/facets.purposes}}</select></div>
+      <div class="field"><label for="{{uid}}-purpose">{{t.filterPurpose}}</label><select id="{{uid}}-purpose" name="purpose"><option value="">{{t.filterAny}}</option>{{#facets.purposes}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>{{/facets.purposes}}</select></div>
       {{/facets.hasPurposes}}
-      <div class="field"><label for="{{uid}}-type">{{t.filterType}}</label><select id="{{uid}}-type" name="type"><option value="">{{t.filterAny}}</option>{{#facets.types}}<option value="{{value}}">{{label}}</option>{{/facets.types}}</select></div>
-      <div class="field"><label for="{{uid}}-city">{{t.filterCity}}</label><select id="{{uid}}-city" name="city"><option value="">{{t.filterAny}}</option>{{#facets.cities}}<option value="{{value}}">{{label}}</option>{{/facets.cities}}</select></div>
-      <div class="field"><label for="{{uid}}-beds">{{t.filterBeds}}</label><select id="{{uid}}-beds" name="beds"><option value="">{{t.filterAny}}</option>{{#facets.beds}}<option value="{{value}}">{{label}}</option>{{/facets.beds}}</select></div>
-      <div class="field"><label for="{{uid}}-price">{{t.filterPrice}}</label><select id="{{uid}}-price" name="price"><option value="">{{t.filterAny}}</option>{{#facets.prices}}<option value="{{value}}">{{label}}</option>{{/facets.prices}}</select></div>
-      <div class="field"><label for="{{uid}}-sort">{{t.filterSort}}</label><select id="{{uid}}-sort" name="sort"><option value="">{{t.sortNewest}}</option><option value="price_asc">{{t.sortPriceAsc}}</option><option value="price_desc">{{t.sortPriceDesc}}</option><option value="area_desc">{{t.sortAreaDesc}}</option></select></div>
-      <div class="field c-filters__q"><label for="{{uid}}-q">{{t.filterQ}}</label><input id="{{uid}}-q" name="q" type="search" placeholder="{{t.filterQPlaceholder}}" autocomplete="off"></div>
+      <div class="field"><label for="{{uid}}-type">{{t.filterType}}</label><select id="{{uid}}-type" name="type"><option value="">{{t.filterAny}}</option>{{#facets.types}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>{{/facets.types}}</select></div>
+      <div class="field"><label for="{{uid}}-city">{{t.filterCity}}</label><select id="{{uid}}-city" name="city"><option value="">{{t.filterAny}}</option>{{#facets.cities}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>{{/facets.cities}}</select></div>
+      <div class="field"><label for="{{uid}}-beds">{{t.filterBeds}}</label><select id="{{uid}}-beds" name="beds"><option value="">{{t.filterAny}}</option>{{#facets.beds}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>{{/facets.beds}}</select></div>
+      <div class="field"><label for="{{uid}}-price">{{t.filterPrice}}</label><select id="{{uid}}-price" name="price"><option value="">{{t.filterAny}}</option>{{#facets.prices}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>{{/facets.prices}}</select></div>
+      <div class="field"><label for="{{uid}}-sort">{{t.filterSort}}</label><select id="{{uid}}-sort" name="sort"><option value="">{{t.sortNewest}}</option><option value="price_asc"{{#facets.sortIs.price_asc}} selected{{/facets.sortIs.price_asc}}>{{t.sortPriceAsc}}</option><option value="price_desc"{{#facets.sortIs.price_desc}} selected{{/facets.sortIs.price_desc}}>{{t.sortPriceDesc}}</option><option value="area_desc"{{#facets.sortIs.area_desc}} selected{{/facets.sortIs.area_desc}}>{{t.sortAreaDesc}}</option></select></div>
+      <div class="field c-filters__q"><label for="{{uid}}-q">{{t.filterQ}}</label><input id="{{uid}}-q" name="q" type="search"{{#facets.q}} value="{{facets.q}}"{{/facets.q}} placeholder="{{t.filterQPlaceholder}}" autocomplete="off"></div>
       <div class="c-filters__bar">
         <p class="c-filters__count" data-results-count aria-live="polite">{{facets.countLabel}}</p>
         <button class="btn btn--ghost btn--sm" type="reset">{{t.filterReset}}</button>
@@ -24,6 +24,6 @@
     <ul class="c-listings__grid" role="list" data-results>
       {{#data.source}}{{> property-card}}{{/data.source}}
     </ul>
-    {{#data.filters}}<p class="c-listings__empty" data-empty hidden>{{t.listingsEmpty}}</p>{{/data.filters}}
+    {{#data.filters}}<p class="c-listings__empty" data-empty{{^facets.none}} hidden{{/facets.none}}>{{t.listingsEmpty}}</p>{{/data.filters}}
   </div>
 </section>

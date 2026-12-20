@@ -16,6 +16,7 @@ require_once __DIR__ . '/Render/Media.php';
 require_once __DIR__ . '/Render/ContentViews.php';
 require_once __DIR__ . '/Render/FormView.php';
 require_once __DIR__ . '/Render/SectionView.php';
+require_once __DIR__ . '/Render/Search.php';
 require_once __DIR__ . '/Render/Site.php';
 require_once __DIR__ . '/Editor/Fields.php';
 require_once __DIR__ . '/Leads/Lead.php';

@@ -55,11 +55,19 @@ final class Site {
 	/** @var Templates */
 	private $templates;
 
-	/** @var array Options: year, assets {css, js}, preload {en: [], ar: []}, media (callable), endpoint. */
+	/**
+	 * Options: year, assets {css, js}, preload {en: [], ar: []}, media (callable), endpoint, people (callable:
+	 * "property"|"project", slug, Locale → {agent, developer} views or null; the WordPress sites' profiles).
+	 *
+	 * @var array
+	 */
 	private $options;
 
 	/** @var Media */
 	private $media;
+
+	/** @var array<string, string> The address's listing filters (Search::query()). */
+	private $query = array();
 
 	/**
 	 * @param array     $config          Site config.
@@ -79,6 +87,15 @@ final class Site {
 		$this->templates       = $templates;
 		$this->options         = $options;
 		$this->media           = new Media( $options['media'] ?? null );
+	}
+
+	/**
+	 * Listing filters from the address, applied to filterable listings grids (Search).
+	 *
+	 * @param array $query Search::query().
+	 */
+	public function set_query( array $query ): void {
+		$this->query = $query;
 	}
 
 	/**
@@ -170,17 +187,17 @@ final class Site {
 		$digits    = 'ar' === $lang ? $config['site']['languages']['digits'] : 'latn';
 		$locale    = new Locale( $lang, $digits, $this->strings[ $lang ] ?? array() );
 		$media     = $this->media;
-		$project   = $page['project'] ? ContentViews::project( $page['project'], $locale, $media ) : null;
-		$property  = $page['property'] ? ContentViews::property( $page['property'], $locale, $media ) : null;
+		$project   = $page['project'] ? $this->with_people( 'project', ContentViews::project( $page['project'], $locale, $media ), $locale ) : null;
+		$property  = $page['property'] ? $this->with_people( 'property', ContentViews::property( $page['property'], $locale, $media ), $locale ) : null;
 		$site      = $this->site_view( $locale, $not_found ? 'not-found' : $page['key'] );
 		$url       = ContentViews::page_url( $lang, $page['path'] );
-		$page_conf = $config['pages'][ $page['key'] ];
+		$page_conf = $page['conf'] ?? $config['pages'][ $page['key'] ];
 		$t         = $locale->strings;
 		$facets    = $this->facets( $locale );
 
 		$context  = array(
 			'locale'   => $locale,
-			'site'     => $site,
+			'site'     => $this->section_site( $site, $page, $property ?? $project ),
 			'project'  => $project,
 			'property' => $property,
 			'facets'   => $facets,
@@ -266,7 +283,7 @@ final class Site {
 						'title' => $locale->t( 'switchTo' ),
 					)
 					: null,
-				'jsonLd'       => 'home' === $page['key'] && ! $not_found ? Html::inline_json( $this->organization( $site, $lang ) ) : '',
+				'jsonLd'       => $not_found ? '' : ( 'home' === $page['key'] ? Html::inline_json( $this->organization( $site, $lang ) ) : ( isset( $page['jsonLd'] ) ? Html::inline_json( $page['jsonLd'] ) : '' ) ),
 			),
 			'site'               => $site,
 			't'                  => $t,
@@ -293,12 +310,12 @@ final class Site {
 	public function section_html( string $lang, array $page, array $section ): string {
 		$digits   = 'ar' === $lang ? $this->config['site']['languages']['digits'] : 'latn';
 		$locale   = new Locale( $lang, $digits, $this->strings[ $lang ] ?? array() );
-		$project  = $page['project'] ? ContentViews::project( $page['project'], $locale, $this->media ) : null;
-		$property = $page['property'] ? ContentViews::property( $page['property'], $locale, $this->media ) : null;
+		$project  = $page['project'] ? $this->with_people( 'project', ContentViews::project( $page['project'], $locale, $this->media ), $locale ) : null;
+		$property = $page['property'] ? $this->with_people( 'property', ContentViews::property( $page['property'], $locale, $this->media ), $locale ) : null;
 		return $this->section_in(
 			array(
 				'locale'   => $locale,
-				'site'     => $this->site_view( $locale, $page['key'] ),
+				'site'     => $this->section_site( $this->site_view( $locale, $page['key'] ), $page, $property ?? $project ),
 				'project'  => $project,
 				'property' => $property,
 				'facets'   => $this->facets( $locale ),
@@ -358,7 +375,55 @@ final class Site {
 				'dir'  => 'ar' === $lang ? 'rtl' : 'ltr',
 			),
 		);
+		if ( $this->query && 'listings-grid' === $section['type'] && ! empty( $data['filters'] ) && ! empty( $data['source'] ) ) {
+			$texts          = Search::card_texts( $this->templates->section( $section['type'], self::view( $view ) ) );
+			$applied        = Search::apply( $data, $context['facets'], $this->query, $texts, $locale );
+			$view['data']   = $applied['data'];
+			$view['facets'] = $applied['facets'];
+		}
 		return $this->templates->section( $section['type'], self::view( $view ) );
+	}
+
+	/**
+	 * A listing's or project's agent and developer (WordPress sites), from the "people" option.
+	 *
+	 * @param string $kind   "property" or "project".
+	 * @param array  $view   Its view.
+	 * @param Locale $locale Locale.
+	 * @return array
+	 */
+	private function with_people( string $kind, array $view, Locale $locale ): array {
+		$people = isset( $this->options['people'] ) ? call_user_func( $this->options['people'], $kind, $view['slug'], $locale ) : null;
+		foreach ( array( 'agent', 'developer' ) as $role ) {
+			if ( ! empty( $people[ $role ] ) ) {
+				$view[ $role ] = $people[ $role ];
+			}
+		}
+		return $view;
+	}
+
+	/**
+	 * The site view the page's sections see: on a profile page, the person's contact details and licence
+	 * (agent-bio shows the site's); on a listing or project with an agent, the agent's phone and WhatsApp.
+	 * The header and footer keep the site's.
+	 *
+	 * @param array      $site Site view.
+	 * @param array      $page The page.
+	 * @param array|null $item The page's property or project view.
+	 * @return array
+	 */
+	private function section_site( array $site, array $page, ?array $item ): array {
+		$person = $page['person'] ?? ( $item['agent'] ?? null );
+		if ( ! $person || ( empty( $person['contact'] ) && ! isset( $page['person'] ) ) ) {
+			return $site;
+		}
+		$site['contact'] = array_merge( $site['contact'], $person['contact'] );
+		if ( isset( $page['person'] ) ) {
+			// Never the site owner's licence or portrait on someone else's profile.
+			$site['licenses'] = $person['licenses'];
+			$site['profile']  = $person['profile'];
+		}
+		return $site;
 	}
 
 	/**

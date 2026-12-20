@@ -6,7 +6,7 @@
       <div class="prose" data-reveal>{{{descriptionHtml}}}</div>
       <h3 class="c-pdetail__sub" data-reveal>{{t.details}}</h3>
       <dl class="c-facts" data-reveal>
-        {{#facts}}<div><dt>{{label}}</dt><dd>{{value}}</dd></div>{{/facts}}
+        {{#facts}}<div><dt>{{label}}</dt><dd>{{value}}</dd></div>{{/facts}}{{#developer}}<div><dt>{{t.developerLabel}}</dt><dd><a href="{{url}}">{{name}}</a></dd></div>{{/developer}}
       </dl>
       {{#hasFeatures}}
       <h3 class="c-pdetail__sub" data-reveal>{{t.features}}</h3>
@@ -42,6 +42,12 @@
           {{#whatsappHref}}<a class="btn btn--ghost btn--sm" href="{{whatsappHref}}?text={{property.whatsappText}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> {{t.whatsapp}}</a>{{/whatsappHref}}
         </div>
         {{/site.contact}}
+        {{#agent}}
+        <div class="c-pdetail__agent">
+          {{#photo}}<img src="{{photo}}" alt="" loading="lazy" width="96" height="96">{{/photo}}
+          <p><small>{{t.agentLabel}}</small> <a href="{{url}}">{{name}}</a>{{#title}} <span>{{title}}</span>{{/title}}</p>
+        </div>
+        {{/agent}}
       </div>
     </aside>
   </div>

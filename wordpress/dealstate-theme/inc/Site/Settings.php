@@ -382,6 +382,9 @@ final class Settings {
 			}
 			return '';
 		}
+		if ( 'theme:assets/profile.svg' === $ref ) {
+			return get_theme_file_uri( 'assets/profile.svg' );
+		}
 		return preg_match( '#^https://#i', $ref ) ? $ref : '';
 	}
 

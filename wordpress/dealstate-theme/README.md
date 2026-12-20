@@ -5,12 +5,13 @@ rendered from **the same Mustache templates** (with [mustache.php](https://githu
 and styled by the same CSS. It needs the **livix-saas** plugin, which connects the site to the ERP: properties,
 projects and leads reach the ERP through it. The plan is in [docs/ARCHITECTURE.md §7](../../docs/ARCHITECTURE.md).
 
-Status: **W6** (demo importer). `inc/Render` builds a page from a site's config and content (the same
+Status: **W7** (search and profiles). `inc/Render` builds a page from a site's config and content (the same
 shapes as the static sites, @dsb/schema) and renders it with the design's templates; `inc/Content` keeps listings
 and projects in WordPress and sends them to the ERP through livix-saas; `inc/Site` gives the site its addresses,
 settings, SEO tags and editable pages; `inc/Editor` makes each section an Elementor widget; `inc/Leads` takes the
-site's lead forms into livix-saas; `Site\Importer` turns a fresh site into any of the ten demos. Search and
-profiles follow in W7, hardening in W8.
+site's lead forms into livix-saas; `Site\Importer` turns a fresh site into any of the ten demos;
+`Render\Search` and `Site\Profiles` give the listing search and the agent and developer profiles. Hardening and
+release follow in W8.
 
 ## Pages and settings
 
@@ -106,6 +107,50 @@ no lead is lost without anyone knowing.
 
 **WhatsApp.** The WhatsApp button, footer and contact links use the number in the Customizer
 (`https://wa.me/<number>`); on a property page the message names the property in the page's language.
+
+## Search
+
+The listings page's filters (purpose, type, city, bedrooms, price, words, sort) live in its address, as on the
+static sites: `/en/properties/?city=Riyadh&beds=3&sort=price_asc`. The home page's search form opens that address.
+In WordPress the **server applies them too** (`inc/Render/Search.php`, a port of the browser script's
+`matches()` and `compare()`): the page arrives with the matching listings in order, the others hidden, the form
+filled in and the count and empty message right. Search engines and visitors without JavaScript see the results,
+and the browser script, which still filters as the visitor changes the form, changes nothing on load. Values a
+filter does not offer are ignored, as a browser ignores them. Every listing is still on the page, so changing a
+filter needs no reload. WordPress's own search (`/?s=villa`, a search widget) opens the listings search.
+
+The static sites render the same templates: the new marks (`selected`, `hidden`, the search box's value) are left
+out when no filter is asked for, so the static pages are byte for byte as before.
+
+## Agent and developer profiles
+
+A site can show its agents, agencies and developers. They are WordPress accounts with the website account roles
+that livix-saas maps to ERP contact categories: **agent** profiles for `houzez_agent`, `houzez_agency` and
+`houzez_marketer`, **developer** profiles for `houzez_developer` and `houzez_development` (filter
+`dealstate_profile_kind` for other roles). The theme adds these roles when no theme or plugin has (livix-saas
+gives accounts these roles but does not create them; without the role WordPress would drop it). They can only
+read.
+
+- **Users → Profile** (or the account's edit screen) has a **Public profile** section: show a public profile (off
+  until ticked), name, title and "about" in English and Arabic, a photo (for those who may upload; otherwise an
+  administrator adds it), phone, WhatsApp, whether to show the email address and, for agents, the FAL licence.
+  Phone, WhatsApp and the licence use the meta keys livix-saas reads (`phone`, `whatsapp`, `val_number`), so the
+  ERP contact gets them too.
+- The listing and project editors have an **Agent and developer** box. A project's units follow the project.
+- The profile is at `/en/agents/<name>/` or `/en/developers/<name>/` (and `/ar/…`), only while the account has
+  chosen a public profile and is not waiting for approval in livix-saas (`livix_pending_approval`). Anything else
+  is the 404 page, and nothing links to it.
+- The page is made of the design's own sections, so it matches the rest of the site: the page heading
+  (`page-hero`: the name as the page's `h1`), then `agent-bio` (agent designs: photo, title, about, the number of
+  listings and projects, call and WhatsApp buttons, the FAL licence) or `about-split` (developer designs), then
+  the person's listings (`listings-grid`) and projects (`projects-grid`) where the design has them. Its title,
+  description, social image and JSON-LD (`RealEstateAgent` or `Organization`) are the person's. A profile without
+  a photo shows a neutral silhouette (`assets/profile.svg`), never the site owner's portrait.
+- A **listing** with an agent shows "Your agent" (photo, name linked to the profile, title) in its enquiry card,
+  and its call and WhatsApp buttons reach that agent (the site's own numbers when the agent has none). A
+  **project** lists its developer and agent in its key facts. Leads from the forms still go to the site's
+  livix-saas as before.
+- Public profiles are in the theme's sitemap, in each language.
 
 ## Importing a demo
 
@@ -247,6 +292,26 @@ Demo import:
   Then, on a fresh site with a listing of its own, the admin screen imports `agent-noir` and then `dev-oasis` in a
   browser, and "Remove the demo listings and projects" must leave only the own listing. It reinstalls WordPress,
   so run it last.
+
+Search and profiles:
+
+- `scripts/wp-search-test.ts --password <admin password>`: on `agent-noir`, `agent-coast` and `agent-metro`, about
+  150 searches each, in English and Arabic: every option of every filter, words from the listings (also in capitals
+  and with spaces), unknown and broken values (including markup, which must come back escaped) and two dozen mixed
+  filters. For each, the page WordPress sends must show what the browser script shows (same listings in the same
+  order, the others hidden, same count, empty state, chosen options and words), the script must keep the order,
+  and the results must be those of the runtime's own `matches()` and `compare()`. Also: a page without
+  JavaScript shows only the results, the home page's search form opens the filtered listings, and `?s=` goes to
+  the search. Then profiles: on `agent-noir`, the profile fields filled on an account screen and the agent chosen
+  in the listing editor (in a browser); the profile in both languages (heading, title, FAL licence, call and
+  WhatsApp, its listings, JSON-LD), the listing's link to it with the agent's phone, and that a profile that is
+  not public, waits for approval, is asked for under the other kind or does not exist is not found and not
+  linked; the sitemap lists public profiles only. On `dev-oasis`, a developer's profile with its projects and the
+  projects' links to it.
+
+```bash
+npx tsx scripts/wp-search-test.ts --password admin-test-pass --shots qa-shots/search
+```
 
 ```bash
 npx tsx scripts/wp-import-test.ts --password admin-test-pass --shots qa-shots/import

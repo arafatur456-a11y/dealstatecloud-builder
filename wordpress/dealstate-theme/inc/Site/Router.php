@@ -121,6 +121,13 @@ final class Router {
 		}
 		$lang = (string) get_query_var( 'dsb_lang' );
 		$main = Settings::main_lang();
+		// WordPress's own search (?s=…, the search widget) → the listings search, in the page's language.
+		if ( is_search() && ! is_customize_preview() && isset( ( Settings::demo()['config']['pages'] ?? array() )['listings'] ) ) {
+			$words = trim( (string) get_search_query( false ) );
+			$to    = self::url( in_array( $lang, Settings::languages(), true ) ? $lang : $main, 'properties' );
+			wp_safe_redirect( '' !== $words ? add_query_arg( 'q', rawurlencode( $words ), $to ) : $to, 302 );
+			exit;
+		}
 		if ( '' !== $lang ) {
 			$path = trim( (string) get_query_var( 'dsb_path' ), '/' );
 			// The static sites' addresses end with a slash; the same page has one address.
@@ -130,7 +137,7 @@ final class Router {
 				exit;
 			}
 			$site = Theme::site();
-			$page = $site && in_array( $lang, Settings::languages(), true ) ? $site->page( $path ) : null;
+			$page = $site && in_array( $lang, Settings::languages(), true ) ? ( $site->page( $path ) ?? Profiles::page( $lang, $path ) ) : null;
 			if ( $wp_query ) {
 				$wp_query->is_404  = false;
 				$wp_query->is_home = false;
@@ -347,6 +354,7 @@ final class Router {
 					$urls[] = self::url( $lang, $page['path'] );
 				}
 			}
+			$urls = array_merge( $urls, Profiles::urls() );
 		}
 		return $urls;
 	}

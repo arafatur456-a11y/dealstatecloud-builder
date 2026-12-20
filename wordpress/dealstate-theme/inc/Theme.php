@@ -126,6 +126,7 @@ final class Theme {
 				'preload'  => Site\Settings::preload(),
 				'media'    => array( Site\Settings::class, 'media_url' ),
 				'endpoint' => Leads\Intake::endpoint(),
+				'people'   => array( Site\Profiles::class, 'people' ),
 			)
 		);
 	}
@@ -143,6 +144,10 @@ final class Theme {
 			if ( ! $site || ! $request || empty( $request['page'] ) ) {
 				self::$page = array();
 			} else {
+				if ( 'site' === $request['kind'] ) {
+					// A public search: the filters only choose which listings are shown (Render\Search).
+					$site->set_query( Render\Search::query( wp_unslash( $_GET ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+				}
 				$parts      = $site->page_view( $request['lang'], $request['page'], 'not-found' === $request['kind'] );
 				self::$page = array(
 					'layout'   => Render\Site::view( $parts['layout'] ),

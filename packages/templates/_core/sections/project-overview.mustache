@@ -19,7 +19,7 @@
         <div><dt>{{t.location}}</dt><dd>{{location}}</dd></div>
         {{#handover}}<div><dt>{{t.handoverLabel}}</dt><dd>{{handover}}</dd></div>{{/handover}}
         {{#startingPrice}}<div><dt>{{t.startingFrom}}</dt><dd>{{startingPrice}}</dd></div>{{/startingPrice}}
-        {{#availability.total}}<div><dt>{{t.unitsAvailable}}</dt><dd>{{availability.label}}</dd></div>{{/availability.total}}
+        {{#availability.total}}<div><dt>{{t.unitsAvailable}}</dt><dd>{{availability.label}}</dd></div>{{/availability.total}}{{#developer}}<div><dt>{{t.developerLabel}}</dt><dd><a href="{{url}}">{{name}}</a></dd></div>{{/developer}}{{#agent}}<div><dt>{{t.agentLabel}}</dt><dd><a href="{{url}}">{{name}}</a></dd></div>{{/agent}}
       </dl>
       {{#mapUrl}}<a class="link-arrow" href="{{mapUrl}}" target="_blank" rel="noopener">{{t.openMap}} <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{{/mapUrl}}
     </aside>
