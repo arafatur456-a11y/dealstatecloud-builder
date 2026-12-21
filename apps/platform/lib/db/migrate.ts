@@ -1,10 +1,28 @@
 /**
  * Applies migrations/*.sql in name order, each once, recorded in schema_migrations. Statements are separated by
  * semicolons at line ends; the files hold plain DDL only.
+ *
+ * Safe to run from several server instances at once (Vercel starts many on a fresh database): a statement whose
+ * table, column, index or foreign key another run has just created is skipped, and recording is INSERT IGNORE.
+ * Works on MySQL 8, MariaDB 10.4+ (Hostinger) and TiDB.
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type mysql from 'mysql2/promise';
+
+/** "Already exists" answers: table, column, index name, foreign key name. */
+const ALREADY_DONE = new Set([1050, 1060, 1061, 1826]);
+
+/** The statements of a .sql file: comment lines dropped, split at semicolons that end a line. */
+export function statements(sql: string): string[] {
+  return sql
+    .split('\n')
+    .filter((line) => !line.trim().startsWith('--'))
+    .join('\n')
+    .split(/;\s*(?:\n|$)/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
 
 export async function migrate(pool: mysql.Pool, dir: string, log = (_: string) => {}): Promise<string[]> {
   await pool.query(
@@ -17,16 +35,14 @@ export async function migrate(pool: mysql.Pool, dir: string, log = (_: string) =
     .filter((f) => f.endsWith('.sql'))
     .sort()) {
     if (done.has(file)) continue;
-    const sql = readFileSync(join(dir, file), 'utf8')
-      .split('\n')
-      .filter((line) => !line.trim().startsWith('--'))
-      .join('\n');
-    for (const statement of sql
-      .split(/;\s*(?:\n|$)/)
-      .map((s) => s.trim())
-      .filter(Boolean))
-      await pool.query(statement);
-    await pool.query('INSERT INTO schema_migrations (name) VALUES (?)', [file]);
+    for (const statement of statements(readFileSync(join(dir, file), 'utf8'))) {
+      try {
+        await pool.query(statement);
+      } catch (error) {
+        if (!ALREADY_DONE.has((error as { errno?: number }).errno ?? 0)) throw error;
+      }
+    }
+    await pool.query('INSERT IGNORE INTO schema_migrations (name) VALUES (?)', [file]);
     applied.push(file);
     log(`applied ${file}`);
   }

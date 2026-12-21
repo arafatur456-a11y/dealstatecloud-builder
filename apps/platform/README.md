@@ -49,7 +49,15 @@ npm run platform
 2. Add `DATABASE_URL`, `DSB_ENCRYPTION_KEY`, `CRON_SECRET` and, once known, `DSB_ERP_URL` as environment
    variables. The database must be reachable from the internet, for example Hostinger's remote MySQL with remote
    access allowed.
-3. Run the migrations against that database once, from any machine: `DATABASE_URL=… npm run db:migrate -w @dsb/platform`.
+3. Create the tables. Any one of these is enough, and each is safe to repeat:
+   - nothing: every server start applies missing migrations itself (`instrumentation.ts`), so a fresh database
+     works on the first request. Set `DSB_AUTO_MIGRATE=0` to turn that off;
+   - from any machine: `DATABASE_URL='mysql://…' npm run db:migrate -w @dsb/platform`;
+   - in a SQL editor (TiDB Cloud's SQL Editor, phpMyAdmin): select the database (`USE test;`) and run
+     [`schema.sql`](schema.sql). It creates the same tables as `migrations/` and records them, so later migrations
+     still apply on top.
+
+   TiDB Cloud needs TLS: `mysql://USER:PASSWORD@HOST:4000/test?ssl={"rejectUnauthorized":true}`.
 
 `vercel.json` runs the scheduled job once a day (the most the Hobby plan allows). Changes are normally sent right after
 each save; the job only retries what failed, finishes publishes that ran out of time, and checks the health

@@ -53,6 +53,8 @@ const nextConfig: NextConfig = {
   outputFileTracingRoot: repoRoot,
   // The renderer reads designs, fonts and the prebuilt runtime from disk while it renders a preview.
   outputFileTracingIncludes: {
+    // instrumentation.ts brings a fresh database up to date (lib/db/ensure.ts) from these files.
+    '/**': ['./migrations/*.sql'],
     '/preview/**': renderFiles,
     '/onboarding': ['../../packages/templates/**/*'],
     // The builder reads the design's manifest and sample media.

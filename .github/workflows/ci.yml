@@ -41,7 +41,7 @@ jobs:
           tools: none
       - run: npm ci
       # The builder tests use a database of their own, next to the one the service creates.
-      - run: mysql -h 127.0.0.1 -uroot -proot -e "CREATE DATABASE dsb_test_builder; CREATE DATABASE dsb_test_erp; CREATE DATABASE dsb_test_publish; GRANT ALL ON dsb_test_builder.* TO 'dsb'@'%'; GRANT ALL ON dsb_test_erp.* TO 'dsb'@'%'; GRANT ALL ON dsb_test_publish.* TO 'dsb'@'%';"
+      - run: mysql -h 127.0.0.1 -uroot -proot -e "CREATE DATABASE dsb_test_builder; CREATE DATABASE dsb_test_erp; CREATE DATABASE dsb_test_publish; CREATE DATABASE dsb_test_schema_a; CREATE DATABASE dsb_test_schema_b; GRANT ALL ON dsb_test_schema_a.* TO 'dsb'@'%'; GRANT ALL ON dsb_test_schema_b.* TO 'dsb'@'%'; GRANT ALL ON dsb_test_builder.* TO 'dsb'@'%'; GRANT ALL ON dsb_test_erp.* TO 'dsb'@'%'; GRANT ALL ON dsb_test_publish.* TO 'dsb'@'%';"
       - run: npm run format:check
       - run: npm run lint
       - run: npm run typecheck
