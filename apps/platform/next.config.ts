@@ -40,6 +40,9 @@ const renderFiles = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Types are checked by `npm run check` (tsc -p apps/platform) in CI. A deploy may install production packages
+  // only (no TypeScript, @types or vitest), so `next build` does not repeat the check.
+  typescript: { ignoreBuildErrors: true },
   // Previewed sites use /en/about/ addresses like the published ones; the preview route adds missing slashes.
   skipTrailingSlashRedirect: true,
   // Workspace packages are TypeScript source.
