@@ -1,8 +1,10 @@
 import { readFileSync, readdirSync } from 'node:fs';
+import { createServer, type AddressInfo } from 'node:net';
 import { join } from 'node:path';
 import type mysql from 'mysql2/promise';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createDb, type Db } from '../lib/db/index';
+import { ensureSchema } from '../lib/db/ensure';
 import { migrate, statements } from '../lib/db/migrate';
 import { hit } from '../lib/rate-limit';
 
@@ -77,9 +79,44 @@ describe('schema.sql and the migrations', () => {
     expect(await migrate(b.pool, migrationsDir)).toEqual([]);
   });
 
+  it('adds the columns an earlier, interrupted run left out', async () => {
+    await reset(b.pool);
+    for (const file of ['0001_init.sql', '0002_builder.sql'])
+      for (const statement of statements(readFileSync(join(migrationsDir, file), 'utf8')))
+        await b.pool.query(statement);
+    await b.pool.query('ALTER TABLE sites ADD COLUMN erp_state VARCHAR(16) NULL AFTER revision');
+    await b.pool.query(statements(schemaSql).find((s) => s.includes('TABLE IF NOT EXISTS schema_migrations'))!);
+    await b.pool.query("INSERT INTO schema_migrations (name) VALUES ('0001_init.sql'), ('0002_builder.sql')");
+    expect(await migrate(b.pool, migrationsDir)).toEqual(['0003_erp_sync.sql', '0004_publish.sql']);
+    expect(await shape(b.pool)).toEqual(await shape(a.pool));
+  });
+
   it('the rate limit counter works on it', async () => {
     const results = [];
     for (let i = 0; i < 3; i += 1) results.push(await hit(a.db, 'schema:key', 2, 60_000));
     expect(results).toEqual([true, true, false]);
+  });
+});
+
+describe('migration files', () => {
+  it('add one column per ALTER TABLE (TiDB refuses AFTER a column added in the same statement)', () => {
+    for (const file of readdirSync(migrationsDir).filter((f) => f.endsWith('.sql')))
+      for (const statement of statements(readFileSync(join(migrationsDir, file), 'utf8')))
+        if (/^ALTER TABLE/i.test(statement))
+          expect(statement.match(/\bADD\b/gi), `${file}: ${statement}`).toHaveLength(1);
+  });
+
+  it('never hold the server back on a database that does not answer', async () => {
+    // Accepts connections and never says a word: what a firewalled or overloaded host looks like.
+    const silent = createServer(() => {});
+    await new Promise<void>((resolve) => silent.listen(0, '127.0.0.1', resolve));
+    const { port } = silent.address() as AddressInfo;
+    try {
+      const started = Date.now();
+      await ensureSchema({ DATABASE_URL: `mysql://nobody@127.0.0.1:${port}/none` }, 1_000);
+      expect(Date.now() - started).toBeLessThan(2_500);
+    } finally {
+      silent.close();
+    }
   });
 });

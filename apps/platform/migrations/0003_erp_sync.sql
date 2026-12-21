@@ -18,7 +18,8 @@ CREATE TABLE erp_outbox (
   CONSTRAINT erp_outbox_site_fk FOREIGN KEY (site_id) REFERENCES sites (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-ALTER TABLE sites
-  ADD COLUMN erp_state VARCHAR(16) NULL AFTER revision,
-  ADD COLUMN erp_synced_at DATETIME(3) NULL AFTER erp_state,
-  ADD COLUMN erp_error VARCHAR(255) NULL AFTER erp_synced_at;
+-- One column per statement: TiDB refuses AFTER a column added in the same ALTER, and a column that is
+-- already there (an earlier, interrupted run) is skipped on its own.
+ALTER TABLE sites ADD COLUMN erp_state VARCHAR(16) NULL AFTER revision;
+ALTER TABLE sites ADD COLUMN erp_synced_at DATETIME(3) NULL AFTER erp_state;
+ALTER TABLE sites ADD COLUMN erp_error VARCHAR(255) NULL AFTER erp_synced_at;

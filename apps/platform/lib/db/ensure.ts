@@ -16,7 +16,10 @@ export function migrationsDir(cwd = process.cwd()): string | null {
   return null;
 }
 
-export async function ensureSchema(env = process.env): Promise<void> {
+export async function ensureSchema(
+  env: Record<string, string | undefined> = process.env,
+  limitMs = 20_000,
+): Promise<void> {
   if (!env.DATABASE_URL || env.DSB_AUTO_MIGRATE === '0') return;
   const dir = migrationsDir();
   if (!dir) {
@@ -24,12 +27,25 @@ export async function ensureSchema(env = process.env): Promise<void> {
     return;
   }
   const { pool } = createDb(env.DATABASE_URL);
-  try {
-    const applied = await migrate(pool, dir);
-    if (applied.length) console.log(`[dsb] database migrated: ${applied.join(', ')}`);
-  } catch (error) {
-    console.error('[dsb] database migration failed:', error);
-  } finally {
-    await pool.end();
-  }
+  const run = (async () => {
+    try {
+      const applied = await migrate(pool, dir);
+      if (applied.length) console.log(`[dsb] database migrated: ${applied.join(', ')}`);
+    } catch (error) {
+      console.error('[dsb] database migration failed:', error);
+    } finally {
+      await pool.end().catch(() => {});
+    }
+  })();
+  // The server answers no request until this returns: never wait on a slow or unreachable database for long.
+  let timer: NodeJS.Timeout | undefined;
+  const late = new Promise<void>((resolve) => {
+    timer = setTimeout(() => {
+      console.error(`[dsb] database migration still running after ${limitMs} ms; the server starts meanwhile`);
+      resolve();
+    }, limitMs);
+    timer.unref?.();
+  });
+  await Promise.race([run, late]);
+  clearTimeout(timer);
 }

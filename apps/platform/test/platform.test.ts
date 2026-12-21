@@ -55,7 +55,8 @@ describe('crypto, phone numbers, ERP ids', () => {
     expect(sealed).not.toContain('kkkk');
     expect(decryptSecret(sealed)).toBe('k'.repeat(48));
     const [v, iv, tag, data] = sealed.split('.');
-    expect(() => decryptSecret([v, iv, tag, `A${data!.slice(1)}`].join('.'))).toThrow();
+    const changed = `${data!.startsWith('A') ? 'B' : 'A'}${data!.slice(1)}`;
+    expect(() => decryptSecret([v, iv, tag, changed].join('.'))).toThrow();
     expect(() => decryptSecret(sealed, Buffer.alloc(32, 1))).toThrow();
   });
 

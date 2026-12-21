@@ -39,10 +39,11 @@ CREATE TABLE publish_jobs (
   CONSTRAINT publish_jobs_site_fk FOREIGN KEY (site_id) REFERENCES sites (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-ALTER TABLE sites
-  ADD COLUMN published_at DATETIME(3) NULL AFTER erp_error,
-  ADD COLUMN published_revision INT UNSIGNED NULL AFTER published_at,
-  ADD COLUMN connection VARCHAR(16) NULL AFTER published_revision,
-  ADD COLUMN connected_at DATETIME(3) NULL AFTER connection,
-  ADD COLUMN health_checked_at DATETIME(3) NULL AFTER connected_at,
-  ADD COLUMN health TEXT NULL AFTER health_checked_at;
+-- One column per statement: TiDB refuses AFTER a column added in the same ALTER, and a column that is
+-- already there (an earlier, interrupted run) is skipped on its own.
+ALTER TABLE sites ADD COLUMN published_at DATETIME(3) NULL AFTER erp_error;
+ALTER TABLE sites ADD COLUMN published_revision INT UNSIGNED NULL AFTER published_at;
+ALTER TABLE sites ADD COLUMN connection VARCHAR(16) NULL AFTER published_revision;
+ALTER TABLE sites ADD COLUMN connected_at DATETIME(3) NULL AFTER connection;
+ALTER TABLE sites ADD COLUMN health_checked_at DATETIME(3) NULL AFTER connected_at;
+ALTER TABLE sites ADD COLUMN health TEXT NULL AFTER health_checked_at;
