@@ -37,7 +37,7 @@ const password = 'correct horse battery';
 // Sign up
 await page.goto(`${base}/`);
 await shot('01-home');
-await page.getByRole('link', { name: 'Start free' }).click();
+await page.getByRole('banner').getByRole('link', { name: 'Get started' }).click();
 await page.waitForURL('**/sign-up');
 await page.getByLabel('Your name').fill('Noura Al-Harbi');
 await page.getByLabel('Email').fill(email);

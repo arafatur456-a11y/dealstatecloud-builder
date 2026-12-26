@@ -332,6 +332,7 @@ jobs:
       - run: node scripts/qa-builder.mjs --shots qa-shots/builder
       - run: node scripts/qa-content.mjs --shots qa-shots/content
       - run: node scripts/qa-publish.mjs --shots qa-shots/publish
+      - run: node scripts/qa-templates.mjs --shots qa-shots/templates
       - if: failure()
         run: cat platform.log mock-erp.log
       - if: always()

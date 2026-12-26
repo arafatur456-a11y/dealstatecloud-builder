@@ -17,6 +17,8 @@ export function renderPreview(site: {
   updatedAt: Date;
   revision?: number;
   media: () => Promise<Map<string, Buffer>>;
+  /** Where the pages are served; the owner's preview by default. */
+  base?: string;
 }): Promise<Map<string, Buffer>> {
   const key = `${site.id}:${site.revision ?? 0}:${site.updatedAt.getTime()}`;
   const hit = cache.get(key);
@@ -39,7 +41,7 @@ export function renderPreview(site: {
       mediaRoot: starterMediaRoot(site.templateId),
       readMedia: (ref) => media.get(ref),
     });
-    const files = rebaseFiles(result.files, previewBase(site.id));
+    const files = rebaseFiles(result.files, site.base ?? previewBase(site.id));
     return new Map(files.map((f) => [f.path, Buffer.isBuffer(f.content) ? f.content : Buffer.from(f.content, 'utf8')]));
   })();
   cache.set(key, job);

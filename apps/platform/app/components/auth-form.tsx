@@ -9,9 +9,11 @@ interface Props {
   mode: 'sign-up' | 'sign-in';
   action: (state: FormState, form: FormData) => Promise<FormState>;
   t: Dictionary;
+  /** A design chosen in the gallery: kept through sign-up or sign-in, then opened in the wizard. */
+  template?: string | null;
 }
 
-export function AuthForm({ mode, action, t }: Props) {
+export function AuthForm({ mode, action, t, template }: Props) {
   const [state, submit, pending] = useActionState(action, {});
   const error = (name: string) => state.fields?.[name];
   const field = (name: string, label: Key, type: string, autoComplete: string, hint?: Key) => (
@@ -49,6 +51,7 @@ export function AuthForm({ mode, action, t }: Props) {
           {t[state.error]}
         </p>
       ) : null}
+      {template ? <input type="hidden" name="template" value={template} /> : null}
       {mode === 'sign-up' ? field('name', 'auth.name', 'text', 'name') : null}
       {field('email', 'auth.email', 'email', 'email')}
       {mode === 'sign-up'
@@ -58,7 +61,7 @@ export function AuthForm({ mode, action, t }: Props) {
         {t[mode === 'sign-up' ? 'auth.submitSignUp' : 'auth.submitSignIn']}
       </button>
       <Link
-        href={mode === 'sign-up' ? '/sign-in' : '/sign-up'}
+        href={`${mode === 'sign-up' ? '/sign-in' : '/sign-up'}${template ? `?template=${template}` : ''}`}
         className="text-center text-sm text-muted hover:text-gold"
       >
         {t[mode === 'sign-up' ? 'auth.toSignIn' : 'auth.toSignUp']}

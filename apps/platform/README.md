@@ -6,14 +6,14 @@ store, a private preview of each site in English and Arabic, and publishing with
 
 ## Environment
 
-| Variable             | What it is                                                                                     |
-| -------------------- | ---------------------------------------------------------------------------------------------- |
-| `DATABASE_URL`       | `mysql://user:password@host:3306/database`. MySQL 8 or MariaDB 10.6+ (Hostinger uses MariaDB). |
-| `DSB_ENCRYPTION_KEY` | 32 random bytes in base64. Encrypts each site's ERP key in the database. Never change it once sites exist. |
-| `DSB_ERP_URL`        | The ERP's base address, e.g. `https://erp.example.com`. Listings and units are sent to its property store. Without it, changes wait in the outbox. |
-| `CRON_SECRET`        | 16+ random characters. Protects the scheduled job `/api/cron/erp-sync` (Vercel Cron sends it as `Authorization: Bearer …`). |
-| `DSB_TEST_SITE_URL`  | Tests only, never in production: the local address published sites answer at (`http://127.0.0.1:4280` in `qa-publish.mjs`). The ERP is pointed there instead of the site's domain. |
-| `DSB_ALLOW_PRIVATE_HOSTS` | Tests only: `1` lets FTP/SFTP servers be on private addresses (127.0.0.1 in the tests). Production refuses them, so the platform cannot be pointed at its own network. |
+| Variable                  | What it is                                                                                                                                                                         |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `DATABASE_URL`            | `mysql://user:password@host:3306/database`. MySQL 8 or MariaDB 10.6+ (Hostinger uses MariaDB).                                                                                     |
+| `DSB_ENCRYPTION_KEY`      | 32 random bytes in base64. Encrypts each site's ERP key in the database. Never change it once sites exist.                                                                         |
+| `DSB_ERP_URL`             | The ERP's base address, e.g. `https://erp.example.com`. Listings and units are sent to its property store. Without it, changes wait in the outbox.                                 |
+| `CRON_SECRET`             | 16+ random characters. Protects the scheduled job `/api/cron/erp-sync` (Vercel Cron sends it as `Authorization: Bearer …`).                                                        |
+| `DSB_TEST_SITE_URL`       | Tests only, never in production: the local address published sites answer at (`http://127.0.0.1:4280` in `qa-publish.mjs`). The ERP is pointed there instead of the site's domain. |
+| `DSB_ALLOW_PRIVATE_HOSTS` | Tests only: `1` lets FTP/SFTP servers be on private addresses (127.0.0.1 in the tests). Production refuses them, so the platform cannot be pointed at its own network.             |
 
 Locally, copy `.env.example` to `.env.local` and fill it in. Make a key with:
 
@@ -23,6 +23,31 @@ node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
 
 Each site's ERP key is made on the server, stored only encrypted, and never sent to the browser. FTP and SFTP
 passwords, private keys and Vercel tokens are stored the same way and never sent back either.
+
+## Public pages and the catalog
+
+| Route                           | What it is                                                                               |
+| ------------------------------- | ---------------------------------------------------------------------------------------- |
+| `/`                             | The platform's home: hero, products, how it works, featured templates, plans             |
+| `/products`, `/products/<slug>` | Products hub with filters (`?filter=erp\|web\|soon`) and a page per product              |
+| `/templates`, `/templates/<id>` | Gallery of every design (`?filter=developer\|agent\|bilingual\|luxury`), live preview    |
+| `/templates/<id>/demo/…`        | The design's demo site, public, for the preview frame (forms are answered, sent nowhere) |
+| `/pricing`                      | Plans                                                                                    |
+
+Everything these pages list is in [`lib/catalog.ts`](lib/catalog.ts), English and Arabic side by side:
+
+- **A product:** one entry in `products`. Its card, its page at `/products/<slug>` and its filter tab follow.
+  `status: 'soon'` puts it under "Coming soon". The button goes to the ERP (`DSB_ERP_URL`), sign-up or any page.
+- **A plan:** one entry in `plans`. `priceMonthly: null` shows "Price coming soon"; set a price, and the billing
+  provider's price id in `billingPriceId`, once billing is connected.
+- **A header link:** one entry in `navLinks` (`enabled: false` hides it, as for Docs today).
+- **A template:** add the design to `packages/templates`, list it in `templateCatalog` (order, tags, featured), and
+  make its card picture with `node scripts/template-thumbnails.mjs http://localhost:3000` (a running platform). The
+  catalog test fails if a design is missing from the catalog or has no picture.
+
+**Use this template** goes to `/sign-up?template=<id>` (or `/onboarding?template=<id>` when signed in). Sign-up and
+sign-in keep the choice; the wizard opens at the brand step with that design, and creating the site opens the builder.
+`scripts/qa-templates.mjs` checks the whole path in a browser.
 
 ## Local database
 

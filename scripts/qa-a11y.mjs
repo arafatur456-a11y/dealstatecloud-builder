@@ -59,6 +59,17 @@ for (const lang of ['en', 'ar']) {
 
   await page.goto(`${base}/`);
   await audit(page, `${lang}-home`);
+  for (const path of [
+    '/products',
+    '/products/erp',
+    '/products/themes',
+    '/templates',
+    '/templates/dev-skyline',
+    '/pricing',
+  ]) {
+    await page.goto(base + path);
+    await audit(page, `${lang}-${path.slice(1).replaceAll('/', '-')}`);
+  }
   await page.goto(`${base}/sign-in`);
   await audit(page, `${lang}-sign-in`);
   await page.goto(`${base}/sign-up`);

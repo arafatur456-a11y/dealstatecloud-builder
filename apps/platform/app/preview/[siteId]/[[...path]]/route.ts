@@ -4,30 +4,13 @@
  */
 import { NextResponse, type NextRequest } from 'next/server';
 import { getDb } from '../../../../lib/db/index';
+import { contentType } from '../../../../lib/content-type';
 import { renderPreview } from '../../../../lib/preview';
 import { currentUser } from '../../../../lib/session';
 import { siteForOwner, siteMediaFiles } from '../../../../lib/sites';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
-
-const TYPES: Record<string, string> = {
-  html: 'text/html; charset=utf-8',
-  css: 'text/css; charset=utf-8',
-  js: 'text/javascript; charset=utf-8',
-  json: 'application/json',
-  svg: 'image/svg+xml',
-  png: 'image/png',
-  jpg: 'image/jpeg',
-  jpeg: 'image/jpeg',
-  webp: 'image/webp',
-  gif: 'image/gif',
-  avif: 'image/avif',
-  woff2: 'font/woff2',
-  pdf: 'application/pdf',
-  xml: 'application/xml',
-  txt: 'text/plain; charset=utf-8',
-};
 
 type Context = { params: Promise<{ siteId: string; path?: string[] }> };
 
@@ -63,11 +46,10 @@ export async function GET(request: NextRequest, context: Context) {
     body = files.get(`${lang}/404.html`) ?? files.get('404.html');
     file = '404.html';
   }
-  const ext = file.split('.').pop() ?? '';
   return new NextResponse(new Uint8Array(body!), {
     status,
     headers: {
-      'Content-Type': TYPES[ext] ?? 'application/octet-stream',
+      'Content-Type': contentType(file),
       'Cache-Control': 'private, no-store',
     },
   });

@@ -9,6 +9,7 @@ import { isLang, type Key } from '../lib/i18n';
 import { currentLang, LANG_COOKIE } from '../lib/lang';
 import { hit } from '../lib/rate-limit';
 import { clientIp, currentUser, endSession, requireUser, startSession } from '../lib/session';
+import { knownTemplate } from '../lib/marketing';
 import { createSite, deleteSite, onboardingSchema } from '../lib/sites';
 
 export interface FormState {
@@ -37,7 +38,8 @@ export async function signUp(_: FormState, form: FormData): Promise<FormState> {
   const result = await registerUser(db, parsed.data);
   if (!result.ok) return { error: 'auth.error.emailTaken', values };
   await startSession(result.user.id);
-  redirect('/onboarding');
+  const template = knownTemplate(form.get('template'));
+  redirect(template ? `/onboarding?template=${template}` : '/onboarding');
 }
 
 export async function signIn(_: FormState, form: FormData): Promise<FormState> {
@@ -53,7 +55,8 @@ export async function signIn(_: FormState, form: FormData): Promise<FormState> {
   if (!user) return { error: 'auth.error.credentials', values };
   await startSession(user.id);
   (await cookies()).set(LANG_COOKIE, user.lang, { path: '/', maxAge: 31_536_000, sameSite: 'lax' });
-  redirect('/dashboard');
+  const template = knownTemplate(form.get('template'));
+  redirect(template ? `/onboarding?template=${template}` : '/dashboard');
 }
 
 export async function signOut(): Promise<void> {
@@ -86,7 +89,8 @@ export async function createSiteAction(input: Record<string, string>): Promise<O
     console.error('[create-site] starter site invalid', result.problems);
     return { error: 'error.generic' };
   }
-  redirect(`/dashboard?created=${result.id}`);
+  // Started from the template gallery: straight into the builder with the new site.
+  redirect(input.open === 'builder' ? `/sites/${result.id}/edit` : `/dashboard?created=${result.id}`);
 }
 
 export async function deleteSiteAction(form: FormData): Promise<void> {

@@ -11,6 +11,8 @@ interface Props {
   email: string;
   templates: TemplateSummary[];
   action: (input: Record<string, string>) => Promise<OnboardingState>;
+  /** Chosen in the template gallery: the wizard starts at the brand step and ends in the builder. */
+  initialTemplate?: string | null;
 }
 
 const STEP_FIELDS: string[][] = [
@@ -22,9 +24,21 @@ const STEP_FIELDS: string[][] = [
 const REQUIRED = new Set(['category', 'templateId', 'nameEn', 'nameAr', 'phone', 'email']);
 const STEP_TITLES: Key[] = ['step.category', 'step.template', 'step.brand', 'step.contact'];
 
-export function Wizard({ t, lang, email, templates, action }: Props) {
-  const [step, setStep] = useState(0);
-  const [values, setValues] = useState<Record<string, string>>({ defaultLang: lang, email });
+export function Wizard({ t, lang, email, templates, action, initialTemplate }: Props) {
+  const chosen = templates.find((template) => template.id === initialTemplate);
+  const [step, setStep] = useState(chosen ? 2 : 0);
+  const [values, setValues] = useState<Record<string, string>>((): Record<string, string> =>
+    chosen
+      ? {
+          defaultLang: lang,
+          email,
+          category: chosen.category,
+          templateId: chosen.id,
+          primaryColor: chosen.colors.primary ?? '',
+          open: 'builder',
+        }
+      : { defaultLang: lang, email },
+  );
   const [errors, setErrors] = useState<Record<string, Key>>({});
   const [formError, setFormError] = useState<Key | null>(null);
   const [pending, startTransition] = useTransition();
@@ -37,6 +51,7 @@ export function Wizard({ t, lang, email, templates, action }: Props) {
       return rest;
     });
   };
+  const selected = templates.find((template) => template.id === values.templateId);
   const forCategory = templates.filter((template) => template.category === values.category);
 
   const checkStep = (index: number) => {
@@ -137,6 +152,16 @@ export function Wizard({ t, lang, email, templates, action }: Props) {
         ))}
       </div>
       <h1 className="mb-6 text-3xl font-semibold">{t[STEP_TITLES[step]!]}</h1>
+      {step >= 2 && selected ? (
+        <p className="-mt-3 mb-6 flex items-center gap-2 text-sm text-muted">
+          <span aria-hidden className="flex overflow-hidden rounded-full border border-line">
+            {['primary', 'accent', 'surface'].map((key) => (
+              <span key={key} className="size-3" style={{ background: selected.colors[key] }} />
+            ))}
+          </span>
+          {t['onboarding.chosen'].replace('{name}', selected.name[lang])}
+        </p>
+      ) : null}
       {formError ? (
         <p role="alert" className="mb-5 rounded-xl border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-danger">
           {t[formError]}

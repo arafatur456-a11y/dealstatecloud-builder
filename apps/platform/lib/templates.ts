@@ -11,6 +11,7 @@ export interface TemplateSummary {
   name: LocalizedText;
   description: LocalizedText;
   colors: Record<string, string>;
+  fonts: Record<'en' | 'ar', { heading: string; body: string }>;
 }
 
 export function listTemplates(): TemplateSummary[] {
@@ -31,6 +32,7 @@ export function listTemplates(): TemplateSummary[] {
         name: manifest.name,
         description: manifest.description,
         colors: manifest.tokens?.colors ?? {},
+        fonts: manifest.tokens?.fonts ?? { en: { heading: '', body: '' }, ar: { heading: '', body: '' } },
       } satisfies TemplateSummary;
     })
     .sort((a, b) => a.id.localeCompare(b.id));

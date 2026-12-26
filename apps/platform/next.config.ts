@@ -54,7 +54,14 @@ const nextConfig: NextConfig = {
   // The renderer reads designs, fonts and the prebuilt runtime from disk while it renders a preview.
   outputFileTracingIncludes: {
     // instrumentation.ts brings a fresh database up to date (lib/db/ensure.ts) from these files.
-    '/**': ['./migrations/*.sql'],
+    '/**': [
+      './migrations/*.sql',
+      // The public pages, sign-up and sign-in list the designs (lib/templates.ts listTemplates).
+      '../../packages/templates/*/manifest.json',
+      '../../packages/templates/*/demo/site.json',
+    ],
+    // The gallery's live preview renders each design's demo site.
+    '/templates/**': renderFiles,
     '/preview/**': renderFiles,
     '/onboarding': ['../../packages/templates/**/*'],
     // The builder reads the design's manifest and sample media.
@@ -67,6 +74,7 @@ const nextConfig: NextConfig = {
     return [
       { source: '/:path*', headers: securityHeaders },
       { source: '/preview/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+      { source: '/templates/:id/demo/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
     ];
   },
 };
