@@ -1,0 +1,17 @@
+<section class="cp-stats" id="{{uid}}">
+  <div class="container">
+    <div class="cp-stats__head">
+      {{#data.eyebrow}}<p class="eyebrow" data-reveal>{{data.eyebrow}}</p>{{/data.eyebrow}}
+      <h2 data-reveal>{{data.title}}</h2>
+      {{#data.intro}}<p class="lead" data-reveal>{{data.intro}}</p>{{/data.intro}}
+    </div>
+    <dl class="cp-stats__grid">
+      {{#data.items}}
+      <div class="cp-stat{{#last}} cp-stat--accent{{/last}}" data-reveal data-reveal-delay="{{index}}00">
+        <dt>{{label}}</dt>
+        <dd><bdi><span class="cp-stat__num" dir="ltr">{{prefix}}<span data-count-to="{{value}}">{{valueFmt}}</span>{{suffix}}</span>{{#unit}} <span class="cp-stat__unit">{{unit}}</span>{{/unit}}</bdi></dd>
+      </div>
+      {{/data.items}}
+    </dl>
+  </div>
+</section>

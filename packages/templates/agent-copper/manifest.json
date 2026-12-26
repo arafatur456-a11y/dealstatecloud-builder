@@ -1,0 +1,874 @@
+{
+  "$schema": "../../schema/json-schema/template-manifest.schema.json",
+  "id": "agent-copper",
+  "version": "1.0.0",
+  "category": "agent",
+  "name": {
+    "en": "Copper",
+    "ar": "نحاس"
+  },
+  "description": {
+    "en": "Flagship agency design: charcoal and warm cream with copper light, an oversized wordmark, depth and motion. Arabic first.",
+    "ar": "تصميم الوكالة الرئيسي: فحمي وكريمي دافئ مع ضوء نحاسي وشعار نصي كبير وعمق وحركة. العربية أولاً."
+  },
+  "tokens": {
+    "colors": {
+      "primary": "#D4955E",
+      "surface": "#F5F2EC",
+      "text": "#0E0F10",
+      "accent": "#E0A36D",
+      "ink": "#0E0F10",
+      "ink_soft": "#141517",
+      "paper": "#FBF9F5",
+      "copper_deep": "#9A5A2B"
+    },
+    "fonts": {
+      "en": {
+        "heading": "Fraunces",
+        "body": "DM Sans"
+      },
+      "ar": {
+        "heading": "Cairo",
+        "body": "IBM Plex Sans Arabic"
+      }
+    },
+    "radius": "lg",
+    "motion": "full"
+  },
+  "pages": ["home", "listings", "property", "about", "contact"],
+  "use": [
+    "listings-grid",
+    "agent-bio",
+    "sold-portfolio",
+    "testimonials",
+    "mortgage",
+    "viewing-cta",
+    "stats",
+    "faq",
+    "page-hero",
+    "property-hero",
+    "property-details",
+    "contact-details",
+    "lead-form",
+    "rich-text",
+    "cta-banner",
+    "about-split"
+  ],
+  "sections": [
+    {
+      "type": "cp-hero",
+      "label": {
+        "en": "Wordmark hero",
+        "ar": "واجهة الشعار الكبير"
+      },
+      "description": {
+        "en": "Full-height photo with depth, an oversized wordmark, the headline, two buttons and a card for one featured home.",
+        "ar": "صورة بعمق كامل الشاشة وشعار نصي كبير والعنوان وزران وبطاقة لمنزل مميز."
+      },
+      "pages": ["home"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "wordmark": {
+          "kind": "text",
+          "label": {
+            "en": "Wordmark",
+            "ar": "الشعار النصي"
+          },
+          "max": 24,
+          "help": {
+            "en": "Large letters behind the headline. Leave empty to hide.",
+            "ar": "حروف كبيرة خلف العنوان. اتركه فارغاً لإخفائه."
+          }
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 110,
+          "required": true
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "max": 320,
+          "multiline": true
+        },
+        "primary": {
+          "kind": "link",
+          "label": {
+            "en": "Main button",
+            "ar": "الزر الرئيسي"
+          }
+        },
+        "secondary": {
+          "kind": "link",
+          "label": {
+            "en": "Second button",
+            "ar": "الزر الثاني"
+          }
+        },
+        "image": {
+          "kind": "image",
+          "label": {
+            "en": "Background photo",
+            "ar": "صورة الخلفية"
+          }
+        },
+        "featured": {
+          "kind": "ref",
+          "label": {
+            "en": "Featured home",
+            "ar": "المنزل المميز"
+          },
+          "collection": "properties",
+          "maxItems": 1
+        },
+        "featuredLabel": {
+          "kind": "text",
+          "label": {
+            "en": "Card label",
+            "ar": "عنوان البطاقة"
+          },
+          "max": 40
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "Find a home that feels like yours",
+          "ar": "اعثر على منزل يشعر بأنه لك"
+        },
+        "featured": {
+          "sort": "featured",
+          "limit": 1
+        },
+        "featuredLabel": {
+          "en": "Featured",
+          "ar": "مميز"
+        }
+      }
+    },
+    {
+      "type": "cp-search",
+      "label": {
+        "en": "Search bar with tags",
+        "ar": "شريط البحث مع الوسوم"
+      },
+      "description": {
+        "en": "Search by purpose, city, type, bedrooms and budget, with quick links below it. Results open on the listings page.",
+        "ar": "بحث حسب نوع العملية والمدينة ونوع العقار والغرف والميزانية، مع روابط سريعة. تظهر النتائج في صفحة العقارات."
+      },
+      "pages": ["home", "about", "listings"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 110
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "max": 320,
+          "multiline": true
+        },
+        "tags": {
+          "kind": "list",
+          "label": {
+            "en": "Quick links",
+            "ar": "روابط سريعة"
+          },
+          "item": {
+            "link": {
+              "kind": "link",
+              "label": {
+                "en": "Link",
+                "ar": "الرابط"
+              },
+              "required": true
+            }
+          },
+          "max": 8,
+          "itemLabel": {
+            "en": "Quick link",
+            "ar": "رابط سريع"
+          }
+        }
+      },
+      "defaults": {}
+    },
+    {
+      "type": "cp-stats",
+      "label": {
+        "en": "Dark figures band",
+        "ar": "شريط الأرقام الداكن"
+      },
+      "description": {
+        "en": "Four figures on a dark band that count up as they appear; the last one is set in copper.",
+        "ar": "أربعة أرقام على شريط داكن تتزايد عند ظهورها، والأخير باللون النحاسي."
+      },
+      "pages": ["home", "about"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 110,
+          "required": true
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "max": 320,
+          "multiline": true
+        },
+        "items": {
+          "kind": "list",
+          "label": {
+            "en": "Figures",
+            "ar": "الأرقام"
+          },
+          "item": {
+            "prefix": {
+              "kind": "text",
+              "label": {
+                "en": "Before the number",
+                "ar": "قبل الرقم"
+              },
+              "max": 4,
+              "localized": false
+            },
+            "value": {
+              "kind": "number",
+              "label": {
+                "en": "Number",
+                "ar": "الرقم"
+              },
+              "min": 0,
+              "step": 0.1,
+              "required": true
+            },
+            "suffix": {
+              "kind": "text",
+              "label": {
+                "en": "After the number",
+                "ar": "بعد الرقم"
+              },
+              "max": 4,
+              "localized": false,
+              "help": {
+                "en": "Sign such as % or /5.",
+                "ar": "رمز مثل % أو ‎/5."
+              }
+            },
+            "unit": {
+              "kind": "text",
+              "label": {
+                "en": "Unit",
+                "ar": "الوحدة"
+              },
+              "max": 24
+            },
+            "label": {
+              "kind": "text",
+              "label": {
+                "en": "Label",
+                "ar": "الوصف"
+              },
+              "max": 60,
+              "required": true
+            }
+          },
+          "max": 4,
+          "min": 1,
+          "itemLabel": {
+            "en": "Figure",
+            "ar": "رقم"
+          }
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "Local knowledge. Real results.",
+          "ar": "معرفة محلية. نتائج ملموسة."
+        }
+      }
+    },
+    {
+      "type": "cp-districts",
+      "label": {
+        "en": "Neighbourhoods",
+        "ar": "الأحياء"
+      },
+      "description": {
+        "en": "A grid of neighbourhood cards with a photo, the city and a short note.",
+        "ar": "شبكة بطاقات للأحياء بصورة والمدينة وملاحظة قصيرة."
+      },
+      "pages": ["home", "about", "listings"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 110,
+          "required": true
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "max": 320,
+          "multiline": true
+        },
+        "cta": {
+          "kind": "link",
+          "label": {
+            "en": "Button",
+            "ar": "الزر"
+          }
+        },
+        "items": {
+          "kind": "list",
+          "label": {
+            "en": "Neighbourhoods",
+            "ar": "الأحياء"
+          },
+          "item": {
+            "name": {
+              "kind": "text",
+              "label": {
+                "en": "Name",
+                "ar": "الاسم"
+              },
+              "max": 40,
+              "required": true
+            },
+            "city": {
+              "kind": "text",
+              "label": {
+                "en": "City",
+                "ar": "المدينة"
+              },
+              "max": 40
+            },
+            "note": {
+              "kind": "text",
+              "label": {
+                "en": "Note",
+                "ar": "ملاحظة"
+              },
+              "max": 60
+            },
+            "image": {
+              "kind": "image",
+              "label": {
+                "en": "Photo",
+                "ar": "الصورة"
+              }
+            },
+            "link": {
+              "kind": "link",
+              "label": {
+                "en": "Link",
+                "ar": "الرابط"
+              }
+            }
+          },
+          "max": 9,
+          "min": 1,
+          "itemLabel": {
+            "en": "Neighbourhood",
+            "ar": "حي"
+          }
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "The Kingdom, one neighbourhood at a time",
+          "ar": "المملكة، حياً تلو الآخر"
+        }
+      }
+    },
+    {
+      "type": "cp-services",
+      "label": {
+        "en": "Numbered services",
+        "ar": "الخدمات المرقمة"
+      },
+      "description": {
+        "en": "Three or four services numbered /01, /02…, each with a short text and a link.",
+        "ar": "ثلاث أو أربع خدمات مرقمة ‎/01 و‎/02… لكل منها نص قصير ورابط."
+      },
+      "pages": ["home", "about", "contact"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 110,
+          "required": true
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "max": 320,
+          "multiline": true
+        },
+        "items": {
+          "kind": "list",
+          "label": {
+            "en": "Services",
+            "ar": "الخدمات"
+          },
+          "item": {
+            "title": {
+              "kind": "text",
+              "label": {
+                "en": "Title",
+                "ar": "العنوان"
+              },
+              "max": 60,
+              "required": true
+            },
+            "text": {
+              "kind": "text",
+              "label": {
+                "en": "Text",
+                "ar": "النص"
+              },
+              "max": 240,
+              "multiline": true
+            },
+            "link": {
+              "kind": "link",
+              "label": {
+                "en": "Link",
+                "ar": "الرابط"
+              }
+            }
+          },
+          "max": 4,
+          "min": 1,
+          "itemLabel": {
+            "en": "Service",
+            "ar": "خدمة"
+          }
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "Your property in good hands",
+          "ar": "عقارك في أيدٍ أمينة"
+        }
+      }
+    },
+    {
+      "type": "cp-team",
+      "label": {
+        "en": "Team split",
+        "ar": "الفريق"
+      },
+      "description": {
+        "en": "Text and a button beside a large photo, with the team's portraits below it.",
+        "ar": "نص وزر بجانب صورة كبيرة، وصور أعضاء الفريق أسفلها."
+      },
+      "pages": ["home", "about"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 110,
+          "required": true
+        },
+        "text": {
+          "kind": "text",
+          "label": {
+            "en": "Text",
+            "ar": "النص"
+          },
+          "max": 600,
+          "multiline": true
+        },
+        "cta": {
+          "kind": "link",
+          "label": {
+            "en": "Button",
+            "ar": "الزر"
+          }
+        },
+        "image": {
+          "kind": "image",
+          "label": {
+            "en": "Photo",
+            "ar": "الصورة"
+          }
+        },
+        "members": {
+          "kind": "list",
+          "label": {
+            "en": "Team members",
+            "ar": "أعضاء الفريق"
+          },
+          "item": {
+            "name": {
+              "kind": "text",
+              "label": {
+                "en": "Name",
+                "ar": "الاسم"
+              },
+              "max": 60,
+              "required": true
+            },
+            "role": {
+              "kind": "text",
+              "label": {
+                "en": "Role",
+                "ar": "المنصب"
+              },
+              "max": 60
+            },
+            "photo": {
+              "kind": "image",
+              "label": {
+                "en": "Portrait",
+                "ar": "الصورة الشخصية"
+              }
+            }
+          },
+          "max": 6,
+          "itemLabel": {
+            "en": "Member",
+            "ar": "عضو"
+          }
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "A local team. A personal service.",
+          "ar": "فريق محلي. خدمة شخصية."
+        }
+      }
+    },
+    {
+      "type": "cp-journal",
+      "label": {
+        "en": "Journal",
+        "ar": "المجلة"
+      },
+      "description": {
+        "en": "Three article cards with a photo, topic, date and summary.",
+        "ar": "ثلاث بطاقات مقالات بصورة وموضوع وتاريخ وملخص."
+      },
+      "pages": ["home", "about"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 110,
+          "required": true
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "max": 320,
+          "multiline": true
+        },
+        "cta": {
+          "kind": "link",
+          "label": {
+            "en": "Button",
+            "ar": "الزر"
+          }
+        },
+        "items": {
+          "kind": "list",
+          "label": {
+            "en": "Articles",
+            "ar": "المقالات"
+          },
+          "item": {
+            "topic": {
+              "kind": "text",
+              "label": {
+                "en": "Topic",
+                "ar": "الموضوع"
+              },
+              "max": 30
+            },
+            "date": {
+              "kind": "text",
+              "label": {
+                "en": "Date",
+                "ar": "التاريخ"
+              },
+              "max": 30
+            },
+            "title": {
+              "kind": "text",
+              "label": {
+                "en": "Title",
+                "ar": "العنوان"
+              },
+              "max": 100,
+              "required": true
+            },
+            "summary": {
+              "kind": "text",
+              "label": {
+                "en": "Summary",
+                "ar": "الملخص"
+              },
+              "max": 220,
+              "multiline": true
+            },
+            "image": {
+              "kind": "image",
+              "label": {
+                "en": "Photo",
+                "ar": "الصورة"
+              }
+            },
+            "link": {
+              "kind": "link",
+              "label": {
+                "en": "Link",
+                "ar": "الرابط"
+              }
+            }
+          },
+          "max": 6,
+          "min": 1,
+          "itemLabel": {
+            "en": "Article",
+            "ar": "مقال"
+          }
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "Ideas and insight for your next move",
+          "ar": "أفكار ورؤى لخطوتك القادمة"
+        }
+      }
+    },
+    {
+      "type": "cp-valuation",
+      "label": {
+        "en": "Valuation band",
+        "ar": "شريط التقييم"
+      },
+      "description": {
+        "en": "A copper-lit band with a short pitch, three points and a valuation form that sends the lead to the ERP.",
+        "ar": "شريط بإضاءة نحاسية مع نص قصير وثلاث نقاط ونموذج تقييم يرسل الطلب إلى نظام ERP."
+      },
+      "pages": ["home", "about", "contact", "listings", "property"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 110,
+          "required": true
+        },
+        "text": {
+          "kind": "text",
+          "label": {
+            "en": "Text",
+            "ar": "النص"
+          },
+          "max": 400,
+          "multiline": true
+        },
+        "points": {
+          "kind": "list",
+          "label": {
+            "en": "Points",
+            "ar": "النقاط"
+          },
+          "item": {
+            "text": {
+              "kind": "text",
+              "label": {
+                "en": "Point",
+                "ar": "النقطة"
+              },
+              "max": 80,
+              "required": true
+            }
+          },
+          "max": 4,
+          "itemLabel": {
+            "en": "Point",
+            "ar": "نقطة"
+          }
+        },
+        "form": {
+          "kind": "form",
+          "label": {
+            "en": "Form",
+            "ar": "النموذج"
+          },
+          "required": true
+        },
+        "image": {
+          "kind": "image",
+          "label": {
+            "en": "Background photo",
+            "ar": "صورة الخلفية"
+          }
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "Wondering what your property is worth?",
+          "ar": "هل تتساءل كم يساوي عقارك؟"
+        },
+        "form": "valuation"
+      }
+    },
+    {
+      "type": "cp-newsletter",
+      "label": {
+        "en": "Newsletter",
+        "ar": "النشرة البريدية"
+      },
+      "description": {
+        "en": "A slim band above the footer: name and email for the monthly market letter, sent to the ERP as a lead.",
+        "ar": "شريط رفيع فوق التذييل: الاسم والبريد لنشرة السوق الشهرية، ويُرسل إلى نظام ERP كعميل محتمل."
+      },
+      "pages": ["home", "about", "contact", "listings", "property"],
+      "fields": {
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 110,
+          "required": true
+        },
+        "text": {
+          "kind": "text",
+          "label": {
+            "en": "Text",
+            "ar": "النص"
+          },
+          "max": 200,
+          "multiline": true
+        },
+        "form": {
+          "kind": "form",
+          "label": {
+            "en": "Form",
+            "ar": "النموذج"
+          },
+          "required": true
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "The market, once a month",
+          "ar": "السوق، مرة كل شهر"
+        },
+        "form": "newsletter"
+      }
+    }
+  ]
+}

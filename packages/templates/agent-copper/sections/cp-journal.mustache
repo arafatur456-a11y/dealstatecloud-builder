@@ -1,0 +1,21 @@
+<section class="section cp-journal" id="{{uid}}">
+  <div class="container">
+    <div class="c-head-row">
+      {{> section-head}}
+      {{#data.cta}}<a class="btn btn--ghost" href="{{href}}" data-reveal>{{label}}</a>{{/data.cta}}
+    </div>
+    <ul class="cp-journal__grid" role="list">
+      {{#data.items}}
+      <li data-reveal data-reveal-delay="{{index}}00">
+        <article class="cp-post">
+          {{#image}}<div class="cp-post__media"><img src="{{image}}" alt="" width="1600" height="1000" loading="lazy"></div>{{/image}}
+          <p class="cp-post__meta">{{#topic}}<span class="cp-post__topic">{{topic}}</span>{{/topic}}{{#date}}<span><bdi>{{date}}</bdi></span>{{/date}}</p>
+          <h3>{{#link}}<a class="card__link" href="{{href}}">{{/link}}{{title}}{{#link}}</a>{{/link}}</h3>
+          {{#summary}}<p>{{summary}}</p>{{/summary}}
+          {{#link}}<span class="cp-post__more" aria-hidden="true">{{t.readMore}} <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></span>{{/link}}
+        </article>
+      </li>
+      {{/data.items}}
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,25 @@
+<section class="section cp-reviews" id="{{uid}}">
+  <div class="container">
+    <div class="cp-carousel" data-carousel data-autoplay="6500">
+      <div class="c-head-row">
+        {{> section-head}}
+        <div class="cp-carousel__controls" data-reveal>
+          <button class="cp-carousel__btn" type="button" data-carousel-toggle aria-pressed="false" aria-label="{{t.carouselPause}}"><span class="cp-carousel__pause" aria-hidden="true"></span></button>
+          <button class="cp-carousel__btn" type="button" data-carousel-prev aria-label="{{t.carouselPrev}}"><svg class="icon cp-arrow-back" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+          <button class="cp-carousel__btn" type="button" data-carousel-next aria-label="{{t.carouselNext}}"><svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+        </div>
+      </div>
+      <div class="cp-carousel__track" data-carousel-track tabindex="0" role="region" aria-label="{{data.title}}">
+        {{#data.items}}
+        <figure class="cp-review" data-slide>
+          <svg class="icon cp-review__mark" aria-hidden="true"><use href="#i-quote"></use></svg>
+          {{#rating}}<p class="c-review__stars" style="--stars: {{rating}}" role="img" aria-label="{{ratingFmt}} / 5"><span aria-hidden="true">★★★★★</span></p>{{/rating}}
+          <blockquote><p>{{quote}}</p></blockquote>
+          <figcaption><strong>{{name}}</strong>{{#role}}<span>{{role}}</span>{{/role}}</figcaption>
+        </figure>
+        {{/data.items}}
+      </div>
+      <div class="cp-carousel__dots" data-carousel-dots data-label="{{t.carouselSlide}}"></div>
+    </div>
+  </div>
+</section>

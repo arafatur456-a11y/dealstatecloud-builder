@@ -159,21 +159,21 @@ jobs:
       - name: Every page type of every design in EN/AR, with axe WCAG 2.1 AA (the script picks the design and imports its demo)
         run: |
           for design in dev-skyline dev-oasis dev-meridian dev-vertex dev-lumiere \
-                        agent-noir agent-coast agent-atelier agent-metro agent-heritage; do
+                        agent-noir agent-coast agent-atelier agent-metro agent-heritage agent-copper; do
             node scripts/qa-theme.mjs --design "$design" --shots qa-shots/theme
           done
       - name: Content round trip (every demo saved in WordPress and read back; ERP records = the platform's)
         run: |
           mkdir -p out/wp-content
           for design in dev-skyline dev-oasis dev-meridian dev-vertex dev-lumiere \
-                        agent-noir agent-coast agent-atelier agent-metro agent-heritage; do
+                        agent-noir agent-coast agent-atelier agent-metro agent-heritage agent-copper; do
             .tmp/wordpress/wp eval-file wordpress/dealstate-theme/tests/content-roundtrip.php "$design" "out/wp-content/$design.json"
           done
           npx tsx scripts/wp-content-check.ts out/wp-content/*.json
       - name: Site pages (made editable, read back from the Elementor layout, edited) for every design
         run: |
           for design in dev-skyline dev-oasis dev-meridian dev-vertex dev-lumiere \
-                        agent-noir agent-coast agent-atelier agent-metro agent-heritage; do
+                        agent-noir agent-coast agent-atelier agent-metro agent-heritage agent-copper; do
             .tmp/wordpress/wp eval-file wordpress/dealstate-theme/tests/content-roundtrip.php "$design"
             .tmp/wordpress/wp eval-file wordpress/dealstate-theme/tests/site-pages.php "$design"
           done
@@ -253,6 +253,7 @@ jobs:
             agent-atelier,
             agent-metro,
             agent-heritage,
+            agent-copper,
           ]
     steps:
       - uses: actions/checkout@v4
@@ -272,6 +273,8 @@ jobs:
         run: node scripts/qa-interactions.mjs
       - if: startsWith(matrix.design, 'agent-')
         run: node scripts/qa-agent-interactions.mjs
+      - if: matrix.design == 'agent-copper'
+        run: node scripts/qa-copper.mjs
       - if: always()
         uses: actions/upload-artifact@v4
         with:

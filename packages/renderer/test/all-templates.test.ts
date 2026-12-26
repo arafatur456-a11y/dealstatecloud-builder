@@ -13,9 +13,9 @@ const designs = readdirSync(templatesRoot(), { withFileTypes: true })
   .sort();
 
 describe('every design demo', () => {
-  it('finds the ten designs', () => {
+  it('finds the eleven designs', () => {
     expect(designs.filter((d) => d.startsWith('dev-'))).toHaveLength(5);
-    expect(designs.filter((d) => d.startsWith('agent-'))).toHaveLength(5);
+    expect(designs.filter((d) => d.startsWith('agent-'))).toHaveLength(6);
   });
 
   describe.each(designs)('%s', (id) => {
@@ -58,5 +58,19 @@ describe('every design demo', () => {
       }
       expect([...missing]).toEqual([]);
     }, 60_000);
+  });
+});
+
+describe('link fields', () => {
+  it('give site paths the language and a trailing slash, keeping a query or anchor after it', async () => {
+    const { linkHref } = await import('../src/section-vm');
+    const ctx = { locale: { lang: 'ar' } } as Parameters<typeof linkHref>[1];
+    expect(linkHref('/properties', ctx)).toBe('/ar/properties/');
+    expect(linkHref('/properties?type=villa&q=sea_view', ctx)).toBe('/ar/properties/?type=villa&q=sea_view');
+    expect(linkHref('/contact#valuation', ctx)).toBe('/ar/contact/#valuation');
+    expect(linkHref('/properties/?q=hittin', ctx)).toBe('/ar/properties/?q=hittin');
+    expect(linkHref('/en/about', ctx)).toBe('/en/about');
+    expect(linkHref('#team', ctx)).toBe('#team');
+    expect(linkHref('https://example.com/a?b', ctx)).toBe('https://example.com/a?b');
   });
 });

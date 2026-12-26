@@ -35,9 +35,13 @@ export interface SectionContext {
   property?: string | null;
 }
 
-function linkHref(href: string, ctx: SectionContext): string {
+/** Site paths get the page language and a trailing slash; a query or anchor stays after it (/properties/?type=villa). */
+export function linkHref(href: string, ctx: Pick<SectionContext, 'locale'>): string {
   if (href.startsWith('/') && !href.startsWith('/media/') && !/^\/(en|ar)(\/|$)/.test(href)) {
-    return `/${ctx.locale.lang}${href.endsWith('/') ? href : `${href}/`}`;
+    const cut = href.search(/[?#]/);
+    const path = cut === -1 ? href : href.slice(0, cut);
+    const rest = cut === -1 ? '' : href.slice(cut);
+    return `/${ctx.locale.lang}${path.endsWith('/') ? path : `${path}/`}${rest}`;
   }
   return href;
 }

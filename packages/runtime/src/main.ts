@@ -1,11 +1,14 @@
 import { pageContext } from './core';
+import { initCarousels } from './modules/carousel';
 import { initCounters } from './modules/counter';
 import { initForms } from './modules/forms';
 import { initHeader } from './modules/header';
 import { initLanguage } from './modules/language';
 import { initLightbox } from './modules/lightbox';
 import { initListings, initMaps } from './modules/listings';
+import { initMagnetic } from './modules/magnetic';
 import { initMasterplans } from './modules/masterplan';
+import { initMenus } from './modules/menu';
 import { initMortgage, initPaymentPlans } from './modules/calculators';
 import { initParallax } from './modules/parallax';
 import { initReveal } from './modules/reveal';
@@ -23,9 +26,12 @@ function start(): void {
   const modules: [string, () => void][] = [
     ['language', () => initLanguage()],
     ['header', () => initHeader()],
+    ['menus', () => initMenus()],
     ['reveal', () => initReveal()],
     ['parallax', () => initParallax()],
     ['tilt', () => initTilt()],
+    ['magnetic', () => initMagnetic()],
+    ['carousels', () => initCarousels()],
     ['counters', () => initCounters(ctx)],
     ['mortgage', () => initMortgage(ctx)],
     ['payment-plans', () => initPaymentPlans(ctx)],
@@ -57,6 +63,8 @@ function refresh(root: ParentNode): void {
     ['masterplans', () => initMasterplans(root)],
     ['listings', () => initListings(ctx, root)],
     ['maps', () => initMaps(root)],
+    ['carousels', () => initCarousels(root)],
+    ['magnetic', () => initMagnetic(root)],
   ];
   for (const [name, init] of modules) {
     try {

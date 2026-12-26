@@ -1,0 +1,163 @@
+# Copper (`agent-copper`) in WordPress and Elementor
+
+Copper is a native design of the builder: its sections are Mustache templates, its look is `styles.css`, and its
+behaviour comes from the shared runtime (`dsb.js`). The WordPress theme (`wordpress/dealstate-theme`) renders
+the **same templates** with mustache.php. `tests/parity.php` checks that the PHP output is byte for byte what
+the static site gets (186 views and 30 pages for this design). Nothing here is a copy that can drift: change
+the design once and both formats follow.
+
+This file maps each part of the design onto what an editor sees in WordPress.
+
+## 1. Install and import
+
+1. Install the theme ZIP (`npm run build:theme -- --zip`) and, optionally, the free Elementor (tested with 4.4.3).
+2. **Appearance → Import a demo → Copper**, or `wp dealstate import agent-copper`. This imports the ten listings,
+   media, all five pages (each one an Elementor page made of DealState widgets) and the brand settings, and sets
+   Arabic as the main language.
+3. Pages are served at `/ar/…` and `/en/…`. The flag menu in the header links to the same page in the other
+   language. The choice is remembered (`localStorage` `dsb:lang` and the cookie `NEXT_LOCALE`), and `/` sends a
+   returning visitor to it.
+
+## 2. Global colours (`:root` variables)
+
+The design's tokens become CSS custom properties on `:root`. In WordPress they are edited under
+**Customizer → Colours and fonts** (setting `dealstate_brand[color__agent-copper__<token>]`). The same
+variables are used on every page and inside the Elementor preview.
+
+| Token         | Default   | CSS variable      | Used for                                                      |
+| ------------- | --------- | ----------------- | ------------------------------------------------------------- |
+| `primary`     | `#D4955E` | `--c-primary`     | Copper: buttons, accents, the gold figure card                |
+| `accent`      | `#E0A36D` | `--c-accent`      | Light copper: hover states, prices on dark, gradients         |
+| `surface`     | `#F5F2EC` | `--c-surface`     | Page background (warm cream)                                  |
+| `paper`       | `#FBF9F5` | `--c-paper`       | Cards and panels (with a `rgba(0,0,0,.06)` hairline)          |
+| `text`        | `#0E0F10` | `--c-text`        | Body text on light                                            |
+| `ink`         | `#0E0F10` | `--c-ink`         | Dark bands: header, hero, figures, valuation, footer          |
+| `ink_soft`    | `#141517` | `--c-ink_soft`    | Cards on dark bands, the language menu                        |
+| `copper_deep` | `#9A5A2B` | `--c-copper_deep` | Copper text on cream (eyebrows, links, /01 numbers): 4.85:1 (AA) |
+
+`styles.css` reads them through its own aliases (`--cp-ink`, `--cp-copper`, …), so every rule follows a
+Customizer change. To give Elementor's own widgets the same palette, add these values as **Site Settings →
+Global Colors** (Primary = `primary`, Secondary = `ink`, Text = `text`, Accent = `accent`). This is optional: the
+site's pages are made only of DealState widgets, and other Elementor widgets are not rendered on them
+(`Editor\Document::sections`).
+
+## 3. Fonts
+
+| Language | Headings | Body                 | Customizer                        |
+| -------- | -------- | -------------------- | --------------------------------- |
+| Arabic   | Cairo    | IBM Plex Sans Arabic | Colours and fonts → Arabic headings / text font   |
+| English  | Fraunces | DM Sans              | Colours and fonts → English headings / text font |
+
+Fonts are self-hosted WOFF2 files (no Google Fonts request). Any family in `_core/fonts.json` can be chosen, for
+example Tajawal or Almarai for Arabic. Variables: `--font-heading`, `--font-body`; `:root:lang(ar)` switches
+them. Figures use `font-variant-numeric: tabular-nums`. Prices and numbers are wrapped in `<bdi>`, and ر.س / SAR
+comes from the language's number format.
+
+## 4. Layout and containers
+
+An imported page is one full-width Elementor section with one column, holding one DealState widget per page
+section, in page order. The theme also reads widgets placed in **Flexbox Containers** (it walks containers,
+sections and columns), so an editor can rebuild a page with containers and drag the same widgets in. Each
+widget draws its whole band, including its own `.container` (max 1240 px, gutter `clamp(1.25rem, 4vw, 2.5rem)`).
+Leave the Elementor container at full width with no padding and no gap, so bands meet edge to edge.
+
+Header and footer are not widgets. They come from the design's `partials/header.mustache` and
+`partials/footer.mustache` and are filled from the Customizer (logo, contact, social links, licences):
+
+- Header nav: Buy / Rent (listings page `?purpose=sale|rent`), Sell (contact page `#valuation`), and
+  Neighbourhoods / Agents / Journal (`#districts`, `#team`, `#journal` on the home page). Keep those section
+  ids (the widget's **Section id** field) if you rebuild the home page.
+- Footer: brand, Explore (the pages), Services, Company, Contact and hours, then the brand name as the large
+  wordmark, then copyright and FAL / CR numbers.
+
+## 5. Widgets and their fields
+
+Widget name = `dsb-<section type>`. Setting names follow `Editor\Fields`: text in both languages is
+`<key>__ar` and `<key>__en`; a link is `<key>__label__ar`, `<key>__label__en` and `<key>__href`; a listing picker
+is `<key>__ids`, `__filter`, `__sort` and `__limit`; images, numbers, selects, toggles and forms are `<key>`;
+lists repeat the same names inside each item.
+
+| Widget            | Pages                                  | Fields (keys)                                                                                                      |
+| ----------------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `dsb-cp-hero`       | home                                   | `eyebrow`, `wordmark`, `title`*, `intro`, `primary` (link), `secondary` (link), `image`, `featured` (1 listing), `featuredLabel` |
+| `dsb-cp-search`     | home, about, listings                  | `eyebrow`, `title`, `intro`, `tags[]` → `link` (e.g. `/properties?type=villa`, `/properties?q=sea_view`)          |
+| `dsb-cp-stats`      | home, about                            | `eyebrow`, `title`*, `intro`, `items[]` (max 4) → `prefix`, `value`* (number, decimals count up), `suffix`, `unit`, `label`* |
+| `dsb-listings-grid` | home, listings, property, about        | shared: `eyebrow`, `title`, `intro`, `source` (listings), `filters`, `layout`, `cta`. Copper's own card: photo with price and title over it |
+| `dsb-cp-districts`  | home, about, listings                  | `eyebrow`, `title`*, `intro`, `cta`, `items[]` (max 9) → `name`*, `city`, `note`, `image`, `link`                   |
+| `dsb-cp-services`   | home, about, contact                   | `eyebrow`, `title`*, `intro`, `items[]` (max 4, numbered /01…) → `title`*, `text`, `link`                         |
+| `dsb-cp-team`       | home, about                            | `eyebrow`, `title`*, `text`, `cta`, `image`, `members[]` (max 6) → `name`*, `role`, `photo`                        |
+| `dsb-testimonials`  | home, about, listings, contact         | shared fields `eyebrow`, `title`, `items[]` → `quote`, `name`, `role`, `rating`. Copper draws them as a carousel  |
+| `dsb-cp-journal`    | home, about                            | `eyebrow`, `title`*, `intro`, `cta`, `items[]` (max 6) → `topic`, `date`, `title`*, `summary`, `image`, `link`      |
+| `dsb-cp-valuation`  | home, about, contact, listings, property | `eyebrow`, `title`*, `text`, `points[]` → `text`, `form`* (default `valuation`), `image`                        |
+| `dsb-cp-newsletter` | home, about, contact, listings, property | `title`*, `text`, `form`* (default `newsletter`)                                                               |
+
+\* required. Shared sections (page hero, property hero and details, mortgage, contact details, lead form, FAQ, rich
+text, CTA banner, agent bio, sold portfolio, viewing CTA, about split, stats) keep their usual fields and take
+Copper's colours.
+
+Link fields take a site path with a query or anchor: `/properties?q=hittin` becomes `/ar/properties/?q=hittin`
+on Arabic pages. Each listing card carries its slug and feature keys (`sea_view`, `garden`, `furnished`, …) as
+hidden search words, so these links filter the same way in both languages, in the browser and in the theme's
+server-side search.
+
+## 6. Forms → ERP
+
+Both forms post to the theme's lead endpoint, which writes the contact and deal through the ERP plugin (on a
+static site: the PHP ERP bridge). The ERP secret is never sent to the browser.
+
+| Form         | Purpose     | Fields                                     | ERP                                       |
+| ------------ | ----------- | ------------------------------------------ | ----------------------------------------- |
+| `valuation`  | `valuation` | name*, phone*, property type, city, message | category `owner`, stage `new`, tag `valuation` |
+| `newsletter` | `contact`   | name*, email*                              | category `buyer`, stage `new`, tag `newsletter` |
+| `viewing`    | `viewing`   | name*, phone*, preferred day (property page) | category `buyer`, stage `hot`, tag `viewing` |
+
+Forms are part of the site config: edited in the builder, and brought into WordPress with the design's import.
+The widget's `form` field picks which one a band shows.
+
+## 7. Listing fields (and ACF)
+
+The theme stores listings in its own post type and meta, read and written by `Content\Store`. **It does not need
+ACF.** The keys match the ERP plugin's, so listings pushed by the ERP appear without mapping. If a site also uses
+ACF Free (for example to show listings in other templates), create a field group on the `property` post type with
+these **field names**. ACF then reads and writes the same meta.
+
+| Data              | Meta key / taxonomy                                       | ACF Free field (name → type)                  |
+| ----------------- | --------------------------------------------------------- | --------------------------------------------- |
+| Price (SAR)       | `fave_property_price`                                     | `fave_property_price` → Number                |
+| Bedrooms          | `fave_property_bedrooms`                                  | `fave_property_bedrooms` → Number             |
+| Bathrooms         | `fave_property_bathrooms`                                 | `fave_property_bathrooms` → Number            |
+| Area m²           | `fave_property_size`                                      | `fave_property_size` → Number                 |
+| Land m²           | `fave_property_land`                                      | `fave_property_land` → Number                 |
+| Garage            | `fave_property_garage`                                    | `fave_property_garage` → Number               |
+| Featured          | `fave_featured`                                           | `fave_featured` → True / False                |
+| Video             | `fave_video_url`                                          | `fave_video_url` → URL                        |
+| Map               | `fave_property_location` (`lat,lng`)                      | `fave_property_location` → Text               |
+| Title / text AR+EN | `_dsb_title`, `_dsb_description` (both languages)        | keep the theme's editor: the fields are bilingual JSON |
+| Status, rent period | `_dsb_status`, `_dsb_rent_period`                       | `_dsb_status` → Select (available, reserved, sold, rented) |
+| Gallery, plans    | `_dsb_gallery`, `_dsb_floorplans` (attachment ids)        | read-only in ACF (Gallery is ACF Pro)         |
+| City / district   | taxonomies `property_city`, `property_area` (`dsb_name_en`, `dsb_name_ar` on the term) | Taxonomy field |
+| Type / purpose    | taxonomies `property_type`, `property_status`             | Taxonomy field                                |
+| Features          | taxonomy `property_feature` (keys such as `pool`, `sea_view`) | Taxonomy field (checkbox)                 |
+
+The `_dsb_*` fields hold bilingual or structured values. Keep editing them in the theme's listing editor.
+
+## 8. Motion and scripts
+
+`dsb.js` is loaded on every page (≈25 KB gzipped budget, tested). Inside Elementor's preview the theme calls
+`window.dsb.refresh(element)` each time a widget is drawn again, which restarts the carousel and magnetic buttons
+in it.
+
+| Effect                          | Markup                                          | Module                 |
+| ------------------------------- | ----------------------------------------------- | ---------------------- |
+| Hero depth (photo and wordmark) | `[data-parallax]` with `[data-depth]` layers    | `parallax.ts`          |
+| 3D tilt with glare              | `[data-tilt]` (cards, hero card, districts)     | `tilt.ts`              |
+| Staggered reveal / entrance     | `[data-reveal]`, `[data-intro] style="--i:n"`   | `reveal.ts`, CSS       |
+| Count-up (decimals too)         | `[data-count-to="3.2"]`                         | `counter.ts`           |
+| Magnetic buttons                | `[data-magnetic]`                               | `magnetic.ts`          |
+| Reviews carousel                | `[data-carousel]`, `[data-carousel-track]`, `[data-slide]` | `carousel.ts` |
+| Flag language menu              | `[data-menu]`, `[data-menu-trigger]`            | `menu.ts`, `language.ts` |
+
+With `prefers-reduced-motion`, or the design's motion setting at reduced or none, there is no parallax, tilt,
+magnetism, count-up or autoplay, and reveals show at once. Tilt and magnetism run only with a precise pointer,
+never on touch. The carousel autoplays only while it is on screen and the tab is visible. It pauses on hover and
+focus, stops when touched, and has a pause button. It scrolls natively, so it also works without JS.

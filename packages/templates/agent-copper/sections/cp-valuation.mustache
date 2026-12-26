@@ -1,0 +1,21 @@
+<section class="cp-valuation" id="{{uid}}"{{#data.image}} style="--cp-val-image: url('{{data.image}}')"{{/data.image}}>
+  <div class="container cp-valuation__grid">
+    <div class="cp-valuation__text">
+      {{#data.eyebrow}}<p class="eyebrow" data-reveal>{{data.eyebrow}}</p>{{/data.eyebrow}}
+      <h2 data-reveal>{{data.title}}</h2>
+      {{#data.text}}<p class="lead" data-reveal>{{data.text}}</p>{{/data.text}}
+      {{#data.points.length}}
+      <ul class="cp-valuation__points" role="list" data-reveal>
+        {{#data.points}}<li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>{{text}}</li>{{/data.points}}
+      </ul>
+      {{/data.points.length}}
+    </div>
+    <div class="cp-valuation__card" data-reveal="zoom">
+      {{#data.form}}
+      <h3 class="c-lead__form-title">{{title}}</h3>
+      {{#intro}}<p class="c-lead__form-intro">{{intro}}</p>{{/intro}}
+      {{> lead-form}}
+      {{/data.form}}
+    </div>
+  </div>
+</section>

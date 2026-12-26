@@ -1,0 +1,40 @@
+<header class="site-header cp-header" data-header>
+  <div class="container site-header__inner">
+    <a class="brand" href="{{site.homeUrl}}">
+      <img src="{{site.logo.dark}}" alt="{{site.name}}" height="40" width="160">
+    </a>
+    <nav class="site-nav cp-nav" id="site-nav" aria-label="{{t.mainNav}}">
+      <ul class="site-nav__list">
+        {{#site.listingsUrl}}
+        <li><a href="{{site.listingsUrl}}?purpose=sale">{{t.navBuy}}</a></li>
+        <li><a href="{{site.listingsUrl}}?purpose=rent">{{t.navRent}}</a></li>
+        {{/site.listingsUrl}}
+        {{#site.headerCta}}
+        <li><a href="{{href}}#valuation">{{t.navSell}}</a></li>
+        {{/site.headerCta}}
+        <li><a href="{{site.homeUrl}}#districts">{{t.navDistricts}}</a></li>
+        <li><a href="{{site.homeUrl}}#team">{{t.navAgents}}</a></li>
+        <li><a href="{{site.homeUrl}}#journal">{{t.navJournal}}</a></li>
+      </ul>
+      {{#site.headerCta}}
+      <a class="btn btn--sm cp-header__cta" href="{{href}}#valuation" data-magnetic="6">{{label}}</a>
+      {{/site.headerCta}}
+      {{#site.contact}}
+      <p class="cp-nav__contact"><a href="{{phoneHref}}"><bdi class="num">{{phoneDisplay}}</bdi></a><a href="mailto:{{email}}"><bdi class="num">{{email}}</bdi></a></p>
+      {{/site.contact}}
+    </nav>
+    {{#page.switch}}
+    <div class="cp-lang" data-menu>
+      <button class="cp-lang__trigger" type="button" data-menu-trigger aria-expanded="false" aria-controls="cp-lang-list" aria-label="{{t.langMenu}}">
+        {{> cp-flags}}
+        <svg class="cp-lang__chevron" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <ul class="cp-lang__list" id="cp-lang-list" hidden>
+        <li><span class="cp-lang__item" aria-current="true">{{> cp-flags}}<span class="visually-hidden">{{t.langCurrent}}</span></span></li>
+        <li><a class="cp-lang__item" data-lang-switch hreflang="{{lang}}" lang="{{lang}}" href="{{href}}" title="{{title}}">{{> cp-flags}}<span class="visually-hidden">{{title}}</span></a></li>
+      </ul>
+    </div>
+    {{/page.switch}}
+    <button class="nav-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="{{t.menu}}"><span></span></button>
+  </div>
+</header>

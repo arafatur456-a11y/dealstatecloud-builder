@@ -1,0 +1,23 @@
+<section class="section cp-districts" id="{{uid}}">
+  <div class="container">
+    <div class="c-head-row">
+      {{> section-head}}
+      {{#data.cta}}<a class="btn btn--ghost" href="{{href}}" data-reveal>{{label}}</a>{{/data.cta}}
+    </div>
+    <ul class="cp-districts__grid" role="list">
+      {{#data.items}}
+      <li class="cp-district" data-reveal data-reveal-delay="{{index}}0">
+        <article class="cp-district__card" data-tilt data-tilt-max="5">
+          {{#image}}<img src="{{image}}" alt="" width="1200" height="1500" loading="lazy">{{/image}}
+          <div class="cp-district__body">
+            {{#city}}<p class="cp-district__city">{{city}}</p>{{/city}}
+            <h3>{{#link}}<a class="card__link" href="{{href}}">{{/link}}{{name}}{{#link}}</a>{{/link}}</h3>
+            {{#note}}<p class="cp-district__note"><bdi>{{note}}</bdi></p>{{/note}}
+          </div>
+          {{#link}}<svg class="icon icon--flip cp-district__go" aria-hidden="true"><use href="#i-arrow"></use></svg>{{/link}}
+        </article>
+      </li>
+      {{/data.items}}
+    </ul>
+  </div>
+</section>

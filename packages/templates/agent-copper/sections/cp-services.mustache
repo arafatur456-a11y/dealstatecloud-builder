@@ -1,0 +1,15 @@
+<section class="section cp-services" id="{{uid}}">
+  <div class="container">
+    {{> section-head}}
+    <ol class="cp-services__list" role="list">
+      {{#data.items}}
+      <li class="cp-service" data-reveal data-reveal-delay="{{index}}00">
+        <p class="cp-service__num" aria-hidden="true"><bdi dir="ltr">/0{{index}}</bdi></p>
+        <h3>{{title}}</h3>
+        {{#text}}<p>{{text}}</p>{{/text}}
+        {{#link}}<a class="cp-service__link" href="{{href}}">{{label}} <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{{/link}}
+      </li>
+      {{/data.items}}
+    </ol>
+  </div>
+</section>

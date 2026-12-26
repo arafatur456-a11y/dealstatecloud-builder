@@ -1,0 +1,219 @@
+/**
+ * End-to-end checks of the agent-copper design in a real browser (run against `npm run preview -- agent-copper`):
+ *   node scripts/qa-copper.mjs [baseUrl]
+ * Arabic first, flag language menu (keyboard, outside click, switch, remembered choice), search bar and its quick
+ * links → listings, a property page, the valuation band sending its lead (owner, valuation) and the newsletter,
+ * the reviews carousel (arrows, dots, autoplay and pause), motion (count-up, tilt) and reduced motion, and no
+ * sideways scrolling at 375, 430, 768 and 1440 px in both languages.
+ */
+import { chromium } from 'playwright';
+import assert from 'node:assert/strict';
+
+const base = (process.argv[2] ?? 'http://localhost:4173').replace(/\/$/, '');
+const browser = await chromium.launch();
+const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+const page = await context.newPage();
+const errors = [];
+page.on('pageerror', (err) => errors.push(err.message));
+const leads = [];
+await context.route('**/erp-bridge/index.php?route=lead', async (route) => {
+  leads.push(JSON.parse(route.request().postData() ?? '{}'));
+  await route.fulfill({ contentType: 'application/json', body: '{"success":true}' });
+});
+await context.route('https://www.openstreetmap.org/**', (route) =>
+  route.fulfill({ contentType: 'text/html', body: '' }),
+);
+
+const step = async (name, fn) => {
+  await fn();
+  console.log(`✓ ${name}`);
+};
+const visibleItems = () =>
+  page.locator('[data-listings] [data-item]:visible').evaluateAll((els) => els.map((el) => el.dataset.type));
+
+await step('the site opens in Arabic, right to left, with the Saudi flag on the language button', async () => {
+  await page.goto(`${base}/`, { waitUntil: 'networkidle' });
+  assert.match(page.url(), /\/ar\/$/);
+  assert.equal(await page.getAttribute('html', 'dir'), 'rtl');
+  const flag = page.locator('[data-menu-trigger] .cp-flag:visible');
+  assert.equal(await flag.count(), 1, 'one flag shows on the closed button');
+  assert.equal(await flag.getAttribute('data-flag'), 'ar');
+  assert.equal(await page.getAttribute('[data-menu-trigger]', 'aria-expanded'), 'false');
+});
+
+await step('the flag menu opens from the keyboard, closes on Escape and on an outside click', async () => {
+  const trigger = page.locator('[data-menu-trigger]');
+  await trigger.focus();
+  await page.keyboard.press('ArrowDown');
+  assert.equal(await trigger.getAttribute('aria-expanded'), 'true');
+  assert.equal(await page.locator('#cp-lang-list').isVisible(), true);
+  const flags = await page
+    .locator('#cp-lang-list .cp-flag:visible')
+    .evaluateAll((els) => els.map((e) => e.dataset.flag));
+  assert.deepEqual(flags, ['ar', 'en'], 'the list shows the Saudi then the US flag');
+  await page.keyboard.press('Escape');
+  assert.equal(await trigger.getAttribute('aria-expanded'), 'false');
+  assert.equal(await page.evaluate(() => document.activeElement?.hasAttribute('data-menu-trigger')), true);
+  await trigger.click();
+  await page.mouse.click(700, 500);
+  assert.equal(await trigger.getAttribute('aria-expanded'), 'false');
+});
+
+await step('choosing the US flag opens the English page and the choice is remembered', async () => {
+  await page.locator('[data-menu-trigger]').click();
+  await page.locator('#cp-lang-list a[hreflang="en"]').click();
+  await page.waitForURL(/\/en\/$/);
+  assert.equal(await page.getAttribute('html', 'dir'), 'ltr');
+  assert.equal(await page.locator('[data-menu-trigger] .cp-flag:visible').getAttribute('data-flag'), 'en');
+  assert.equal(await page.evaluate(() => localStorage.getItem('dsb:lang')), 'en');
+  assert.ok(
+    (await context.cookies()).some((c) => c.name === 'NEXT_LOCALE' && c.value === 'en'),
+    'NEXT_LOCALE cookie',
+  );
+  await page.goto(`${base}/`, { waitUntil: 'networkidle' });
+  assert.match(page.url(), /\/en\/$/, 'the site root follows the saved language');
+  await page.locator('[data-menu-trigger]').click();
+  await page.locator('#cp-lang-list a[hreflang="ar"]').click();
+  await page.waitForURL(/\/ar\/$/);
+});
+
+await step('the search bar sends its filters to the listings page, which filters in the browser', async () => {
+  const form = page.locator('form.cp-search__form');
+  await form.locator('[name="type"]').selectOption('villa');
+  await form.locator('button[type="submit"]').click();
+  await page.waitForURL(/\/ar\/properties\/\?.*type=villa/);
+  const types = await visibleItems();
+  assert.ok(types.length > 0 && types.every((t) => t === 'villa'), `only villas: ${types}`);
+});
+
+await step('quick links filter by feature in Arabic too (sea view)', async () => {
+  await page.goto(`${base}/ar/`, { waitUntil: 'networkidle' });
+  await page.locator('.cp-tags a[href*="sea_view"]').click();
+  await page.waitForURL(/q=sea_view/);
+  const count = (await visibleItems()).length;
+  assert.equal(count, 3, `three sea-view homes, got ${count}`);
+});
+
+await step('a featured card opens its property page with gallery and viewing form', async () => {
+  await page.goto(`${base}/ar/`, { waitUntil: 'networkidle' });
+  const href = await page.locator('#featured .card__link').first().getAttribute('href');
+  await page.goto(base + href, { waitUntil: 'networkidle' });
+  assert.match(page.url(), /\/ar\/properties\/[a-z-]+\/$/);
+  assert.equal(await page.locator('h1').count(), 1);
+  assert.ok(await page.locator('#viewing form').count(), 'viewing form');
+});
+
+await step('the valuation band sends an owner lead with its purpose to the ERP bridge', async () => {
+  leads.length = 0;
+  await page.goto(`${base}/ar/#valuation`, { waitUntil: 'networkidle' });
+  const form = page.locator('#valuation form');
+  await form.locator('[name="name"]').fill('اختبار التقييم');
+  await form.locator('[name="phone"]').fill('+966500000002');
+  await form.locator('[name="type"]').selectOption('villa');
+  await form.locator('button[type="submit"]').click();
+  await page.waitForTimeout(800);
+  assert.equal(leads.length, 1, 'one lead');
+  const lead = JSON.stringify(leads[0]);
+  assert.ok(lead.includes('valuation'), `the lead is a valuation: ${lead.slice(0, 200)}`);
+  assert.ok(lead.includes('+966500000002'));
+});
+
+await step('the newsletter sends name and email', async () => {
+  leads.length = 0;
+  const form = page.locator('#newsletter form');
+  await form.locator('[name="name"]').fill('QA');
+  await form.locator('[name="email"]').fill('qa@example.com');
+  await form.locator('button[type="submit"]').click();
+  await page.waitForTimeout(800);
+  assert.equal(leads.length, 1);
+  assert.ok(JSON.stringify(leads[0]).includes('qa@example.com'));
+});
+
+await step('the reviews carousel moves with its arrows and dots, autoplays and can be paused', async () => {
+  await page.goto(`${base}/ar/`, { waitUntil: 'networkidle' });
+  const carousel = page.locator('#reviews [data-carousel]');
+  await carousel.scrollIntoViewIfNeeded();
+  const current = () =>
+    carousel.locator('.carousel-dot').evaluateAll((d) => d.findIndex((x) => x.getAttribute('aria-current') === 'true'));
+  assert.equal(await carousel.locator('.carousel-dot').count(), 4);
+  // Two slides further on a desktop with three in view: the last dot is reached by the dots.
+  await carousel.locator('.carousel-dot').nth(1).click();
+  await page.waitForTimeout(900);
+  assert.equal(await current(), 1, 'the second dot moved the track');
+  await page.mouse.move(5, 5);
+  assert.equal(await carousel.evaluate((el) => el.classList.contains('is-playing')), true, 'autoplay runs in view');
+  await carousel.hover();
+  assert.equal(await carousel.evaluate((el) => el.classList.contains('is-playing')), false, 'hover pauses');
+  await page.mouse.move(5, 5);
+  await carousel.locator('[data-carousel-toggle]').click();
+  await page.mouse.move(5, 5);
+  assert.equal(await carousel.locator('[data-carousel-toggle]').getAttribute('aria-pressed'), 'true');
+  assert.equal(
+    await carousel.evaluate((el) => el.classList.contains('is-playing')),
+    false,
+    'the pause button stops it',
+  );
+  await carousel.locator('[data-carousel-prev]').click();
+  await page.waitForTimeout(900);
+  assert.equal(await current(), 0, 'the previous arrow went back');
+});
+
+await step('motion: figures count up from zero and cards tilt under the pointer', async () => {
+  await page.goto(`${base}/ar/`, { waitUntil: 'networkidle' });
+  const figure = page.locator('#numbers [data-count-to="3.2"]');
+  await figure.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(1800);
+  assert.equal((await figure.textContent())?.trim(), '3.2', 'the count ends on 3.2');
+  const card = page.locator('#featured .cp-prop').first();
+  await card.scrollIntoViewIfNeeded();
+  const box = await card.boundingBox();
+  await page.mouse.move(box.x + 20, box.y + 20);
+  await page.mouse.move(box.x + 40, box.y + 30);
+  await page.waitForTimeout(200);
+  assert.notEqual(await card.evaluate((el) => el.style.getPropertyValue('--tilt-x')), '', 'tilt follows the pointer');
+});
+
+await step('with reduced motion there is no autoplay, tilt or count-up', async () => {
+  const reduced = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+  const p = await reduced.newPage();
+  await p.goto(`${base}/ar/`, { waitUntil: 'networkidle' });
+  await p.locator('#reviews').scrollIntoViewIfNeeded();
+  assert.equal(await p.locator('#reviews [data-carousel-toggle]').isHidden(), true, 'no pause button without autoplay');
+  assert.equal(
+    await p.locator('#reviews [data-carousel]').evaluate((el) => el.classList.contains('is-playing')),
+    false,
+  );
+  await p.locator('#numbers').scrollIntoViewIfNeeded();
+  assert.equal((await p.locator('#numbers [data-count-to="97"]').textContent())?.trim(), '97', 'figures shown as is');
+  await reduced.close();
+});
+
+await step('no sideways scrolling on phones, tablets and desktops, in both languages', async () => {
+  for (const width of [375, 430, 768, 1440]) {
+    const ctx = await browser.newContext({ viewport: { width, height: 860 } });
+    const p = await ctx.newPage();
+    for (const lang of ['ar', 'en']) {
+      for (const path of ['', 'properties/', 'properties/villa-hittin/', 'about/', 'contact/']) {
+        await p.goto(`${base}/${lang}/${path}`, { waitUntil: 'networkidle' });
+        const over = await p.evaluate(
+          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        );
+        assert.equal(over, 0, `${width}px /${lang}/${path} scrolls sideways by ${over}px`);
+      }
+    }
+    // The phone menu opens as a drawer and closes again.
+    if (width < 1000) {
+      await p.goto(`${base}/ar/`, { waitUntil: 'networkidle' });
+      await p.locator('[data-nav-toggle]').click();
+      await p.waitForTimeout(500);
+      assert.equal(await p.locator('#site-nav').isVisible(), true, `${width}px drawer opens`);
+      await p.keyboard.press('Escape');
+      assert.equal(await p.getAttribute('[data-nav-toggle]', 'aria-expanded'), 'false');
+    }
+    await ctx.close();
+  }
+});
+
+assert.deepEqual(errors, [], 'no page errors');
+await browser.close();
+console.log('\nAll Copper checks passed.');

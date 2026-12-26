@@ -193,5 +193,5 @@ foreach ( glob( $dist . '/*/manifest.json' ) as $file ) {
 		}
 	}
 }
-printf( "%s %d sections (%d fields) of 10 designs: data → editor settings → data unchanged, %d renders (EN/AR) identical, every setting has a control\n", $failures ? '✗' : '✓', $checked, $fields_n, $rendered );
+printf( "%s %d sections (%d fields) of %d designs: data → editor settings → data unchanged, %d renders (EN/AR) identical, every setting has a control\n", $failures ? '✗' : '✓', $checked, $fields_n, count( glob( $dist . '/*/manifest.json' ) ), $rendered );
 exit( $failures ? 1 : 0 );

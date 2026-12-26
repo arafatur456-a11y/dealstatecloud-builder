@@ -11,7 +11,7 @@ const publicDir = join(import.meta.dirname, '..', 'public');
 describe('catalog', () => {
   it('lists every design exactly once, with a gallery picture', () => {
     const designs = listTemplates().map((t) => t.id);
-    expect(designs).toHaveLength(10);
+    expect(designs).toHaveLength(11);
     expect([...templateCatalog.map((e) => e.id)].sort()).toEqual([...designs].sort());
     for (const id of designs) expect(existsSync(join(publicDir, 'thumbnails', `${id}.jpg`)), id).toBe(true);
   });
@@ -21,9 +21,9 @@ describe('catalog', () => {
     const gallery = galleryTemplates();
     expect(gallery.map((t) => t.id)).toEqual(templateCatalog.map((e) => e.id));
     expect(gallery.filter((t) => t.featured)).toHaveLength(6);
-    expect(gallery.filter((t) => matchesFilter(t, 'bilingual'))).toHaveLength(10);
+    expect(gallery.filter((t) => matchesFilter(t, 'bilingual'))).toHaveLength(11);
     const developers = gallery.filter((t) => matchesFilter(t, 'developer')).length;
-    expect(developers + gallery.filter((t) => matchesFilter(t, 'agent')).length).toBe(10);
+    expect(developers + gallery.filter((t) => matchesFilter(t, 'agent')).length).toBe(11);
     expect(gallery.filter((t) => matchesFilter(t, 'luxury')).every((t) => t.tags.includes('luxury'))).toBe(true);
   });
 

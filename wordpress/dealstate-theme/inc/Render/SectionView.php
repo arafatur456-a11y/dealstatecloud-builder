@@ -54,7 +54,11 @@ final class SectionView {
 	 */
 	private function link_href( string $href ): string {
 		if ( 0 === strpos( $href, '/' ) && 0 !== strpos( $href, '/media/' ) && ! preg_match( '#^/(en|ar)(/|$)#', $href ) ) {
-			return '/' . $this->ctx['locale']->lang . ( '/' === substr( $href, -1 ) ? $href : $href . '/' );
+			// A query or anchor stays after the trailing slash: /properties?type=villa → /ar/properties/?type=villa.
+			$cut  = strcspn( $href, '?#' );
+			$path = substr( $href, 0, $cut );
+			$rest = (string) substr( $href, $cut );
+			return '/' . $this->ctx['locale']->lang . ( '/' === substr( $path, -1 ) ? $path : $path . '/' ) . $rest;
 		}
 		return $href;
 	}

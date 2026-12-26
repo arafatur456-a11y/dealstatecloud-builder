@@ -14,7 +14,7 @@ release checklist: [`docs/RELEASE-CHECKLIST.md`](docs/RELEASE-CHECKLIST.md).
 | ---------------------- | ---------------------------------------------------------------------- | -------- |
 | `apps/platform`        | Next.js app: onboarding, dashboard, builder, listings, publish API     | M5–M8    |
 | `packages/schema`      | Bilingual zod schemas + generated JSON Schema                          | M1       |
-| `packages/templates`   | The 10 designs (Mustache sections, CSS, i18n)                          | M2, M9   |
+| `packages/templates`   | The 11 designs (Mustache sections, CSS, i18n)                          | M2, M9   |
 | `packages/runtime`     | Browser JS shipped with every site                                     | M2       |
 | `packages/bridge-php`  | `@dsb/bridge`: the PHP ERP bridge shipped in every site, and its writer | M3       |
 | `packages/renderer`    | SiteConfig + template → static EN/AR files, local preview              | M2, M4   |

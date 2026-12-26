@@ -23,6 +23,8 @@ export function initLanguage(win: Window = window): void {
   for (const link of all<HTMLAnchorElement>('a[data-lang-switch]', doc)) {
     link.addEventListener('click', () => {
       try {
+        // A cookie too, for servers that pick the language (NEXT_LOCALE is the name Next.js reads).
+        win.document.cookie = `NEXT_LOCALE=${link.hreflang}; path=/; max-age=31536000; SameSite=Lax`;
         win.localStorage.setItem(LANG_KEY, link.hreflang);
         const saved: SavedScroll = { target: new URL(link.href, win.location.href).pathname, ratio: scrollRatio(win) };
         win.sessionStorage.setItem(SCROLL_KEY, JSON.stringify(saved));

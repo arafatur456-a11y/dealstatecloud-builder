@@ -1,0 +1,25 @@
+<section class="section cp-team" id="{{uid}}">
+  <div class="container cp-team__grid">
+    <div class="cp-team__text">
+      {{#data.eyebrow}}<p class="eyebrow" data-reveal>{{data.eyebrow}}</p>{{/data.eyebrow}}
+      <h2 data-reveal>{{data.title}}</h2>
+      {{#data.text}}<p class="lead" data-reveal>{{data.text}}</p>{{/data.text}}
+      {{#data.members.length}}
+      <ul class="cp-team__members" role="list" data-reveal>
+        {{#data.members}}
+        <li class="cp-member">
+          {{#photo}}<img src="{{photo}}" alt="" width="120" height="120" loading="lazy">{{/photo}}
+          <p><strong>{{name}}</strong>{{#role}}<span>{{role}}</span>{{/role}}</p>
+        </li>
+        {{/data.members}}
+      </ul>
+      {{/data.members.length}}
+      {{#data.cta}}<a class="btn" href="{{href}}" data-reveal data-magnetic>{{label}} <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{{/data.cta}}
+    </div>
+    {{#data.image}}
+    <div class="cp-team__media" data-reveal="zoom" data-parallax>
+      <img src="{{data.image}}" alt="" width="1200" height="1500" loading="lazy" data-depth="0.08">
+    </div>
+    {{/data.image}}
+  </div>
+</section>
