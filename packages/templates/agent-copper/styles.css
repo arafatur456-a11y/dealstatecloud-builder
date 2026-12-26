@@ -1696,6 +1696,11 @@ a.cp-lang__item:focus-visible {
 
 /* ---------- Motion off ---------- */
 
+/* Shared sections on cream: copper text in its deep tone (4.85:1), copper stays for marks and icons. */
+.c-phero__price p {
+  color: var(--cp-copper-deep);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .btn {
     translate: none;
