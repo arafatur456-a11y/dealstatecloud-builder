@@ -6,8 +6,8 @@
     </div>
     <ul class="cp-districts__grid" role="list">
       {{#data.items}}
-      <li class="cp-district" data-reveal data-reveal-delay="{{index}}0">
-        <article class="cp-district__card" data-tilt data-tilt-max="5">
+      <li class="cp-district" data-reveal>
+        <article class="cp-district__card" data-tilt data-tilt-max="3">
           {{#image}}<img src="{{image}}" alt="" width="1200" height="1500" loading="lazy">{{/image}}
           <div class="cp-district__body">
             {{#city}}<p class="cp-district__city">{{city}}</p>{{/city}}

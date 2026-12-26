@@ -1,9 +1,9 @@
-import { all, clamp, prefersReducedMotion } from '../core';
+import { all, clamp, hasFinePointer, prefersReducedMotion } from '../core';
 
 /**
  * Layered parallax: inside a [data-parallax] scene, each [data-depth="0.3"] layer moves at that
  * fraction of the scroll. Only scenes on screen are updated, once per animation frame, with
- * translate3d (no layout work).
+ * translate3d (no layout work). On touch screens the movement is gentler (40%), so phones stay calm.
  */
 export function initParallax(win: Window = window): void {
   if (prefersReducedMotion(win)) return;
@@ -11,6 +11,7 @@ export function initParallax(win: Window = window): void {
   if (!scenes.length) return;
   const active = new Set<HTMLElement>();
   const layers = new Map(scenes.map((scene) => [scene, all('[data-depth]', scene)]));
+  const range = hasFinePointer(win) ? 120 : 48;
 
   const update = () => {
     const viewport = win.innerHeight;
@@ -20,7 +21,7 @@ export function initParallax(win: Window = window): void {
       const progress = clamp((rect.top + rect.height / 2 - viewport / 2) / viewport, -1.5, 1.5);
       for (const layer of layers.get(scene) ?? []) {
         const depth = clamp(Number(layer.dataset.depth ?? 0), -1, 1);
-        layer.style.transform = `translate3d(0, ${(progress * depth * 120).toFixed(1)}px, 0)`;
+        layer.style.transform = `translate3d(0, ${(progress * depth * range).toFixed(1)}px, 0)`;
       }
     }
   };

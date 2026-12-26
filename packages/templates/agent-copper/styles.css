@@ -14,7 +14,7 @@
   --cp-cream: #f5f2ec;
   --cp-on-dark: rgb(245 242 236 / 0.74);
   --cp-hair: rgb(0 0 0 / 0.06);
-  --cp-hair-dark: rgb(245 242 236 / 0.1);
+  --cp-hair-dark: rgb(255 255 255 / 0.08);
   --cp-radius: 20px;
   --cp-radius-sm: 12px;
   --c-on-primary: #0e0f10;
@@ -1697,13 +1697,238 @@ a.cp-lang__item:focus-visible {
 /* ---------- Motion off ---------- */
 
 /* Shared sections on cream: copper text in its deep tone (4.85:1), copper stays for marks and icons. */
-.c-phero__price p {
+.c-phero__price p,
+.c-mortgage__monthly strong,
+.c-range output,
+.c-stat__suffix {
   color: var(--cp-copper-deep);
+}
+
+/* ---------- Luxury finish: reveal choreography, photo frames, type, calm depth ---------- */
+
+:root {
+  /* Siblings that come into view together reveal one after another (read by the runtime). */
+  --reveal-stagger: 100ms;
+  --cp-vignette: radial-gradient(125% 95% at 50% 42%, transparent 58%, rgb(14 15 16 / 0.3));
+  --cp-frame-line: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  --card-shadow: 0 1px 1px rgb(14 15 16 / 0.03), 0 14px 34px -22px rgb(14 15 16 / 0.22);
+  --card-shadow-hover: 0 2px 4px rgb(14 15 16 / 0.04), 0 30px 64px -34px rgb(14 15 16 / 0.36);
+}
+
+/* Unhurried fade-up: 24 px over 0.8 s on the luxury curve. */
+html.js [data-reveal] {
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity 0.8s var(--ease),
+    transform 0.85s var(--ease);
+}
+
+html.js [data-reveal='zoom'] {
+  transform: translate3d(0, 24px, 0) scale(0.985);
+}
+
+html.js [data-reveal='fade'] {
+  transform: none;
+  transition-duration: 1.2s;
+}
+
+/* Elements that also animate on hover keep those transitions after revealing. */
+html.js .btn[data-reveal] {
+  transition:
+    opacity 0.8s var(--ease),
+    transform 0.85s var(--ease),
+    translate 0.25s var(--ease),
+    background-color 0.35s var(--ease),
+    color 0.35s var(--ease),
+    box-shadow 0.35s var(--ease);
+}
+
+html.js .cp-review[data-reveal] {
+  transition:
+    opacity 0.8s var(--ease),
+    transform 0.85s var(--ease),
+    border-color 0.5s var(--ease);
+}
+
+html.js .cp-service[data-reveal] {
+  transition:
+    opacity 0.8s var(--ease),
+    transform 0.85s var(--ease),
+    translate 0.6s var(--ease),
+    background-color 0.5s var(--ease),
+    color 0.5s var(--ease),
+    box-shadow 0.5s var(--ease);
+}
+
+.cp-service:hover {
+  transform: none;
+  translate: 0 -4px;
+  box-shadow: var(--card-shadow-hover);
+}
+
+/* Photographs sit in frames: a soft vignette and a hairline of light at the edge. */
+:is(.cp-hero__card-media, .cp-team__media, .cp-post__media, .c-split__media, .c-phero__mosaic > *, .cp-member) {
+  position: relative;
+}
+
+:is(.cp-hero__card-media, .cp-team__media, .cp-post__media, .c-split__media, .c-phero__mosaic > *)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background: var(--cp-vignette);
+  box-shadow: var(--cp-frame-line);
+  pointer-events: none;
+}
+
+.cp-prop__media::after {
+  background: linear-gradient(180deg, transparent 40%, rgb(14 15 16 / 0.86)), var(--cp-vignette);
+}
+
+.cp-district__card::before {
+  background: linear-gradient(180deg, rgb(14 15 16 / 0.05) 32%, rgb(14 15 16 / 0.85)), var(--cp-vignette);
+}
+
+.cp-district__card::after,
+.cp-prop::after {
+  box-shadow: var(--cp-frame-line);
+}
+
+.cp-member img {
+  box-shadow:
+    0 0 0 2px var(--c-surface),
+    0 0 0 3px rgb(212 149 94 / 0.45);
+}
+
+/* Slow, quiet zoom on photos when a card is hovered. */
+:is(.cp-prop__media, .cp-post__media, .cp-district__card) img {
+  transition: transform 1.4s var(--ease);
+}
+
+.cp-prop:hover .cp-prop__media img,
+.cp-post:hover .cp-post__media img,
+.cp-district__card:hover img {
+  transform: scale(1.04);
+}
+
+/* The hero photograph settles into place as the page opens. */
+.cp-hero__media img {
+  animation: cp-settle 2.6s var(--ease) both;
+}
+
+@keyframes cp-settle {
+  from {
+    transform: scale(1.06);
+  }
+}
+
+/* Elevated cards on cream: hairline and a soft, low shadow that deepens on hover. */
+.cp-prop,
+.cp-service {
+  border: 1px solid var(--cp-hair);
+  box-shadow: var(--card-shadow);
+  transition:
+    box-shadow 0.6s var(--ease),
+    transform 0.6s var(--ease);
+}
+
+.cp-prop:hover {
+  box-shadow: var(--card-shadow-hover);
+}
+
+.cp-stat {
+  border-color: var(--cp-hair-dark);
+}
+
+.cp-review {
+  border: 1px solid var(--cp-hair);
+  box-shadow: var(--card-shadow);
+}
+
+/* Calm depth: lighter glare, slower settle, no tilt on touch screens. */
+[data-tilt] {
+  transition: transform 0.9s var(--ease);
+}
+
+[data-tilt]::after {
+  background: radial-gradient(
+    circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgb(255 255 255 / 0.08),
+    transparent 60%
+  );
+}
+
+@media (hover: none) {
+  [data-tilt] {
+    transform: none;
+  }
+}
+
+/* Type: tight display tracking, generous reading rhythm, tabular figures for prices and numbers. */
+body {
+  line-height: 1.7;
+}
+
+:root:lang(ar) body {
+  line-height: 1.85;
+}
+
+h1 {
+  letter-spacing: -0.028em;
+}
+
+h2 {
+  letter-spacing: -0.022em;
+}
+
+h3 {
+  letter-spacing: -0.01em;
+}
+
+:root:lang(ar) :is(h1, h2, h3) {
+  letter-spacing: 0;
+}
+
+.lead {
+  line-height: 1.75;
+  max-inline-size: 58ch;
+}
+
+:is(.c-prop__price, .cp-hero__card-price, .cp-stat__num, .c-phero__price, .cp-post__meta, .num) {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.eyebrow {
+  letter-spacing: var(--tracking-caps);
+}
+
+/* Generous vertical rhythm between sections. */
+.section {
+  padding-block: clamp(5rem, 10vw, 9rem);
+}
+
+.section--tight {
+  padding-block: clamp(3rem, 6vw, 5rem);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .btn {
     translate: none;
+  }
+  html.js [data-reveal],
+  html.js [data-reveal='zoom'] {
+    opacity: 1;
+    transform: none;
+  }
+  .cp-hero__media img {
+    animation: none;
+  }
+  .cp-service:hover {
+    translate: none;
+  }
+  :is(.cp-prop, .cp-post, .cp-district__card):hover img {
+    transform: none;
   }
   .cp-hero__scroll span,
   .cp-lang__list {

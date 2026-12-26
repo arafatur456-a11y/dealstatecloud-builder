@@ -1,5 +1,7 @@
-// agent-copper demo: a fictional Saudi agency (Maskan) with original illustrated art and ten listings in
-// Riyadh, Jeddah and Al-Khobar. Arabic is the default language. Figures are illustrative. Deterministic.
+// agent-copper demo: a fictional Saudi agency (Maskan) with ten listings in Riyadh, Jeddah and Al-Khobar.
+// Pictures are photographic plates drawn by ./photo-kit.mjs (architectural light studies, JPEG), so the demo
+// looks editorial until a site uploads its own photos. Arabic is the default language. Figures are illustrative.
+// Deterministic.
 // Run: node packages/templates/agent-copper/demo/make-demo.mjs
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,49 +14,17 @@ import {
   demoWriter,
   favicon,
   floorplan,
-  house,
-  interior,
   link,
-  portrait,
   siteConfig,
-  towers,
   wordmark,
 } from '../../scripts/demo-kit.mjs';
+import { arcade, coast, curve, living, niche, sunWall, towers, villa } from './photo-kit.mjs';
 
 const out = demoWriter(dirname(fileURLToPath(import.meta.url)));
 
-// Day light, warm stone and copper.
-const P = {
-  sky: ['#e9c9a6', '#f3e2cc', '#fbf6ee'],
-  ground: '#d9cbb6',
-  groundDark: '#c6b49b',
-  far: '#d8c3a8',
-  wall: '#f5efe4',
-  wall2: '#e3d6c2',
-  accent: '#d4955e',
-  glass: '#22252a',
-  tree: '#56664a',
-  sun: '#fff1dc',
-  room: '#f3ede3',
-  floor: '#b58d64',
-  fabric: '#7a4a2a',
-  frame: '#0e0f10',
-  water: '#7fa3ad',
-};
-// Dusk: charcoal sky with a copper horizon, for the hero and the dark bands.
-const DUSK = {
-  ...P,
-  sky: ['#141517', '#3b2a22', '#b0713f'],
-  ground: '#2a2522',
-  groundDark: '#1f1b19',
-  far: '#4a3a30',
-  wall: '#e8dccb',
-  wall2: '#c9b49a',
-  sun: '#f1b47a',
-  tree: '#2f3a2c',
-  glass: '#f0b77c',
-};
-const SEA = { ...P, sky: ['#b9d3da', '#e1ecec', '#f8f6f0'], far: '#9fb9bf', water: '#5f8f9c', ground: '#e6d8bf' };
+// Scene names for listing covers ([scene, option]): see cover() below.
+const P = 'day';
+const SEA = 'sea';
 
 const city = {
   riyadh: L('Riyadh', 'الرياض'),
@@ -269,23 +239,53 @@ const specs = [
   ],
 ];
 
-const draw = ([kind, variant, palette], seed) =>
-  kind === 'towers'
-    ? towers(1600, 1000, palette, seed, 3)
-    : kind === 'interior'
-      ? interior(1600, 1000, palette, seed, variant)
-      : house(1600, 1000, palette, seed, variant);
+const photo = async (name, plate, opts = {}) => out.save(name, await plate.jpeg(opts));
+const W = 1600;
+const H = 1000;
+
+// A listing's cover follows its kind: villas outside (golden or dusk), towers, coast, or a room.
+const cover = ([kind, variant, palette], seed) => {
+  if (kind === 'towers') return [towers(W, H, { seed, sea: palette === SEA }), { bloom: 0.32 }];
+  if (kind === 'interior')
+    return variant === 'living'
+      ? [living(W, H, { seed, tone: 'warm' })]
+      : [sunWall(W, H, { seed, tone: variant === 'bedroom' ? 'pale' : 'warm' })];
+  if (variant === 'coastal') return [coast(W, H, { seed })];
+  return variant === 'najdi' ? [villa(W, H, { seed, light: 'golden' })] : [villa(W, H, { seed }), { bloom: 0.34 }];
+};
+
+// Rooms shared by the listings' galleries (each listing shows three of them).
+const rooms = {
+  livingWarm: await photo('rooms/living-warm.jpg', living(W, H, { seed: 701, tone: 'warm' })),
+  sunWarm: await photo('rooms/light-warm.jpg', sunWall(W, H, { seed: 702, tone: 'warm' })),
+  curvePale: await photo('rooms/curve-pale.jpg', curve(W, H, { seed: 703, tone: 'pale' })),
+  livingPale: await photo('rooms/living-pale.jpg', living(W, H, { seed: 704, tone: 'pale' })),
+  sunPale: await photo('rooms/light-pale.jpg', sunWall(W, H, { seed: 705, tone: 'pale', vessel: false })),
+  arcade: await photo('rooms/arcade.jpg', arcade(W, H, { seed: 706 }), { bloom: 0.3 }),
+  terrace: await photo('rooms/terrace.jpg', coast(W, H, { seed: 707 })),
+  curveWarm: await photo('rooms/curve-warm.jpg', curve(W, H, { seed: 708, tone: 'warm' })),
+};
+const roomPool = [
+  rooms.livingWarm,
+  rooms.sunWarm,
+  rooms.curvePale,
+  rooms.livingPale,
+  rooms.sunPale,
+  rooms.arcade,
+  rooms.curveWarm,
+];
+
+const covers = [];
+for (const [i, spec] of specs.entries()) {
+  const [plate, opts] = cover(spec[12], 900 + i * 10);
+  covers.push(await photo(`listings/${spec[0]}.jpg`, plate, { seed: i + 1, ...opts }));
+}
 
 const properties = specs.map(
   ([slug, type, purpose, status, price, beds, baths, area, c, d, features, featured, art, title, description], i) => {
-    const seed = 900 + i * 10;
-    const rooms = ['living', 'majlis', 'bedroom', 'kitchen', 'pool'];
-    const gallery = [
-      out.save(`listings/${slug}/1.svg`, draw(art, seed)),
-      out.save(`listings/${slug}/2.svg`, interior(1600, 1000, art[2], seed + 1, rooms[i % 5])),
-      out.save(`listings/${slug}/3.svg`, interior(1600, 1000, art[2], seed + 2, rooms[(i + 2) % 5])),
-      out.save(`listings/${slug}/4.svg`, interior(1600, 1000, art[2], seed + 3, rooms[(i + 3) % 5])),
-    ];
+    void art;
+    const pick = (k) => roomPool[(i * 2 + k) % roomPool.length];
+    const gallery = [covers[i], features.includes('sea_view') ? rooms.terrace : pick(0), pick(1), pick(3)];
     const plan = type === 'apartment' ? (beds > 2 ? '3br' : '2br') : type === 'townhouse' ? 'townhouse' : 'villa';
     return {
       property_id: 2001 + i,
@@ -312,48 +312,34 @@ const properties = specs.map(
   },
 );
 
-const team = (variant, suit, scarf, sky) =>
-  portrait(600, 600, { sky, accent: '#d4955e', suit, suitDark: '#0e0f10', scarf }, variant);
-
 const media = {
-  hero: out.save('hero.svg', house(1600, 1000, DUSK, 4242, 'modern')),
-  wide: out.save('wide.svg', house(1600, 1000, DUSK, 4243, 'najdi')),
-  valuation: out.save('valuation.svg', towers(1600, 1000, DUSK, 4244, 3)),
-  team: out.save(
-    'team.svg',
-    portrait(
-      1200,
-      1500,
-      { sky: ['#e9c9a6', '#fbf6ee'], accent: '#d4955e', suit: '#141517', suitDark: '#0e0f10', scarf: '#d4955e' },
-      'a',
-    ),
-  ),
+  hero: await photo('hero.jpg', villa(2000, 1250, { seed: 4242 }), { bloom: 0.34 }),
+  wide: await photo('wide.jpg', arcade(W, H, { seed: 4243 }), { bloom: 0.3 }),
+  valuation: await photo('valuation.jpg', towers(W, H, { seed: 4244 }), { bloom: 0.32 }),
+  team: await photo('team.jpg', sunWall(1200, 1500, { seed: 4246, tone: 'pale' })),
   members: [
-    out.save('team/1.svg', team('a', '#141517', '#d4955e', ['#e9c9a6', '#fbf6ee'])),
-    out.save('team/2.svg', team('b', '#3a2a22', '#f5f2ec', ['#d8c3a8', '#f5efe4'])),
-    out.save('team/3.svg', team('a', '#22252a', '#e0a36d', ['#c9d6d8', '#f3efe8'])),
-    out.save('team/4.svg', team('b', '#0e0f10', '#9a5a2b', ['#ead9c3', '#fbf9f5'])),
+    await photo('team/1.jpg', niche(800, 1000, { seed: 11, tone: 0 })),
+    await photo('team/2.jpg', niche(800, 1000, { seed: 12, tone: 1 })),
+    await photo('team/3.jpg', niche(800, 1000, { seed: 13, tone: 2 })),
+    await photo('team/4.jpg', niche(800, 1000, { seed: 14, tone: 3 })),
   ],
   districts: {
-    hittin: out.save('districts/hittin.svg', house(1200, 1500, P, 5101, 'najdi')),
-    malqa: out.save('districts/malqa.svg', towers(1200, 1500, P, 5102, 3)),
-    yasmin: out.save('districts/yasmin.svg', house(1200, 1500, P, 5103, 'modern')),
-    obhur: out.save('districts/obhur.svg', house(1200, 1500, SEA, 5104, 'coastal')),
-    shati: out.save('districts/shati.svg', towers(1200, 1500, SEA, 5105, 2)),
-    corniche: out.save(
-      'districts/corniche.svg',
-      towers(1200, 1500, { ...SEA, sky: ['#a9c4cc', '#dce7e7', '#f6f3ec'] }, 5106, 4),
-    ),
+    hittin: await photo('districts/hittin.jpg', arcade(1200, 1500, { seed: 5101 }), { bloom: 0.3 }),
+    malqa: await photo('districts/malqa.jpg', towers(1200, 1500, { seed: 5102 }), { bloom: 0.32 }),
+    yasmin: await photo('districts/yasmin.jpg', villa(1200, 1500, { seed: 5103, light: 'golden' })),
+    obhur: await photo('districts/obhur.jpg', coast(1200, 1500, { seed: 5104 })),
+    shati: await photo('districts/shati.jpg', villa(1200, 1500, { seed: 5105 }), { bloom: 0.34 }),
+    corniche: await photo('districts/corniche.jpg', towers(1200, 1500, { seed: 5106, sea: true }), { bloom: 0.32 }),
   },
   journal: [
-    out.save('journal/1.svg', interior(1600, 1000, P, 6101, 'majlis')),
-    out.save('journal/2.svg', interior(1600, 1000, P, 6102, 'kitchen')),
-    out.save('journal/3.svg', interior(1600, 1000, SEA, 6103, 'living')),
+    await photo('journal/1.jpg', sunWall(W, H, { seed: 6101, tone: 'warm' })),
+    await photo('journal/2.jpg', curve(W, H, { seed: 6102, tone: 'warm' })),
+    await photo('journal/3.jpg', living(W, H, { seed: 6103, tone: 'pale' })),
   ],
   logo: out.save('logo-light.svg', wordmark('MASKAN', '#0e0f10', '#d4955e', 320, 64, 'Georgia, serif')),
   logoDark: out.save('logo-dark.svg', wordmark('MASKAN', '#f5f2ec', '#e0a36d', 320, 64, 'Georgia, serif')),
   favicon: out.save('favicon.svg', favicon('#0e0f10', '#d4955e')),
-  og: out.save('og.svg', house(1200, 630, DUSK, 4245, 'modern')),
+  og: await photo('og.jpg', villa(1200, 630, { seed: 4245 }), { bloom: 0.34 }),
 };
 
 const h = L;

@@ -1,9 +1,9 @@
 <section class="cp-newsletter" id="{{uid}}">
   <div class="container cp-newsletter__inner">
-    <div class="cp-newsletter__text">
+    <div class="cp-newsletter__text" data-reveal>
       <h2>{{data.title}}</h2>
       {{#data.text}}<p>{{data.text}}</p>{{/data.text}}
     </div>
-    {{#data.form}}{{> lead-form}}{{/data.form}}
+    {{#data.form}}<div class="cp-newsletter__form" data-reveal>{{> lead-form}}</div>{{/data.form}}
   </div>
 </section>

@@ -6,7 +6,7 @@
     </div>
     <ul class="cp-journal__grid" role="list">
       {{#data.items}}
-      <li data-reveal data-reveal-delay="{{index}}00">
+      <li data-reveal>
         <article class="cp-post">
           {{#image}}<div class="cp-post__media"><img src="{{image}}" alt="" width="1600" height="1000" loading="lazy"></div>{{/image}}
           <p class="cp-post__meta">{{#topic}}<span class="cp-post__topic">{{topic}}</span>{{/topic}}{{#date}}<span><bdi>{{date}}</bdi></span>{{/date}}</p>

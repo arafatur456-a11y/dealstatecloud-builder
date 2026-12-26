@@ -5,8 +5,8 @@
       <h2 data-reveal>{{data.title}}</h2>
       {{#data.text}}<p class="lead" data-reveal>{{data.text}}</p>{{/data.text}}
       {{#data.points.length}}
-      <ul class="cp-valuation__points" role="list" data-reveal>
-        {{#data.points}}<li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>{{text}}</li>{{/data.points}}
+      <ul class="cp-valuation__points" role="list">
+        {{#data.points}}<li data-reveal><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>{{text}}</li>{{/data.points}}
       </ul>
       {{/data.points.length}}
     </div>

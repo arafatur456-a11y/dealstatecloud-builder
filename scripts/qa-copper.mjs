@@ -158,6 +158,36 @@ await step('the reviews carousel moves with its arrows and dots, autoplays and c
   assert.equal(await current(), 0, 'the previous arrow went back');
 });
 
+await step('sections fade up in turn: 0.8 s on the luxury curve, cards 100 ms apart, photos as JPEG', async () => {
+  await page.goto(`${base}/ar/`, { waitUntil: 'networkidle' });
+  const cards = page.locator('#districts .cp-district');
+  const before = await cards.first().evaluate((el) => {
+    const cs = getComputedStyle(el);
+    return {
+      opacity: cs.opacity,
+      transform: cs.transform,
+      timing: cs.transitionTimingFunction,
+      duration: cs.transitionDuration,
+    };
+  });
+  assert.equal(before.opacity, '0', 'hidden until it scrolls into view');
+  assert.match(before.transform, /matrix\(1, 0, 0, 1, 0, 24\)/, 'starts 24 px lower');
+  assert.match(before.timing, /cubic-bezier\(0\.22, 1, 0\.36, 1\)/);
+  assert.match(before.duration, /^0\.8s, 0\.85s/);
+  await cards.first().scrollIntoViewIfNeeded();
+  await page.waitForTimeout(150);
+  const delays = await cards.evaluateAll((els) => els.slice(0, 3).map((el) => el.style.transitionDelay));
+  assert.deepEqual(delays, ['', '100ms', '200ms'], `staggered: ${delays}`);
+  await page.waitForTimeout(1400);
+  assert.equal(await cards.nth(2).evaluate((el) => el.style.transitionDelay), '', 'the delay is gone once shown');
+  const pictures = await page.locator('main img').evaluateAll((imgs) => imgs.map((i) => i.currentSrc || i.src));
+  const photos = pictures.filter((src) => /\.jpg$/.test(src));
+  assert.ok(
+    photos.length >= 15 && pictures.every((src) => !/(hero|districts|listings|journal|team)\/.*\.svg$/.test(src)),
+    'photographic plates',
+  );
+});
+
 await step('motion: figures count up from zero and cards tilt under the pointer', async () => {
   await page.goto(`${base}/ar/`, { waitUntil: 'networkidle' });
   const figure = page.locator('#numbers [data-count-to="3.2"]');

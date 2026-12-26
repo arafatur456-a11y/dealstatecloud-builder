@@ -1,7 +1,7 @@
 <footer class="site-footer cp-footer">
   <div class="container">
     <div class="cp-footer__grid">
-      <div class="cp-footer__brand">
+      <div class="cp-footer__brand" data-reveal>
         <img src="{{site.logo.dark}}" alt="{{site.name}}" height="40" width="160" loading="lazy">
         {{#site.tagline}}<p>{{site.tagline}}</p>{{/site.tagline}}
         {{#site.hasSocial}}
@@ -12,7 +12,7 @@
         </ul>
         {{/site.hasSocial}}
       </div>
-      <div>
+      <div data-reveal>
         <h2>{{t.explore}}</h2>
         <ul>
           {{#site.nav}}
@@ -20,7 +20,7 @@
           {{/site.nav}}
         </ul>
       </div>
-      <div>
+      <div data-reveal>
         <h2>{{t.footerServices}}</h2>
         <ul>
           {{#site.listingsUrl}}
@@ -33,7 +33,7 @@
           {{/site.headerCta}}
         </ul>
       </div>
-      <div>
+      <div data-reveal>
         <h2>{{t.footerCompany}}</h2>
         <ul>
           <li><a href="{{site.homeUrl}}#districts">{{t.navDistricts}}</a></li>
@@ -41,7 +41,7 @@
           <li><a href="{{site.homeUrl}}#journal">{{t.navJournal}}</a></li>
         </ul>
       </div>
-      <div>
+      <div data-reveal>
         <h2>{{t.contact}}</h2>
         <ul class="contact-list">
           {{#site.contact}}
@@ -54,7 +54,7 @@
         </ul>
       </div>
     </div>
-    <p class="cp-footer__mark" aria-hidden="true">{{site.name}}</p>
+    <p class="cp-footer__mark" aria-hidden="true" data-reveal="fade">{{site.name}}</p>
     <div class="site-footer__bottom cp-footer__bottom">
       <p>© {{site.year}} {{site.name}}. {{t.rights}}</p>
       {{#site.licenses}}

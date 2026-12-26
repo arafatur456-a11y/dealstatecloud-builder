@@ -5,16 +5,16 @@
       <h2 data-reveal>{{data.title}}</h2>
       {{#data.text}}<p class="lead" data-reveal>{{data.text}}</p>{{/data.text}}
       {{#data.members.length}}
-      <ul class="cp-team__members" role="list" data-reveal>
+      <ul class="cp-team__members" role="list">
         {{#data.members}}
-        <li class="cp-member">
+        <li class="cp-member" data-reveal>
           {{#photo}}<img src="{{photo}}" alt="" width="120" height="120" loading="lazy">{{/photo}}
           <p><strong>{{name}}</strong>{{#role}}<span>{{role}}</span>{{/role}}</p>
         </li>
         {{/data.members}}
       </ul>
       {{/data.members.length}}
-      {{#data.cta}}<a class="btn" href="{{href}}" data-reveal data-magnetic>{{label}} <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{{/data.cta}}
+      {{#data.cta}}<a class="btn" href="{{href}}" data-reveal data-magnetic="5">{{label}} <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{{/data.cta}}
     </div>
     {{#data.image}}
     <div class="cp-team__media" data-reveal="zoom" data-parallax>

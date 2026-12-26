@@ -11,7 +11,7 @@
       </div>
       <div class="cp-carousel__track" data-carousel-track tabindex="0" role="region" aria-label="{{data.title}}">
         {{#data.items}}
-        <figure class="cp-review" data-slide>
+        <figure class="cp-review" data-slide data-reveal>
           <svg class="icon cp-review__mark" aria-hidden="true"><use href="#i-quote"></use></svg>
           {{#rating}}<p class="c-review__stars" style="--stars: {{rating}}" role="img" aria-label="{{ratingFmt}} / 5"><span aria-hidden="true">★★★★★</span></p>{{/rating}}
           <blockquote><p>{{quote}}</p></blockquote>

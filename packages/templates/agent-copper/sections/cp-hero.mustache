@@ -10,12 +10,12 @@
       <h1 data-intro style="--i: 1">{{data.title}}</h1>
       {{#data.intro}}<p class="lead" data-intro style="--i: 2">{{data.intro}}</p>{{/data.intro}}
       <div class="btn-row" data-intro style="--i: 3">
-        {{#data.primary}}<a class="btn" href="{{href}}" data-magnetic>{{label}} <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{{/data.primary}}
-        {{#data.secondary}}<a class="btn btn--glass" href="{{href}}" data-magnetic>{{label}}</a>{{/data.secondary}}
+        {{#data.primary}}<a class="btn" href="{{href}}" data-magnetic="5">{{label}} <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{{/data.primary}}
+        {{#data.secondary}}<a class="btn btn--glass" href="{{href}}" data-magnetic="5">{{label}}</a>{{/data.secondary}}
       </div>
     </div>
     {{#data.featured}}
-    <article class="cp-hero__card" data-intro style="--i: 4" data-tilt data-tilt-max="7">
+    <article class="cp-hero__card" data-intro style="--i: 4" data-tilt data-tilt-max="4">
       <div class="cp-hero__card-media"><img src="{{cover}}" alt="" width="1600" height="1000" loading="lazy"></div>
       <div class="cp-hero__card-body">
         {{#data.featuredLabel}}<p class="cp-hero__card-label">{{data.featuredLabel}}</p>{{/data.featuredLabel}}

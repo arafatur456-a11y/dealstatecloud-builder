@@ -141,7 +141,19 @@ these **field names**. ACF then reads and writes the same meta.
 
 The `_dsb_*` fields hold bilingual or structured values. Keep editing them in the theme's listing editor.
 
-## 8. Motion and scripts
+## 8. Photographs
+
+Every photo sits in a frame with a soft vignette and a 1 px light hairline at the edge (`--cp-vignette`,
+`--cp-frame-line` in `styles.css`). Uploaded photography looks finished without editing. Recommended sizes:
+hero 2000 × 1250, listings and journal 1600 × 1000 (16:10), neighbourhoods and the team image 1200 × 1500 (4:5),
+team members 800 × 1000. JPEG or WebP at 70–80% quality.
+
+The demo's pictures are photographic placeholders, not stock photos: architectural light studies (a villa at dusk,
+an arcade, a sea terrace, towers, rooms in sunlight, plaster niches). `demo/photo-kit.mjs` draws them in floating
+point with soft shadows, bloom, film grain and a vignette, and saves them as JPEG (36 files, about 1.9 MB in all).
+Replace them with the agency's own photos in the builder's Media, or in the WordPress media library after import.
+
+## 9. Motion and scripts
 
 `dsb.js` is loaded on every page (≈25 KB gzipped budget, tested). Inside Elementor's preview the theme calls
 `window.dsb.refresh(element)` each time a widget is drawn again, which restarts the carousel and magnetic buttons
@@ -150,12 +162,23 @@ in it.
 | Effect                          | Markup                                          | Module                 |
 | ------------------------------- | ----------------------------------------------- | ---------------------- |
 | Hero depth (photo and wordmark) | `[data-parallax]` with `[data-depth]` layers    | `parallax.ts`          |
-| 3D tilt with glare              | `[data-tilt]` (cards, hero card, districts)     | `tilt.ts`              |
-| Staggered reveal / entrance     | `[data-reveal]`, `[data-intro] style="--i:n"`   | `reveal.ts`, CSS       |
+| 3D tilt with soft glare (3–4°)  | `[data-tilt]` (cards, hero card, districts)     | `tilt.ts`              |
+| Staggered fade-up reveal        | `[data-reveal]`, `[data-intro] style="--i:n"`   | `reveal.ts`, CSS       |
 | Count-up (decimals too)         | `[data-count-to="3.2"]`                         | `counter.ts`           |
 | Magnetic buttons                | `[data-magnetic]`                               | `magnetic.ts`          |
 | Reviews carousel                | `[data-carousel]`, `[data-carousel-track]`, `[data-slide]` | `carousel.ts` |
 | Flag language menu              | `[data-menu]`, `[data-menu-trigger]`            | `menu.ts`, `language.ts` |
+
+**Reveal choreography.** Every section heading, figure card, listing, neighbourhood, service, team member,
+review, journal item, form and footer column carries `data-reveal`. It fades up from 24 px over 0.8 s on
+`cubic-bezier(0.22, 1, 0.36, 1)`. Siblings that enter the screen together follow each other 100 ms apart. The
+stagger is set in `styles.css` with `--reveal-stagger: 100ms` (the runtime reads it), so no per-item delay has
+to be typed in Elementor. An explicit `data-reveal-delay` still wins. The delay is cleared once an element is
+shown, so hover effects respond at once. The first screen uses `data-intro` (movement only, no fade), so the
+hero text is painted straight away for LCP.
+
+**Calm depth.** Parallax moves at 40% on touch screens. Tilt is limited to 3–4° with a faint glare, settles over
+0.9 s, and is off on touch. Magnetic buttons pull by 4–5 px.
 
 With `prefers-reduced-motion`, or the design's motion setting at reduced or none, there is no parallax, tilt,
 magnetism, count-up or autoplay, and reveals show at once. Tilt and magnetism run only with a precise pointer,

@@ -52,7 +52,7 @@
         "cr": "1010000011"
       },
       "profile": {
-        "photo": "media/team.svg",
+        "photo": "media/team.jpg",
         "title": {
           "en": "Licensed real estate brokerage",
           "ar": "مكتب وساطة عقارية مرخص"
@@ -72,7 +72,7 @@
         "en": "Villas, apartments and family homes for sale and rent across Saudi Arabia, with a free valuation.",
         "ar": "فلل وشقق ومنازل عائلية للبيع والإيجار في المملكة العربية السعودية، مع تقييم مجاني."
       },
-      "ogImage": "media/og.svg"
+      "ogImage": "media/og.jpg"
     },
     "forms": {
       "viewing": {
@@ -343,7 +343,7 @@
                 },
                 "href": "/properties?purpose=rent"
               },
-              "image": "media/hero.svg",
+              "image": "media/hero.jpg",
               "featured": {
                 "ids": ["villa-hittin"],
                 "limit": 1
@@ -527,7 +527,7 @@
                     "en": "From 7,900 SAR/m²",
                     "ar": "من 7,900 ر.س/م²"
                   },
-                  "image": "media/districts/hittin.svg",
+                  "image": "media/districts/hittin.jpg",
                   "link": {
                     "label": {
                       "en": "Hittin homes",
@@ -549,7 +549,7 @@
                     "en": "From 7,600 SAR/m²",
                     "ar": "من 7,600 ر.س/م²"
                   },
-                  "image": "media/districts/malqa.svg",
+                  "image": "media/districts/malqa.jpg",
                   "link": {
                     "label": {
                       "en": "Al Malqa homes",
@@ -571,7 +571,7 @@
                     "en": "From 5,400 SAR/m²",
                     "ar": "من 5,400 ر.س/م²"
                   },
-                  "image": "media/districts/yasmin.svg",
+                  "image": "media/districts/yasmin.jpg",
                   "link": {
                     "label": {
                       "en": "Al Yasmin homes",
@@ -593,7 +593,7 @@
                     "en": "Sea front, from 9,200 SAR/m²",
                     "ar": "واجهة بحرية، من 9,200 ر.س/م²"
                   },
-                  "image": "media/districts/obhur.svg",
+                  "image": "media/districts/obhur.jpg",
                   "link": {
                     "label": {
                       "en": "Obhur homes",
@@ -615,7 +615,7 @@
                     "en": "From 8,100 SAR/m²",
                     "ar": "من 8,100 ر.س/م²"
                   },
-                  "image": "media/districts/shati.svg",
+                  "image": "media/districts/shati.jpg",
                   "link": {
                     "label": {
                       "en": "Al Shati homes",
@@ -637,7 +637,7 @@
                     "en": "From 6,300 SAR/m²",
                     "ar": "من 6,300 ر.س/م²"
                   },
-                  "image": "media/districts/corniche.svg",
+                  "image": "media/districts/corniche.jpg",
                   "link": {
                     "label": {
                       "en": "Al Khobar homes",
@@ -739,7 +739,7 @@
                 },
                 "href": "/about"
               },
-              "image": "media/team.svg",
+              "image": "media/team.jpg",
               "members": [
                 {
                   "name": {
@@ -750,7 +750,7 @@
                     "en": "Managing partner",
                     "ar": "الشريك المدير"
                   },
-                  "photo": "media/team/1.svg"
+                  "photo": "media/team/1.jpg"
                 },
                 {
                   "name": {
@@ -761,7 +761,7 @@
                     "en": "Riyadh sales",
                     "ar": "مبيعات الرياض"
                   },
-                  "photo": "media/team/2.svg"
+                  "photo": "media/team/2.jpg"
                 },
                 {
                   "name": {
@@ -772,7 +772,7 @@
                     "en": "Jeddah coast",
                     "ar": "ساحل جدة"
                   },
-                  "photo": "media/team/3.svg"
+                  "photo": "media/team/3.jpg"
                 },
                 {
                   "name": {
@@ -783,7 +783,7 @@
                     "en": "Eastern Province",
                     "ar": "المنطقة الشرقية"
                   },
-                  "photo": "media/team/4.svg"
+                  "photo": "media/team/4.jpg"
                 }
               ]
             }
@@ -894,7 +894,7 @@
                     "en": "Hittin, Al Malqa and Al Yasmin side by side: prices, schools and commute times.",
                     "ar": "حطين والملقا والياسمين جنباً إلى جنب: الأسعار والمدارس وأوقات التنقل."
                   },
-                  "image": "media/journal/1.svg",
+                  "image": "media/journal/1.jpg",
                   "link": {
                     "label": {
                       "en": "Homes in north Riyadh",
@@ -920,7 +920,7 @@
                     "en": "Small repairs that buyers notice first, and the ones that are not worth the money.",
                     "ar": "إصلاحات صغيرة يلاحظها المشترون أولاً، وأخرى لا تستحق التكلفة."
                   },
-                  "image": "media/journal/2.svg",
+                  "image": "media/journal/2.jpg",
                   "link": {
                     "label": {
                       "en": "Book a valuation",
@@ -946,7 +946,7 @@
                     "en": "Two coasts, two markets. Where rents rose, where prices held, and why.",
                     "ar": "ساحلان وسوقان. أين ارتفعت الإيجارات وأين ثبتت الأسعار، ولماذا."
                   },
-                  "image": "media/journal/3.svg",
+                  "image": "media/journal/3.jpg",
                   "link": {
                     "label": {
                       "en": "Sea-view homes",
@@ -995,7 +995,7 @@
                 }
               ],
               "form": "valuation",
-              "image": "media/valuation.svg"
+              "image": "media/valuation.jpg"
             }
           },
           {
@@ -1029,7 +1029,7 @@
                 "en": "Homes across the Kingdom",
                 "ar": "منازل في أنحاء المملكة"
               },
-              "image": "media/wide.svg"
+              "image": "media/wide.jpg"
             }
           },
           {
@@ -1069,7 +1069,7 @@
                     "en": "From 7,900 SAR/m²",
                     "ar": "من 7,900 ر.س/م²"
                   },
-                  "image": "media/districts/hittin.svg",
+                  "image": "media/districts/hittin.jpg",
                   "link": {
                     "label": {
                       "en": "Hittin homes",
@@ -1091,7 +1091,7 @@
                     "en": "From 7,600 SAR/m²",
                     "ar": "من 7,600 ر.س/م²"
                   },
-                  "image": "media/districts/malqa.svg",
+                  "image": "media/districts/malqa.jpg",
                   "link": {
                     "label": {
                       "en": "Al Malqa homes",
@@ -1113,7 +1113,7 @@
                     "en": "From 5,400 SAR/m²",
                     "ar": "من 5,400 ر.س/م²"
                   },
-                  "image": "media/districts/yasmin.svg",
+                  "image": "media/districts/yasmin.jpg",
                   "link": {
                     "label": {
                       "en": "Al Yasmin homes",
@@ -1135,7 +1135,7 @@
                     "en": "Sea front, from 9,200 SAR/m²",
                     "ar": "واجهة بحرية، من 9,200 ر.س/م²"
                   },
-                  "image": "media/districts/obhur.svg",
+                  "image": "media/districts/obhur.jpg",
                   "link": {
                     "label": {
                       "en": "Obhur homes",
@@ -1157,7 +1157,7 @@
                     "en": "From 8,100 SAR/m²",
                     "ar": "من 8,100 ر.س/م²"
                   },
-                  "image": "media/districts/shati.svg",
+                  "image": "media/districts/shati.jpg",
                   "link": {
                     "label": {
                       "en": "Al Shati homes",
@@ -1179,7 +1179,7 @@
                     "en": "From 6,300 SAR/m²",
                     "ar": "من 6,300 ر.س/م²"
                   },
-                  "image": "media/districts/corniche.svg",
+                  "image": "media/districts/corniche.jpg",
                   "link": {
                     "label": {
                       "en": "Al Khobar homes",
@@ -1317,7 +1317,7 @@
                 "en": "Talk to an adviser",
                 "ar": "تحدث إلى مستشار"
               },
-              "image": "media/wide.svg"
+              "image": "media/wide.jpg"
             }
           },
           {
@@ -1362,7 +1362,7 @@
                 }
               ],
               "form": "valuation",
-              "image": "media/wide.svg"
+              "image": "media/wide.jpg"
             }
           },
           {
@@ -1463,7 +1463,7 @@
                 "en": "An agency built around neighbourhoods",
                 "ar": "وكالة تتمحور حول الأحياء"
               },
-              "image": "media/wide.svg"
+              "image": "media/wide.jpg"
             }
           },
           {
@@ -1489,7 +1489,7 @@
                 },
                 "href": "/about"
               },
-              "image": "media/team.svg",
+              "image": "media/team.jpg",
               "members": [
                 {
                   "name": {
@@ -1500,7 +1500,7 @@
                     "en": "Managing partner",
                     "ar": "الشريك المدير"
                   },
-                  "photo": "media/team/1.svg"
+                  "photo": "media/team/1.jpg"
                 },
                 {
                   "name": {
@@ -1511,7 +1511,7 @@
                     "en": "Riyadh sales",
                     "ar": "مبيعات الرياض"
                   },
-                  "photo": "media/team/2.svg"
+                  "photo": "media/team/2.jpg"
                 },
                 {
                   "name": {
@@ -1522,7 +1522,7 @@
                     "en": "Jeddah coast",
                     "ar": "ساحل جدة"
                   },
-                  "photo": "media/team/3.svg"
+                  "photo": "media/team/3.jpg"
                 },
                 {
                   "name": {
@@ -1533,7 +1533,7 @@
                     "en": "Eastern Province",
                     "ar": "المنطقة الشرقية"
                   },
-                  "photo": "media/team/4.svg"
+                  "photo": "media/team/4.jpg"
                 }
               ]
             }
@@ -1843,10 +1843,10 @@
           "lng": 46.582
         },
         "gallery": [
-          "media/listings/villa-hittin/1.svg",
-          "media/listings/villa-hittin/2.svg",
-          "media/listings/villa-hittin/3.svg",
-          "media/listings/villa-hittin/4.svg"
+          "media/listings/villa-hittin.jpg",
+          "media/rooms/living-warm.jpg",
+          "media/rooms/light-warm.jpg",
+          "media/rooms/living-pale.jpg"
         ],
         "floorplans": ["media/plans/villa.svg"],
         "featured": true
@@ -1884,10 +1884,10 @@
           "lng": 46.594
         },
         "gallery": [
-          "media/listings/apartment-malqa/1.svg",
-          "media/listings/apartment-malqa/2.svg",
-          "media/listings/apartment-malqa/3.svg",
-          "media/listings/apartment-malqa/4.svg"
+          "media/listings/apartment-malqa.jpg",
+          "media/rooms/curve-pale.jpg",
+          "media/rooms/living-pale.jpg",
+          "media/rooms/arcade.jpg"
         ],
         "floorplans": ["media/plans/3br.svg"],
         "featured": true
@@ -1927,10 +1927,10 @@
           "lng": 39.106
         },
         "gallery": [
-          "media/listings/villa-obhur/1.svg",
-          "media/listings/villa-obhur/2.svg",
-          "media/listings/villa-obhur/3.svg",
-          "media/listings/villa-obhur/4.svg"
+          "media/listings/villa-obhur.jpg",
+          "media/rooms/terrace.jpg",
+          "media/rooms/arcade.jpg",
+          "media/rooms/living-warm.jpg"
         ],
         "floorplans": ["media/plans/villa.svg"],
         "featured": true
@@ -1968,10 +1968,10 @@
           "lng": 50.228
         },
         "gallery": [
-          "media/listings/penthouse-corniche/1.svg",
-          "media/listings/penthouse-corniche/2.svg",
-          "media/listings/penthouse-corniche/3.svg",
-          "media/listings/penthouse-corniche/4.svg"
+          "media/listings/penthouse-corniche.jpg",
+          "media/rooms/terrace.jpg",
+          "media/rooms/living-warm.jpg",
+          "media/rooms/curve-pale.jpg"
         ],
         "floorplans": ["media/plans/villa.svg"],
         "featured": true
@@ -2009,10 +2009,10 @@
           "lng": 46.582
         },
         "gallery": [
-          "media/listings/townhouse-yasmin/1.svg",
-          "media/listings/townhouse-yasmin/2.svg",
-          "media/listings/townhouse-yasmin/3.svg",
-          "media/listings/townhouse-yasmin/4.svg"
+          "media/listings/townhouse-yasmin.jpg",
+          "media/rooms/light-warm.jpg",
+          "media/rooms/curve-pale.jpg",
+          "media/rooms/light-pale.jpg"
         ],
         "floorplans": ["media/plans/townhouse.svg"],
         "featured": false
@@ -2050,10 +2050,10 @@
           "lng": 39.094
         },
         "gallery": [
-          "media/listings/apartment-shati/1.svg",
-          "media/listings/apartment-shati/2.svg",
-          "media/listings/apartment-shati/3.svg",
-          "media/listings/apartment-shati/4.svg"
+          "media/listings/apartment-shati.jpg",
+          "media/rooms/terrace.jpg",
+          "media/rooms/light-pale.jpg",
+          "media/rooms/curve-warm.jpg"
         ],
         "floorplans": ["media/plans/2br.svg"],
         "featured": false
@@ -2093,10 +2093,10 @@
           "lng": 46.606
         },
         "gallery": [
-          "media/listings/villa-yasmin/1.svg",
-          "media/listings/villa-yasmin/2.svg",
-          "media/listings/villa-yasmin/3.svg",
-          "media/listings/villa-yasmin/4.svg"
+          "media/listings/villa-yasmin.jpg",
+          "media/rooms/arcade.jpg",
+          "media/rooms/curve-warm.jpg",
+          "media/rooms/light-warm.jpg"
         ],
         "floorplans": ["media/plans/villa.svg"],
         "featured": false
@@ -2134,10 +2134,10 @@
           "lng": 50.228
         },
         "gallery": [
-          "media/listings/apartment-corniche/1.svg",
-          "media/listings/apartment-corniche/2.svg",
-          "media/listings/apartment-corniche/3.svg",
-          "media/listings/apartment-corniche/4.svg"
+          "media/listings/apartment-corniche.jpg",
+          "media/rooms/living-warm.jpg",
+          "media/rooms/light-warm.jpg",
+          "media/rooms/living-pale.jpg"
         ],
         "floorplans": ["media/plans/2br.svg"],
         "featured": false
@@ -2177,10 +2177,10 @@
           "lng": 46.582
         },
         "gallery": [
-          "media/listings/villa-hittin-sold/1.svg",
-          "media/listings/villa-hittin-sold/2.svg",
-          "media/listings/villa-hittin-sold/3.svg",
-          "media/listings/villa-hittin-sold/4.svg"
+          "media/listings/villa-hittin-sold.jpg",
+          "media/rooms/curve-pale.jpg",
+          "media/rooms/living-pale.jpg",
+          "media/rooms/arcade.jpg"
         ],
         "floorplans": ["media/plans/villa.svg"],
         "featured": false
@@ -2218,10 +2218,10 @@
           "lng": 46.594
         },
         "gallery": [
-          "media/listings/duplex-malqa/1.svg",
-          "media/listings/duplex-malqa/2.svg",
-          "media/listings/duplex-malqa/3.svg",
-          "media/listings/duplex-malqa/4.svg"
+          "media/listings/duplex-malqa.jpg",
+          "media/rooms/light-pale.jpg",
+          "media/rooms/arcade.jpg",
+          "media/rooms/living-warm.jpg"
         ],
         "floorplans": ["media/plans/villa.svg"],
         "featured": false
