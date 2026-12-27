@@ -102,7 +102,7 @@ W8's "done when". The same marks: ✅ verified (where), ⏳ needs the live setup
 | ✅ | Version 1.0.0 in `style.css`, `functions.php` and `readme.txt`; changelog |
 | ✅ | Licence GPLv2 or later with copyright notice; credits: mustache.php (MIT), 15 fonts (OFL 1.1, via Fontsource), demo art original |
 | ✅ | `screenshot.jpg` 1200 × 900 |
-| ✅ | ZIP: `npm run build:theme -- --zip`, about 3.4 MB, nothing downloaded at run time |
+| ✅ | ZIP: `npm run build:theme -- --zip`, about 8.1 MB (Copper's demo photos are about 4.8 MB of it), nothing downloaded at run time |
 
 ## T4. Live (needs the real plugin, the ERP and the client's hosting)
 
