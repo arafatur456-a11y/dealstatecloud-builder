@@ -230,11 +230,7 @@ try {
   check(again.includes('0 files uploaded, 0 removed'), `publishing again uploads nothing unchanged (${again.trim()})`);
 
   await page.locator('[data-check]').click();
-  await page.waitForResponse((r) => r.url().endsWith('/connection'));
-  check(
-    (await page.locator('[data-connection-label]').innerText()).includes('Connected ✓'),
-    'Check now confirms the connection',
-  );
+  check(await connectionLabel('Connected ✓'), 'Check now confirms the connection');
 
   await page.goto(`${base}/dashboard`);
   const card = page.locator(`[data-site-id="${siteId}"]`);
@@ -250,11 +246,7 @@ try {
   php.kill();
   await page.goto(`${base}/sites/${siteId}/publish`);
   await page.locator('[data-check]').click();
-  await page.waitForResponse((r) => r.url().endsWith('/connection'));
-  check(
-    (await page.locator('[data-connection-label]').innerText()).includes('does not answer'),
-    'a site that stops answering is reported',
-  );
+  check(await connectionLabel('does not answer'), 'a site that stops answering is reported');
 
   await page.locator('[data-method="zip"]').click();
   const download = page.waitForEvent('download');
@@ -274,11 +266,7 @@ try {
     await new Promise((r) => setTimeout(r, 50));
   }
   await page.locator('[data-verify]').click();
-  await page.waitForResponse((r) => r.url().endsWith('/connection'));
-  check(
-    (await page.locator('[data-connection-label]').innerText()).includes('Connected ✓'),
-    'Verify and connect connects the ZIP site',
-  );
+  check(await connectionLabel('Connected ✓'), 'Verify and connect connects the ZIP site');
   php2.kill();
   await page.reload();
   await page.locator('[data-publish-page]').waitFor();
@@ -331,3 +319,15 @@ if (problems.length) {
 }
 console.log('\nPublishing QA passed');
 process.exit(0);
+
+/** Waits (up to 10 s) for the connection label to read `text`: the page re-renders after /connection answers. */
+async function connectionLabel(text) {
+  return page
+    .locator('[data-connection-label]', { hasText: text })
+    .first()
+    .waitFor({ timeout: 10_000 })
+    .then(
+      () => true,
+      () => false,
+    );
+}
