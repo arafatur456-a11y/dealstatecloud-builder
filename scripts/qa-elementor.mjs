@@ -227,16 +227,23 @@ for (const [index, target] of pages.entries()) {
     `${design} ${target.key}: ${widgets.length} widgets, ${expected.length} fields set; the preview shows the ${shown(lang).length} ${lang} texts${missing.length ? ` (missing ${missing.slice(0, 8).join(', ')})` : ''}`,
   );
   // Widgets the editor drew again start their scripts (window.dsb.refresh): the calculators fill in their figures.
-  const live = await preview()
-    .locator('body')
-    .evaluate((body) => [
-      ...[...body.querySelectorAll('[data-payment-plan]')].map((el) =>
-        /\d/.test(el.querySelector('[data-out="total"]')?.textContent ?? ''),
-      ),
-      ...[...body.querySelectorAll('[data-mortgage]')].map((el) =>
-        [...el.querySelectorAll('[data-out]')].some((o) => /\d/.test(o.textContent ?? '')),
-      ),
-    ]);
+  // The refresh comes just after the redraw, so poll for up to 10 s rather than read once.
+  const readLive = () =>
+    preview()
+      .locator('body')
+      .evaluate((body) => [
+        ...[...body.querySelectorAll('[data-payment-plan]')].map((el) =>
+          /\d/.test(el.querySelector('[data-out="total"]')?.textContent ?? ''),
+        ),
+        ...[...body.querySelectorAll('[data-mortgage]')].map((el) =>
+          [...el.querySelectorAll('[data-out]')].some((o) => /\d/.test(o.textContent ?? '')),
+        ),
+      ]);
+  let live = await readLive();
+  for (let i = 0; i < 20 && !live.every(Boolean); i += 1) {
+    await page.waitForTimeout(500);
+    live = await readLive();
+  }
   if (live.length) {
     check(
       live.every(Boolean),
