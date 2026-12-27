@@ -1,0 +1,388 @@
+{
+  "queries": {
+    "hero": {
+      "query": "modern luxury villa night lighting",
+      "orientation": "landscape"
+    },
+    "villa": {
+      "query": "luxury modern house exterior",
+      "orientation": "landscape"
+    },
+    "pool": {
+      "query": "infinity pool modern villa",
+      "orientation": "landscape"
+    },
+    "living": {
+      "query": "luxury living room interior warm",
+      "orientation": "landscape"
+    },
+    "rooms": {
+      "query": "minimalist luxury bedroom kitchen interior",
+      "orientation": "landscape"
+    },
+    "riyadh": {
+      "query": "riyadh skyline",
+      "orientation": "portrait"
+    },
+    "jeddah": {
+      "query": "jeddah",
+      "orientation": "portrait"
+    },
+    "men": {
+      "query": "arab businessman portrait",
+      "orientation": "portrait"
+    },
+    "women": {
+      "query": "professional woman portrait office",
+      "orientation": "portrait"
+    },
+    "detail": {
+      "query": "minimal architecture detail warm light",
+      "orientation": "landscape"
+    },
+    "penthouse": {
+      "query": "penthouse interior city view",
+      "orientation": "landscape"
+    }
+  },
+  "slots": {
+    "hero.jpg": {
+      "id": "5C0xDzx_bbs",
+      "width": 2000,
+      "height": 1250,
+      "alt": {
+        "en": "A low modern villa at dusk, its pool and desert garden lit warm against a deep blue sky",
+        "ar": "فيلا حديثة منخفضة عند الغسق، يضيء مسبحها وحديقتها الصحراوية بدفء تحت سماء زرقاء داكنة"
+      },
+      "modulate": {
+        "saturation": 0.7,
+        "brightness": 0.96
+      },
+      "quality": 70
+    },
+    "og.jpg": {
+      "id": "5C0xDzx_bbs",
+      "width": 1200,
+      "height": 630,
+      "alt": {
+        "en": "A modern villa with a lit pool at dusk",
+        "ar": "فيلا حديثة بمسبح مضاء عند الغسق"
+      },
+      "modulate": {
+        "saturation": 0.7,
+        "brightness": 0.96
+      },
+      "quality": 70
+    },
+    "wide.jpg": {
+      "id": "pnrF8LNYTko",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A glass-fronted house glowing at dusk under a violet sky",
+        "ar": "منزل بواجهة زجاجية يتوهج عند الغسق تحت سماء بنفسجية"
+      }
+    },
+    "valuation.jpg": {
+      "id": "92DS-TDzF_U",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "Modern towers with deep timber balconies",
+        "ar": "أبراج حديثة بشرفات خشبية عميقة"
+      }
+    },
+    "team.jpg": {
+      "id": "7SP1eczh1eM",
+      "width": 1200,
+      "height": 1500,
+      "alt": {
+        "en": "A modern home at night, its living room glowing through floor-to-ceiling glass",
+        "ar": "منزل حديث ليلاً، تتوهج غرفة معيشته عبر زجاج من الأرض إلى السقف"
+      }
+    },
+    "team/1.jpg": {
+      "id": "ZvUO_4eT04M",
+      "width": 800,
+      "height": 1000,
+      "alt": {
+        "en": "Portrait of a smiling man with a grey beard in a pale thobe",
+        "ar": "صورة رجل مبتسم بلحية رمادية يرتدي ثوباً فاتحاً"
+      },
+      "position": "top"
+    },
+    "team/2.jpg": {
+      "id": "W00KNqGWyJI",
+      "width": 800,
+      "height": 1000,
+      "alt": {
+        "en": "Portrait of a woman in a black blouse at her desk",
+        "ar": "صورة امرأة بقميص أسود على مكتبها"
+      },
+      "position": "top"
+    },
+    "team/3.jpg": {
+      "id": "WGOtMqi7UtY",
+      "width": 800,
+      "height": 1000,
+      "alt": {
+        "en": "Portrait of a young man in a navy shirt",
+        "ar": "صورة شاب بقميص كحلي"
+      },
+      "position": "top"
+    },
+    "team/4.jpg": {
+      "id": "kXfBDl0fR1E",
+      "width": 800,
+      "height": 1000,
+      "alt": {
+        "en": "Portrait of a woman in a black blazer at a laptop",
+        "ar": "صورة امرأة بسترة سوداء أمام حاسوبها"
+      },
+      "position": "top"
+    },
+    "districts/hittin.jpg": {
+      "id": "un57AeVQP1k",
+      "width": 1200,
+      "height": 1500,
+      "alt": {
+        "en": "The Riyadh skyline against an orange sunset",
+        "ar": "أفق الرياض أمام غروب برتقالي"
+      }
+    },
+    "districts/malqa.jpg": {
+      "id": "rN6tBPjZLBs",
+      "width": 1200,
+      "height": 1500,
+      "alt": {
+        "en": "Al Faisaliah Tower in Riyadh framed by palms",
+        "ar": "برج الفيصلية في الرياض بين أشجار النخيل"
+      }
+    },
+    "districts/yasmin.jpg": {
+      "id": "YnKtZSEDX7g",
+      "width": 1200,
+      "height": 1500,
+      "alt": {
+        "en": "An aerial view of Riyadh's neighbourhoods and towers",
+        "ar": "منظر جوي لأحياء الرياض وأبراجها"
+      }
+    },
+    "districts/obhur.jpg": {
+      "id": "fwRCftPs02M",
+      "width": 1200,
+      "height": 1500,
+      "alt": {
+        "en": "A white seaside mosque among palms on the Jeddah corniche",
+        "ar": "مسجد أبيض على البحر بين النخيل في كورنيش جدة"
+      }
+    },
+    "districts/shati.jpg": {
+      "id": "tDhyPXa9o84",
+      "width": 1200,
+      "height": 1500,
+      "alt": {
+        "en": "A palm-lined boulevard leading to new towers in Jeddah",
+        "ar": "شارع تحفه أشجار النخيل يقود إلى أبراج جديدة في جدة"
+      }
+    },
+    "districts/corniche.jpg": {
+      "id": "QALfH1EItc4",
+      "width": 1200,
+      "height": 1500,
+      "alt": {
+        "en": "White arches of a seafront pavilion",
+        "ar": "أقواس بيضاء لجناح على الواجهة البحرية"
+      }
+    },
+    "journal/1.jpg": {
+      "id": "kM8oPT1nSBQ",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "Afternoon sun falling across a pale plaster wall",
+        "ar": "شمس العصر على جدار من الجص الفاتح"
+      }
+    },
+    "journal/2.jpg": {
+      "id": "NYMdvDGAt6o",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A warm-lit passage of curved white arches",
+        "ar": "ممر بأقواس بيضاء منحنية تحت ضوء دافئ"
+      }
+    },
+    "journal/3.jpg": {
+      "id": "WnsA6Ejir9c",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A curving timber staircase under soft amber light",
+        "ar": "درج خشبي منحنٍ تحت ضوء كهرماني ناعم"
+      }
+    },
+    "listings/villa-hittin.jpg": {
+      "id": "s5JnDU-MUfY",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A modern villa courtyard with a long reflecting pool and glass walls",
+        "ar": "فناء فيلا حديثة بمسبح عاكس طويل وجدران زجاجية"
+      }
+    },
+    "listings/apartment-malqa.jpg": {
+      "id": "LtlBlCal4Fw",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A bright open living room looking onto a garden",
+        "ar": "غرفة معيشة مفتوحة ومشرقة تطل على حديقة"
+      }
+    },
+    "listings/villa-obhur.jpg": {
+      "id": "VnLxZi8cKa0",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "An aerial view of a white villa on the coast",
+        "ar": "منظر جوي لفيلا بيضاء على الساحل"
+      }
+    },
+    "listings/penthouse-corniche.jpg": {
+      "id": "HaP28Y3ZGSg",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A sunlit living room with city towers beyond the glass",
+        "ar": "غرفة معيشة مشمسة تطل على أبراج المدينة"
+      }
+    },
+    "listings/townhouse-yasmin.jpg": {
+      "id": "4KXEQrDUizs",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A modern two-storey house with a timber garage door and lawn",
+        "ar": "منزل حديث من طابقين بباب مرآب خشبي وحديقة"
+      }
+    },
+    "listings/apartment-shati.jpg": {
+      "id": "Te5f3ynI3Gw",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A curved room of tall windows over the city",
+        "ar": "غرفة منحنية بنوافذ عالية تطل على المدينة"
+      }
+    },
+    "listings/villa-yasmin.jpg": {
+      "id": "tVzyDSV84w8",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A white villa with a swimming pool and outdoor lounge",
+        "ar": "فيلا بيضاء بمسبح وجلسة خارجية"
+      }
+    },
+    "listings/apartment-corniche.jpg": {
+      "id": "fZHP8uq6WhQ",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A calm modern living room with black-framed windows",
+        "ar": "غرفة معيشة حديثة هادئة بنوافذ ذات إطارات سوداء"
+      }
+    },
+    "listings/villa-hittin-sold.jpg": {
+      "id": "_tEBCVrEnyo",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A modern villa among tall palms",
+        "ar": "فيلا حديثة بين أشجار نخيل عالية"
+      }
+    },
+    "listings/duplex-malqa.jpg": {
+      "id": "0n94KqRz6rQ",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A white and brick house with a pergola lit at dusk",
+        "ar": "منزل أبيض وطوب بمظلة مضاءة عند الغسق"
+      }
+    },
+    "rooms/living-warm.jpg": {
+      "id": "kQ43MaTVUBU",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A sofa in a sunlit room with timber-panelled walls",
+        "ar": "أريكة في غرفة مشمسة بجدران مكسوة بالخشب"
+      }
+    },
+    "rooms/light-warm.jpg": {
+      "id": "9TZf3KZS-tM",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A double-height living room with warm timber panelling",
+        "ar": "غرفة معيشة بارتفاع مزدوج وكسوة خشبية دافئة"
+      }
+    },
+    "rooms/curve-pale.jpg": {
+      "id": "aObxGPf7J1o",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A cream living room with a large window and dark wood table",
+        "ar": "غرفة معيشة كريمية بنافذة كبيرة وطاولة خشبية داكنة"
+      }
+    },
+    "rooms/living-pale.jpg": {
+      "id": "LqGf5UvHCZ8",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A contemporary living room with a marble fireplace wall",
+        "ar": "غرفة معيشة معاصرة بجدار مدفأة رخامي"
+      }
+    },
+    "rooms/light-pale.jpg": {
+      "id": "BMiQFWP9h0g",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A quiet white bedroom under a vaulted ceiling",
+        "ar": "غرفة نوم بيضاء هادئة بسقف مقبب"
+      }
+    },
+    "rooms/arcade.jpg": {
+      "id": "HBJzUF3kwts",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "An open kitchen with a timber loft and staircase",
+        "ar": "مطبخ مفتوح بدور علوي ودرج خشبي"
+      }
+    },
+    "rooms/terrace.jpg": {
+      "id": "KlDS3A6-Lyo",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "An infinity pool over a turquoise sea",
+        "ar": "مسبح لا متناهٍ يطل على بحر فيروزي"
+      }
+    },
+    "rooms/curve-warm.jpg": {
+      "id": "5BzyDJqp0c4",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A warm living room with timber floors and a garden view",
+        "ar": "غرفة معيشة دافئة بأرضية خشبية وإطلالة على الحديقة"
+      }
+    }
+  }
+}

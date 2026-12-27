@@ -190,10 +190,19 @@ Every photo sits in a frame with a soft vignette and a 1 px light hairline at th
 hero 2000 × 1250, listings and journal 1600 × 1000 (16:10), neighbourhoods and the team image 1200 × 1500 (4:5),
 team members 800 × 1000. JPEG or WebP at 70–80% quality.
 
-The demo's pictures are photographic placeholders, not stock photos: architectural light studies (a villa at dusk,
-an arcade, a sea terrace, towers, rooms in sunlight, plaster niches). `demo/photo-kit.mjs` draws them in floating
-point with soft shadows, bloom, film grain and a vignette, and saves them as JPEG (36 files, about 1.9 MB in all).
-Replace them with the agency's own photos in the builder's Media, or in the WordPress media library after import.
+The demo's photographs are real architecture, interiors, Saudi cityscapes and portraits from Unsplash (35 photos
+in 36 files, about 4.9 MB), listed with their photographers in `MEDIA-CREDITS.md`. They are chosen in
+`demo/unsplash.json` (photo, size, crop and English/Arabic description for each file) and downloaded by
+`npm run media:unsplash -- fetch agent-copper`, which crops each to the size above, compresses it (progressive JPEG,
+mozjpeg, about 72%) and records the download with Unsplash as its API guidelines ask. The key goes in `.env` (see
+`.env.example`); built sites never call Unsplash. Every frame is `object-fit: cover`, so other sizes crop cleanly.
+
+Alt text: a photo inside a card that names it (a listing, a neighbourhood, a journal story, an adviser) keeps
+`alt=""`, so screen readers do not hear the name twice. The hero photo and the team photo carry their own
+description from the `imageAlt` field (English and Arabic), editable in the builder and Elementor.
+
+Replace the demo photos with the agency's own in the builder's Media, or in the WordPress media library after
+import. The portraits show real people, not the demo's fictional advisers: replace them with the team's own.
 
 ## 9. Motion and scripts
 

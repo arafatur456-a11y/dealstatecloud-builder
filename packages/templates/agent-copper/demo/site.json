@@ -382,6 +382,10 @@
                 "href": "/properties?purpose=rent"
               },
               "image": "media/hero.jpg",
+              "imageAlt": {
+                "en": "A low modern villa at dusk, its pool and desert garden lit warm against a deep blue sky",
+                "ar": "فيلا حديثة منخفضة عند الغسق، يضيء مسبحها وحديقتها الصحراوية بدفء تحت سماء زرقاء داكنة"
+              },
               "featured": {
                 "ids": ["villa-hittin"],
                 "limit": 1
@@ -778,6 +782,10 @@
                 "href": "/agents"
               },
               "image": "media/team.jpg",
+              "imageAlt": {
+                "en": "A modern home at night, its living room glowing through floor-to-ceiling glass",
+                "ar": "منزل حديث ليلاً، تتوهج غرفة معيشته عبر زجاج من الأرض إلى السقف"
+              },
               "members": [
                 {
                   "name": {
@@ -1867,6 +1875,10 @@
                 "href": "/agents"
               },
               "image": "media/team.jpg",
+              "imageAlt": {
+                "en": "A modern home at night, its living room glowing through floor-to-ceiling glass",
+                "ar": "منزل حديث ليلاً، تتوهج غرفة معيشته عبر زجاج من الأرض إلى السقف"
+              },
               "members": [
                 {
                   "name": {
@@ -3073,6 +3085,10 @@
                 "href": "/contact"
               },
               "image": "media/team.jpg",
+              "imageAlt": {
+                "en": "A modern home at night, its living room glowing through floor-to-ceiling glass",
+                "ar": "منزل حديث ليلاً، تتوهج غرفة معيشته عبر زجاج من الأرض إلى السقف"
+              },
               "members": [
                 {
                   "name": {

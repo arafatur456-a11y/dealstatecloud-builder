@@ -126,6 +126,18 @@
             "ar": "صورة الخلفية"
           }
         },
+        "imageAlt": {
+          "kind": "text",
+          "label": {
+            "en": "Image description",
+            "ar": "وصف الصورة"
+          },
+          "help": {
+            "en": "What the photo shows, for screen readers and search. Leave empty for a purely decorative photo.",
+            "ar": "ما تُظهره الصورة، لقارئات الشاشة ومحركات البحث. اتركه فارغاً إن كانت الصورة زخرفية فقط."
+          },
+          "max": 200
+        },
         "featured": {
           "kind": "ref",
           "label": {
@@ -575,6 +587,18 @@
             "en": "Photo",
             "ar": "الصورة"
           }
+        },
+        "imageAlt": {
+          "kind": "text",
+          "label": {
+            "en": "Image description",
+            "ar": "وصف الصورة"
+          },
+          "help": {
+            "en": "What the photo shows, for screen readers and search. Leave empty for a purely decorative photo.",
+            "ar": "ما تُظهره الصورة، لقارئات الشاشة ومحركات البحث. اتركه فارغاً إن كانت الصورة زخرفية فقط."
+          },
+          "max": 200
         },
         "members": {
           "kind": "list",

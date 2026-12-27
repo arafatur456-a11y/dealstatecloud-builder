@@ -29,7 +29,8 @@
     "qa:builder": "node scripts/qa-builder.mjs",
     "qa:content": "node scripts/qa-content.mjs",
     "qa:publish": "node scripts/qa-publish.mjs",
-    "build:theme": "npm run build:theme -w @dsb/publisher --"
+    "build:theme": "npm run build:theme -w @dsb/publisher --",
+    "media:unsplash": "node --env-file-if-exists=.env scripts/fetch-unsplash-media.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",

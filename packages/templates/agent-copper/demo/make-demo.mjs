@@ -1,6 +1,6 @@
 // agent-copper demo: a fictional Saudi agency (Maskan) with ten listings in Riyadh, Jeddah and Al-Khobar.
-// Pictures are photographic plates drawn by ./photo-kit.mjs (architectural light studies, JPEG), so the demo
-// looks editorial until a site uploads its own photos. Arabic is the default language. Figures are illustrative.
+// Photographs are from Unsplash, chosen in ./unsplash.json and downloaded into ./media by
+// `npm run media:unsplash -- fetch agent-copper` (credits in ../MEDIA-CREDITS.md); this script only links them. Arabic is the default language. Figures are illustrative.
 // Deterministic.
 // Run: node packages/templates/agent-copper/demo/make-demo.mjs
 import { dirname } from 'node:path';
@@ -18,7 +18,8 @@ import {
   siteConfig,
   wordmark,
 } from '../../scripts/demo-kit.mjs';
-import { arcade, coast, curve, living, niche, sunWall, towers, villa } from './photo-kit.mjs';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 const out = demoWriter(dirname(fileURLToPath(import.meta.url)));
 
@@ -239,31 +240,28 @@ const specs = [
   ],
 ];
 
-const photo = async (name, plate, opts = {}) => out.save(name, await plate.jpeg(opts));
-const W = 1600;
-const H = 1000;
-
-// A listing's cover follows its kind: villas outside (golden or dusk), towers, coast, or a room.
-const cover = ([kind, variant, palette], seed) => {
-  if (kind === 'towers') return [towers(W, H, { seed, sea: palette === SEA }), { bloom: 0.32 }];
-  if (kind === 'interior')
-    return variant === 'living'
-      ? [living(W, H, { seed, tone: 'warm' })]
-      : [sunWall(W, H, { seed, tone: variant === 'bedroom' ? 'pale' : 'warm' })];
-  if (variant === 'coastal') return [coast(W, H, { seed })];
-  return variant === 'najdi' ? [villa(W, H, { seed, light: 'golden' })] : [villa(W, H, { seed }), { bloom: 0.34 }];
+const demoDir = dirname(fileURLToPath(import.meta.url));
+const unsplash = JSON.parse(readFileSync(join(demoDir, 'unsplash.json'), 'utf8'));
+// What a photo shows, in both languages (for the photos that carry their own alt text).
+const altOf = (name) => unsplash.slots[name].alt;
+// A downloaded photograph in ./media (see ./unsplash.json).
+const photo = (name) => {
+  if (!existsSync(join(demoDir, 'media', name))) {
+    throw new Error(`media/${name} is missing: run npm run media:unsplash -- fetch agent-copper`);
+  }
+  return `media/${name}`;
 };
 
 // Rooms shared by the listings' galleries (each listing shows three of them).
 const rooms = {
-  livingWarm: await photo('rooms/living-warm.jpg', living(W, H, { seed: 701, tone: 'warm' })),
-  sunWarm: await photo('rooms/light-warm.jpg', sunWall(W, H, { seed: 702, tone: 'warm' })),
-  curvePale: await photo('rooms/curve-pale.jpg', curve(W, H, { seed: 703, tone: 'pale' })),
-  livingPale: await photo('rooms/living-pale.jpg', living(W, H, { seed: 704, tone: 'pale' })),
-  sunPale: await photo('rooms/light-pale.jpg', sunWall(W, H, { seed: 705, tone: 'pale', vessel: false })),
-  arcade: await photo('rooms/arcade.jpg', arcade(W, H, { seed: 706 }), { bloom: 0.3 }),
-  terrace: await photo('rooms/terrace.jpg', coast(W, H, { seed: 707 })),
-  curveWarm: await photo('rooms/curve-warm.jpg', curve(W, H, { seed: 708, tone: 'warm' })),
+  livingWarm: photo('rooms/living-warm.jpg'),
+  sunWarm: photo('rooms/light-warm.jpg'),
+  curvePale: photo('rooms/curve-pale.jpg'),
+  livingPale: photo('rooms/living-pale.jpg'),
+  sunPale: photo('rooms/light-pale.jpg'),
+  arcade: photo('rooms/arcade.jpg'),
+  terrace: photo('rooms/terrace.jpg'),
+  curveWarm: photo('rooms/curve-warm.jpg'),
 };
 const roomPool = [
   rooms.livingWarm,
@@ -275,11 +273,7 @@ const roomPool = [
   rooms.curveWarm,
 ];
 
-const covers = [];
-for (const [i, spec] of specs.entries()) {
-  const [plate, opts] = cover(spec[12], 900 + i * 10);
-  covers.push(await photo(`listings/${spec[0]}.jpg`, plate, { seed: i + 1, ...opts }));
-}
+const covers = specs.map((spec) => photo(`listings/${spec[0]}.jpg`));
 
 const properties = specs.map(
   ([slug, type, purpose, status, price, beds, baths, area, c, d, features, featured, art, title, description], i) => {
@@ -313,33 +307,19 @@ const properties = specs.map(
 );
 
 const media = {
-  hero: await photo('hero.jpg', villa(2000, 1250, { seed: 4242 }), { bloom: 0.34 }),
-  wide: await photo('wide.jpg', arcade(W, H, { seed: 4243 }), { bloom: 0.3 }),
-  valuation: await photo('valuation.jpg', towers(W, H, { seed: 4244 }), { bloom: 0.32 }),
-  team: await photo('team.jpg', sunWall(1200, 1500, { seed: 4246, tone: 'pale' })),
-  members: [
-    await photo('team/1.jpg', niche(800, 1000, { seed: 11, tone: 0 })),
-    await photo('team/2.jpg', niche(800, 1000, { seed: 12, tone: 1 })),
-    await photo('team/3.jpg', niche(800, 1000, { seed: 13, tone: 2 })),
-    await photo('team/4.jpg', niche(800, 1000, { seed: 14, tone: 3 })),
-  ],
-  districts: {
-    hittin: await photo('districts/hittin.jpg', arcade(1200, 1500, { seed: 5101 }), { bloom: 0.3 }),
-    malqa: await photo('districts/malqa.jpg', towers(1200, 1500, { seed: 5102 }), { bloom: 0.32 }),
-    yasmin: await photo('districts/yasmin.jpg', villa(1200, 1500, { seed: 5103, light: 'golden' })),
-    obhur: await photo('districts/obhur.jpg', coast(1200, 1500, { seed: 5104 })),
-    shati: await photo('districts/shati.jpg', villa(1200, 1500, { seed: 5105 }), { bloom: 0.34 }),
-    corniche: await photo('districts/corniche.jpg', towers(1200, 1500, { seed: 5106, sea: true }), { bloom: 0.32 }),
-  },
-  journal: [
-    await photo('journal/1.jpg', sunWall(W, H, { seed: 6101, tone: 'warm' })),
-    await photo('journal/2.jpg', curve(W, H, { seed: 6102, tone: 'warm' })),
-    await photo('journal/3.jpg', living(W, H, { seed: 6103, tone: 'pale' })),
-  ],
+  hero: photo('hero.jpg'),
+  wide: photo('wide.jpg'),
+  valuation: photo('valuation.jpg'),
+  team: photo('team.jpg'),
+  members: [1, 2, 3, 4].map((n) => photo(`team/${n}.jpg`)),
+  districts: Object.fromEntries(
+    ['hittin', 'malqa', 'yasmin', 'obhur', 'shati', 'corniche'].map((d) => [d, photo(`districts/${d}.jpg`)]),
+  ),
+  journal: [1, 2, 3].map((n) => photo(`journal/${n}.jpg`)),
   logo: out.save('logo-light.svg', wordmark('MASKAN', '#0e0f10', '#d4955e', 320, 64, 'Georgia, serif')),
   logoDark: out.save('logo-dark.svg', wordmark('MASKAN', '#f5f2ec', '#e0a36d', 320, 64, 'Georgia, serif')),
   favicon: out.save('favicon.svg', favicon('#0e0f10', '#d4955e')),
-  og: await photo('og.jpg', villa(1200, 630, { seed: 4245 }), { bloom: 0.34 }),
+  og: photo('og.jpg'),
 };
 
 const h = L;
@@ -527,6 +507,7 @@ const teamSection = (uid, cta = link('Meet the team', 'تعرّف على الف�
     ),
     cta,
     image: media.team,
+    imageAlt: altOf('team.jpg'),
     members: [
       {
         name: h('Faisal Al-Otaibi', 'فيصل العتيبي'),
@@ -756,6 +737,7 @@ const pages = {
           primary: link('Browse homes', 'تصفح المنازل', '/properties?purpose=sale'),
           secondary: link('Find a rental', 'ابحث عن إيجار', '/properties?purpose=rent'),
           image: media.hero,
+          imageAlt: altOf('hero.jpg'),
           featured: { ids: ['villa-hittin'], limit: 1 },
           featuredLabel: h('Featured home', 'منزل مميز'),
         },
