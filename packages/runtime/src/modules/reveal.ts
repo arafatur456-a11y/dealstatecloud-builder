@@ -35,7 +35,9 @@ export function initReveal(win: Window = window): void {
         observer.unobserve(el);
       }
     },
-    { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+    // Any visible pixel above the bottom 8% of the screen counts: a ratio threshold could never be reached by an
+    // element many screens tall, which would then stay hidden.
+    { rootMargin: '0px 0px -8% 0px', threshold: 0 },
   );
   items.forEach((el) => observer.observe(el));
 }

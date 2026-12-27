@@ -347,6 +347,16 @@ html.js:not(.dsb-ready) [data-reveal] {
   }
 }
 
+/* Printing shows everything, scrolled into view or not. */
+@media print {
+  html.js [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
 html.js [data-reveal].is-visible {
   opacity: 1;
   transform: none;

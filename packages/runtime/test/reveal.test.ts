@@ -73,3 +73,25 @@ describe('scroll reveal', () => {
     expect(els.every((el) => el.classList.contains('is-visible') && !el.style.transitionDelay)).toBe(true);
   });
 });
+
+describe('scroll reveal threshold', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('reveals on the first visible pixel, so an element many screens tall is not left hidden', () => {
+    let options: IntersectionObserverInit | undefined;
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        constructor(_cb: unknown, opts: IntersectionObserverInit) {
+          options = opts;
+        }
+        observe() {}
+        unobserve() {}
+      },
+    );
+    document.body.innerHTML = '<div data-reveal>tall</div>';
+    initReveal();
+    expect(options?.threshold).toBe(0);
+    document.body.innerHTML = '';
+  });
+});
