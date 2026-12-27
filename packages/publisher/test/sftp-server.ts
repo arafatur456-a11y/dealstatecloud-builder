@@ -37,8 +37,14 @@ const attrsOf = (s: Stats) => ({
 });
 
 export async function startSftp(root: string, user: string, password: string): Promise<SftpTestServer> {
-  const keys = utils.generateKeyPairSync('ed25519');
-  const parsed = utils.parseKey(keys.private);
+  // ssh2 cannot read back about one ed25519 key in 200 it generates (parseKey returns an Error): make another.
+  let keys = utils.generateKeyPairSync('ed25519');
+  let parsed = utils.parseKey(keys.private);
+  for (let tries = 0; tries < 20 && (parsed instanceof Error || !parsed); tries += 1) {
+    keys = utils.generateKeyPairSync('ed25519');
+    parsed = utils.parseKey(keys.private);
+  }
+  if (parsed instanceof Error || !parsed) throw new Error('could not make an SFTP host key');
   const publicKey = (Array.isArray(parsed) ? parsed[0] : parsed) as { getPublicSSH(): Buffer };
   const { createHash } = await import('node:crypto');
   const hostKey = `SHA256:${createHash('sha256').update(publicKey.getPublicSSH()).digest('base64').replace(/=+$/, '')}`;
