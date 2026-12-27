@@ -58,7 +58,13 @@
     "financeDownAmount": "Down payment in SAR",
     "financeRate": "Annual profit rate, %",
     "financePerMonth": "/ month",
-    "financeTotal": "Total repaid"
+    "financeTotal": "Total repaid",
+    "financeSummary": "Summary",
+    "financeSchedule": "Year by year",
+    "financeYear": "Year",
+    "financePrincipalPaid": "Principal",
+    "financeBalance": "Balance",
+    "financeClose": "Close"
   },
   "ar": {
     "cta.header": "احجز تقييماً عقارياً",
@@ -118,6 +124,12 @@
     "financeDownAmount": "الدفعة الأولى بالريال",
     "financeRate": "نسبة الربح السنوية، ٪",
     "financePerMonth": "/ شهرياً",
-    "financeTotal": "إجمالي السداد"
+    "financeTotal": "إجمالي السداد",
+    "financeSummary": "الملخص",
+    "financeSchedule": "سنة بسنة",
+    "financeYear": "السنة",
+    "financePrincipalPaid": "أصل التمويل",
+    "financeBalance": "المتبقي",
+    "financeClose": "إغلاق"
   }
 }

@@ -114,17 +114,27 @@ estimate. The choices and the range go in the form's `details` field, which the 
 ERP lead (owner, `valuation`) carries them in its notes. With no districts, or without JavaScript, the section shows
 the form alone.
 
-**Home finance calculator.** `dsb-cp-mortgage` (on the Neighbourhoods page in the demo) estimates the monthly
-instalment, the financed amount, the total profit and the total repaid as you type, with a bar showing principal
-against profit (it fills from the start of the line: left in English, right in Arabic). Figures are in `<bdi>` with
-tabular numbers; prices are typed left to right in both languages. The down payment is a slider in % and a field
-in SAR, each following the other. A neighbourhood from `areas[]` sets its typical price, and a link with
-`?area=<slug>` opens the calculator on it (the neighbourhood cards link to `/neighbourhoods?area=hittin#mortgage`
-and so on). `presets[]` are quick budgets that set price, down payment and term. The instalment is a standard
-monthly annuity: loan × r / (1 − (1 + r)^−n), with r the yearly profit rate / 12 and n = years × 12. On a property
-page it starts from that property's sale price. With a `form`, name and mobile are asked to send the estimate:
-the calculator writes the neighbourhood, price, down payment, term, rate, instalment and totals into the form's
-`details` field and hides it, so the ERP lead (buyer, `financing`) carries them in its notes.
+**Home finance calculator.** `dsb-cp-mortgage` (on the Neighbourhoods page in the demo) is one compact workspace:
+a header row (title at the start, intro and the financing note at the end), then a card split in two. On the start
+side, the controls: the quick budgets (`presets[]`) as one segmented pill and the neighbourhood select, then a 2 × 2
+grid of price (SAR), down payment (% with its SAR amount), term (5–30 years) and profit rate (%), each a number typed
+in place with a thin copper slider under it, and the `downNote` as one caption. On the end side, the dark live panel
+with `Summary | Year by year` tabs: the monthly instalment, a principal/profit bar (it fills from the start of the
+line: left in English, right in Arabic), and loan, profit and total in one row; the other tab is a scrolling table
+of principal, profit and balance for each year. Below 1024 px the panel follows the controls; below 480 px the three
+figures become rows. Figures are in `<bdi>` with tabular numbers and ease to their new value over 0.35 s (at once
+with reduced motion); prices are typed left to right in both languages. A neighbourhood from `areas[]` sets its
+typical price, and a link with `?area=<slug>` opens the calculator on it (the neighbourhood cards link to
+`/neighbourhoods?area=hittin#mortgage` and so on). The instalment is a standard monthly annuity: loan × r / (1 − (1 +
+r)^−n), with r the yearly profit rate / 12 and n = years × 12. On a property page it starts from that property's sale
+price. With a `form`, "Talk to a financing adviser" (the form's title) opens the form in a dialog over the page, with
+a recap of the estimate; the calculator writes the neighbourhood, price, down payment, term, rate, instalment and
+totals into the form's `details` field and hides it, so the ERP lead (buyer, `financing`) carries them in its notes.
+Without scripts the form shows under the calculator.
+
+In Elementor the whole band is the one `dsb-cp-mortgage` widget: put it in a full-width Flexbox Container with no
+padding of its own (the section brings its own). Its inner layout is the design's CSS, not nested containers, so
+it stays the same in the theme, the builder and a static export.
 
 Link fields take a site path with a query or anchor: `/properties?q=hittin` becomes `/ar/properties/?q=hittin`
 on Arabic pages. Each listing card carries its slug and feature keys (`sea_view`, `garden`, `furnished`, …) as

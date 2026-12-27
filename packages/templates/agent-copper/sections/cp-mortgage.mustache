@@ -1,68 +1,108 @@
 <section class="section cp-finance" id="{{uid}}">
-  <div class="container cp-finance__grid">
-    <div class="cp-finance__text">
-      {{#data.eyebrow}}<p class="eyebrow" data-reveal>{{data.eyebrow}}</p>{{/data.eyebrow}}
-      <h2 data-reveal>{{data.title}}</h2>
-      {{#data.intro}}<p class="lead" data-reveal>{{data.intro}}</p>{{/data.intro}}
-      {{#data.note}}<p class="cp-finance__note" data-reveal><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>{{data.note}}</span></p>{{/data.note}}
-    </div>
-    <div class="cp-finance__card" data-finance data-reveal="zoom" data-down-label="{{t.mortgageDown}}" data-years-unit="{{t.mortgageYearsUnit}}" data-rate-label="{{t.mortgageRate}}" data-per-month="{{t.financePerMonth}}" data-loan-label="{{t.mortgageLoan}}" data-total-label="{{t.financeTotal}}">
-      {{#data.presets.length}}
-      <div class="cp-finance__presets" role="group" aria-label="{{t.financePresets}}">
-        {{#data.presets}}<button class="cp-finance__preset" type="button" data-preset data-price="{{price}}" data-down="{{down}}" data-years="{{years}}" aria-pressed="false">{{label}}</button>{{/data.presets}}
+  <div class="container">
+    <header class="cp-finance__head">
+      <div>
+        {{#data.eyebrow}}<p class="eyebrow" data-reveal>{{data.eyebrow}}</p>{{/data.eyebrow}}
+        <h2 data-reveal>{{data.title}}</h2>
       </div>
-      {{/data.presets.length}}
-      <div class="cp-finance__inputs">
-        {{#data.areas.length}}
-        <div class="field">
-          <label for="{{uid}}-area">{{t.financeArea}}</label>
-          <select id="{{uid}}-area" name="area">
-            <option value="">{{t.financeAnyArea}}</option>
-            {{#data.areas}}<option value="{{name}}" data-slug="{{slug}}" data-price="{{price}}">{{name}}</option>{{/data.areas}}
-          </select>
-        </div>
-        {{/data.areas.length}}
-        <div class="field">
-          <label for="{{uid}}-price">{{t.mortgagePrice}} <span class="cp-finance__unit">({{t.financeSar}})</span></label>
-          <input id="{{uid}}-price" class="num" name="price" type="text" inputmode="numeric" autocomplete="off" dir="ltr" value="{{#property}}{{#purposeIs.sale}}{{priceValue}}{{/purposeIs.sale}}{{^purposeIs.sale}}{{data.price}}{{/purposeIs.sale}}{{/property}}{{^property}}{{data.price}}{{/property}}">
-        </div>
-        <div class="field c-range cp-finance__wide">
-          <label for="{{uid}}-down">{{t.mortgageDown}} <bdi class="num"><output data-out="down">{{data.down}}</output>%</bdi></label>
-          <div class="cp-finance__pair">
-            <input id="{{uid}}-down" name="down" type="range" min="0" max="90" step="1" value="{{data.down}}">
-            <input class="num" name="down_amount" type="text" inputmode="numeric" autocomplete="off" dir="ltr" aria-label="{{t.financeDownAmount}}">
+      <div class="cp-finance__lede">
+        {{#data.intro}}<p data-reveal>{{data.intro}}</p>{{/data.intro}}
+        {{#data.note}}<p class="cp-finance__note" data-reveal>{{data.note}}</p>{{/data.note}}
+      </div>
+    </header>
+    <div class="cp-finance__desk" data-finance data-down-label="{{t.mortgageDown}}" data-years-unit="{{t.mortgageYearsUnit}}" data-rate-label="{{t.mortgageRate}}" data-per-month="{{t.financePerMonth}}" data-loan-label="{{t.mortgageLoan}}" data-total-label="{{t.financeTotal}}">
+      <div class="cp-finance__controls" data-reveal>
+        <div class="cp-finance__bar-top">
+          {{#data.presets.length}}
+          <div class="cp-finance__presets" role="group" aria-label="{{t.financePresets}}">
+            {{#data.presets}}<button class="cp-finance__preset" type="button" data-preset data-price="{{price}}" data-down="{{down}}" data-years="{{years}}" aria-pressed="false">{{label}}</button>{{/data.presets}}
           </div>
-          {{#data.downNote}}<p class="cp-finance__hint">{{data.downNote}}</p>{{/data.downNote}}
+          {{/data.presets.length}}
+          {{#data.areas.length}}
+          <label class="cp-finance__area">
+            <span class="visually-hidden">{{t.financeArea}}</span>
+            <select name="area" aria-label="{{t.financeArea}}">
+              <option value="">{{t.financeAnyArea}}</option>
+              {{#data.areas}}<option value="{{name}}" data-slug="{{slug}}" data-price="{{price}}">{{name}}</option>{{/data.areas}}
+            </select>
+          </label>
+          {{/data.areas.length}}
         </div>
-        <div class="field c-range">
-          <label for="{{uid}}-years">{{t.mortgageYears}} <bdi class="num"><output data-out="years">{{data.years}}</output> {{t.mortgageYearsUnit}}</bdi></label>
-          <input id="{{uid}}-years" name="years" type="range" min="5" max="30" step="1" value="{{data.years}}">
+        <div class="cp-finance__grid">
+          <div class="cp-finance__cell">
+            <div class="cp-finance__row">
+              <label for="{{uid}}-price">{{t.mortgagePrice}}</label>
+              <span class="cp-finance__value"><input id="{{uid}}-price" class="num" name="price" type="text" inputmode="numeric" autocomplete="off" dir="ltr" value="{{#property}}{{#purposeIs.sale}}{{priceValue}}{{/purposeIs.sale}}{{^purposeIs.sale}}{{data.price}}{{/purposeIs.sale}}{{/property}}{{^property}}{{data.price}}{{/property}}"><small>{{t.financeSar}}</small></span>
+            </div>
+            <input class="cp-finance__range" name="price_range" type="range" min="300000" max="15000000" step="50000" value="{{data.price}}" aria-label="{{t.mortgagePrice}}" tabindex="-1">
+          </div>
+          <div class="cp-finance__cell">
+            <div class="cp-finance__row">
+              <label for="{{uid}}-down">{{t.mortgageDown}} <bdi class="num cp-finance__pct"><output data-out="down">{{data.down}}</output>%</bdi></label>
+              <span class="cp-finance__value"><input class="num" name="down_amount" type="text" inputmode="numeric" autocomplete="off" dir="ltr" aria-label="{{t.financeDownAmount}}"><small>{{t.financeSar}}</small></span>
+            </div>
+            <input id="{{uid}}-down" class="cp-finance__range" name="down" type="range" min="0" max="90" step="1" value="{{data.down}}">
+          </div>
+          <div class="cp-finance__cell">
+            <div class="cp-finance__row">
+              <label for="{{uid}}-years-input">{{t.mortgageYears}}</label>
+              <span class="cp-finance__value"><input id="{{uid}}-years-input" class="num cp-finance__short" name="years_input" type="number" inputmode="numeric" min="5" max="30" step="1" dir="ltr" value="{{data.years}}"><small>{{t.mortgageYearsUnit}}</small></span>
+            </div>
+            <input class="cp-finance__range" name="years" type="range" min="5" max="30" step="1" value="{{data.years}}" aria-label="{{t.mortgageYears}}" tabindex="-1">
+          </div>
+          <div class="cp-finance__cell">
+            <div class="cp-finance__row">
+              <label for="{{uid}}-rate">{{t.mortgageRate}}</label>
+              <span class="cp-finance__value"><input id="{{uid}}-rate" class="num cp-finance__short" name="rate" type="number" inputmode="decimal" min="1" max="15" step="0.05" dir="ltr" value="{{data.rate}}"><small>%</small></span>
+            </div>
+            <input class="cp-finance__range" name="rate_range" type="range" min="2" max="10" step="0.05" value="{{data.rate}}" aria-label="{{t.financeRate}}" tabindex="-1">
+          </div>
         </div>
-        <div class="field">
-          <label for="{{uid}}-rate">{{t.financeRate}}</label>
-          <input id="{{uid}}-rate" class="num" name="rate" type="number" inputmode="decimal" min="1" max="15" step="0.05" dir="ltr" value="{{data.rate}}">
-        </div>
+        {{#data.downNote}}<p class="cp-finance__hint">{{data.downNote}}</p>{{/data.downNote}}
       </div>
-      <div class="cp-finance__result" aria-live="polite">
-        <p class="cp-finance__label">{{t.mortgageMonthly}}</p>
-        <p class="cp-finance__monthly num"><bdi data-out="monthly">–</bdi> <span>{{t.financePerMonth}}</span></p>
-        <div class="cp-finance__bar" data-share aria-hidden="true"><span></span></div>
-        <ul class="cp-finance__legend" role="list">
-          <li><i class="cp-finance__dot"></i>{{t.mortgageLoan}} <bdi class="num" data-out="principal">–</bdi></li>
-          <li><i class="cp-finance__dot cp-finance__dot--profit"></i>{{t.mortgageInterest}} <bdi class="num" data-out="profit">–</bdi></li>
-        </ul>
-        <dl class="cp-finance__facts">
-          <div><dt>{{t.mortgageLoan}}</dt><dd class="num"><bdi data-out="loan">–</bdi></dd></div>
-          <div><dt>{{t.mortgageInterest}}</dt><dd class="num"><bdi data-out="interest">–</bdi></dd></div>
-          <div><dt>{{t.financeTotal}}</dt><dd class="num"><bdi data-out="total">–</bdi></dd></div>
-        </dl>
+
+      <div class="cp-finance__panel" data-reveal>
+        <div class="cp-finance__tabs" role="tablist" aria-label="{{t.mortgageMonthly}}">
+          <button type="button" role="tab" id="{{uid}}-tab-sum" aria-controls="{{uid}}-sum" aria-selected="true" data-tab="summary">{{t.financeSummary}}</button>
+          <button type="button" role="tab" id="{{uid}}-tab-plan" aria-controls="{{uid}}-plan" aria-selected="false" tabindex="-1" data-tab="schedule">{{t.financeSchedule}}</button>
+        </div>
+        <p class="visually-hidden" aria-live="polite" data-out="live"></p>
+        <div class="cp-finance__view" id="{{uid}}-sum" role="tabpanel" aria-labelledby="{{uid}}-tab-sum" data-view="summary">
+          <p class="cp-finance__label">{{t.mortgageMonthly}}</p>
+          <p class="cp-finance__monthly num"><bdi data-out="monthly">–</bdi> <span>{{t.financePerMonth}}</span></p>
+          <div class="cp-finance__share" data-share aria-hidden="true"><span></span></div>
+          <ul class="cp-finance__legend" role="list">
+            <li><i class="cp-finance__dot"></i>{{t.mortgageLoan}} <bdi class="num" data-out="principal">–</bdi></li>
+            <li><i class="cp-finance__dot cp-finance__dot--profit"></i>{{t.mortgageInterest}} <bdi class="num" data-out="profit">–</bdi></li>
+          </ul>
+          <dl class="cp-finance__kpis">
+            <div><dt>{{t.mortgageLoan}}</dt><dd class="num"><bdi data-out="loan">–</bdi></dd></div>
+            <div><dt>{{t.mortgageInterest}}</dt><dd class="num"><bdi data-out="interest">–</bdi></dd></div>
+            <div><dt>{{t.financeTotal}}</dt><dd class="num"><bdi data-out="total">–</bdi></dd></div>
+          </dl>
+        </div>
+        <div class="cp-finance__view cp-finance__plan" id="{{uid}}-plan" role="tabpanel" aria-labelledby="{{uid}}-tab-plan" data-view="schedule" tabindex="0" hidden>
+          <table>
+            <caption class="visually-hidden">{{t.financeSchedule}} ({{t.financeSar}})</caption>
+            <thead><tr><th scope="col">{{t.financeYear}}</th><th scope="col">{{t.financePrincipalPaid}}</th><th scope="col">{{t.mortgageInterest}}</th><th scope="col">{{t.financeBalance}}</th></tr></thead>
+            <tbody data-schedule></tbody>
+          </table>
+        </div>
+        {{#data.form}}
+        <button class="cp-finance__cta" type="button" data-finance-open aria-haspopup="dialog">{{title}} <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+        {{/data.form}}
       </div>
+
       {{#data.form}}
-      <div class="cp-finance__send">
-        <h3 class="c-lead__form-title">{{title}}</h3>
+      <dialog class="cp-finance__dialog" aria-labelledby="{{uid}}-form-title" data-finance-dialog>
+        <div class="cp-finance__dialog-head">
+          <h3 class="c-lead__form-title" id="{{uid}}-form-title">{{title}}</h3>
+          <button class="cp-finance__close" type="button" data-finance-close aria-label="{{t.financeClose}}"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+        </div>
         {{#intro}}<p class="c-lead__form-intro">{{intro}}</p>{{/intro}}
+        <p class="cp-finance__recap num" data-out="recap"></p>
         {{> lead-form}}
-      </div>
+      </dialog>
       {{/data.form}}
     </div>
   </div>

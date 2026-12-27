@@ -160,41 +160,62 @@ await step(
   'the home finance calculator computes live in both languages and sends the estimate to the ERP bridge',
   async () => {
     leads.length = 0;
+    // Figures ease to their new value over 0.35 s (and the bar over 0.6 s): read them once they have settled.
+    const settle = () => page.waitForTimeout(700);
     await page.goto(`${base}/en/neighbourhoods/#mortgage`, { waitUntil: 'networkidle' });
     const calc = page.locator('#mortgage [data-finance]');
     // Defaults: 2.4 M, 20% down, 5.5%, 25 years → 1.92 M financed, 11,790 a month.
     assert.equal(await text(calc.locator('[data-out="monthly"]')), 'SAR 11,790');
     assert.equal(await text(calc.locator('[data-out="loan"]')), 'SAR 1,920,000');
+    assert.equal(await calc.locator('[name="price"]').inputValue(), '2,400,000');
     assert.equal(await calc.locator('[name="down_amount"]').inputValue(), '480,000');
     assert.equal(await calc.locator('[data-out="monthly"]').evaluate((el) => el.tagName), 'BDI');
     assert.equal(
       await calc.locator('.cp-finance__monthly bdi').evaluate((el) => getComputedStyle(el).fontVariantNumeric),
       'lining-nums tabular-nums',
     );
-    // Typing the down payment in SAR moves the slider; the rate field and term slider update the figures.
+    // Controls and the live panel side by side on a desktop.
+    const [controls, panel] = await Promise.all(
+      ['.cp-finance__controls', '.cp-finance__panel'].map((s) => calc.locator(s).boundingBox()),
+    );
+    assert.ok(panel.x > controls.x + controls.width - 2, 'the panel sits beside the controls');
+    // Typing the down payment in SAR moves the slider; the rate field and term field update the figures.
     await calc.locator('[name="down_amount"]').fill('720000');
     assert.equal(await calc.locator('[name="down"]').inputValue(), '30');
     await calc.locator('[name="rate"]').fill('4.5');
-    await calc.locator('[name="years"]').fill('20');
+    await calc.locator('[name="years_input"]').fill('20');
+    assert.equal(await calc.locator('[name="years"]').inputValue(), '20', 'the term slider follows the field');
+    await settle();
     // 1.68 M at 4.5% over 20 years → 10,628.51 a month; total 2,550,842; principal 66%
     assert.equal(await text(calc.locator('[data-out="monthly"]')), 'SAR 10,629');
     assert.equal(await text(calc.locator('[data-out="total"]')), 'SAR 2,550,842');
     assert.equal(await calc.locator('[data-out="principal"]').textContent(), '66%');
-    await page.waitForTimeout(800); // the bar eases to its new width over 0.6 s
     const share = await calc
       .locator('[data-share] span')
       .evaluate((el) => el.getBoundingClientRect().width / el.parentElement.getBoundingClientRect().width);
     assert.ok(Math.abs(share - 0.6586) < 0.02, `the bar shows the principal share (${share})`);
+    // Year by year: one row a year, the balance falling to nothing.
+    await calc.getByRole('tab', { name: 'Year by year' }).click();
+    const rows = calc.locator('[data-schedule] tr');
+    assert.equal(await rows.count(), 20);
+    assert.equal(await rows.last().locator('td').last().textContent(), '0');
+    assert.equal(await calc.locator('[data-view="summary"]').isVisible(), false);
+    await calc.getByRole('tab', { name: 'Summary' }).click();
     // A preset sets price, down payment and term, and shows as pressed.
     await calc.locator('[data-preset]').first().click();
-    assert.equal(await calc.locator('[name="price"]').inputValue(), '1200000');
+    assert.equal(await calc.locator('[name="price"]').inputValue(), '1,200,000');
     assert.equal(await calc.locator('[data-preset]').first().getAttribute('aria-pressed'), 'true');
-    assert.equal(await calc.locator('textarea[name="details"]').isVisible(), false, 'the estimate travels hidden');
 
-    const form = calc.locator('form');
-    await form.locator('[name="name"]').fill('Finance QA');
-    await form.locator('[name="phone"]').fill('+966500000003');
-    await form.locator('button[type="submit"]').click();
+    // The adviser form opens over the page with the estimate, and sends it.
+    assert.equal(await calc.locator('form').isVisible(), false, 'the form waits in a dialog');
+    await calc.locator('[data-finance-open]').click();
+    const dialog = page.locator('#mortgage dialog');
+    await dialog.locator('[name="name"]').waitFor();
+    assert.match(await text(dialog.locator('[data-out="recap"]')), /SAR 1,200,000 .* → SAR 6,003 \/ month$/);
+    assert.equal(await dialog.locator('textarea[name="details"]').isVisible(), false, 'the estimate travels hidden');
+    await dialog.locator('[name="name"]').fill('Finance QA');
+    await dialog.locator('[name="phone"]').fill('+966500000003');
+    await dialog.locator('button[type="submit"]').click();
     await page.waitForTimeout(800);
     assert.equal(leads.length, 1, 'one lead');
     assert.equal(leads[0].form, 'financing');
@@ -202,6 +223,8 @@ await step(
       leads[0].fields.details.replace(/[^\S\n]/g, ' '),
       /^SAR 1,200,000 · Down payment 10% \(SAR 120,000\) · 25 years · Profit rate 4\.5%\nSAR 6,003 \/ month\nFinancing amount SAR 1,080,000 · Total repaid SAR 1,800,/,
     );
+    await page.keyboard.press('Escape');
+    assert.equal(await dialog.evaluate((el) => el.open), false);
 
     // A neighbourhood card opens the calculator on that neighbourhood, in Arabic too; the bar fills from the right.
     await page.goto(`${base}/ar/neighbourhoods/`, { waitUntil: 'networkidle' });
@@ -209,18 +232,42 @@ await step(
     await page.waitForURL('**/ar/neighbourhoods/?area=obhur#mortgage');
     const ar = page.locator('#mortgage [data-finance]');
     await ar.locator('[data-out="monthly"]').filter({ hasText: /\d/ }).waitFor();
-    assert.equal(await ar.locator('[name="price"]').inputValue(), '4200000');
+    await settle();
+    assert.equal(await ar.locator('[name="price"]').inputValue(), '4,200,000');
     assert.equal((await text(ar.locator('[data-out="monthly"]'))).replace(/\u200f/g, ''), '20,633 ر.س.');
     const [bar, fill] = await ar
       .locator('[data-share] span')
       .evaluate((el) => [el.parentElement.getBoundingClientRect(), el.getBoundingClientRect()].map((r) => r.right));
     assert.ok(Math.abs(bar - fill) < 1, 'in Arabic the bar fills from the right');
+    const [arControls, arPanel] = await Promise.all(
+      ['.cp-finance__controls', '.cp-finance__panel'].map((s) => ar.locator(s).boundingBox()),
+    );
+    assert.ok(arControls.x > arPanel.x, 'in Arabic the controls are on the right');
     // The flag keeps the neighbourhood.
     await page.locator('[data-menu-trigger]').click();
     await page.locator('#cp-lang-list a[hreflang="en"]').click();
     await page.waitForURL('**/en/neighbourhoods/?area=obhur');
     assert.equal(await page.locator('#mortgage [name="area"]').inputValue(), 'Obhur Al Shamaliyah');
-    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
+
+    // It stays compact and inside the screen on a desktop, a tablet and a phone, in both languages.
+    for (const [width, most] of [
+      [1440, 950],
+      [768, 1150],
+      [390, 1400],
+    ]) {
+      for (const lang of ['en', 'ar']) {
+        const view = await browser.newPage({ viewport: { width, height: 900 } });
+        await view.goto(`${base}/${lang}/neighbourhoods/#mortgage`, { waitUntil: 'networkidle' });
+        const height = await view.locator('#mortgage').evaluate((el) => el.getBoundingClientRect().height);
+        assert.ok(height <= most, `${lang} ${width}px: the calculator is ${Math.round(height)} px tall`);
+        assert.equal(
+          await view.evaluate(() => document.documentElement.scrollWidth - innerWidth),
+          0,
+          `${lang} ${width}px fits`,
+        );
+        await view.close();
+      }
+    }
   },
 );
 

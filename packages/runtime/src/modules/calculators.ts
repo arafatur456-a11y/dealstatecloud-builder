@@ -1,4 +1,13 @@
-import { all, formatCurrency, formatNumber, parseNumber, readJson, t, type PageContext } from '../core';
+import {
+  all,
+  formatCurrency,
+  formatNumber,
+  parseNumber,
+  prefersReducedMotion,
+  readJson,
+  t,
+  type PageContext,
+} from '../core';
 
 /** Monthly payment of a fixed-rate loan (standard amortisation). */
 export function monthlyPayment(principal: number, annualRatePercent: number, years: number): number {
@@ -286,14 +295,46 @@ export function finance(price: number, downPercent: number, annualRatePercent: n
   };
 }
 
+export interface ScheduleYear {
+  year: number;
+  principal: number;
+  profit: number;
+  balance: number;
+}
+
+/** The year-by-year split of a monthly annuity: principal and profit paid in each year, and what is left owing. */
+export function financeSchedule(loan: number, annualRatePercent: number, years: number): ScheduleYear[] {
+  const n = Math.max(0, Math.round(years)) * 12;
+  if (loan <= 0 || n === 0) return [];
+  const r = annualRatePercent / 100 / 12;
+  const monthly = r === 0 ? loan / n : (loan * r) / (1 - Math.pow(1 + r, -n));
+  const rows: ScheduleYear[] = [];
+  let balance = loan;
+  for (let year = 1; year <= n / 12; year += 1) {
+    let principal = 0;
+    let profit = 0;
+    for (let m = 0; m < 12; m += 1) {
+      const interest = balance * r;
+      profit += interest;
+      principal += monthly - interest;
+      balance -= monthly - interest;
+    }
+    rows.push({ year, principal, profit, balance: Math.max(0, balance) });
+  }
+  return rows;
+}
+
 /**
  * Home finance calculator: [data-finance] with inputs named price, down (range, %), down_amount (SAR), years
- * (range) and rate, an optional neighbourhood select [name="area"] whose options carry data-price, and preset
- * buttons [data-preset] with data-price, data-down and data-years. The down payment can be typed as a percentage
- * or in SAR; each follows the other. ?area=<slug> in the address picks the neighbourhood. Outputs:
- * [data-out="monthly|loan|interest|total|down|years|principal|profit"] and [data-share] (sets --principal). The
- * figures are written into the lead form's textarea (worded from data-down-label, data-years-unit, data-rate-label,
- * data-per-month, data-loan-label and data-total-label), so a financing enquiry carries them to the ERP.
+ * (range) and rate, each optionally paired with a second control (price_range, years_input, rate_range) that
+ * follows it; an optional neighbourhood select [name="area"] whose options carry data-price; and preset buttons
+ * [data-preset] with data-price, data-down and data-years. ?area=<slug> in the address picks the neighbourhood.
+ * Outputs: [data-out="monthly|loan|interest|total|down|years|principal|profit|live|recap"], [data-share] (sets
+ * --principal) and a year-by-year table body [data-schedule]. Tabs [data-tab] switch between [data-view] panels.
+ * [data-finance-open] opens the <dialog data-finance-dialog> with the lead form; the figures are written into the
+ * form's textarea (worded from data-down-label, data-years-unit, data-rate-label, data-per-month, data-loan-label
+ * and data-total-label), so a financing enquiry carries them to the ERP. Figures ease to their new value over
+ * 0.35 s, at once with reduced motion.
  */
 export function initFinance(ctx: PageContext, root: ParentNode = document): void {
   for (const calc of all('[data-finance]', root)) {
@@ -301,37 +342,83 @@ export function initFinance(ctx: PageContext, root: ParentNode = document): void
     const input = <T extends HTMLElement = HTMLInputElement>(name: string) => calc.querySelector<T>(`[name="${name}"]`);
     const price = input('price');
     const down = input('down');
-    const downAmount = input('down_amount');
     const years = input('years');
     const rate = input('rate');
     if (!price || !down || !years || !rate) continue;
     calc.dataset.financeReady = '1';
+    const win = calc.ownerDocument.defaultView ?? window;
+    const downAmount = input('down_amount');
+    // Second controls for the same value: [primary, follower].
+    const pairs = (
+      [
+        [price, input('price_range')],
+        [years, input('years_input')],
+        [rate, input('rate_range')],
+      ] as const
+    ).filter((pair): pair is readonly [HTMLInputElement, HTMLInputElement] => Boolean(pair[1]));
     const area = input<HTMLSelectElement>('area');
     const presets = all<HTMLButtonElement>('[data-preset]', calc);
     const share = calc.querySelector<HTMLElement>('[data-share]');
+    const scheduleBody = calc.querySelector<HTMLElement>('[data-schedule]');
     const details = calc.querySelector<HTMLTextAreaElement>('form textarea');
     const detailsField = details?.closest<HTMLElement>('.field');
     if (detailsField) detailsField.hidden = true;
-    const set = (name: string, text: string) => {
-      for (const el of all(`[data-out="${name}"]`, calc)) el.textContent = text;
-    };
     const money = (n: number) => formatCurrency(n, ctx);
     const amountText = (n: number) => formatNumber(Math.round(n), ctx);
+    const outs = (name: string) => all(`[data-out="${name}"]`, calc);
+    const set = (name: string, text: string) => {
+      for (const el of outs(name)) el.textContent = text;
+    };
+    // Money figures ease from the value they show to the new one.
+    const shown = new WeakMap<Element, number>();
+    const frames = new WeakMap<Element, number>();
+    const tween = (name: string, value: number, format: (n: number) => string) => {
+      for (const el of outs(name)) {
+        const from = shown.get(el);
+        shown.set(el, value);
+        const pending = frames.get(el);
+        if (pending) win.cancelAnimationFrame(pending);
+        if (from === undefined || from === value || prefersReducedMotion(win) || !win.requestAnimationFrame) {
+          el.textContent = format(value);
+          continue;
+        }
+        const startAt = win.performance.now();
+        const step = (now: number) => {
+          const t = Math.min(1, (now - startAt) / 350);
+          const eased = 1 - Math.pow(1 - t, 3);
+          el.textContent = format(t >= 1 ? value : from + (value - from) * eased);
+          if (t < 1) frames.set(el, win.requestAnimationFrame(step));
+          else frames.delete(el);
+        };
+        frames.set(el, win.requestAnimationFrame(step));
+      }
+    };
 
     const update = (source?: Element) => {
+      for (const [primary, follower] of pairs) {
+        if (source === follower) primary.value = follower.value;
+      }
       const priceValue = parseNumber(price.value);
       // The down payment in SAR, typed: it sets the percentage (the slider moves to the nearest whole percent).
       if (source === downAmount && downAmount && priceValue > 0) {
         down.value = String(Math.round(Math.min(90, (parseNumber(downAmount.value) / priceValue) * 100)));
       }
-      const result = finance(priceValue, parseNumber(down.value), parseNumber(rate.value), parseNumber(years.value));
+      const downValue = parseNumber(down.value);
+      const yearsValue = Math.min(30, Math.max(5, parseNumber(years.value) || 5));
+      const rateValue = parseNumber(rate.value);
+      const result = finance(priceValue, downValue, rateValue, yearsValue);
+      for (const [primary, follower] of pairs) {
+        if (source !== follower) follower.value = primary === price ? String(priceValue) : primary.value;
+      }
       if (downAmount && source !== downAmount) downAmount.value = amountText(result.downAmount);
-      set('monthly', money(result.monthly));
-      set('loan', money(result.loan));
-      set('interest', money(result.totalInterest));
-      set('total', money(result.total));
-      set('down', formatNumber(parseNumber(down.value), ctx));
-      set('years', formatNumber(parseNumber(years.value), ctx));
+      // The price reads with separators except while it is being typed.
+      if (source !== price && priceValue > 0) price.value = amountText(priceValue);
+      tween('monthly', result.monthly, money);
+      tween('loan', result.loan, money);
+      tween('interest', result.totalInterest, money);
+      tween('total', result.total, money);
+      set('down', formatNumber(downValue, ctx));
+      set('years', formatNumber(yearsValue, ctx));
       const principal = Math.round(result.principalShare);
       set('principal', `${formatNumber(principal, ctx)}%`);
       set('profit', `${formatNumber(result.total > 0 ? 100 - principal : 0, ctx)}%`);
@@ -339,23 +426,43 @@ export function initFinance(ctx: PageContext, root: ParentNode = document): void
       for (const button of presets) {
         const same =
           parseNumber(button.dataset.price ?? '') === priceValue &&
-          parseNumber(button.dataset.down ?? '') === parseNumber(down.value) &&
-          parseNumber(button.dataset.years ?? '') === parseNumber(years.value);
+          parseNumber(button.dataset.down ?? '') === downValue &&
+          parseNumber(button.dataset.years ?? '') === yearsValue;
         button.setAttribute('aria-pressed', String(same));
       }
+      if (scheduleBody) {
+        const doc = calc.ownerDocument;
+        const rows = financeSchedule(result.loan, rateValue, yearsValue).map((row) => {
+          const tr = doc.createElement('tr');
+          const th = doc.createElement('th');
+          th.scope = 'row';
+          th.textContent = formatNumber(row.year, ctx);
+          tr.append(th);
+          for (const n of [row.principal, row.profit, row.balance]) {
+            const td = doc.createElement('td');
+            td.textContent = amountText(n);
+            tr.append(td);
+          }
+          return tr;
+        });
+        scheduleBody.replaceChildren(...rows);
+      }
+      const words = calc.dataset;
+      const place = area && area.value ? (area.options[area.selectedIndex]?.text.trim() ?? '') : '';
+      const facts = [
+        place,
+        money(priceValue),
+        `${words.downLabel ?? ''} ${formatNumber(downValue, ctx)}% (${money(result.downAmount)})`.trim(),
+        `${formatNumber(yearsValue, ctx)} ${words.yearsUnit ?? ''}`.trim(),
+        `${words.rateLabel ?? ''} ${formatNumber(rateValue, ctx, 2)}%`.trim(),
+      ].filter(Boolean);
+      const monthlyLine = `${money(result.monthly)} ${words.perMonth ?? ''}`.trim();
+      set('live', monthlyLine);
+      set('recap', `${facts.join(' · ')} → ${monthlyLine}`);
       if (details) {
-        const place = area && area.value ? (area.options[area.selectedIndex]?.text.trim() ?? '') : '';
-        const words = calc.dataset;
-        const facts = [
-          place,
-          money(priceValue),
-          `${words.downLabel ?? ''} ${formatNumber(parseNumber(down.value), ctx)}% (${money(result.downAmount)})`.trim(),
-          `${formatNumber(parseNumber(years.value), ctx)} ${words.yearsUnit ?? ''}`.trim(),
-          `${words.rateLabel ?? ''} ${formatNumber(parseNumber(rate.value), ctx, 2)}%`.trim(),
-        ].filter(Boolean);
         details.value = [
           facts.join(' · '),
-          `${money(result.monthly)} ${words.perMonth ?? ''}`.trim(),
+          monthlyLine,
           `${words.loanLabel ?? ''} ${money(result.loan)} · ${words.totalLabel ?? ''} ${money(result.total)}`.trim(),
         ].join('\n');
       }
@@ -379,10 +486,53 @@ export function initFinance(ctx: PageContext, root: ParentNode = document): void
       if (target.closest('form') || target === area) return;
       update(target);
     });
-    // Leaving the SAR field writes it back neatly (with separators), from the percentage it set.
-    downAmount?.addEventListener('change', () => update());
+    // Leaving a typed field writes it back neatly: separators, and a term or rate the sliders can hold.
+    calc.addEventListener('change', (event) => {
+      const target = event.target as Element;
+      if (target === downAmount || target === price || pairs.some(([, follower]) => follower === target)) update();
+    });
 
-    const wanted = new URLSearchParams(calc.ownerDocument.defaultView?.location.search ?? '').get('area');
+    // Summary | Year by year.
+    const tabs = all<HTMLButtonElement>('[data-tab]', calc);
+    const select = (tab: HTMLButtonElement) => {
+      for (const other of tabs) {
+        const on = other === tab;
+        other.setAttribute('aria-selected', String(on));
+        other.tabIndex = on ? 0 : -1;
+        const view = calc.querySelector<HTMLElement>(`[data-view="${other.dataset.tab ?? ''}"]`);
+        if (view) view.hidden = !on;
+      }
+    };
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => select(tab));
+      tab.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        const forward = (event.key === 'ArrowRight') !== (ctx.dir === 'rtl');
+        const next = tabs[(index + (forward ? 1 : tabs.length - 1)) % tabs.length];
+        if (!next) return;
+        event.preventDefault();
+        select(next);
+        next.focus();
+      });
+    });
+
+    // The financing enquiry opens over the page instead of stretching it.
+    const dialog = calc.querySelector<HTMLDialogElement>('[data-finance-dialog]');
+    const opener = calc.querySelector<HTMLButtonElement>('[data-finance-open]');
+    if (dialog && opener && typeof dialog.showModal === 'function') {
+      calc.classList.add('has-dialog');
+      opener.addEventListener('click', () => {
+        dialog.showModal();
+        dialog.querySelector<HTMLInputElement>('input:not([type="hidden"])')?.focus();
+      });
+      calc.querySelector('[data-finance-close]')?.addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+      dialog.addEventListener('close', () => opener.focus());
+    }
+
+    const wanted = new URLSearchParams(win.location.search).get('area');
     const match = wanted && area ? Array.from(area.options).find((o) => o.dataset.slug === wanted) : undefined;
     if (area && match) {
       area.value = match.value;
