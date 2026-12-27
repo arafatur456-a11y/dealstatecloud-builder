@@ -7,21 +7,35 @@ import { eq } from 'drizzle-orm';
 import { propertyFromPush, startMockErp, type MockErp } from '@dsb/mock-erp';
 import { loadTemplate } from '@dsb/renderer';
 import {
+  agentSchema,
   projectSchema,
   propertySchema,
+  type Agent,
   type Project,
   type Property,
   type SiteConfig,
   type SiteContent,
 } from '@dsb/schema';
 import { registerUser } from '../lib/auth';
-import { deleteProject, deleteProperty, etagOf, renameRefs, saveProject, saveProperty } from '../lib/content';
+import {
+  deleteAgent,
+  deleteProject,
+  deleteProperty,
+  etagOf,
+  renameAgentLinks,
+  renameRefs,
+  saveAgent,
+  saveProject,
+  saveProperty,
+} from '../lib/content';
 import { decryptSecret } from '../lib/crypto';
 import { createDb, type Db } from '../lib/db/index';
 import { migrate } from '../lib/db/migrate';
 import { erpOutbox, sites } from '../lib/db/schema';
 import { assignUnitIds, bothLanguages, erpChanges, erpRecords, ERP_PLUGIN_VERSION } from '../lib/erp-records';
 import {
+  agentFields,
+  blankAgent,
   blankProject,
   blankProperty,
   bulkUnits,
@@ -182,6 +196,23 @@ describe('ERP records', () => {
     });
     expect(renameRefs(config, manifest, 'projects', 'nothing', null)).toBeNull();
   });
+
+  it('renames and clears team rows that link to an agent', () => {
+    const copper = loadTemplate('agent-copper').manifest;
+    const demo = JSON.parse(
+      readFileSync(join(import.meta.dirname, '../../../packages/templates/agent-copper/demo/site.json'), 'utf8'),
+    ) as { config: SiteConfig };
+    const members = (c: SiteConfig) =>
+      (c.pages.agents!.sections.find((s) => s.type === 'cp-team')!.data.members as { agent?: string }[]).map(
+        (m) => m.agent,
+      );
+    const renamed = renameAgentLinks(demo.config, copper, 'omar-bakr', 'omar-bakr-jeddah')!;
+    expect(members(renamed)).toContain('omar-bakr-jeddah');
+    expect(members(renamed)).not.toContain('omar-bakr');
+    const cleared = renameAgentLinks(renamed, copper, 'reem-al-harbi', null)!;
+    expect(members(cleared)).toEqual(['faisal-al-otaibi', undefined, 'omar-bakr-jeddah', 'noura-al-dossary']);
+    expect(renameAgentLinks(demo.config, copper, 'nobody', null)).toBeNull();
+  });
 });
 
 describe('content model', () => {
@@ -193,6 +224,13 @@ describe('content model', () => {
     expect(projectSchema.safeParse(blankProject(content, 'media/cover.jpg')).success).toBe(true);
     expect(propertySchema.safeParse({ ...blankProperty(content), property_id: 1 }).success).toBe(true);
     expect(blankProject(content).slug).toBe('new-project');
+    const agent = blankAgent(content);
+    expect(agent.slug).toBe('new-agent');
+    // A new agent needs a biography and a portrait before it saves.
+    expect(agentSchema.safeParse(agent).success).toBe(false);
+    const named: Agent = { ...agent, bio: { en: 'Twenty years in Riyadh.', ar: '' }, photo: 'media/team/1.jpg' };
+    expect(agentSchema.safeParse(named).success).toBe(true);
+    expect(agentFields.map((f) => f.key)).toEqual(expect.arrayContaining(['name', 'slug', 'photo', 'fal', 'areas']));
   });
 
   it('adds units in bulk without reusing codes, and keeps zones with their units', () => {
@@ -248,6 +286,8 @@ describe('content model', () => {
     expect(itemPagePath(manifest.pages, { kind: 'property', slug: 'b', project: 'a' })).toBe('projects/a/');
     expect(itemPagePath(manifest.pages, { kind: 'property', slug: 'b' })).toBe('');
     expect(itemPagePath(['home', 'property'], { kind: 'property', slug: 'b' })).toBe('properties/b/');
+    expect(itemPagePath(['home', 'agents', 'agent'], { kind: 'agent', slug: 'c' })).toBe('agents/c/');
+    expect(itemPagePath(['home', 'agents'], { kind: 'agent', slug: 'c' })).toBe('agents/');
   });
 });
 
@@ -417,6 +457,46 @@ describe('ERP sync with the database', () => {
     await flushOutbox(db, site.id, { erpUrl: erp.url });
     expect(store.size).toBe(0);
     expect(await deleteProperty(db, site, units + 1)).toMatchObject({ ok: false, reason: 'not-found' });
+  });
+
+  it('saves agents, links listings to them and keeps the links when one is renamed or deleted', async () => {
+    const { site, reload } = await newSite();
+    const agent: Agent = {
+      ...blankAgent(site.content as SiteContent, 'media/team/1.jpg'),
+      slug: 'huda-al-shehri',
+      name: { en: 'Huda Al-Shehri', ar: 'هدى الشهري' },
+      bio: { en: 'Family homes in north Riyadh.', ar: 'منازل عائلية شمال الرياض.' },
+      fal: '1100000999',
+      phone: '+966500000099',
+    };
+    expect(await saveAgent(db, site, null, null, agent)).toMatchObject({ ok: true, key: 'huda-al-shehri' });
+    // Same address twice, a broken licence: problems relative to the agent.
+    const twice = await saveAgent(db, site, null, null, agent);
+    expect(twice.ok === false && twice.reason === 'invalid' && twice.problems[0]!.path).toBe('slug');
+    const bad = await saveAgent(db, site, null, null, { ...agent, slug: 'other', fal: '12' });
+    expect(bad.ok === false && bad.reason === 'invalid' && bad.problems.map((p) => p.path)).toContain('fal');
+    // A listing may only name an agent that exists.
+    const orphan = await saveProperty(db, site, null, null, villa({ agent: 'nobody' }));
+    expect(orphan.ok === false && orphan.reason === 'invalid' && orphan.problems.map((p) => p.path)).toContain('agent');
+    const listed = await saveProperty(db, site, null, null, villa({ agent: 'huda-al-shehri' }));
+    expect(listed).toMatchObject({ ok: true });
+
+    // Renamed: the listing follows. Saved over an old version: refused.
+    let stored = ((await reload()).content as SiteContent).agents[0]!;
+    const renamed = await saveAgent(db, site, 'huda-al-shehri', etagOf(stored), { ...stored, slug: 'huda' });
+    expect(renamed).toMatchObject({ ok: true, key: 'huda', erpChanges: 0 });
+    expect(await saveAgent(db, site, 'huda', etagOf(stored), stored)).toMatchObject({ ok: false, reason: 'conflict' });
+    let content = (await reload()).content as SiteContent;
+    expect(content.properties.find((p) => p.slug === 'malqa-villa')?.agent).toBe('huda');
+    stored = content.agents[0]!;
+    expect(stored).toMatchObject({ slug: 'huda', fal: '1100000999' });
+
+    // Deleted: the listing stays, without an agent.
+    expect(await deleteAgent(db, site, 'huda')).toMatchObject({ ok: true });
+    content = (await reload()).content as SiteContent;
+    expect(content.agents).toEqual([]);
+    expect(content.properties.find((p) => p.slug === 'malqa-villa')?.agent).toBeUndefined();
+    expect(await deleteAgent(db, site, 'huda')).toMatchObject({ ok: false, reason: 'not-found' });
   });
 
   it('retries after ERP errors with growing pauses, and marks refused changes as failed', async () => {

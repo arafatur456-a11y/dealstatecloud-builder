@@ -4,13 +4,13 @@
  *
  * 1. media    the demo's images and files become library attachments (each file once per design: imported again,
  *             the attachment is reused);
- * 2. content  its projects (with their units) and listings, saved through the content store with the media
+ * 2. content  its projects (with their units), listings and agents, saved through the content store with the media
  *             references pointing at the attachments;
  * 3. pages    its pages as site page posts (dsb_page) with their sections and Elementor layout, editable at once;
  * 4. settings the design, languages, digits and the brand (names, logos, contact, profile, SEO) as the demo has
  *             them; colour and font changes for this design are cleared.
  *
- * Listings and projects of an earlier import (any design) are removed first; the site's own are kept. The site's
+ * Listings, projects and agents of an earlier import (any design) are removed first; the site's own are kept. The site's
  * pages of this design are reset to the demo; other designs' pages are kept. The header menu follows the pages,
  * as on a static site.
  *
@@ -291,7 +291,7 @@ final class Importer {
 	}
 
 	/**
-	 * The demo's projects (with units) and listings.
+	 * The demo's projects (with units), listings and agents.
 	 *
 	 * @param string $design Design id.
 	 * @param array  $map    Ref → attachment id.
@@ -307,6 +307,9 @@ final class Importer {
 		}
 		foreach ( $content['properties'] as $i => $property ) {
 			update_post_meta( Store::save_property( $property + array( '_order' => $i ) ), self::META_DEMO, $design );
+		}
+		foreach ( $content['agents'] ?? array() as $i => $agent ) {
+			update_post_meta( Store::save_agent( $agent + array( '_order' => $i ) ), self::META_DEMO, $design );
 		}
 	}
 
@@ -375,7 +378,7 @@ final class Importer {
 	}
 
 	/**
-	 * Removes the listings, projects and units of earlier imports (the site's own are kept). The demo's media
+	 * Removes the listings, projects, units and agents of earlier imports (the site's own are kept). The demo's media
 	 * stay in the library, so a later import reuses them.
 	 *
 	 * @return int Posts removed.
@@ -383,7 +386,7 @@ final class Importer {
 	public static function remove_demo_content(): int {
 		$ids = get_posts(
 			array(
-				'post_type'        => array( Model::PROJECT, Model::PROPERTY ),
+				'post_type'        => array( Model::PROJECT, Model::PROPERTY, Model::AGENT ),
 				'post_status'      => 'any',
 				'posts_per_page'   => -1,
 				'fields'           => 'ids',
@@ -399,7 +402,7 @@ final class Importer {
 	}
 
 	/**
-	 * How many listings and projects of a demo the site has.
+	 * How many listings, projects and agents of a demo the site has.
 	 *
 	 * @return int
 	 */
@@ -407,7 +410,7 @@ final class Importer {
 		return count(
 			get_posts(
 				array(
-					'post_type'        => array( Model::PROJECT, Model::PROPERTY ),
+					'post_type'        => array( Model::PROJECT, Model::PROPERTY, Model::AGENT ),
 					'post_status'      => 'any',
 					'posts_per_page'   => -1,
 					'fields'           => 'ids',

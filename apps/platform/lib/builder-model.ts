@@ -141,7 +141,10 @@ export function addableSections(manifest: TemplateManifest, page: PageKey, curre
 }
 
 /** Address of a page inside the site, e.g. "projects/" or "" for home. Detail pages show their first item. */
-export function pagePath(page: PageKey, content: Pick<SiteContent, 'projects' | 'properties'>): string | null {
+export function pagePath(
+  page: PageKey,
+  content: Pick<SiteContent, 'projects' | 'properties'> & Partial<Pick<SiteContent, 'agents'>>,
+): string | null {
   switch (page) {
     case 'home':
       return '';
@@ -153,6 +156,8 @@ export function pagePath(page: PageKey, content: Pick<SiteContent, 'projects' | 
       return content.projects[0] ? `projects/${content.projects[0].slug}/` : null;
     case 'property':
       return content.properties[0] ? `properties/${content.properties[0].slug}/` : null;
+    case 'agent':
+      return content.agents?.[0] ? `agents/${content.agents[0].slug}/` : null;
     default:
       return `${page}/`;
   }
@@ -163,6 +168,7 @@ export function pageFromPath(path: string): PageKey {
   const parts = path.split('/').filter(Boolean);
   if (parts[0] === 'projects') return parts[1] ? 'project' : 'projects';
   if (parts[0] === 'properties') return parts[1] ? 'property' : 'listings';
+  if (parts[0] === 'agents' && parts[1]) return 'agent';
   const standalone: readonly string[] = ['about', 'contact', 'sell', 'neighbourhoods', 'agents', 'journal'];
   if (parts[0] && standalone.includes(parts[0])) return parts[0] as PageKey;
   return 'home';

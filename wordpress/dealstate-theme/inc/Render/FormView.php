@@ -92,7 +92,7 @@ final class FormView {
 	 *
 	 * @param string $key    Form key in the site config.
 	 * @param array  $form   The form (LeadForm).
-	 * @param array  $ctx    idPrefix, content, project (slug, unitTypes) or null, property slug or null, download.
+	 * @param array  $ctx    idPrefix, content, project (slug, unitTypes) or null, property slug or null, agent slug or null, download.
 	 * @param Locale $locale Locale.
 	 * @param string $endpoint Where the form posts.
 	 * @return array
@@ -180,6 +180,12 @@ final class FormView {
 			$hidden[] = array(
 				'name'  => 'property',
 				'value' => $ctx['property'],
+			);
+		}
+		if ( ! empty( $ctx['agent'] ) ) {
+			$hidden[] = array(
+				'name'  => 'agent',
+				'value' => $ctx['agent'],
 			);
 		}
 		return array(

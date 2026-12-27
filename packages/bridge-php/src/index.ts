@@ -194,7 +194,12 @@ export interface BridgeFormsSpec {
       erp: { category: string; stage: string | null; tag: string | null };
     }
   >;
-  catalog: { projects: Record<string, LocalizedText>; unitTypes: Record<string, LocalizedText> };
+  catalog: {
+    projects: Record<string, LocalizedText>;
+    unitTypes: Record<string, LocalizedText>;
+    /** Agent names, so a lead from a profile page names its agent in the ERP notes. */
+    agents: Record<string, LocalizedText>;
+  };
 }
 
 function optionValues(source: string | undefined, content: SiteContent): string[] | null {
@@ -240,7 +245,11 @@ export function bridgeFormsSpec(site: SiteConfig, content: SiteContent): BridgeF
     version: 1,
     notes_lang: site.site.languages.default,
     forms,
-    catalog: { projects: Object.fromEntries(content.projects.map((p) => [p.slug, p.name])), unitTypes },
+    catalog: {
+      projects: Object.fromEntries(content.projects.map((p) => [p.slug, p.name])),
+      unitTypes,
+      agents: Object.fromEntries((content.agents ?? []).map((a) => [a.slug, a.name])),
+    },
   };
 }
 

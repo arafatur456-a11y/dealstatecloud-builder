@@ -108,6 +108,7 @@ foreach ( $bridge as $design => $bridge_spec ) {
 		$good['consent'] = 'on';
 		$project         = array_key_first( $spec['catalog']['projects'] );
 		$unit_type       = array_key_first( $spec['catalog']['unitTypes'] );
+		$agent           = array_key_first( $spec['catalog']['agents'] );
 		$base            = array(
 			'form'   => $key,
 			'lang'   => 'ar',
@@ -118,6 +119,7 @@ foreach ( $bridge as $design => $bridge_spec ) {
 					'unit'      => 'A-1204',
 					'unit_type' => $unit_type,
 					'property'  => str_repeat( 'x', 121 ),
+					'agent'     => $agent,
 					'brochure'  => "brochure\x01.pdf",
 				)
 			),

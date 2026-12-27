@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || defined( 'DEALSTATE_CLI' ) || exit;
  */
 final class Lead {
 	/** Hidden or link-filled values a form may carry besides its own fields. */
-	const CONTEXT_FIELDS = array( 'project', 'unit', 'unit_type', 'brochure', 'property' );
+	const CONTEXT_FIELDS = array( 'project', 'unit', 'unit_type', 'brochure', 'property', 'agent' );
 	const UTM_FIELDS     = array( 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content' );
 
 	const LABELS = array(
@@ -29,6 +29,7 @@ final class Lead {
 			'unit_type' => 'نوع الوحدة',
 			'brochure'  => 'الكتيّب',
 			'property'  => 'العقار',
+			'agent'     => 'المستشار',
 			'campaign'  => 'الحملة',
 			'phone'     => 'الجوال',
 			'yes'       => 'نعم',
@@ -45,6 +46,7 @@ final class Lead {
 			'unit_type' => 'Unit type',
 			'brochure'  => 'Brochure',
 			'property'  => 'Property',
+			'agent'     => 'Agent',
 			'campaign'  => 'Campaign',
 			'phone'     => 'Phone',
 			'yes'       => 'Yes',
@@ -132,12 +134,17 @@ final class Lead {
 		foreach ( $projects as $project ) {
 			$names[ (string) $project['slug'] ] = $project['name'];
 		}
+		$agents = array();
+		foreach ( (array) ( $content['agents'] ?? array() ) as $agent ) {
+			$agents[ (string) $agent['slug'] ] = $agent['name'];
+		}
 		return array(
 			'notes_lang' => 'en' === ( $config['site']['languages']['default'] ?? 'ar' ) ? 'en' : 'ar',
 			'forms'      => $forms,
 			'catalog'    => array(
 				'projects'  => $names,
 				'unitTypes' => $unit_types,
+				'agents'    => $agents,
 			),
 		);
 	}
@@ -385,7 +392,7 @@ final class Lead {
 	}
 
 	/**
-	 * A catalog name (project or unit type) in $lang, else the stored value.
+	 * A catalog name (project, unit type or agent) in $lang, else the stored value.
 	 *
 	 * @param array  $spec  spec().
 	 * @param string $group "projects" or "unitTypes".
@@ -428,6 +435,8 @@ final class Lead {
 				$value = self::catalog_name( $spec, 'projects', $value, $lang );
 			} elseif ( 'unit_type' === $name ) {
 				$value = self::catalog_name( $spec, 'unitTypes', $value, $lang );
+			} elseif ( 'agent' === $name ) {
+				$value = self::catalog_name( $spec, 'agents', $value, $lang );
 			}
 			$lines[] = $l[ $name ] . ': ' . $value;
 		}

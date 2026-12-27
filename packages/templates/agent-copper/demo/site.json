@@ -303,6 +303,70 @@
           "tag": "financing"
         }
       },
+      "agent": {
+        "purpose": "viewing",
+        "title": {
+          "en": "Message this adviser",
+          "ar": "راسل هذا المستشار"
+        },
+        "intro": {
+          "en": "Ask about a home or a neighbourhood. They will reply in person.",
+          "ar": "اسأل عن منزل أو حي، وسيرد عليك شخصياً."
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Full name",
+              "ar": "الاسم الكامل"
+            }
+          },
+          {
+            "name": "phone",
+            "kind": "phone",
+            "required": true,
+            "label": {
+              "en": "Mobile",
+              "ar": "الجوال"
+            },
+            "placeholder": {
+              "en": "+966 5x xxx xxxx",
+              "ar": "‎+966 5x xxx xxxx"
+            }
+          },
+          {
+            "name": "email",
+            "kind": "email",
+            "label": {
+              "en": "Email",
+              "ar": "البريد الإلكتروني"
+            }
+          },
+          {
+            "name": "message",
+            "kind": "textarea",
+            "label": {
+              "en": "Your question",
+              "ar": "سؤالك"
+            }
+          }
+        ],
+        "submitLabel": {
+          "en": "Send to the adviser",
+          "ar": "أرسل إلى المستشار"
+        },
+        "success": {
+          "en": "Thank you. The adviser will be in touch shortly.",
+          "ar": "شكراً لك. سيتواصل معك المستشار قريباً."
+        },
+        "erp": {
+          "category": "buyer",
+          "opportunity_stage": "new",
+          "tag": "agent-profile"
+        }
+      },
       "newsletter": {
         "purpose": "contact",
         "title": {
@@ -796,7 +860,8 @@
                     "en": "Managing partner",
                     "ar": "الشريك المدير"
                   },
-                  "photo": "media/team/1.jpg"
+                  "photo": "media/team/1.jpg",
+                  "agent": "faisal-al-otaibi"
                 },
                 {
                   "name": {
@@ -807,7 +872,8 @@
                     "en": "Riyadh sales",
                     "ar": "مبيعات الرياض"
                   },
-                  "photo": "media/team/2.jpg"
+                  "photo": "media/team/2.jpg",
+                  "agent": "reem-al-harbi"
                 },
                 {
                   "name": {
@@ -818,7 +884,8 @@
                     "en": "Jeddah coast",
                     "ar": "ساحل جدة"
                   },
-                  "photo": "media/team/3.jpg"
+                  "photo": "media/team/3.jpg",
+                  "agent": "omar-bakr"
                 },
                 {
                   "name": {
@@ -829,7 +896,8 @@
                     "en": "Eastern Province",
                     "ar": "المنطقة الشرقية"
                   },
-                  "photo": "media/team/4.jpg"
+                  "photo": "media/team/4.jpg",
+                  "agent": "noura-al-dossary"
                 }
               ]
             }
@@ -1889,7 +1957,8 @@
                     "en": "Managing partner",
                     "ar": "الشريك المدير"
                   },
-                  "photo": "media/team/1.jpg"
+                  "photo": "media/team/1.jpg",
+                  "agent": "faisal-al-otaibi"
                 },
                 {
                   "name": {
@@ -1900,7 +1969,8 @@
                     "en": "Riyadh sales",
                     "ar": "مبيعات الرياض"
                   },
-                  "photo": "media/team/2.jpg"
+                  "photo": "media/team/2.jpg",
+                  "agent": "reem-al-harbi"
                 },
                 {
                   "name": {
@@ -1911,7 +1981,8 @@
                     "en": "Jeddah coast",
                     "ar": "ساحل جدة"
                   },
-                  "photo": "media/team/3.jpg"
+                  "photo": "media/team/3.jpg",
+                  "agent": "omar-bakr"
                 },
                 {
                   "name": {
@@ -1922,7 +1993,8 @@
                     "en": "Eastern Province",
                     "ar": "المنطقة الشرقية"
                   },
-                  "photo": "media/team/4.jpg"
+                  "photo": "media/team/4.jpg",
+                  "agent": "noura-al-dossary"
                 }
               ]
             }
@@ -3099,7 +3171,8 @@
                     "en": "Managing partner",
                     "ar": "الشريك المدير"
                   },
-                  "photo": "media/team/1.jpg"
+                  "photo": "media/team/1.jpg",
+                  "agent": "faisal-al-otaibi"
                 },
                 {
                   "name": {
@@ -3110,7 +3183,8 @@
                     "en": "Riyadh sales",
                     "ar": "مبيعات الرياض"
                   },
-                  "photo": "media/team/2.jpg"
+                  "photo": "media/team/2.jpg",
+                  "agent": "reem-al-harbi"
                 },
                 {
                   "name": {
@@ -3121,7 +3195,8 @@
                     "en": "Jeddah coast",
                     "ar": "ساحل جدة"
                   },
-                  "photo": "media/team/3.jpg"
+                  "photo": "media/team/3.jpg",
+                  "agent": "omar-bakr"
                 },
                 {
                   "name": {
@@ -3132,7 +3207,8 @@
                     "en": "Eastern Province",
                     "ar": "المنطقة الشرقية"
                   },
-                  "photo": "media/team/4.jpg"
+                  "photo": "media/team/4.jpg",
+                  "agent": "noura-al-dossary"
                 }
               ]
             }
@@ -3293,6 +3369,58 @@
                 "ar": "الأسعار والعروض الجديدة ورأي صريح واحد. دون رسائل مزعجة، ويمكنك إلغاء الاشتراك متى شئت."
               },
               "form": "newsletter"
+            }
+          }
+        ]
+      },
+      "agent": {
+        "sections": [
+          {
+            "uid": "agent-profile",
+            "type": "cp-agent-profile",
+            "data": {}
+          },
+          {
+            "uid": "agent-listings",
+            "type": "cp-agent-listings",
+            "data": {
+              "title": {
+                "en": "On the market now",
+                "ar": "معروضة الآن"
+              },
+              "intro": {
+                "en": "Homes this adviser is marketing now. Each opens its own page with photos, plans and a viewing form.",
+                "ar": "منازل يسوّقها هذا المستشار الآن، ولكل منها صفحتها بالصور والمخططات ونموذج المعاينة."
+              }
+            }
+          },
+          {
+            "uid": "agent-areas",
+            "type": "cp-agent-areas",
+            "data": {
+              "title": {
+                "en": "Streets they know by heart",
+                "ar": "شوارع يعرفها عن ظهر قلب"
+              },
+              "intro": {
+                "en": "The neighbourhoods this adviser covers. Open one to see every home on the market there.",
+                "ar": "الأحياء التي يغطيها هذا المستشار. افتح أحدها لترى كل المنازل المعروضة فيه."
+              }
+            }
+          },
+          {
+            "uid": "agent-contact",
+            "type": "cp-agent-contact",
+            "data": {
+              "title": {
+                "en": "Book a viewing or ask a question",
+                "ar": "احجز معاينة أو اطرح سؤالاً"
+              },
+              "form": "agent",
+              "intro": {
+                "en": "Write to this adviser directly, or call and WhatsApp them during office hours.",
+                "ar": "راسل هذا المستشار مباشرة، أو اتصل به وراسله عبر واتساب خلال ساعات العمل."
+              }
             }
           }
         ]
@@ -3553,7 +3681,8 @@
           "media/rooms/living-pale.jpg"
         ],
         "floorplans": ["media/plans/villa.svg"],
-        "featured": true
+        "featured": true,
+        "agent": "faisal-al-otaibi"
       },
       {
         "property_id": 2002,
@@ -3594,7 +3723,8 @@
           "media/rooms/arcade.jpg"
         ],
         "floorplans": ["media/plans/3br.svg"],
-        "featured": true
+        "featured": true,
+        "agent": "reem-al-harbi"
       },
       {
         "property_id": 2003,
@@ -3637,7 +3767,8 @@
           "media/rooms/living-warm.jpg"
         ],
         "floorplans": ["media/plans/villa.svg"],
-        "featured": true
+        "featured": true,
+        "agent": "omar-bakr"
       },
       {
         "property_id": 2004,
@@ -3678,7 +3809,8 @@
           "media/rooms/curve-pale.jpg"
         ],
         "floorplans": ["media/plans/villa.svg"],
-        "featured": true
+        "featured": true,
+        "agent": "noura-al-dossary"
       },
       {
         "property_id": 2005,
@@ -3719,7 +3851,8 @@
           "media/rooms/light-pale.jpg"
         ],
         "floorplans": ["media/plans/townhouse.svg"],
-        "featured": false
+        "featured": false,
+        "agent": "reem-al-harbi"
       },
       {
         "property_id": 2006,
@@ -3760,7 +3893,8 @@
           "media/rooms/curve-warm.jpg"
         ],
         "floorplans": ["media/plans/2br.svg"],
-        "featured": false
+        "featured": false,
+        "agent": "omar-bakr"
       },
       {
         "property_id": 2007,
@@ -3803,7 +3937,8 @@
           "media/rooms/light-warm.jpg"
         ],
         "floorplans": ["media/plans/villa.svg"],
-        "featured": false
+        "featured": false,
+        "agent": "faisal-al-otaibi"
       },
       {
         "property_id": 2008,
@@ -3844,7 +3979,8 @@
           "media/rooms/living-pale.jpg"
         ],
         "floorplans": ["media/plans/2br.svg"],
-        "featured": false
+        "featured": false,
+        "agent": "noura-al-dossary"
       },
       {
         "property_id": 2009,
@@ -3887,7 +4023,8 @@
           "media/rooms/arcade.jpg"
         ],
         "floorplans": ["media/plans/villa.svg"],
-        "featured": false
+        "featured": false,
+        "agent": "faisal-al-otaibi"
       },
       {
         "property_id": 2010,
@@ -3928,7 +4065,230 @@
           "media/rooms/living-warm.jpg"
         ],
         "floorplans": ["media/plans/villa.svg"],
-        "featured": false
+        "featured": false,
+        "agent": "reem-al-harbi"
+      }
+    ],
+    "agents": [
+      {
+        "slug": "faisal-al-otaibi",
+        "name": {
+          "en": "Faisal Al-Otaibi",
+          "ar": "فيصل العتيبي"
+        },
+        "role": {
+          "en": "Managing partner",
+          "ar": "الشريك المدير"
+        },
+        "region": {
+          "en": "Riyadh",
+          "ar": "الرياض"
+        },
+        "bio": {
+          "en": "Faisal started selling homes in north Riyadh in 2009 and still walks every villa before it is listed. He leads the agency, prices the largest homes himself and stays with sellers from the first valuation to the transfer at the notary.\n\nHe is known for honest pricing from recent sales, and for saying no when a home is not ready for the market yet.",
+          "ar": "بدأ فيصل بيع المنازل شمال الرياض عام 2009، وما زال يزور كل فيلا قبل عرضها. يقود الوكالة ويسعّر المنازل الكبرى بنفسه، ويرافق البائعين من التقييم الأول حتى الإفراغ.\n\nيُعرف بتسعير صادق مبني على الصفقات الأخيرة، وبقول «لا» حين لا يكون المنزل جاهزاً للسوق بعد."
+        },
+        "photo": "media/team/1.jpg",
+        "fal": "1100000101",
+        "languages": {
+          "en": "Arabic, English",
+          "ar": "العربية، الإنجليزية"
+        },
+        "phone": "+966500000001",
+        "whatsapp": "+966500000001",
+        "email": "faisal@agency.example",
+        "years": 16,
+        "closed_sar": 412000000,
+        "response_minutes": 30,
+        "areas": [
+          {
+            "name": {
+              "en": "Hittin",
+              "ar": "حطين"
+            },
+            "city": {
+              "en": "Riyadh",
+              "ar": "الرياض"
+            },
+            "image": "media/districts/hittin.jpg"
+          },
+          {
+            "name": {
+              "en": "Al Yasmin",
+              "ar": "الياسمين"
+            },
+            "city": {
+              "en": "Riyadh",
+              "ar": "الرياض"
+            },
+            "image": "media/districts/yasmin.jpg"
+          },
+          {
+            "name": {
+              "en": "Al Malqa",
+              "ar": "الملقا"
+            },
+            "city": {
+              "en": "Riyadh",
+              "ar": "الرياض"
+            },
+            "image": "media/districts/malqa.jpg"
+          }
+        ]
+      },
+      {
+        "slug": "reem-al-harbi",
+        "name": {
+          "en": "Reem Al-Harbi",
+          "ar": "ريم الحربي"
+        },
+        "role": {
+          "en": "Riyadh sales",
+          "ar": "مبيعات الرياض"
+        },
+        "region": {
+          "en": "North Riyadh",
+          "ar": "شمال الرياض"
+        },
+        "bio": {
+          "en": "Reem helps families and first-time buyers find apartments and townhouses in Al Malqa and Al Yasmin. She knows which compounds have the best schools nearby and which streets stay quiet at night.\n\nBefore every viewing she sends a short note with the price history of the building, so you arrive knowing what to ask.",
+          "ar": "تساعد ريم العائلات ومن يشترون لأول مرة في إيجاد الشقق والتاون هاوس في الملقا والياسمين. تعرف أي المجمعات قريبة من أفضل المدارس وأي الشوارع تبقى هادئة ليلاً.\n\nقبل كل معاينة ترسل ملاحظة قصيرة بتاريخ أسعار المبنى، لتصل وأنت تعرف ما تسأل عنه."
+        },
+        "photo": "media/team/2.jpg",
+        "fal": "1100000102",
+        "languages": {
+          "en": "Arabic, English",
+          "ar": "العربية، الإنجليزية"
+        },
+        "phone": "+966500000002",
+        "whatsapp": "+966500000002",
+        "email": "reem@agency.example",
+        "years": 7,
+        "closed_sar": 138000000,
+        "response_minutes": 15,
+        "areas": [
+          {
+            "name": {
+              "en": "Al Malqa",
+              "ar": "الملقا"
+            },
+            "city": {
+              "en": "Riyadh",
+              "ar": "الرياض"
+            },
+            "image": "media/districts/malqa.jpg"
+          },
+          {
+            "name": {
+              "en": "Al Yasmin",
+              "ar": "الياسمين"
+            },
+            "city": {
+              "en": "Riyadh",
+              "ar": "الرياض"
+            },
+            "image": "media/districts/yasmin.jpg"
+          }
+        ]
+      },
+      {
+        "slug": "omar-bakr",
+        "name": {
+          "en": "Omar Bakr",
+          "ar": "عمر بكر"
+        },
+        "role": {
+          "en": "Jeddah coast",
+          "ar": "ساحل جدة"
+        },
+        "region": {
+          "en": "Jeddah",
+          "ar": "جدة"
+        },
+        "bio": {
+          "en": "Omar covers the Jeddah coast from Al Shati to Obhur Al Shamaliyah: sea-view villas, furnished apartments and homes for families moving from abroad. He grew up by the Corniche and still swims there on Fridays.\n\nHe arranges virtual viewings for buyers outside the Kingdom and checks every lease before it is signed.",
+          "ar": "يغطي عمر ساحل جدة من الشاطئ حتى أبحر الشمالية: فلل بإطلالة بحرية وشقق مفروشة ومنازل للعائلات القادمة من الخارج. نشأ قرب الكورنيش وما زال يسبح هناك أيام الجمعة.\n\nينظّم معاينات افتراضية للمشترين خارج المملكة، ويراجع كل عقد إيجار قبل توقيعه."
+        },
+        "photo": "media/team/3.jpg",
+        "fal": "1100000103",
+        "languages": {
+          "en": "Arabic, English, Urdu",
+          "ar": "العربية، الإنجليزية، الأردية"
+        },
+        "phone": "+966500000003",
+        "whatsapp": "+966500000003",
+        "email": "omar@agency.example",
+        "years": 9,
+        "closed_sar": 196000000,
+        "response_minutes": 20,
+        "areas": [
+          {
+            "name": {
+              "en": "Obhur Al Shamaliyah",
+              "ar": "أبحر الشمالية"
+            },
+            "city": {
+              "en": "Jeddah",
+              "ar": "جدة"
+            },
+            "image": "media/districts/obhur.jpg"
+          },
+          {
+            "name": {
+              "en": "Al Shati",
+              "ar": "الشاطئ"
+            },
+            "city": {
+              "en": "Jeddah",
+              "ar": "جدة"
+            },
+            "image": "media/districts/shati.jpg"
+          }
+        ]
+      },
+      {
+        "slug": "noura-al-dossary",
+        "name": {
+          "en": "Noura Al-Dossary",
+          "ar": "نورة الدوسري"
+        },
+        "role": {
+          "en": "Eastern Province",
+          "ar": "المنطقة الشرقية"
+        },
+        "region": {
+          "en": "Al Khobar and Dammam",
+          "ar": "الخبر والدمام"
+        },
+        "bio": {
+          "en": "Noura looks after homes along the Al Khobar Corniche, from penthouses with Gulf views to family apartments near the waterfront. Many of her clients move to the Eastern Province for work, so she plans viewings around their first week in the city.\n\nShe answers in Arabic or English, and usually within the hour.",
+          "ar": "تهتم نورة بالمنازل على امتداد كورنيش الخبر، من البنتهاوس المطلة على الخليج إلى الشقق العائلية قرب الواجهة البحرية. كثير من عملائها ينتقلون إلى المنطقة الشرقية للعمل، فتخطط المعاينات حول أسبوعهم الأول في المدينة.\n\nتجيب بالعربية أو الإنجليزية، وغالباً خلال ساعة."
+        },
+        "photo": "media/team/4.jpg",
+        "fal": "1100000104",
+        "languages": {
+          "en": "Arabic, English",
+          "ar": "العربية، الإنجليزية"
+        },
+        "phone": "+966500000004",
+        "whatsapp": "+966500000004",
+        "email": "noura@agency.example",
+        "years": 11,
+        "closed_sar": 164000000,
+        "response_minutes": 45,
+        "areas": [
+          {
+            "name": {
+              "en": "Corniche",
+              "ar": "الكورنيش"
+            },
+            "city": {
+              "en": "Al Khobar",
+              "ar": "الخبر"
+            },
+            "image": "media/districts/corniche.jpg"
+          }
+        ]
       }
     ]
   }

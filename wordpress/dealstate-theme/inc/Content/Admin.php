@@ -33,9 +33,11 @@ final class Admin {
 		}
 		add_action( 'add_meta_boxes_' . Model::PROPERTY, array( self::class, 'property_boxes' ) );
 		add_action( 'add_meta_boxes_' . Model::PROJECT, array( self::class, 'project_boxes' ) );
+		add_action( 'add_meta_boxes_' . Model::AGENT, array( self::class, 'agent_boxes' ) );
 		add_filter( 'wp_insert_post_data', array( self::class, 'before_save' ), 10, 2 );
 		add_action( 'save_post_' . Model::PROPERTY, array( self::class, 'after_save' ), 10, 2 );
 		add_action( 'save_post_' . Model::PROJECT, array( self::class, 'after_save' ), 10, 2 );
+		add_action( 'save_post_' . Model::AGENT, array( self::class, 'after_save' ), 10, 2 );
 		add_action( 'admin_notices', array( self::class, 'notices' ) );
 		add_filter( 'redirect_post_location', array( self::class, 'redirect' ), 10, 2 );
 		add_action( 'pre_get_posts', array( self::class, 'hide_units' ) );
@@ -49,7 +51,7 @@ final class Admin {
 	 */
 	public static function assets( $hook ): void {
 		$screen = get_current_screen();
-		if ( ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) || ! $screen || ! in_array( $screen->post_type, array( Model::PROPERTY, Model::PROJECT ), true ) ) {
+		if ( ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) || ! $screen || ! in_array( $screen->post_type, array( Model::PROPERTY, Model::PROJECT, Model::AGENT ), true ) ) {
 			return;
 		}
 		wp_enqueue_media();
@@ -228,6 +230,13 @@ final class Admin {
 			}
 		}
 		self::select( 'dsb[project]', __( 'In project', 'dealstate' ), $p['project'] ?? '', $projects );
+		$agents = array( '' => __( '— None', 'dealstate' ) );
+		foreach ( get_posts( array( 'post_type' => Model::AGENT, 'post_status' => 'any', 'posts_per_page' => -1, 'orderby' => 'title', 'order' => 'ASC' ) ) as $agent ) {
+			if ( $agent->post_name ) {
+				$agents[ $agent->post_name ] = $agent->post_title;
+			}
+		}
+		self::select( 'dsb[agent]', __( 'Agent (profile page)', 'dealstate' ), $p['agent'] ?? '', $agents );
 		self::input( 'dsb[slug]', __( 'Address (slug)', 'dealstate' ), $p['slug'], array( 'placeholder' => __( 'From the English title', 'dealstate' ) ) );
 		echo '<label class="dsb-check"><input type="checkbox" name="dsb[featured]" value="1"' . checked( $p['featured'], true, false ) . '> ' . esc_html__( 'Featured', 'dealstate' ) . '</label>';
 		echo '</div>';
@@ -448,6 +457,98 @@ final class Admin {
 	}
 
 	/**
+	 * The agent editor's boxes.
+	 */
+	public static function agent_boxes(): void {
+		add_meta_box( 'dsb-agent', __( 'Agent profile', 'dealstate' ), array( self::class, 'agent_box' ), null, 'normal', 'high' );
+		add_meta_box( 'dsb-agent-areas', __( 'Neighbourhoods they cover', 'dealstate' ), array( self::class, 'agent_areas_box' ), null, 'normal', 'default' );
+	}
+
+	/**
+	 * The agent being edited, or an empty one.
+	 *
+	 * @param \WP_Post $post Post.
+	 * @return array
+	 */
+	private static function agent( $post ): array {
+		if ( 'auto-draft' === $post->post_status || ! metadata_exists( 'post', $post->ID, Model::AGENT_FIELDS['name'] ) ) {
+			$empty = array(
+				'en' => '',
+				'ar' => '',
+			);
+			return array(
+				'slug'  => '',
+				'name'  => $empty,
+				'role'  => $empty,
+				'bio'   => $empty,
+				'photo' => '',
+				'areas' => array(),
+			);
+		}
+		return Store::agent( $post );
+	}
+
+	/**
+	 * The agent's details: shown on their profile page at /<lang>/agents/<slug>/.
+	 *
+	 * @param \WP_Post $post Post.
+	 */
+	public static function agent_box( $post ): void {
+		$a     = self::agent( $post );
+		$empty = array(
+			'en' => '',
+			'ar' => '',
+		);
+		wp_nonce_field( 'dsb_save_' . $post->ID, self::NONCE );
+		echo '<input type="hidden" name="dsb_form" value="' . esc_attr( Model::AGENT ) . '">';
+		echo '<div class="dsb-form">';
+		self::text_pair( 'dsb[name]', __( 'Name', 'dealstate' ), $a['name'], false, 80, true );
+		self::text_pair( 'dsb[role]', __( 'Role', 'dealstate' ), $a['role'], false, 80, true );
+		self::text_pair( 'dsb[region]', __( 'Licensed region or city', 'dealstate' ), $a['region'] ?? $empty, false, 80 );
+		self::text_pair( 'dsb[languages]', __( 'Languages', 'dealstate' ), $a['languages'] ?? $empty, false, 120 );
+		self::text_pair( 'dsb[bio]', __( 'Biography', 'dealstate' ), $a['bio'], true, 3000, true );
+		self::media_single( 'dsb[photo]', __( 'Portrait', 'dealstate' ), $a['photo'] );
+		echo '<div class="dsb-grid">';
+		self::input( 'dsb[fal]', __( 'FAL licence (REGA, 10 digits)', 'dealstate' ), $a['fal'] ?? '', array( 'inputmode' => 'numeric', 'dir' => 'ltr' ) );
+		self::input( 'dsb[phone]', __( 'Phone', 'dealstate' ), $a['phone'] ?? '', array( 'type' => 'tel', 'placeholder' => '+9665…', 'dir' => 'ltr' ) );
+		self::input( 'dsb[whatsapp]', __( 'WhatsApp', 'dealstate' ), $a['whatsapp'] ?? '', array( 'type' => 'tel', 'placeholder' => '+9665…', 'dir' => 'ltr' ) );
+		self::input( 'dsb[email]', __( 'Email', 'dealstate' ), $a['email'] ?? '', array( 'type' => 'email', 'dir' => 'ltr' ) );
+		self::input( 'dsb[years]', __( 'Years in the market', 'dealstate' ), $a['years'] ?? '', array( 'inputmode' => 'numeric' ) );
+		self::input( 'dsb[closed_sar]', __( 'Closed volume (SAR)', 'dealstate' ), $a['closed_sar'] ?? '', array( 'inputmode' => 'decimal' ) );
+		self::input( 'dsb[response_minutes]', __( 'Usual reply time (minutes)', 'dealstate' ), $a['response_minutes'] ?? '', array( 'inputmode' => 'numeric' ) );
+		self::input( 'dsb[slug]', __( 'Address (slug)', 'dealstate' ), $a['slug'], array( 'placeholder' => __( 'From the English name', 'dealstate' ) ) );
+		echo '</div>';
+		echo '<p class="description">' . esc_html__( 'Their active listings come from the listings that name this agent (Listing → Agent).', 'dealstate' ) . '</p>';
+		echo '</div>';
+	}
+
+	/**
+	 * The neighbourhoods on the agent's profile (each links to the listings there).
+	 *
+	 * @param \WP_Post $post Post.
+	 */
+	public static function agent_areas_box( $post ): void {
+		$a = self::agent( $post );
+		echo '<div class="dsb-form">';
+		self::repeater(
+			'areas',
+			array( __( 'District (English)', 'dealstate' ), __( 'الحي (عربي)', 'dealstate' ), __( 'City (English)', 'dealstate' ), __( 'المدينة (عربي)', 'dealstate' ), __( 'Photo', 'dealstate' ) ),
+			$a['areas'],
+			static function ( string $n, array $row ): void {
+				self::cell_input( $n . '[name][en]', $row['name']['en'] ?? '' );
+				self::cell_input( $n . '[name][ar]', $row['name']['ar'] ?? '', array( 'dir' => 'rtl', 'lang' => 'ar' ) );
+				self::cell_input( $n . '[city][en]', $row['city']['en'] ?? '' );
+				self::cell_input( $n . '[city][ar]', $row['city']['ar'] ?? '', array( 'dir' => 'rtl', 'lang' => 'ar' ) );
+				echo '<td>';
+				self::media_single( $n . '[image]', '', $row['image'] ?? '' );
+				echo '</td>';
+			}
+		);
+		echo '<p class="description">' . esc_html__( 'Use the district names of your listings: the count and the link follow them.', 'dealstate' ) . '</p>';
+		echo '</div>';
+	}
+
+	/**
 	 * Before WordPress writes the post: parse and check the form, and set the title, slug and status from it.
 	 *
 	 * @param array $data    Slashed post fields.
@@ -472,18 +573,22 @@ final class Admin {
 		$form = (array) wp_unslash( $_POST['dsb'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 		// phpcs:enable
 		$project = Model::PROJECT === $type;
-		$item    = $project ? Input::project( $form ) : Input::property( $form );
-		$main    = Store::main_text( $project ? $item['name'] : $item['title'] );
+		$agent   = Model::AGENT === $type;
+		$item    = $project ? Input::project( $form ) : ( $agent ? Input::agent( $form ) : Input::property( $form ) );
+		$text    = $project || $agent ? $item['name'] : $item['title'];
+		$main    = Store::main_text( $text );
 		if ( '' === $item['slug'] ) {
-			$text         = $project ? $item['name'] : $item['title'];
 			$item['slug'] = sanitize_title( '' !== $text['en'] ? $text['en'] : $main );
 			if ( '' === $item['slug'] || ! preg_match( Validate::SLUG, $item['slug'] ) ) {
-				$item['slug'] = ( $project ? 'project-' : 'property-' ) . $id;
+				$item['slug'] = ( $project ? 'project-' : ( $agent ? 'agent-' : 'property-' ) ) . $id;
 			}
 		}
-		$errors = $project ? Validate::project( $item ) : Validate::property( $item );
-		if ( ! $project && isset( $item['project'] ) && ! get_page_by_path( $item['project'], OBJECT, Model::PROJECT ) ) {
+		$errors = $project ? Validate::project( $item ) : ( $agent ? Validate::agent( $item ) : Validate::property( $item ) );
+		if ( ! $project && ! $agent && isset( $item['project'] ) && ! get_page_by_path( $item['project'], OBJECT, Model::PROJECT ) ) {
 			$errors[] = 'project: ' . __( 'No project has this address.', 'dealstate' );
+		}
+		if ( ! $project && ! $agent && isset( $item['agent'] ) && ! get_page_by_path( $item['agent'], OBJECT, Model::AGENT ) ) {
+			$errors[] = 'agent: ' . __( 'No agent has this address.', 'dealstate' );
 		}
 		if ( $errors && in_array( $data['post_status'], array( 'publish', 'future', 'private' ), true ) ) {
 			$data['post_status'] = 'draft';
@@ -513,6 +618,8 @@ final class Admin {
 		unset( self::$pending[ $post_id ] );
 		if ( Model::PROJECT === $post->post_type ) {
 			Store::project_meta( $post_id, $pending['item'], $post->post_status );
+		} elseif ( Model::AGENT === $post->post_type ) {
+			Store::agent_meta( $post_id, $pending['item'] );
 		} else {
 			Store::property_meta( $post_id, $pending['item'] );
 		}
@@ -529,7 +636,7 @@ final class Admin {
 	public static function notices(): void {
 		$screen = get_current_screen();
 		$post   = get_post();
-		if ( ! $screen || 'post' !== $screen->base || ! $post || ! in_array( $post->post_type, array( Model::PROPERTY, Model::PROJECT ), true ) ) {
+		if ( ! $screen || 'post' !== $screen->base || ! $post || ! in_array( $post->post_type, array( Model::PROPERTY, Model::PROJECT, Model::AGENT ), true ) ) {
 			return;
 		}
 		$errors = (array) get_post_meta( $post->ID, self::ERRORS, true );

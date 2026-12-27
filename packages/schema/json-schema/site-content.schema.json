@@ -7,7 +7,10 @@
       "$ref": "#/$defs/__schema0"
     },
     "projects": {
-      "$ref": "#/$defs/__schema33"
+      "$ref": "#/$defs/__schema34"
+    },
+    "agents": {
+      "$ref": "#/$defs/__schema63"
     }
   },
   "additionalProperties": false,
@@ -103,6 +106,9 @@
         },
         "project": {
           "$ref": "#/$defs/__schema32"
+        },
+        "agent": {
+          "$ref": "#/$defs/__schema33"
         }
       },
       "required": [
@@ -351,90 +357,78 @@
       "$ref": "#/$defs/__schema3"
     },
     "__schema33": {
+      "$ref": "#/$defs/__schema3"
+    },
+    "__schema34": {
       "default": [],
       "maxItems": 200,
       "type": "array",
       "items": {
-        "$ref": "#/$defs/__schema34"
+        "$ref": "#/$defs/__schema35"
       }
     },
-    "__schema34": {
+    "__schema35": {
       "type": "object",
       "properties": {
         "slug": {
           "$ref": "#/$defs/__schema3"
         },
         "name": {
-          "$ref": "#/$defs/__schema35"
-        },
-        "summary": {
           "$ref": "#/$defs/__schema36"
         },
-        "description": {
+        "summary": {
           "$ref": "#/$defs/__schema37"
         },
-        "status": {
+        "description": {
           "$ref": "#/$defs/__schema38"
         },
-        "city": {
+        "status": {
           "$ref": "#/$defs/__schema39"
         },
-        "district": {
+        "city": {
           "$ref": "#/$defs/__schema40"
         },
-        "geo": {
+        "district": {
           "$ref": "#/$defs/__schema41"
         },
-        "handover": {
+        "geo": {
           "$ref": "#/$defs/__schema42"
+        },
+        "handover": {
+          "$ref": "#/$defs/__schema43"
         },
         "cover": {
           "$ref": "#/$defs/__schema27"
         },
         "gallery": {
-          "$ref": "#/$defs/__schema44"
-        },
-        "starting_price_sar": {
           "$ref": "#/$defs/__schema45"
         },
-        "unitTypes": {
+        "starting_price_sar": {
           "$ref": "#/$defs/__schema46"
         },
+        "unitTypes": {
+          "$ref": "#/$defs/__schema47"
+        },
         "units": {
-          "$ref": "#/$defs/__schema48"
+          "$ref": "#/$defs/__schema49"
         },
         "masterplan": {
-          "$ref": "#/$defs/__schema50"
+          "$ref": "#/$defs/__schema51"
         },
         "paymentPlans": {
-          "$ref": "#/$defs/__schema52"
+          "$ref": "#/$defs/__schema53"
         },
         "progress": {
-          "$ref": "#/$defs/__schema57"
+          "$ref": "#/$defs/__schema58"
         },
         "brochures": {
-          "$ref": "#/$defs/__schema59"
+          "$ref": "#/$defs/__schema60"
         },
         "amenities": {
-          "$ref": "#/$defs/__schema61"
+          "$ref": "#/$defs/__schema62"
         }
       },
       "required": ["slug", "name", "summary", "description", "status", "city", "district", "cover"],
-      "additionalProperties": false
-    },
-    "__schema35": {
-      "type": "object",
-      "properties": {
-        "en": {
-          "type": "string",
-          "maxLength": 100
-        },
-        "ar": {
-          "type": "string",
-          "maxLength": 100
-        }
-      },
-      "required": ["en", "ar"],
       "additionalProperties": false
     },
     "__schema36": {
@@ -442,11 +436,11 @@
       "properties": {
         "en": {
           "type": "string",
-          "maxLength": 300
+          "maxLength": 100
         },
         "ar": {
           "type": "string",
-          "maxLength": 300
+          "maxLength": 100
         }
       },
       "required": ["en", "ar"],
@@ -457,34 +451,34 @@
       "properties": {
         "en": {
           "type": "string",
-          "maxLength": 5000
+          "maxLength": 300
         },
         "ar": {
           "type": "string",
-          "maxLength": 5000
+          "maxLength": 300
         }
       },
       "required": ["en", "ar"],
       "additionalProperties": false
     },
     "__schema38": {
-      "type": "string",
-      "enum": ["off-plan", "launching", "under-construction", "delivered"]
-    },
-    "__schema39": {
       "type": "object",
       "properties": {
         "en": {
           "type": "string",
-          "maxLength": 80
+          "maxLength": 5000
         },
         "ar": {
           "type": "string",
-          "maxLength": 80
+          "maxLength": 5000
         }
       },
       "required": ["en", "ar"],
       "additionalProperties": false
+    },
+    "__schema39": {
+      "type": "string",
+      "enum": ["off-plan", "launching", "under-construction", "delivered"]
     },
     "__schema40": {
       "type": "object",
@@ -502,16 +496,31 @@
       "additionalProperties": false
     },
     "__schema41": {
-      "$ref": "#/$defs/__schema25"
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "ar": {
+          "type": "string",
+          "maxLength": 80
+        }
+      },
+      "required": ["en", "ar"],
+      "additionalProperties": false
     },
     "__schema42": {
-      "$ref": "#/$defs/__schema43"
+      "$ref": "#/$defs/__schema25"
     },
     "__schema43": {
+      "$ref": "#/$defs/__schema44"
+    },
+    "__schema44": {
       "type": "string",
       "pattern": "^\\d{4}-(?:0[1-9]|1[0-2]|Q[1-4])$"
     },
-    "__schema44": {
+    "__schema45": {
       "default": [],
       "maxItems": 60,
       "type": "array",
@@ -519,19 +528,19 @@
         "$ref": "#/$defs/__schema27"
       }
     },
-    "__schema45": {
+    "__schema46": {
       "type": "number",
       "minimum": 0
     },
-    "__schema46": {
+    "__schema47": {
       "default": [],
       "maxItems": 30,
       "type": "array",
       "items": {
-        "$ref": "#/$defs/__schema47"
+        "$ref": "#/$defs/__schema48"
       }
     },
-    "__schema47": {
+    "__schema48": {
       "type": "object",
       "properties": {
         "id": {
@@ -564,15 +573,15 @@
       "required": ["id", "label", "bedrooms"],
       "additionalProperties": false
     },
-    "__schema48": {
+    "__schema49": {
       "default": [],
       "maxItems": 2000,
       "type": "array",
       "items": {
-        "$ref": "#/$defs/__schema49"
+        "$ref": "#/$defs/__schema50"
       }
     },
-    "__schema49": {
+    "__schema50": {
       "type": "object",
       "properties": {
         "id": {
@@ -612,7 +621,7 @@
       "required": ["id", "type", "area_sqm", "price_sar"],
       "additionalProperties": false
     },
-    "__schema50": {
+    "__schema51": {
       "type": "object",
       "properties": {
         "image": {
@@ -622,14 +631,14 @@
           "maxItems": 2000,
           "type": "array",
           "items": {
-            "$ref": "#/$defs/__schema51"
+            "$ref": "#/$defs/__schema52"
           }
         }
       },
       "required": ["image", "zones"],
       "additionalProperties": false
     },
-    "__schema51": {
+    "__schema52": {
       "type": "object",
       "properties": {
         "unit": {
@@ -645,28 +654,28 @@
       "required": ["unit", "polygon"],
       "additionalProperties": false
     },
-    "__schema52": {
+    "__schema53": {
       "default": [],
       "maxItems": 8,
       "type": "array",
       "items": {
-        "$ref": "#/$defs/__schema53"
+        "$ref": "#/$defs/__schema54"
       }
     },
-    "__schema53": {
+    "__schema54": {
       "type": "object",
       "properties": {
         "name": {
-          "$ref": "#/$defs/__schema54"
+          "$ref": "#/$defs/__schema55"
         },
         "milestones": {
-          "$ref": "#/$defs/__schema55"
+          "$ref": "#/$defs/__schema56"
         }
       },
       "required": ["name", "milestones"],
       "additionalProperties": false
     },
-    "__schema54": {
+    "__schema55": {
       "type": "object",
       "properties": {
         "en": {
@@ -681,15 +690,15 @@
       "required": ["en", "ar"],
       "additionalProperties": false
     },
-    "__schema55": {
+    "__schema56": {
       "minItems": 1,
       "maxItems": 24,
       "type": "array",
       "items": {
-        "$ref": "#/$defs/__schema56"
+        "$ref": "#/$defs/__schema57"
       }
     },
-    "__schema56": {
+    "__schema57": {
       "type": "object",
       "properties": {
         "label": {
@@ -716,19 +725,19 @@
       "required": ["label", "percent"],
       "additionalProperties": false
     },
-    "__schema57": {
+    "__schema58": {
       "default": [],
       "maxItems": 60,
       "type": "array",
       "items": {
-        "$ref": "#/$defs/__schema58"
+        "$ref": "#/$defs/__schema59"
       }
     },
-    "__schema58": {
+    "__schema59": {
       "type": "object",
       "properties": {
         "date": {
-          "$ref": "#/$defs/__schema43"
+          "$ref": "#/$defs/__schema44"
         },
         "percent": {
           "type": "number",
@@ -762,15 +771,15 @@
       "required": ["date", "percent", "caption"],
       "additionalProperties": false
     },
-    "__schema59": {
+    "__schema60": {
       "default": [],
       "maxItems": 10,
       "type": "array",
       "items": {
-        "$ref": "#/$defs/__schema60"
+        "$ref": "#/$defs/__schema61"
       }
     },
-    "__schema60": {
+    "__schema61": {
       "type": "object",
       "properties": {
         "label": {
@@ -808,13 +817,190 @@
       "required": ["label", "file"],
       "additionalProperties": false
     },
-    "__schema61": {
+    "__schema62": {
       "default": [],
       "maxItems": 40,
       "type": "array",
       "items": {
         "$ref": "#/$defs/__schema23"
       }
+    },
+    "__schema63": {
+      "default": [],
+      "maxItems": 200,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema64"
+      }
+    },
+    "__schema64": {
+      "type": "object",
+      "properties": {
+        "slug": {
+          "$ref": "#/$defs/__schema3"
+        },
+        "name": {
+          "type": "object",
+          "properties": {
+            "en": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "ar": {
+              "type": "string",
+              "maxLength": 80
+            }
+          },
+          "required": ["en", "ar"],
+          "additionalProperties": false
+        },
+        "role": {
+          "type": "object",
+          "properties": {
+            "en": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "ar": {
+              "type": "string",
+              "maxLength": 80
+            }
+          },
+          "required": ["en", "ar"],
+          "additionalProperties": false
+        },
+        "region": {
+          "type": "object",
+          "properties": {
+            "en": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "ar": {
+              "type": "string",
+              "maxLength": 80
+            }
+          },
+          "required": ["en", "ar"],
+          "additionalProperties": false
+        },
+        "bio": {
+          "type": "object",
+          "properties": {
+            "en": {
+              "type": "string",
+              "maxLength": 3000
+            },
+            "ar": {
+              "type": "string",
+              "maxLength": 3000
+            }
+          },
+          "required": ["en", "ar"],
+          "additionalProperties": false
+        },
+        "photo": {
+          "$ref": "#/$defs/__schema27"
+        },
+        "fal": {
+          "type": "string",
+          "pattern": "^\\d{10}$"
+        },
+        "languages": {
+          "type": "object",
+          "properties": {
+            "en": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "ar": {
+              "type": "string",
+              "maxLength": 120
+            }
+          },
+          "required": ["en", "ar"],
+          "additionalProperties": false
+        },
+        "phone": {
+          "$ref": "#/$defs/__schema65"
+        },
+        "whatsapp": {
+          "$ref": "#/$defs/__schema65"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 200,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$"
+        },
+        "years": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 80
+        },
+        "closed_sar": {
+          "type": "number",
+          "minimum": 0
+        },
+        "response_minutes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10080
+        },
+        "areas": {
+          "default": [],
+          "maxItems": 12,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema66"
+          }
+        }
+      },
+      "required": ["slug", "name", "role", "bio", "photo"],
+      "additionalProperties": false
+    },
+    "__schema65": {
+      "type": "string",
+      "pattern": "^\\+[1-9]\\d{7,14}$"
+    },
+    "__schema66": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "object",
+          "properties": {
+            "en": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "ar": {
+              "type": "string",
+              "maxLength": 80
+            }
+          },
+          "required": ["en", "ar"],
+          "additionalProperties": false
+        },
+        "city": {
+          "type": "object",
+          "properties": {
+            "en": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "ar": {
+              "type": "string",
+              "maxLength": 80
+            }
+          },
+          "required": ["en", "ar"],
+          "additionalProperties": false
+        },
+        "image": {
+          "$ref": "#/$defs/__schema27"
+        }
+      },
+      "required": ["name"],
+      "additionalProperties": false
     }
   }
 }

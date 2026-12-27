@@ -1,6 +1,6 @@
 <?php
 /**
- * Content round trip: a design's demo listings and projects saved through the store and read back must be the
+ * Content round trip: a design's demo listings, projects and agents saved through the store and read back must be the
  * same content (ids aside), pass the theme's checks, and give the ERP the platform's records.
  *
  *   wp eval-file tests/content-roundtrip.php <design> [out.json]
@@ -27,8 +27,10 @@ if ( ! is_readable( $file ) ) {
 }
 $demo    = json_decode( (string) file_get_contents( $file ), true, 512, JSON_THROW_ON_ERROR );
 $content = $demo['content'];
+// The schema's default: a demo without agents has none.
+$content['agents'] = $content['agents'] ?? array();
 
-foreach ( get_posts( array( 'post_type' => array( Model::PROPERTY, Model::PROJECT ), 'post_status' => 'any', 'posts_per_page' => -1, 'fields' => 'ids' ) ) as $id ) {
+foreach ( get_posts( array( 'post_type' => array( Model::PROPERTY, Model::PROJECT, Model::AGENT ), 'post_status' => 'any', 'posts_per_page' => -1, 'fields' => 'ids' ) ) as $id ) {
 	wp_delete_post( $id, true );
 }
 
@@ -50,6 +52,13 @@ foreach ( $content['properties'] as $i => $property ) {
 		$fail( "property {$property['slug']}: " . implode( '; ', $errors ) );
 	}
 	Store::save_property( $property + array( '_order' => $i ) );
+}
+foreach ( $content['agents'] as $i => $agent ) {
+	$errors = Validate::agent( $agent );
+	if ( $errors ) {
+		$fail( "agent {$agent['slug']}: " . implode( '; ', $errors ) );
+	}
+	Store::save_agent( $agent + array( '_order' => $i ) );
 }
 
 $back = Store::site_content();
@@ -128,4 +137,4 @@ if ( $out ) {
 if ( $failures ) {
 	WP_CLI::error( "$design: " . count( $failures ) . " failure(s)\n" . implode( "\n", $failures ) );
 }
-WP_CLI::success( sprintf( '%s: %d listings, %d projects, %d units round-trip; %d ERP records', $design, count( $content['properties'] ), count( $content['projects'] ), $units, $records ) );
+WP_CLI::success( sprintf( '%s: %d listings, %d projects, %d units, %d agents round-trip; %d ERP records', $design, count( $content['properties'] ), count( $content['projects'] ), $units, count( $content['agents'] ), $records ) );

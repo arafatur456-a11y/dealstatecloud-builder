@@ -12,7 +12,7 @@ import {
 import { sectionDataSchema } from './section-data';
 import { describeIssue } from './messages';
 
-/** Pages a template can provide. Detail pages ("property", "project") render once per item. */
+/** Pages a template can provide. Detail pages ("property", "project", "agent") render once per item. */
 export const PAGE_KEYS = [
   'home',
   'listings',
@@ -26,6 +26,8 @@ export const PAGE_KEYS = [
   'neighbourhoods',
   'agents',
   'journal',
+  // One page per agent, at /agents/<slug>/.
+  'agent',
 ] as const;
 export const pageKeySchema = z.enum(PAGE_KEYS);
 export type PageKey = z.infer<typeof pageKeySchema>;

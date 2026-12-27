@@ -1137,6 +1137,365 @@ a.cp-lang__item:focus-visible {
   }
 }
 
+/* A team row that names an agent links to their profile: the name is the link, the whole row is its target. */
+.cp-member--link {
+  position: relative;
+  padding-inline-end: var(--space-5);
+  border-radius: var(--cp-radius-sm);
+  transition: background-color 0.3s ease;
+}
+
+.cp-member__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cp-member__link::after {
+  content: '';
+  position: absolute;
+  inset: calc(var(--space-2) * -1);
+  border-radius: inherit;
+}
+
+.cp-member__link:focus-visible {
+  outline: none;
+}
+
+.cp-member--link:has(.cp-member__link:focus-visible) {
+  outline: 2px solid var(--cp-copper);
+  outline-offset: 4px;
+}
+
+.cp-member__go {
+  position: absolute;
+  inset-inline-end: 0;
+  inline-size: 16px;
+  block-size: 16px;
+  color: var(--cp-copper);
+  opacity: 0.55;
+  transition:
+    opacity 0.3s ease,
+    translate 0.3s ease;
+}
+
+.cp-member--link:hover .cp-member__go {
+  opacity: 1;
+  translate: 3px 0;
+}
+
+[dir='rtl'] .cp-member--link:hover .cp-member__go {
+  translate: -3px 0;
+}
+
+.cp-member--link:hover strong {
+  color: var(--cp-copper-deep);
+}
+
+/* ---------- Agent profile page ---------- */
+
+.icon--back {
+  transform: scaleX(-1);
+}
+
+[dir='rtl'] .icon--back {
+  transform: none;
+}
+
+.cp-agent {
+  padding-block: calc(var(--header-h) + clamp(2rem, 5vw, 4rem)) clamp(3.5rem, 7vw, 6rem);
+  background: var(--cp-ink);
+  color: var(--cp-cream);
+}
+
+.cp-agent__back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block-end: var(--space-6);
+  color: var(--cp-on-dark);
+  font-size: var(--fs-sm);
+  text-decoration: none;
+}
+
+.cp-agent__back:hover {
+  color: var(--cp-copper-light);
+}
+
+.cp-agent__back .icon {
+  inline-size: 16px;
+  block-size: 16px;
+}
+
+.cp-agent__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 5.5rem);
+  align-items: center;
+}
+
+.cp-agent__media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: calc(var(--cp-radius) + 8px);
+  background: var(--cp-ink-soft);
+  box-shadow: var(--cp-frame-line);
+}
+
+.cp-agent__media img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+.cp-agent__text .eyebrow {
+  color: var(--cp-copper-light);
+}
+
+.cp-agent__name {
+  margin: 0 0 var(--space-2);
+  color: var(--cp-cream);
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  line-height: 1.02;
+}
+
+.cp-agent__role {
+  margin: 0 0 var(--space-5);
+  color: var(--cp-copper-light);
+  font-size: var(--fs-lg);
+}
+
+.cp-agent__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-6);
+  padding: 0;
+  list-style: none;
+}
+
+.cp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.45em 0.95em;
+  border: 1px solid var(--cp-hair-dark);
+  border-radius: 999px;
+  color: var(--cp-on-dark);
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.cp-badge .icon {
+  inline-size: 15px;
+  block-size: 15px;
+  color: var(--cp-copper-light);
+}
+
+.cp-badge--licence {
+  border-color: rgb(212 149 94 / 0.45);
+  color: var(--cp-cream);
+}
+
+.cp-agent__bio {
+  max-inline-size: 60ch;
+  color: var(--cp-on-dark);
+  font-size: var(--fs-lg);
+  line-height: 1.7;
+}
+
+.cp-agent__bio p {
+  margin: 0 0 var(--space-4);
+}
+
+.cp-agent__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-block-start: var(--space-6);
+}
+
+.cp-agent__actions .icon {
+  inline-size: 18px;
+  block-size: 18px;
+}
+
+.cp-agent__stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: clamp(3rem, 6vw, 4.5rem) 0 0;
+}
+
+.cp-agent__stat {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  background: var(--cp-ink-soft);
+  border: 1px solid var(--cp-hair-dark);
+  border-radius: var(--cp-radius);
+}
+
+.cp-agent__stat dt {
+  color: var(--cp-on-dark);
+  font-size: var(--fs-sm);
+}
+
+.cp-agent__stat dd {
+  margin: 0;
+  color: var(--cp-cream);
+  font-family: var(--font-heading);
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.cp-agent-listings__count {
+  margin: calc(var(--space-4) * -1) 0 var(--space-5);
+  color: var(--c-muted);
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.cp-agent-listings__empty {
+  padding: var(--space-6);
+  border: 1px dashed var(--cp-hair);
+  border-radius: var(--cp-radius);
+  color: var(--c-muted);
+  text-align: center;
+}
+
+.cp-agent-areas {
+  padding-block-start: 0;
+}
+
+.cp-agent-contact {
+  background: var(--cp-cream);
+}
+
+.cp-agent-contact__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: start;
+}
+
+.cp-agent-contact__card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-block: var(--space-6) var(--space-5);
+}
+
+.cp-agent-contact__card img {
+  flex: none;
+  inline-size: 72px;
+  block-size: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  box-shadow:
+    0 0 0 2px var(--cp-cream),
+    0 0 0 3px rgb(212 149 94 / 0.6);
+}
+
+.cp-agent-contact__card p {
+  display: grid;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.cp-agent-contact__card span {
+  color: var(--c-muted);
+  font-size: var(--fs-sm);
+}
+
+.cp-agent-contact__lines {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cp-agent-contact__lines a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--c-text);
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.cp-agent-contact__lines a:hover {
+  color: var(--cp-copper-deep);
+}
+
+.cp-agent-contact__lines .icon {
+  inline-size: 18px;
+  block-size: 18px;
+  color: var(--cp-copper-deep);
+}
+
+.cp-agent-contact__form {
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  background: var(--cp-paper);
+  border: 1px solid var(--cp-hair);
+  border-radius: calc(var(--cp-radius) + 4px);
+  box-shadow: 0 30px 60px -40px rgb(14 15 16 / 0.35);
+}
+
+.cp-agent-contact__to {
+  display: inline-flex;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  padding: 0.35em 0.9em;
+  border-radius: 999px;
+  background: rgb(212 149 94 / 0.12);
+  color: var(--cp-copper-deep);
+  font-size: var(--fs-sm);
+}
+
+@media (max-width: 1024px) {
+  .cp-agent__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .cp-agent__grid,
+  .cp-agent-contact__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cp-agent__media {
+    max-inline-size: 420px;
+  }
+}
+
+@media (max-width: 560px) {
+  .cp-agent__media {
+    aspect-ratio: 1 / 1;
+  }
+
+  .cp-agent__actions .btn {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+
+  .cp-agent__stat {
+    padding: var(--space-4);
+  }
+
+  /* Room under the form for the floating WhatsApp button, so it never covers the submit button. */
+  .cp-agent-contact {
+    padding-block-end: calc(var(--space-8) + 64px);
+  }
+}
+
 /* ---------- Reviews carousel ---------- */
 
 .cp-reviews {

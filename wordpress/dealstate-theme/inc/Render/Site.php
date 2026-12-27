@@ -27,6 +27,7 @@ final class Site {
 		'contact'  => 'contact',
 		'project'  => 'projects',
 		'property' => 'properties',
+		'agent'    => 'agents',
 		'sell'           => 'sell',
 		'neighbourhoods' => 'neighbourhoods',
 		'agents'         => 'agents',
@@ -112,23 +113,27 @@ final class Site {
 	}
 
 	/**
-	 * Every page of the site: fixed pages, plus one per project and property.
+	 * Every page of the site: fixed pages, plus one per project, property and agent.
 	 *
-	 * @return array[] key, path, project (content) or null, property (content) or null.
+	 * @return array[] key, path, project, property and agent (content) or null.
 	 */
 	public function pages(): array {
 		$pages = array();
 		foreach ( array_keys( $this->config['pages'] ) as $key ) {
 			if ( 'project' === $key ) {
 				foreach ( $this->content['projects'] as $project ) {
-					$pages[] = array( 'key' => $key, 'path' => 'projects/' . $project['slug'], 'project' => $project, 'property' => null ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing
+					$pages[] = array( 'key' => $key, 'path' => 'projects/' . $project['slug'], 'project' => $project, 'property' => null, 'agent' => null ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing
 				}
 			} elseif ( 'property' === $key ) {
 				foreach ( $this->content['properties'] as $property ) {
-					$pages[] = array( 'key' => $key, 'path' => 'properties/' . $property['slug'], 'project' => null, 'property' => $property ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing
+					$pages[] = array( 'key' => $key, 'path' => 'properties/' . $property['slug'], 'project' => null, 'property' => $property, 'agent' => null ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing
+				}
+			} elseif ( 'agent' === $key ) {
+				foreach ( $this->content['agents'] ?? array() as $agent ) {
+					$pages[] = array( 'key' => $key, 'path' => 'agents/' . $agent['slug'], 'project' => null, 'property' => null, 'agent' => $agent ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing
 				}
 			} else {
-				$pages[] = array( 'key' => $key, 'path' => self::PAGE_PATH[ $key ] ?? $key, 'project' => null, 'property' => null ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing
+				$pages[] = array( 'key' => $key, 'path' => self::PAGE_PATH[ $key ] ?? $key, 'project' => null, 'property' => null, 'agent' => null ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing
 			}
 		}
 		return $pages;
@@ -160,6 +165,7 @@ final class Site {
 			'path'     => '',
 			'project'  => null,
 			'property' => null,
+			'agent'    => null,
 		);
 	}
 
@@ -193,6 +199,7 @@ final class Site {
 		$media     = $this->media;
 		$project   = $page['project'] ? $this->with_people( 'project', ContentViews::project( $page['project'], $locale, $media ), $locale ) : null;
 		$property  = $page['property'] ? $this->with_people( 'property', ContentViews::property( $page['property'], $locale, $media ), $locale ) : null;
+		$agent     = ! empty( $page['agent'] ) ? ContentViews::agent( $page['agent'], $locale, $media, $this->content['properties'] ) : null;
 		$site      = $this->site_view( $locale, $not_found ? 'not-found' : $page['key'] );
 		$url       = ContentViews::page_url( $lang, $page['path'] );
 		$page_conf = $page['conf'] ?? $config['pages'][ $page['key'] ];
@@ -204,6 +211,7 @@ final class Site {
 			'site'     => $this->section_site( $site, $page, $property ?? $project ),
 			'project'  => $project,
 			'property' => $property,
+			'agent'    => $agent,
 			'facets'   => $facets,
 		);
 		$sections = array();
@@ -218,7 +226,7 @@ final class Site {
 			}
 		}
 
-		$name = $project['name'] ?? $property['title'] ?? '';
+		$name = $project['name'] ?? $property['title'] ?? $agent['name'] ?? '';
 		$seo  = $page_conf['seo'] ?? array();
 		if ( $not_found ) {
 			$title = $locale->t( 'notFound.title' ) . ' | ' . $site['name'];
@@ -231,8 +239,9 @@ final class Site {
 		$summary     = $page['property']
 			? implode( ' · ', array( $property['typeLabel'], $property['purposeLabel'], $property['location'], $property['price'] ) )
 			: '';
-		$description = ( $seo['description'][ $lang ] ?? '' ) ?: ( ( $project['summary'] ?? '' ) ?: ( $summary ?: $config['seo']['description'][ $lang ] ) );
-		$og_ref      = $seo['ogImage'] ?? ( $page['project'] ? ( $page['project']['cover'] ?? null ) : ( $page['property']['gallery'][0] ?? $config['seo']['ogImage'] ?? null ) );
+		$agent_sum   = $agent ? implode( ' · ', array_filter( array( $agent['role'], $agent['region'], $site['name'] ) ) ) : '';
+		$description = ( $seo['description'][ $lang ] ?? '' ) ?: ( ( $project['summary'] ?? '' ) ?: ( $summary ?: ( $agent_sum ?: $config['seo']['description'][ $lang ] ) ) );
+		$og_ref      = $seo['ogImage'] ?? ( $page['project'] ? ( $page['project']['cover'] ?? null ) : ( $page['property']['gallery'][0] ?? ( ! empty( $page['agent'] ) ? $page['agent']['photo'] : ( $config['seo']['ogImage'] ?? null ) ) ) );
 		$og_image    = $media->url( $og_ref );
 		$other       = null;
 		foreach ( $languages as $l ) {
@@ -287,7 +296,7 @@ final class Site {
 						'title' => $locale->t( 'switchTo' ),
 					)
 					: null,
-				'jsonLd'       => $not_found ? '' : ( 'home' === $page['key'] ? Html::inline_json( $this->organization( $site, $lang ) ) : ( isset( $page['jsonLd'] ) ? Html::inline_json( $page['jsonLd'] ) : '' ) ),
+				'jsonLd'       => $not_found ? '' : ( 'home' === $page['key'] ? Html::inline_json( $this->organization( $site, $lang ) ) : ( $agent ? Html::inline_json( $this->agent_ld( $site, $agent, $og_image ) ) : ( isset( $page['jsonLd'] ) ? Html::inline_json( $page['jsonLd'] ) : '' ) ) ),
 			),
 			'site'               => $site,
 			't'                  => $t,
@@ -316,12 +325,14 @@ final class Site {
 		$locale   = new Locale( $lang, $digits, $this->strings[ $lang ] ?? array() );
 		$project  = $page['project'] ? $this->with_people( 'project', ContentViews::project( $page['project'], $locale, $this->media ), $locale ) : null;
 		$property = $page['property'] ? $this->with_people( 'property', ContentViews::property( $page['property'], $locale, $this->media ), $locale ) : null;
+		$agent    = ! empty( $page['agent'] ) ? ContentViews::agent( $page['agent'], $locale, $this->media, $this->content['properties'] ) : null;
 		return $this->section_in(
 			array(
 				'locale'   => $locale,
 				'site'     => $this->section_site( $this->site_view( $locale, $page['key'] ), $page, $property ?? $project ),
 				'project'  => $project,
 				'property' => $property,
+				'agent'    => $agent,
 				'facets'   => $this->facets( $locale ),
 			),
 			$page,
@@ -330,7 +341,7 @@ final class Site {
 	}
 
 	/**
-	 * A section's HTML in a page context (locale, site, project, property and facets views).
+	 * A section's HTML in a page context (locale, site, project, property, agent and facets views).
 	 *
 	 * @param array $context Context.
 	 * @param array $page    The page.
@@ -361,6 +372,7 @@ final class Site {
 				'uid'      => $section['uid'],
 				'project'  => $context['project'],
 				'property' => $context['property'] ? $context['property']['slug'] : null,
+				'agent'    => ! empty( $context['agent'] ) ? $context['agent']['slug'] : null,
 				'endpoint' => $this->options['endpoint'] ?? FormView::LEAD_ENDPOINT,
 			)
 		);
@@ -370,6 +382,7 @@ final class Site {
 			'site'     => $context['site'],
 			'project'  => $context['project'],
 			'property' => $context['property'],
+			'agent'    => $context['agent'] ?? null,
 			'facets'   => $context['facets'],
 			't'        => $locale->strings,
 			'lang'     => $lang,
@@ -515,12 +528,12 @@ final class Site {
 	private function page_links( string $lang, string $current ): array {
 		$links = array();
 		foreach ( array_keys( (array) $this->config['pages'] ) as $key ) {
-			if ( 'project' === $key || 'property' === $key ) {
+			if ( 'project' === $key || 'property' === $key || 'agent' === $key ) {
 				continue;
 			}
 			$links[ $key ] = array(
 				'url'     => ContentViews::page_url( $lang, self::PAGE_PATH[ $key ] ?? $key ),
-				'current' => $key === $current || ( 'project' === $current && 'projects' === $key ) || ( 'property' === $current && 'listings' === $key ),
+				'current' => $key === $current || ( 'project' === $current && 'projects' === $key ) || ( 'property' === $current && 'listings' === $key ) || ( 'agent' === $current && 'agents' === $key ),
 			);
 		}
 		return $links;
@@ -548,7 +561,7 @@ final class Site {
 				'key'     => $key,
 				'label'   => $locale->t( 'nav.' . $key ),
 				'url'     => ContentViews::page_url( $lang, self::PAGE_PATH[ $key ] ),
-				'current' => $key === $current || ( 'project' === $current && 'projects' === $key ) || ( 'property' === $current && 'listings' === $key ),
+				'current' => $key === $current || ( 'project' === $current && 'projects' === $key ) || ( 'property' === $current && 'listings' === $key ) || ( 'agent' === $current && 'agents' === $key ),
 			);
 		}
 		$contact = $brand['contact'];
@@ -707,6 +720,42 @@ final class Site {
 			$data['address'] = $site['contact']['address'];
 		}
 		$data['sameAs'] = array_column( $site['social'], 'url' );
+		return $data;
+	}
+
+	/**
+	 * Schema.org agent for an agent's profile page (the renderer's agentLd).
+	 *
+	 * @param array  $site  Site view.
+	 * @param array  $agent Agent view.
+	 * @param string $image Its image URL.
+	 * @return array
+	 */
+	private function agent_ld( array $site, array $agent, string $image ): array {
+		$data = array(
+			'@context' => 'https://schema.org',
+			'@type'    => 'RealEstateAgent',
+			'name'     => $agent['name'],
+			'jobTitle' => $agent['role'],
+			'worksFor' => array(
+				'@type' => 'Organization',
+				'name'  => $site['name'],
+				'url'   => $this->absolute( $site['homeUrl'] ),
+			),
+			'url'      => $this->absolute( $agent['url'] ),
+		);
+		if ( '' !== $image ) {
+			$data['image'] = $this->absolute( $image );
+		}
+		if ( '' !== $agent['phone'] ) {
+			$data['telephone'] = $agent['phone'];
+		}
+		if ( '' !== $agent['email'] ) {
+			$data['email'] = $agent['email'];
+		}
+		if ( '' !== $agent['region'] ) {
+			$data['areaServed'] = $agent['region'];
+		}
 		return $data;
 	}
 

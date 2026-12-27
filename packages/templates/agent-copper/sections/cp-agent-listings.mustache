@@ -1,0 +1,17 @@
+{{#agent}}
+<section class="section cp-agent-listings" id="{{uid}}">
+  <div class="container">
+    <div class="c-head-row">
+      {{> section-head}}
+      {{#data.cta}}<a class="btn btn--ghost" href="{{href}}" data-reveal>{{label}}</a>{{/data.cta}}
+    </div>
+    {{#hasListings}}
+    <p class="cp-agent-listings__count" data-reveal><bdi>{{listingsLabel}}</bdi></p>
+    <ul class="c-listings__grid" role="list">
+      {{#listings}}{{> property-card}}{{/listings}}
+    </ul>
+    {{/hasListings}}
+    {{^hasListings}}{{#data.empty}}<p class="cp-agent-listings__empty" data-reveal>{{data.empty}}</p>{{/data.empty}}{{/hasListings}}
+  </div>
+</section>
+{{/agent}}

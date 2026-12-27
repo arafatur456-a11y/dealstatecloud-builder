@@ -1,0 +1,37 @@
+{{#agent}}
+<section class="section cp-agent" id="{{uid}}">
+  <div class="container">
+    {{#data.back}}<a class="cp-agent__back" href="{{href}}"><svg class="icon icon--back" aria-hidden="true"><use href="#i-arrow"></use></svg> {{label}}</a>{{/data.back}}
+    <div class="cp-agent__grid">
+      <div class="cp-agent__media" data-reveal="zoom">
+        <img src="{{photo}}" alt="" width="800" height="1000" fetchpriority="high">
+      </div>
+      <div class="cp-agent__text">
+        {{#data.eyebrow}}<p class="eyebrow" data-reveal>{{data.eyebrow}}</p>{{/data.eyebrow}}
+        <h1 class="cp-agent__name" data-reveal><bdi>{{name}}</bdi></h1>
+        <p class="cp-agent__role" data-reveal>{{role}}</p>
+        <ul class="cp-agent__badges" role="list" data-reveal>
+          {{#falLabel}}<li class="cp-badge cp-badge--licence"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>{{falLabel}}</span></li>{{/falLabel}}
+          {{#region}}<li class="cp-badge"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg><span>{{region}}</span></li>{{/region}}
+          {{#languages}}<li class="cp-badge"><svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg><span>{{languages}}</span></li>{{/languages}}
+        </ul>
+        <div class="cp-agent__bio" data-reveal>{{{bioHtml}}}</div>
+        {{#hasContact}}
+        <div class="cp-agent__actions" data-reveal>
+          {{#phoneHref}}<a class="btn" href="{{phoneHref}}" data-magnetic="5"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg> <bdi dir="ltr">{{phoneDisplay}}</bdi></a>{{/phoneHref}}
+          {{#whatsappHref}}<a class="btn btn--glass" href="{{whatsappHref}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> {{t.agentWhatsapp}}</a>{{/whatsappHref}}
+          {{#emailHref}}<a class="btn btn--glass" href="{{emailHref}}"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg> <bdi dir="ltr">{{email}}</bdi></a>{{/emailHref}}
+        </div>
+        {{/hasContact}}
+      </div>
+    </div>
+    {{#data.stats}}
+    {{#stats.length}}
+    <dl class="cp-agent__stats" data-reveal>
+      {{#stats}}<div class="cp-agent__stat"><dt>{{label}}</dt><dd><bdi>{{value}}</bdi></dd></div>{{/stats}}
+    </dl>
+    {{/stats.length}}
+    {{/data.stats}}
+  </div>
+</section>
+{{/agent}}

@@ -314,6 +314,10 @@ final class Pages {
 				'en' => 'Agents',
 				'ar' => 'المستشارون',
 			),
+			'agent'          => array(
+				'en' => 'Agent page',
+				'ar' => 'صفحة المستشار',
+			),
 			'journal'        => array(
 				'en' => 'Journal',
 				'ar' => 'المجلة',

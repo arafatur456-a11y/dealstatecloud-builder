@@ -8,6 +8,8 @@ import {
   mediaRefSchema,
   nonNegative,
   periodSchema,
+  emailSchema,
+  phoneSchema,
   slugSchema,
 } from './primitives';
 
@@ -73,6 +75,8 @@ export const propertySchema = z
     featured: z.boolean().default(false),
     /** Set when the listing is a unit of one of the site's projects. */
     project: slugSchema.optional(),
+    /** The agent who markets the listing (one of the site's agents), shown on their profile page. */
+    agent: slugSchema.optional(),
   })
   .superRefine((property, ctx) => {
     if ((property.purpose === 'rent') !== (property.rent_period !== null)) {
@@ -216,10 +220,54 @@ export const projectSchema = z
   });
 export type Project = z.infer<typeof projectSchema>;
 
+/**
+ * The agency's agents (advisers), each with a profile page at /<lang>/agents/<slug>/: who they are, their
+ * licence, what they market (listings name them in "agent") and the neighbourhoods they cover.
+ */
+export const agentSchema = z.strictObject({
+  slug: slugSchema,
+  name: localizedText(80),
+  /** Job title, e.g. "Managing partner". */
+  role: localizedText(80),
+  /** Where they are licensed to work, e.g. "Riyadh" or "Jeddah coast". */
+  region: localizedText(80).optional(),
+  bio: localizedText(3000),
+  photo: mediaRefSchema,
+  /** REGA FAL licence: 10 digits (same rule as the brand's and the ERP's). */
+  fal: z
+    .string()
+    .regex(/^\d{10}$/, { error: 'dsb.falLicense' })
+    .optional(),
+  /** Languages they work in, as the visitor reads them, e.g. "Arabic, English". */
+  languages: localizedText(120).optional(),
+  phone: phoneSchema.optional(),
+  whatsapp: phoneSchema.optional(),
+  email: emailSchema.optional(),
+  /** Years working in the market. */
+  years: count(80).optional(),
+  /** Value of the sales and leases they have closed, in SAR. */
+  closed_sar: nonNegative().optional(),
+  /** Usual time to answer an enquiry, in minutes. */
+  response_minutes: z.int().min(1).max(10080).optional(),
+  /** Neighbourhoods they cover; the profile links each to the listings there. */
+  areas: z
+    .array(
+      z.strictObject({
+        name: localizedText(80),
+        city: localizedText(80).optional(),
+        image: mediaRefSchema.optional(),
+      }),
+    )
+    .max(12)
+    .default([]),
+});
+export type Agent = z.infer<typeof agentSchema>;
+
 export const siteContentSchema = z
   .strictObject({
     properties: z.array(propertySchema).max(5000).default([]),
     projects: z.array(projectSchema).max(200).default([]),
+    agents: z.array(agentSchema).max(200).default([]),
   })
   .superRefine((content, ctx) => {
     const unique = <T>(items: T[], key: (item: T) => string | number, path: string, field: string) => {
@@ -234,6 +282,17 @@ export const siteContentSchema = z
     unique(content.properties, (p) => p.property_id, 'properties', 'property_id');
     unique(content.properties, (p) => p.slug, 'properties', 'slug');
     unique(content.projects, (p) => p.slug, 'projects', 'slug');
+    unique(content.agents, (a) => a.slug, 'agents', 'slug');
+    const agents = new Set(content.agents.map((agent) => agent.slug));
+    content.properties.forEach((property, index) => {
+      if (property.agent && !agents.has(property.agent))
+        ctx.addIssue({
+          code: 'custom',
+          message: 'dsb.unknownRef',
+          path: ['properties', index, 'agent'],
+          params: { id: property.agent, collection: 'agents' },
+        });
+    });
     // Units go to the ERP property store too, so their ids must not collide with the listings'.
     const erpIds = new Set(content.properties.map((p) => p.property_id));
     content.projects.forEach((project, p) =>

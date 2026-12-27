@@ -1,0 +1,30 @@
+{{#agent}}
+<section class="section cp-agent-contact" id="{{uid}}">
+  <div class="container cp-agent-contact__grid">
+    <div class="cp-agent-contact__text">
+      {{#data.eyebrow}}<p class="eyebrow" data-reveal>{{data.eyebrow}}</p>{{/data.eyebrow}}
+      <h2 data-reveal>{{data.title}}</h2>
+      {{#data.intro}}<p class="lead" data-reveal>{{data.intro}}</p>{{/data.intro}}
+      <div class="cp-agent-contact__card" data-reveal>
+        <img src="{{photo}}" alt="" width="96" height="96" loading="lazy">
+        <p><strong><bdi>{{name}}</bdi></strong><span>{{role}}</span></p>
+      </div>
+      {{#hasContact}}
+      <ul class="cp-agent-contact__lines" role="list" data-reveal>
+        {{#phoneHref}}<li><a href="{{phoneHref}}"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg> <bdi dir="ltr">{{phoneDisplay}}</bdi></a></li>{{/phoneHref}}
+        {{#whatsappHref}}<li><a href="{{whatsappHref}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> {{t.agentWhatsapp}}</a></li>{{/whatsappHref}}
+        {{#emailHref}}<li><a href="{{emailHref}}"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg> <bdi dir="ltr">{{email}}</bdi></a></li>{{/emailHref}}
+      </ul>
+      {{/hasContact}}
+    </div>
+    {{#data.form}}
+    <div class="cp-agent-contact__form c-lead" data-reveal>
+      <p class="cp-agent-contact__to">{{t.agentFormTo}} <strong><bdi>{{name}}</bdi></strong></p>
+      <h3 class="c-lead__form-title">{{title}}</h3>
+      {{#intro}}<p class="c-lead__form-intro">{{intro}}</p>{{/intro}}
+      {{> lead-form}}
+    </div>
+    {{/data.form}}
+  </div>
+</section>
+{{/agent}}

@@ -35,7 +35,7 @@
     "radius": "lg",
     "motion": "full"
   },
-  "pages": ["home", "listings", "property", "about", "contact", "sell", "neighbourhoods", "agents", "journal"],
+  "pages": ["home", "listings", "property", "about", "contact", "sell", "neighbourhoods", "agents", "agent", "journal"],
   "use": [
     "listings-grid",
     "agent-bio",
@@ -630,6 +630,19 @@
                 "en": "Portrait",
                 "ar": "الصورة الشخصية"
               }
+            },
+            "agent": {
+              "kind": "text",
+              "label": {
+                "en": "Profile",
+                "ar": "الملف الشخصي"
+              },
+              "help": {
+                "en": "The agent's address name (slug) from Content → Agents, e.g. faisal-al-otaibi. Their name then links to their profile page.",
+                "ar": "الاسم المختصر للمستشار من المحتوى ← المستشارون، مثل faisal-al-otaibi. يصبح اسمه رابطاً إلى صفحته."
+              },
+              "localized": false,
+              "max": 80
             }
           },
           "max": 6,
@@ -1234,6 +1247,249 @@
           "ar": "السوق، مرة كل شهر"
         },
         "form": "newsletter"
+      }
+    },
+    {
+      "type": "cp-agent-profile",
+      "label": {
+        "en": "Agent profile",
+        "ar": "ملف المستشار"
+      },
+      "description": {
+        "en": "The agent's portrait, name, role, licence, languages, bio, contact buttons and figures. Filled from Content → Agents.",
+        "ar": "صورة المستشار واسمه ومنصبه ورخصته ولغاته ونبذته وأزرار التواصل وأرقامه، من المحتوى ← المستشارون."
+      },
+      "pages": ["agent"],
+      "repeatable": false,
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "back": {
+          "kind": "link",
+          "label": {
+            "en": "Back link",
+            "ar": "رابط العودة"
+          }
+        },
+        "stats": {
+          "kind": "toggle",
+          "label": {
+            "en": "Show figures",
+            "ar": "عرض الأرقام"
+          },
+          "help": {
+            "en": "Active listings, closed volume, years in the market and usual reply time.",
+            "ar": "العقارات المعروضة وقيمة الصفقات وسنوات الخبرة وزمن الرد."
+          }
+        }
+      },
+      "defaults": {
+        "eyebrow": {
+          "en": "Your adviser",
+          "ar": "مستشارك"
+        },
+        "back": {
+          "label": {
+            "en": "All advisers",
+            "ar": "كل المستشارين"
+          },
+          "href": "/agents"
+        },
+        "stats": true
+      }
+    },
+    {
+      "type": "cp-agent-listings",
+      "label": {
+        "en": "Agent's listings",
+        "ar": "عقارات المستشار"
+      },
+      "description": {
+        "en": "The homes this agent is marketing now: listings whose agent is them.",
+        "ar": "العقارات التي يسوّقها المستشار الآن."
+      },
+      "pages": ["agent"],
+      "repeatable": false,
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 110,
+          "required": true
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Intro",
+            "ar": "المقدمة"
+          },
+          "max": 300,
+          "multiline": true
+        },
+        "cta": {
+          "kind": "link",
+          "label": {
+            "en": "Button",
+            "ar": "الزر"
+          }
+        },
+        "empty": {
+          "kind": "text",
+          "label": {
+            "en": "When there are none",
+            "ar": "عند عدم وجود عقارات"
+          },
+          "max": 200
+        }
+      },
+      "defaults": {
+        "eyebrow": {
+          "en": "Active listings",
+          "ar": "العقارات المعروضة"
+        },
+        "title": {
+          "en": "On the market now",
+          "ar": "معروضة الآن"
+        },
+        "cta": {
+          "label": {
+            "en": "All properties",
+            "ar": "كل العقارات"
+          },
+          "href": "/properties"
+        },
+        "empty": {
+          "en": "Nothing on the market right now. Ask about homes coming soon.",
+          "ar": "لا توجد عقارات معروضة حالياً. اسأل عن العقارات القادمة."
+        }
+      }
+    },
+    {
+      "type": "cp-agent-areas",
+      "label": {
+        "en": "Neighbourhood focus",
+        "ar": "الأحياء التي يغطيها"
+      },
+      "description": {
+        "en": "The neighbourhoods the agent covers, each linking to the homes there.",
+        "ar": "الأحياء التي يعمل فيها المستشار، وكل حي يفتح عقاراته."
+      },
+      "pages": ["agent"],
+      "repeatable": false,
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 110,
+          "required": true
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Intro",
+            "ar": "المقدمة"
+          },
+          "max": 300,
+          "multiline": true
+        }
+      },
+      "defaults": {
+        "eyebrow": {
+          "en": "Neighbourhood focus",
+          "ar": "الأحياء التي يغطيها"
+        },
+        "title": {
+          "en": "Streets they know by heart",
+          "ar": "شوارع يعرفها عن ظهر قلب"
+        }
+      }
+    },
+    {
+      "type": "cp-agent-contact",
+      "label": {
+        "en": "Contact the agent",
+        "ar": "التواصل مع المستشار"
+      },
+      "description": {
+        "en": "A short form addressed to the agent (it sends the agent with the lead), beside their phone, WhatsApp and email.",
+        "ar": "نموذج قصير موجّه إلى المستشار (يُرسل اسمه مع الطلب)، بجانب هاتفه وواتساب وبريده."
+      },
+      "pages": ["agent"],
+      "repeatable": false,
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 110,
+          "required": true
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Intro",
+            "ar": "المقدمة"
+          },
+          "max": 300,
+          "multiline": true
+        },
+        "form": {
+          "kind": "form",
+          "label": {
+            "en": "Form",
+            "ar": "النموذج"
+          },
+          "required": true
+        }
+      },
+      "defaults": {
+        "eyebrow": {
+          "en": "Talk directly",
+          "ar": "تحدث مباشرة"
+        },
+        "title": {
+          "en": "Book a viewing or ask a question",
+          "ar": "احجز معاينة أو اطرح سؤالاً"
+        },
+        "form": "agent"
       }
     }
   ]

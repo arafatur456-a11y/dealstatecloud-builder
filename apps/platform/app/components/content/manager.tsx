@@ -1,14 +1,16 @@
 'use client';
 /**
- * The projects and listings manager: a list of the site's projects and listings, an editor for one of them
+ * The projects, listings and agents manager: a list of the site's projects, listings and agents, an editor for one of them
  * (saved with Save or Ctrl+S), a live preview of its page, and the state of the ERP sync.
  */
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
+  agentSchema,
   describeIssue,
   projectSchema,
   propertySchema,
+  type Agent,
   type PageKey,
   type Problem,
   type Project,
@@ -18,11 +20,12 @@ import {
 } from '@dsb/schema';
 import { builderT } from '../../../lib/builder-i18n';
 import { contentT, type CT } from '../../../lib/content-i18n';
-import { blankProject, blankProperty, itemPagePath, propertyTypeLabel } from '../../../lib/content-model';
+import { blankAgent, blankProject, blankProperty, itemPagePath, propertyTypeLabel } from '../../../lib/content-model';
 import type { Lang } from '../../../lib/i18n';
 import { BuilderContext, type BuilderEnv, type MediaKind } from '../builder/context';
 import { MediaLibrary } from '../builder/media-library';
 import { PreviewFrame } from '../builder/preview-frame';
+import { AgentEditor } from './agent-editor';
 import { ProjectEditor } from './project-editor';
 import { PropertyEditor, type EditableProperty } from './property-editor';
 
@@ -45,14 +48,17 @@ interface Props {
   suggestions: { amenities: { key: string; label: string }[]; features: { key: string; label: string }[] };
 }
 
-type Kind = 'project' | 'property';
+type Kind = 'project' | 'property' | 'agent';
+type Tab = 'projects' | 'properties' | 'agents';
+const TAB_KIND: Record<Tab, Kind> = { projects: 'project', properties: 'property', agents: 'agent' };
+const KIND_API: Record<Kind, string> = { project: 'projects', property: 'properties', agent: 'agents' };
 interface Open {
   kind: Kind;
   /** Slug or property_id as stored; null for an item not saved yet. */
   key: string | null;
   etag: string | null;
   original: string;
-  draft: Project | EditableProperty;
+  draft: Project | EditableProperty | Agent;
 }
 type SaveState = 'idle' | 'saving' | 'saved' | 'invalid' | 'conflict' | 'error';
 
@@ -69,7 +75,9 @@ function localProblems(open: Open): Problem[] {
   const parsed =
     open.kind === 'project'
       ? projectSchema.safeParse(open.draft)
-      : propertySchema.safeParse({ ...open.draft, property_id: (open.draft as EditableProperty).property_id ?? 1 });
+      : open.kind === 'agent'
+        ? agentSchema.safeParse(open.draft)
+        : propertySchema.safeParse({ ...open.draft, property_id: (open.draft as EditableProperty).property_id ?? 1 });
   return parsed.success ? [] : parsed.error.issues.map((issue) => describeIssue(issue));
 }
 
@@ -77,9 +85,15 @@ export function ContentManager({ site, pages, config, content: initial, sync: in
   const ct = useMemo(() => contentT(lang), [lang]);
   const t = useMemo(() => builderT(lang), [lang]);
   const [content, setContent] = useState(initial);
-  const [tab, setTab] = useState<'projects' | 'properties'>(
+  const [tab, setTab] = useState<Tab>(
     initial.projects.length || !initial.properties.length ? 'projects' : 'properties',
   );
+  // Agents have a tab when the design has agent pages (or the site has agents already).
+  const tabs: Tab[] = [
+    'projects',
+    'properties',
+    ...(pages.includes('agent') || initial.agents.length ? ['agents' as const] : []),
+  ];
   const [search, setSearch] = useState('');
   const [open, setOpen] = useState<Open | null>(null);
   const [save, setSave] = useState<SaveState>('idle');
@@ -105,11 +119,11 @@ export function ContentManager({ site, pages, config, content: initial, sync: in
 
   /* --- choosing an item --- */
   const leaveOk = () => !dirty || confirm(ct('edit.switch'));
-  const choose = async (kind: Kind, item: Project | Property) => {
+  const choose = async (kind: Kind, item: Project | Property | Agent) => {
     if (!leaveOk()) return;
     setOpen({
       kind,
-      key: kind === 'project' ? (item as Project).slug : String((item as Property).property_id),
+      key: kind === 'property' ? String((item as Property).property_id) : (item as Project | Agent).slug,
       etag: await etagOf(item),
       original: JSON.stringify(item),
       draft: structuredClone(item),
@@ -123,7 +137,9 @@ export function ContentManager({ site, pages, config, content: initial, sync: in
     const draft =
       kind === 'project'
         ? blankProject(content, content.projects[0]?.cover ?? '')
-        : (blankProperty(content) as EditableProperty);
+        : kind === 'agent'
+          ? blankAgent(content)
+          : (blankProperty(content) as EditableProperty);
     setOpen({ kind, key: null, etag: null, original: JSON.stringify(draft), draft });
     setSave('idle');
     setServerProblems([]);
@@ -157,8 +173,8 @@ export function ContentManager({ site, pages, config, content: initial, sync: in
     if (!open || save === 'saving') return;
     setAttempted(true);
     setSave('saving');
-    const base = `/api/sites/${site.id}/${open.kind === 'project' ? 'projects' : 'properties'}`;
-    const field = open.kind === 'project' ? 'project' : 'property';
+    const base = `/api/sites/${site.id}/${KIND_API[open.kind]}`;
+    const field = open.kind;
     const res = await fetch(open.key === null ? base : `${base}/${encodeURIComponent(open.key)}`, {
       method: open.key === null ? 'POST' : 'PUT',
       headers: { 'Content-Type': 'application/json' },
@@ -169,7 +185,7 @@ export function ContentManager({ site, pages, config, content: initial, sync: in
       ok?: boolean;
       key?: string;
       etag?: string;
-      item?: Project | Property;
+      item?: Project | Property | Agent;
       problems?: Problem[];
     };
     if (res.ok && body.item && body.key) {
@@ -184,7 +200,18 @@ export function ContentManager({ site, pages, config, content: initial, sync: in
             open.key && open.key !== body.key
               ? c.properties.map((p) => (p.project === open.key ? { ...p, project: body.key } : p))
               : c.properties;
-          return { projects: list, properties };
+          return { ...c, projects: list, properties };
+        }
+        if (open.kind === 'agent') {
+          const list = c.agents.filter((a) => a.slug !== open.key);
+          const at = open.key === null ? list.length : c.agents.findIndex((a) => a.slug === open.key);
+          list.splice(at, 0, item as Agent);
+          // A renamed agent: their listings follow (the server did the same).
+          const properties =
+            open.key && open.key !== body.key
+              ? c.properties.map((p) => (p.agent === open.key ? { ...p, agent: body.key } : p))
+              : c.properties;
+          return { ...c, agents: list, properties };
         }
         const list = c.properties.filter((p) => String(p.property_id) !== open.key);
         const at = open.key === null ? list.length : c.properties.findIndex((p) => String(p.property_id) === open.key);
@@ -219,14 +246,21 @@ export function ContentManager({ site, pages, config, content: initial, sync: in
 
   const doDelete = async () => {
     if (!open) return;
-    if (!confirm(ct(open.kind === 'project' ? 'edit.deleteProject' : 'edit.deleteProperty'))) return;
+    const question =
+      open.kind === 'project'
+        ? 'edit.deleteProject'
+        : open.kind === 'agent'
+          ? 'edit.deleteAgent'
+          : 'edit.deleteProperty';
+    if (!confirm(ct(question))) return;
     if (open.key !== null) {
-      const base = `/api/sites/${site.id}/${open.kind === 'project' ? 'projects' : 'properties'}`;
+      const base = `/api/sites/${site.id}/${KIND_API[open.kind]}`;
       const res = await fetch(`${base}/${encodeURIComponent(open.key)}`, { method: 'DELETE' }).catch(() => null);
       if (!res?.ok && res?.status !== 404) return setSave('error');
       setContent((c) =>
         open.kind === 'project'
           ? {
+              ...c,
               projects: c.projects.filter((p) => p.slug !== open.key),
               properties: c.properties.map((p) => {
                 if (p.project !== open.key) return p;
@@ -234,7 +268,17 @@ export function ContentManager({ site, pages, config, content: initial, sync: in
                 return rest;
               }),
             }
-          : { ...c, properties: c.properties.filter((p) => String(p.property_id) !== open.key) },
+          : open.kind === 'agent'
+            ? {
+                ...c,
+                agents: c.agents.filter((a) => a.slug !== open.key),
+                properties: c.properties.map((p) => {
+                  if (p.agent !== open.key) return p;
+                  const { agent: _gone, ...rest } = p;
+                  return rest;
+                }),
+              }
+            : { ...c, properties: c.properties.filter((p) => String(p.property_id) !== open.key) },
       );
       setVersion((v) => v + 1);
       setTimeout(() => void refreshSync(), 1500);
@@ -272,17 +316,27 @@ export function ContentManager({ site, pages, config, content: initial, sync: in
   const properties = content.properties.filter(
     (p) => !needle || `${p.title.en} ${p.title.ar} ${p.slug} ${p.property_id}`.toLowerCase().includes(needle),
   );
+  const agents = content.agents.filter(
+    (a) => !needle || `${a.name.en} ${a.name.ar} ${a.slug}`.toLowerCase().includes(needle),
+  );
+  const counts: Record<Tab, number> = {
+    projects: content.projects.length,
+    properties: content.properties.length,
+    agents: content.agents.length,
+  };
 
   /* --- preview --- */
   const previewPath =
     open && open.key !== null
       ? open.kind === 'project'
         ? itemPagePath(pages, { kind: 'project', slug: open.key })
-        : itemPagePath(pages, {
-            kind: 'property',
-            slug: (JSON.parse(open.original) as Property).slug,
-            project: (JSON.parse(open.original) as Property).project,
-          })
+        : open.kind === 'agent'
+          ? itemPagePath(pages, { kind: 'agent', slug: open.key })
+          : itemPagePath(pages, {
+              kind: 'property',
+              slug: (JSON.parse(open.original) as Property).slug,
+              project: (JSON.parse(open.original) as Property).project,
+            })
       : null;
   const previewSrc = previewPath ? `/preview/${site.id}/${previewLang}/${previewPath}` : null;
 
@@ -305,7 +359,7 @@ export function ContentManager({ site, pages, config, content: initial, sync: in
         <div className="grid flex-1 lg:min-h-0 lg:grid-cols-[17rem_minmax(0,1fr)] xl:grid-cols-[16rem_minmax(0,1fr)_minmax(0,32rem)] 2xl:grid-cols-[17rem_minmax(0,1fr)_minmax(0,40%)]">
           <aside className="grid content-start gap-3 border-b border-line p-4 lg:overflow-y-auto lg:border-e lg:border-b-0">
             <div className="flex rounded-lg border border-line p-0.5 text-sm" role="tablist">
-              {(['projects', 'properties'] as const).map((id) => (
+              {tabs.map((id) => (
                 <button
                   key={id}
                   type="button"
@@ -315,10 +369,8 @@ export function ContentManager({ site, pages, config, content: initial, sync: in
                   className={`flex-1 rounded-md px-3 py-1.5 transition ${tab === id ? 'bg-raised text-fg' : 'text-muted hover:text-fg'}`}
                   onClick={() => setTab(id)}
                 >
-                  {ct(id === 'projects' ? 'tab.projects' : 'tab.properties')}
-                  <span className="ms-1 text-xs text-muted">
-                    ({id === 'projects' ? content.projects.length : content.properties.length})
-                  </span>
+                  {ct(`tab.${id}`)}
+                  <span className="ms-1 text-xs text-muted">({counts[id]})</span>
                 </button>
               ))}
             </div>
@@ -331,41 +383,54 @@ export function ContentManager({ site, pages, config, content: initial, sync: in
               onChange={(e) => setSearch(e.target.value)}
             />
             <ul className="grid gap-1" data-items={tab}>
-              {tab === 'projects'
-                ? projects.map((p) => (
+              {tab === 'agents'
+                ? agents.map((a) => (
                     <ListItem
-                      key={p.slug}
-                      active={open?.kind === 'project' && open.key === p.slug}
-                      title={p.name[lang] || p.slug}
-                      sub={`${ct('list.units', { n: p.units.length })} · ${p.district[lang] || p.city[lang]}`}
-                      data={p.slug}
-                      onClick={() => void choose('project', p)}
+                      key={a.slug}
+                      active={open?.kind === 'agent' && open.key === a.slug}
+                      title={a.name[lang] || a.slug}
+                      sub={`${a.role[lang]} · ${ct('list.agentListings', { n: content.properties.filter((p) => p.agent === a.slug).length })}`}
+                      data={a.slug}
+                      onClick={() => void choose('agent', a)}
                     />
                   ))
-                : properties.map((p) => (
-                    <ListItem
-                      key={p.property_id}
-                      active={open?.kind === 'property' && open.key === String(p.property_id)}
-                      title={p.title[lang] || p.slug}
-                      sub={`${propertyTypeLabel(p.type)[lang]} · ${new Intl.NumberFormat(lang === 'ar' ? 'ar-SA' : 'en-US').format(p.price_sar)}`}
-                      data={String(p.property_id)}
-                      onClick={() => void choose('property', p)}
-                    />
-                  ))}
-              {open?.key === null && open.kind === (tab === 'projects' ? 'project' : 'property') ? (
+                : tab === 'projects'
+                  ? projects.map((p) => (
+                      <ListItem
+                        key={p.slug}
+                        active={open?.kind === 'project' && open.key === p.slug}
+                        title={p.name[lang] || p.slug}
+                        sub={`${ct('list.units', { n: p.units.length })} · ${p.district[lang] || p.city[lang]}`}
+                        data={p.slug}
+                        onClick={() => void choose('project', p)}
+                      />
+                    ))
+                  : properties.map((p) => (
+                      <ListItem
+                        key={p.property_id}
+                        active={open?.kind === 'property' && open.key === String(p.property_id)}
+                        title={p.title[lang] || p.slug}
+                        sub={`${propertyTypeLabel(p.type)[lang]} · ${new Intl.NumberFormat(lang === 'ar' ? 'ar-SA' : 'en-US').format(p.price_sar)}`}
+                        data={String(p.property_id)}
+                        onClick={() => void choose('property', p)}
+                      />
+                    ))}
+              {open?.key === null && open.kind === TAB_KIND[tab] ? (
                 <ListItem active title={ct('list.unsaved')} sub="" data="new" onClick={() => undefined} />
               ) : null}
             </ul>
-            {(tab === 'projects' ? content.projects : content.properties).length ? null : (
-              <p className="text-sm text-muted">{ct(tab === 'projects' ? 'list.noProjects' : 'list.noProperties')}</p>
+            {counts[tab] ? null : (
+              <p className="text-sm text-muted">
+                {ct(tab === 'projects' ? 'list.noProjects' : tab === 'agents' ? 'list.noAgents' : 'list.noProperties')}
+              </p>
             )}
             <button
               type="button"
               className="btn justify-self-start !py-1.5 text-sm"
               data-add={tab}
-              onClick={() => create(tab === 'projects' ? 'project' : 'property')}
+              onClick={() => create(TAB_KIND[tab])}
             >
-              + {ct(tab === 'projects' ? 'list.addProject' : 'list.addProperty')}
+              + {ct(tab === 'projects' ? 'list.addProject' : tab === 'agents' ? 'list.addAgent' : 'list.addProperty')}
             </button>
           </aside>
 
@@ -374,9 +439,9 @@ export function ContentManager({ site, pages, config, content: initial, sync: in
               <div className="grid gap-5" data-editor={open.kind} data-key={open.key ?? 'new'}>
                 <div className="sticky top-0 z-20 -mx-4 flex flex-wrap items-center gap-2 border-b border-line bg-ink/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
                   <h2 className="me-auto min-w-0 truncate text-lg font-semibold">
-                    {open.kind === 'project'
-                      ? (open.draft as Project).name[lang] || (open.draft as Project).slug
-                      : (open.draft as EditableProperty).title[lang] || (open.draft as EditableProperty).slug}
+                    {open.kind === 'property'
+                      ? (open.draft as EditableProperty).title[lang] || (open.draft as EditableProperty).slug
+                      : (open.draft as Project | Agent).name[lang] || (open.draft as Project | Agent).slug}
                   </h2>
                   <SaveNote state={save} dirty={dirty} count={problems.length} ct={ct} />
                   <button type="button" className="text-sm text-danger hover:underline" onClick={doDelete} data-delete>
@@ -408,11 +473,21 @@ export function ContentManager({ site, pages, config, content: initial, sync: in
                     ct={ct}
                     amenities={suggestions.amenities}
                   />
+                ) : open.kind === 'agent' ? (
+                  <AgentEditor
+                    key={open.key ?? 'new'}
+                    agent={open.draft as Agent}
+                    properties={content.properties}
+                    onChange={edit}
+                    ct={ct}
+                    lang={lang}
+                  />
                 ) : (
                   <PropertyEditor
                     key={open.key ?? 'new'}
                     property={open.draft as EditableProperty}
                     projects={content.projects}
+                    agents={content.agents}
                     onChange={edit}
                     ct={ct}
                     features={suggestions.features}

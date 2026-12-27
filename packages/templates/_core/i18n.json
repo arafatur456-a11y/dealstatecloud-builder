@@ -210,7 +210,18 @@
     "trackRecordYear": "Completed",
     "trackRecordUnits": "Homes",
     "quote": "Quote",
-    "whatsappAbout": "Hello, I am interested in “{title}” (ref. {id})."
+    "whatsappAbout": "Hello, I am interested in “{title}” (ref. {id}).",
+    "agent.statListings": "Active listings",
+    "agent.statClosed": "Closed volume",
+    "agent.statYears": "Years in the market",
+    "agent.statResponse": "Usual reply",
+    "agent.closedValue": "SAR {amount}M",
+    "agent.fal": "FAL licence {fal}",
+    "agent.minutes.one": "{count} minute",
+    "agent.minutes.other": "{count} minutes",
+    "agent.hours.one": "{count} hour",
+    "agent.hours.other": "{count} hours",
+    "agent.whatsappText": "Hello {name}, I found you on the website and would like to talk about a property."
   },
   "ar": {
     "skip": "انتقل إلى المحتوى",
@@ -431,6 +442,23 @@
     "trackRecordYear": "اكتمل",
     "trackRecordUnits": "وحدة سكنية",
     "quote": "اقتباس",
-    "whatsappAbout": "مرحباً، أرغب في الاستفسار عن «{title}» (رقم {id})."
+    "whatsappAbout": "مرحباً، أرغب في الاستفسار عن «{title}» (رقم {id}).",
+    "agent.statListings": "عقارات معروضة",
+    "agent.statClosed": "قيمة الصفقات المنجزة",
+    "agent.statYears": "سنوات في السوق",
+    "agent.statResponse": "زمن الرد المعتاد",
+    "agent.closedValue": "{amount} مليون ريال",
+    "agent.fal": "رخصة فال {fal}",
+    "agent.minutes.one": "دقيقة واحدة",
+    "agent.minutes.two": "دقيقتان",
+    "agent.minutes.few": "{count} دقائق",
+    "agent.minutes.many": "{count} دقيقة",
+    "agent.minutes.other": "{count} دقيقة",
+    "agent.hours.one": "ساعة واحدة",
+    "agent.hours.two": "ساعتان",
+    "agent.hours.few": "{count} ساعات",
+    "agent.hours.many": "{count} ساعة",
+    "agent.hours.other": "{count} ساعة",
+    "agent.whatsappText": "مرحباً {name}، وجدتك عبر الموقع وأرغب في الحديث عن عقار."
   }
 }

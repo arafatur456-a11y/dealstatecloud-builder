@@ -33,6 +33,8 @@ export interface SectionContext {
   project: ProjectVM | null;
   /** Slug of the listing on a property detail page */
   property?: string | null;
+  /** Slug of the agent on an agent profile page */
+  agent?: string | null;
 }
 
 /** Site paths get the page language and a trailing slash; a query or anchor stays after it (/properties/?type=villa). */
@@ -146,6 +148,7 @@ function fieldValue(
               idPrefix: path,
               project: ctx.project ? { slug: ctx.project.slug, unitTypes: ctx.project.unitTypes } : null,
               property: ctx.property ?? null,
+              agent: ctx.agent ?? null,
               content: ctx.content,
             },
             ctx.locale,

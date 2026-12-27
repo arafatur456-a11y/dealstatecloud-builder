@@ -61,6 +61,7 @@ a small inline script). Other Elementor widgets placed on a site page are not sh
 | --- | --- |
 | Listing | a `property` post (the plugin's post type). Numbers under the Houzez meta keys the plugin reads (`fave_property_price`, `fave_property_bedrooms`, `fave_property_size`, …); city, district, type, purpose (`for-sale`/`for-rent`) and features as the terms `property_city`, `property_area`, `property_type`, `property_status`, `property_feature`; texts in both languages, status, gallery and plans in `_dsb_*` meta |
 | Project | a `dsb_project` post with its fields (unit types, payment plans, progress, brochures, masterplan, amenities) in `_dsb_*` meta |
+| Agent | a `dsb_agent` post (**Agents** in wp-admin) for a design with an `agent` page (Copper): name, role, region, languages and bio in both languages, portrait, FAL licence, phone, WhatsApp, email, figures and neighbourhoods, one `_dsb_agent_*` meta key each. Served at `/<lang>/agents/<slug>/` with the listings whose `_dsb_agent_slug` names it. Not sent to the ERP; a lead from the agent's page carries the agent in its notes |
 | Unit | a `property` post of its own, linked to its project (`_dsb_unit_of`), so the ERP receives every unit as a property, as it does from a static site. Units are edited in the project's units table and are not listed under Properties |
 
 Each term keeps its English and Arabic names (term meta `dsb_name_en`, `dsb_name_ar`). Media are library
@@ -123,6 +124,9 @@ The static sites render the same templates: the new marks (`selected`, `hidden`,
 out when no filter is asked for, so the static pages are byte for byte as before.
 
 ## Agent and developer profiles
+
+(Content agents, the `dsb_agent` posts above, are a design's own pages. Their address goes first: an account
+profile with the same address is not shown.)
 
 A site can show its agents, agencies and developers. They are WordPress accounts with the website account roles
 that livix-saas maps to ERP contact categories: **agent** profiles for `houzez_agent`, `houzez_agency` and

@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || defined( 'DEALSTATE_CLI' ) || exit;
 final class SectionView {
 	/**
 	 * @var array Context: locale (Locale), media (Media), config, content, uid, project (view model or null),
-	 *            property (slug or null), endpoint (lead form action).
+	 *            property (slug or null), agent (slug or null), endpoint (lead form action).
 	 */
 	private $ctx;
 
@@ -249,6 +249,7 @@ final class SectionView {
 								)
 								: null,
 							'property' => $this->ctx['property'] ?? null,
+							'agent'    => $this->ctx['agent'] ?? null,
 							'content'  => $this->ctx['content'],
 						),
 						$locale,

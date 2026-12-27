@@ -4,7 +4,16 @@ import Mustache from 'mustache';
 import { RUNTIME_STRINGS } from '@dsb/runtime';
 import { directionOf, type Language, type PageKey, type SiteConfig, type SiteContent } from '@dsb/schema';
 import { compactCss, fonts, hash, runtimeBundle, tokensCss } from './assets';
-import { pageUrl, projectVM, propertyVM, type ProjectVM, type PropertyVM } from './content-vm';
+import {
+  agentVM,
+  displayPhone,
+  pageUrl,
+  projectVM,
+  propertyVM,
+  type AgentVM,
+  type ProjectVM,
+  type PropertyVM,
+} from './content-vm';
 import { escapeHtml, inlineJson } from './html';
 import { MediaRegistry } from './media';
 import { sectionVM } from './section-vm';
@@ -61,6 +70,7 @@ const PAGE_PATH: Record<PageKey, string> = {
   contact: 'contact',
   project: 'projects',
   property: 'properties',
+  agent: 'agents',
   sell: 'sell',
   neighbourhoods: 'neighbourhoods',
   agents: 'agents',
@@ -71,13 +81,14 @@ const PAGE_PATH: Record<PageKey, string> = {
 function pageLinks(config: SiteConfig, lang: Parameters<typeof pageUrl>[0], currentKey: PageKey) {
   const links: Partial<Record<PageKey, { url: string; current: boolean }>> = {};
   for (const key of Object.keys(config.pages) as PageKey[]) {
-    if (key === 'project' || key === 'property') continue;
+    if (key === 'project' || key === 'property' || key === 'agent') continue;
     links[key] = {
       url: pageUrl(lang, PAGE_PATH[key]),
       current:
         key === currentKey ||
         (currentKey === 'project' && key === 'projects') ||
-        (currentKey === 'property' && key === 'listings'),
+        (currentKey === 'property' && key === 'listings') ||
+        (currentKey === 'agent' && key === 'agents'),
     };
   }
   return links;
@@ -87,13 +98,7 @@ function absolute(config: SiteConfig, path: string): string {
   return config.site.domain ? `${config.site.domain}${path}` : path;
 }
 
-/** "+966500000000" → "+966 50 000 0000"; other countries keep their E.164 form. */
-export function displayPhone(phone: string): string {
-  const saudi = /^\+966(5\d)(\d{3})(\d{4})$/.exec(phone) ?? /^\+966(1\d)(\d{3})(\d{4})$/.exec(phone);
-  if (saudi) return `+966 ${saudi[1]} ${saudi[2]} ${saudi[3]}`;
-  const toll = /^\+?(800|920)(\d{3})(\d{3,4})$/.exec(phone);
-  return toll ? `${toll[1]} ${toll[2]} ${toll[3]}` : phone;
-}
+export { displayPhone };
 
 function siteVM(config: SiteConfig, locale: Locale, media: MediaRegistry, currentKey: PageKey, year: number) {
   const lang = locale.lang;
@@ -106,7 +111,8 @@ function siteVM(config: SiteConfig, locale: Locale, media: MediaRegistry, curren
     current:
       key === currentKey ||
       (currentKey === 'project' && key === 'projects') ||
-      (currentKey === 'property' && key === 'listings'),
+      (currentKey === 'property' && key === 'listings') ||
+      (currentKey === 'agent' && key === 'agents'),
   }));
   const social = Object.entries(brand.contact.social).map(([network, url]) => ({ network, url, label: network }));
   return {
@@ -173,9 +179,10 @@ interface PagePlan {
   path: string;
   project: SiteContent['projects'][number] | null;
   property: SiteContent['properties'][number] | null;
+  agent?: SiteContent['agents'][number] | null;
 }
 
-/** Every page of the site for one language: fixed pages, plus one per project / property. */
+/** Every page of the site for one language: fixed pages, plus one per project / property / agent. */
 function plan(config: SiteConfig, content: SiteContent): PagePlan[] {
   const pages: PagePlan[] = [];
   for (const key of Object.keys(config.pages) as PageKey[]) {
@@ -186,6 +193,10 @@ function plan(config: SiteConfig, content: SiteContent): PagePlan[] {
     else if (key === 'property')
       content.properties.forEach((property) =>
         pages.push({ key, path: `properties/${property.slug}`, project: null, property }),
+      );
+    else if (key === 'agent')
+      content.agents.forEach((agent) =>
+        pages.push({ key, path: `agents/${agent.slug}`, project: null, property: null, agent }),
       );
     else pages.push({ key, path: PAGE_PATH[key], project: null, property: null });
   }
@@ -229,6 +240,7 @@ export async function renderSite(options: RenderOptions): Promise<RenderResult> 
     const renderPage = (page: PagePlan, notFound = false): string => {
       const project: ProjectVM | null = page.project ? projectVM(page.project, locale, media) : null;
       const property: PropertyVM | null = page.property ? propertyVM(page.property, locale, media) : null;
+      const agent: AgentVM | null = page.agent ? agentVM(page.agent, locale, media, content.properties) : null;
       // On the 404 page no menu item is the current page.
       const site = siteVM(config, locale, media, notFound ? ('not-found' as PageKey) : page.key, year);
       const url = pageUrl(lang, page.path);
@@ -250,6 +262,7 @@ export async function renderSite(options: RenderOptions): Promise<RenderResult> 
                 uid: section.uid,
                 project,
                 property: property?.slug ?? null,
+                agent: agent?.slug ?? null,
               });
               const view = {
                 uid: section.uid,
@@ -257,6 +270,7 @@ export async function renderSite(options: RenderOptions): Promise<RenderResult> 
                 site,
                 project,
                 property,
+                agent,
                 facets,
                 t,
                 lang,
@@ -268,7 +282,7 @@ export async function renderSite(options: RenderOptions): Promise<RenderResult> 
             })
             .join('\n');
 
-      const name = project?.name ?? property?.title ?? '';
+      const name = project?.name ?? property?.title ?? agent?.name ?? '';
       const seoTitle = pageConfig.seo?.title?.[lang];
       const title = notFound
         ? `${locale.t('notFound.title')} | ${site.name}`
@@ -278,10 +292,18 @@ export async function renderSite(options: RenderOptions): Promise<RenderResult> 
       const propertySummary = page.property
         ? [property!.typeLabel, property!.purposeLabel, property!.location, property!.price].join(' · ')
         : '';
+      const agentSummary = agent ? [agent.role, agent.region, site.name].filter(Boolean).join(' · ') : '';
       const description =
-        pageConfig.seo?.description?.[lang] || project?.summary || propertySummary || config.seo.description[lang];
+        pageConfig.seo?.description?.[lang] ||
+        project?.summary ||
+        propertySummary ||
+        agentSummary ||
+        config.seo.description[lang];
       const ogImage = media.url(
-        pageConfig.seo?.ogImage ?? (project ? page.project!.cover : (page.property?.gallery[0] ?? config.seo.ogImage)),
+        pageConfig.seo?.ogImage ??
+          (project
+            ? page.project!.cover
+            : (page.property?.gallery[0] ?? (page.agent ? page.agent.photo : config.seo.ogImage))),
       );
       const view = {
         page: {
@@ -310,7 +332,13 @@ export async function renderSite(options: RenderOptions): Promise<RenderResult> 
                 title: locale.t('switchTo'),
               }
             : null,
-          jsonLd: page.key === 'home' && !notFound ? inlineJson(organizationLd(config, site, lang)) : '',
+          jsonLd: notFound
+            ? ''
+            : page.key === 'home'
+              ? inlineJson(organizationLd(config, site, lang))
+              : agent
+                ? inlineJson(agentLd(config, site, agent, ogImage))
+                : '',
         },
         site,
         t,
@@ -382,6 +410,23 @@ function organizationLd(config: SiteConfig, site: ReturnType<typeof siteVM>, lan
     email: config.brand.contact.email,
     ...(site.contact.address ? { address: site.contact.address } : {}),
     sameAs: site.social.map((s) => s.url),
+  };
+}
+
+/** A profile page's person: schema.org RealEstateAgent working for the site's brand. */
+function agentLd(config: SiteConfig, site: ReturnType<typeof siteVM>, agent: AgentVM, image: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'RealEstateAgent',
+    name: agent.name,
+    jobTitle: agent.role,
+    // Before the plain values, so the JSON never ends in "}}" (which reads as an unrendered Mustache tag).
+    worksFor: { '@type': 'Organization', name: site.name, url: absolute(config, site.homeUrl) },
+    url: absolute(config, agent.url),
+    ...(image ? { image: absolute(config, image) } : {}),
+    ...(agent.phone ? { telephone: agent.phone } : {}),
+    ...(agent.email ? { email: agent.email } : {}),
+    ...(agent.region ? { areaServed: agent.region } : {}),
   };
 }
 

@@ -513,6 +513,7 @@ final class Profiles {
 			'path'     => trim( $path, '/' ),
 			'project'  => null,
 			'property' => null,
+			'agent'    => null,
 			'conf'     => array(
 				'sections' => $sections,
 				'seo'      => array_filter(

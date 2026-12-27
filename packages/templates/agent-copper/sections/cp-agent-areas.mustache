@@ -1,0 +1,24 @@
+{{#agent}}
+{{#hasAreas}}
+<section class="section cp-districts cp-agent-areas" id="{{uid}}">
+  <div class="container">
+    {{> section-head}}
+    <ul class="cp-districts__grid" role="list">
+      {{#areas}}
+      <li class="cp-district" data-reveal>
+        <article class="cp-district__card" data-tilt data-tilt-max="3">
+          {{#image}}<img src="{{image}}" alt="" width="1200" height="1500" loading="lazy">{{/image}}
+          <div class="cp-district__body">
+            {{#city}}<p class="cp-district__city">{{city}}</p>{{/city}}
+            <h3><a class="card__link" href="{{url}}">{{name}}</a></h3>
+            <p class="cp-district__note"><bdi>{{homesLabel}}</bdi></p>
+          </div>
+          <svg class="icon icon--flip cp-district__go" aria-hidden="true"><use href="#i-arrow"></use></svg>
+        </article>
+      </li>
+      {{/areas}}
+    </ul>
+  </div>
+</section>
+{{/hasAreas}}
+{{/agent}}

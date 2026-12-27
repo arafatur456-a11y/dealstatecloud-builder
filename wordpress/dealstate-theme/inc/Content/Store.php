@@ -99,6 +99,81 @@ final class Store {
 	}
 
 	/**
+	 * Saves an agent (content.agents item).
+	 *
+	 * @param array  $agent   Agent.
+	 * @param int    $post_id Post to update, or 0 for a new one.
+	 * @param string $status  Post status.
+	 * @return int Post id.
+	 */
+	public static function save_agent( array $agent, int $post_id = 0, string $status = 'publish' ): int {
+		$id = self::save_post(
+			array(
+				'ID'          => $post_id,
+				'post_type'   => Model::AGENT,
+				'post_status' => $status,
+				'post_title'  => self::main_text( $agent['name'] ?? array() ),
+				'post_name'   => (string) ( $agent['slug'] ?? '' ),
+				'menu_order'  => (int) ( $agent['_order'] ?? 0 ),
+			)
+		);
+		self::agent_meta( $id, $agent );
+		return $id;
+	}
+
+	/**
+	 * Writes an agent's fields (the post itself is saved already).
+	 *
+	 * @param int   $id    Agent post.
+	 * @param array $agent Agent.
+	 */
+	public static function agent_meta( int $id, array $agent ): void {
+		foreach ( Model::AGENT_FIELDS as $key => $meta ) {
+			$value = $agent[ $key ] ?? null;
+			if ( in_array( $key, Model::AGENT_TEXTS, true ) && null !== $value ) {
+				$value = self::texts( $value );
+				$value = '' === implode( '', $value ) ? null : $value;
+			}
+			self::set_meta( $id, $meta, 'areas' === $key ? array_values( (array) $value ) : $value );
+		}
+		self::set_thumbnail( $id, (string) ( $agent['photo'] ?? '' ) );
+	}
+
+	/**
+	 * An agent as content.agents has it.
+	 *
+	 * @param \WP_Post|int $post Agent post.
+	 * @return array
+	 */
+	public static function agent( $post ): array {
+		$post = get_post( $post );
+		$id   = (int) $post->ID;
+		$out  = array( 'slug' => $post->post_name );
+		foreach ( Model::AGENT_FIELDS as $key => $meta ) {
+			if ( ! metadata_exists( 'post', $id, $meta ) ) {
+				continue;
+			}
+			$value = get_post_meta( $id, $meta, true );
+			if ( in_array( $key, Model::AGENT_TEXTS, true ) ) {
+				$value = self::texts( $value );
+			} elseif ( in_array( $key, Model::AGENT_NUMBERS, true ) ) {
+				$value = self::number( $value );
+			} elseif ( 'areas' === $key ) {
+				$value = array_values( (array) $value );
+			} else {
+				$value = (string) $value;
+			}
+			$out[ $key ] = $value;
+		}
+		foreach ( array( 'name', 'role', 'bio' ) as $key ) {
+			$out[ $key ] = $out[ $key ] ?? self::texts( array() );
+		}
+		$out['photo'] = $out['photo'] ?? '';
+		$out['areas'] = $out['areas'] ?? array();
+		return $out;
+	}
+
+	/**
 	 * Writes a project's fields and units (the post itself is saved already).
 	 *
 	 * @param int    $id      Project post.
@@ -252,6 +327,7 @@ final class Store {
 		self::set_meta( $id, Model::META_FEATURED, ! empty( $p['featured'] ) ? '1' : null );
 		self::set_meta( $id, Model::META_VIDEO, $p['video'] ?? null );
 		self::set_meta( $id, Model::META_PROJECT, $p['project'] ?? null );
+		self::set_meta( $id, Model::META_AGENT_SLUG, $p['agent'] ?? null );
 		self::set_meta(
 			$id,
 			Model::META_LOCATION,
@@ -380,6 +456,7 @@ final class Store {
 		self::optional( $out, 'video', $id, Model::META_VIDEO, 'strval' );
 		$out['featured'] = '1' === (string) get_post_meta( $id, Model::META_FEATURED, true );
 		self::optional( $out, 'project', $id, Model::META_PROJECT, 'strval' );
+		self::optional( $out, 'agent', $id, Model::META_AGENT_SLUG, 'strval' );
 		return $out;
 	}
 
@@ -484,9 +561,9 @@ final class Store {
 	}
 
 	/**
-	 * The site's published listings (units excluded) and projects, as the renderer's SiteContent.
+	 * The site's published listings (units excluded), projects and agents, as the renderer's SiteContent.
 	 *
-	 * @return array{properties: array, projects: array}
+	 * @return array{properties: array, projects: array, agents: array}
 	 */
 	public static function site_content(): array {
 		$query = static function ( string $type, array $extra = array() ): array {
@@ -520,6 +597,7 @@ final class Store {
 		return array(
 			'properties' => array_map( array( self::class, 'property' ), $listings ),
 			'projects'   => array_map( array( self::class, 'project' ), $query( Model::PROJECT ) ),
+			'agents'     => array_map( array( self::class, 'agent' ), $query( Model::AGENT ) ),
 		);
 	}
 }

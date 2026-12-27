@@ -63,7 +63,64 @@ final class Input {
 		if ( '' !== $project ) {
 			$p['project'] = $project;
 		}
+		$agent = trim( (string) ( $f['agent'] ?? '' ) );
+		if ( '' !== $agent ) {
+			$p['agent'] = $agent;
+		}
 		return $p;
+	}
+
+	/**
+	 * An agent from the form (content.agents shape; empty optional fields are left out).
+	 *
+	 * @param array $f Posted fields.
+	 * @return array
+	 */
+	public static function agent( array $f ): array {
+		$a = array(
+			'slug'  => self::slug( $f['slug'] ?? '' ),
+			'name'  => self::text( $f['name'] ?? null ),
+			'role'  => self::text( $f['role'] ?? null ),
+			'bio'   => self::text( $f['bio'] ?? null, true ),
+			'photo' => trim( (string) ( $f['photo'] ?? '' ) ),
+		);
+		foreach ( array( 'region', 'languages' ) as $key ) {
+			$text = self::text( $f[ $key ] ?? null );
+			if ( '' !== $text['en'] . $text['ar'] ) {
+				$a[ $key ] = $text;
+			}
+		}
+		foreach ( array( 'fal', 'phone', 'whatsapp', 'email' ) as $key ) {
+			$value = trim( sanitize_text_field( (string) ( $f[ $key ] ?? '' ) ) );
+			if ( 'phone' === $key || 'whatsapp' === $key ) {
+				$value = str_replace( array( ' ', '-', '(', ')' ), '', $value );
+			}
+			if ( '' !== $value ) {
+				$a[ $key ] = $value;
+			}
+		}
+		foreach ( array( 'years', 'closed_sar', 'response_minutes' ) as $key ) {
+			if ( '' !== trim( (string) ( $f[ $key ] ?? '' ) ) ) {
+				$a[ $key ] = self::number( $f[ $key ] );
+			}
+		}
+		$a['areas'] = array();
+		foreach ( self::rows( $f['areas'] ?? array() ) as $row ) {
+			$area = array( 'name' => self::text( $row['name'] ?? null ) );
+			if ( '' === $area['name']['en'] . $area['name']['ar'] ) {
+				continue;
+			}
+			$city = self::text( $row['city'] ?? null );
+			if ( '' !== $city['en'] . $city['ar'] ) {
+				$area['city'] = $city;
+			}
+			$image = trim( (string) ( $row['image'] ?? '' ) );
+			if ( '' !== $image ) {
+				$area['image'] = $image;
+			}
+			$a['areas'][] = $area;
+		}
+		return $a;
 	}
 
 	/**

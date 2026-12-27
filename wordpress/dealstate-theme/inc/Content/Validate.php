@@ -61,6 +61,59 @@ final class Validate {
 		if ( isset( $p['project'] ) ) {
 			self::slug( $e, 'project', $p['project'] );
 		}
+		if ( isset( $p['agent'] ) ) {
+			self::slug( $e, 'agent', $p['agent'] );
+		}
+		return $e;
+	}
+
+	/**
+	 * Problems with an agent (the rules of @dsb/schema's agentSchema).
+	 *
+	 * @param array $a Agent (Store::agent shape).
+	 * @return string[]
+	 */
+	public static function agent( array $a ): array {
+		$e = array();
+		self::slug( $e, 'slug', $a['slug'] ?? '' );
+		self::text( $e, 'name', $a['name'] ?? null, 80, true );
+		self::text( $e, 'role', $a['role'] ?? null, 80, true );
+		self::text( $e, 'region', $a['region'] ?? null, 80 );
+		self::text( $e, 'bio', $a['bio'] ?? null, 3000, true );
+		self::text( $e, 'languages', $a['languages'] ?? null, 120 );
+		self::media( $e, 'photo', $a['photo'] ?? '' );
+		if ( isset( $a['fal'] ) && ! preg_match( '/^\d{10}$/', (string) $a['fal'] ) ) {
+			$e[] = 'fal: ' . __( 'A FAL licence number has 10 digits.', 'dealstate' );
+		}
+		foreach ( array( 'phone', 'whatsapp' ) as $key ) {
+			if ( isset( $a[ $key ] ) && ! preg_match( '/^\+[1-9]\d{7,14}$/', (string) $a[ $key ] ) ) {
+				$e[] = "$key: " . __( 'Use the international form, such as +966500000000.', 'dealstate' );
+			}
+		}
+		if ( isset( $a['email'] ) && ( strlen( (string) $a['email'] ) > 200 || ! preg_match( '/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/', (string) $a['email'] ) ) ) {
+			$e[] = 'email: ' . __( 'Use an email address, such as name@example.com.', 'dealstate' );
+		}
+		if ( isset( $a['years'] ) && ( ! is_int( $a['years'] ) || $a['years'] < 0 || $a['years'] > 80 ) ) {
+			$e[] = 'years: ' . __( 'Use a whole number from 0 to 80.', 'dealstate' );
+		}
+		if ( isset( $a['closed_sar'] ) ) {
+			self::number( $e, 'closed_sar', $a['closed_sar'] );
+		}
+		if ( isset( $a['response_minutes'] ) && ( ! is_int( $a['response_minutes'] ) || $a['response_minutes'] < 1 || $a['response_minutes'] > 10080 ) ) {
+			$e[] = 'response_minutes: ' . __( 'Use a whole number of minutes from 1 to 10080.', 'dealstate' );
+		}
+		$areas = (array) ( $a['areas'] ?? array() );
+		if ( count( $areas ) > 12 ) {
+			/* translators: %d: most items. */
+			$e[] = 'areas: ' . sprintf( __( 'Choose up to %d.', 'dealstate' ), 12 );
+		}
+		foreach ( array_values( $areas ) as $i => $area ) {
+			self::text( $e, "areas.$i.name", $area['name'] ?? null, 80, true );
+			self::text( $e, "areas.$i.city", $area['city'] ?? null, 80 );
+			if ( isset( $area['image'] ) ) {
+				self::media( $e, "areas.$i.image", $area['image'] );
+			}
+		}
 		return $e;
 	}
 

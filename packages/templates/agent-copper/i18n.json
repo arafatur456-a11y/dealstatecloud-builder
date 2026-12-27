@@ -64,7 +64,9 @@
     "financeYear": "Year",
     "financePrincipalPaid": "Principal",
     "financeBalance": "Balance",
-    "financeClose": "Close"
+    "financeClose": "Close",
+    "agentWhatsapp": "WhatsApp",
+    "agentFormTo": "To"
   },
   "ar": {
     "cta.header": "احجز تقييماً عقارياً",
@@ -130,6 +132,8 @@
     "financeYear": "السنة",
     "financePrincipalPaid": "أصل التمويل",
     "financeBalance": "المتبقي",
-    "financeClose": "إغلاق"
+    "financeClose": "إغلاق",
+    "agentWhatsapp": "واتساب",
+    "agentFormTo": "إلى"
   }
 }

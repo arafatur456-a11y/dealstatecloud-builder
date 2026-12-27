@@ -5,7 +5,9 @@
  * links → listings, a property page, the valuation calculator sending its estimate (owner, valuation), the menu's
  * own pages (current state, phone drawer, the flag keeping the page and filter), the newsletter,
  * the reviews carousel (arrows, dots, autoplay and pause), motion (count-up, tilt) and reduced motion, and no
- * sideways scrolling at 375, 430, 768 and 1440 px in both languages.
+ * sideways scrolling at 375, 430, 768 and 1440 px in both languages. Agent profiles: team rows open their adviser,
+ * the page's details, listings and neighbourhoods link on, every image loads, the contact form sends the agent with
+ * the lead, and the floating WhatsApp button never covers the form's button on a phone.
  */
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
@@ -415,12 +417,139 @@ await step('with reduced motion there is no autoplay, tilt or count-up', async (
   await reduced.close();
 });
 
+await step('team rows open their adviser’s own page; the team CTA stays a general enquiry', async () => {
+  await page.goto(`${base}/en/agents/`, { waitUntil: 'networkidle' });
+  assert.equal(await page.locator('.cp-team .cp-member--link').count(), 4, 'four linked advisers');
+  const cta = page.locator('.cp-team').getByRole('link', { name: /Talk to an adviser/ });
+  assert.equal(await cta.getAttribute('href'), '/en/contact/');
+  // The whole row is the link's target, not only the name.
+  const row = page.locator('.cp-member--link').nth(1);
+  const box = (await row.boundingBox()) ?? assert.fail('row box');
+  await Promise.all([
+    page.waitForURL(/\/en\/agents\/reem-al-harbi\/$/),
+    row.click({ position: { x: 20, y: box.height / 2 } }),
+  ]);
+  assert.equal((await page.locator('h1').innerText()).trim(), 'Reem Al-Harbi');
+  assert.equal(await page.locator('.site-nav a[aria-current="page"]').getAttribute('href'), '/en/agents/');
+  await page.goto(`${base}/ar/agents/`, { waitUntil: 'networkidle' });
+  await Promise.all([
+    page.waitForURL(/\/ar\/agents\/omar-bakr\/$/),
+    page.locator('.cp-member__link', { hasText: 'عمر بكر' }).click(),
+  ]);
+  assert.equal(await page.locator('h1 bdi').innerText(), 'عمر بكر');
+  assert.equal(await page.getAttribute('html', 'dir'), 'rtl');
+});
+
+await step(
+  'an agent page shows the adviser’s details, figures, listings and neighbourhoods, all images loaded',
+  async () => {
+    for (const lang of ['en', 'ar']) {
+      await page.goto(`${base}/${lang}/agents/faisal-al-otaibi/`, { waitUntil: 'networkidle' });
+      await page.evaluate(async () => {
+        for (let y = 0; y < document.body.scrollHeight; y += 400) {
+          scrollTo(0, y);
+          await new Promise((r) => setTimeout(r, 40));
+        }
+      });
+      await page.waitForLoadState('networkidle');
+      // Every image address answers; every image a visitor can see has decoded (lazy ones offscreen may wait).
+      const srcs = await page
+        .locator('img')
+        .evaluateAll((imgs) => [...new Set(imgs.map((img) => img.currentSrc || img.src))]);
+      const broken = [];
+      for (const src of srcs) if (!(await page.request.get(src)).ok()) broken.push(src);
+      broken.push(
+        ...(await page
+          .locator('main img')
+          .evaluateAll((imgs) =>
+            imgs
+              .filter((img) => img.checkVisibility() && (!img.complete || img.naturalWidth === 0))
+              .map((img) => img.currentSrc || img.src),
+          )),
+      );
+      assert.deepEqual(broken, [], `${lang}: every image loads`);
+      assert.equal(
+        await page.locator('.cp-agent__media img').evaluate((el) => getComputedStyle(el).objectFit),
+        'cover',
+      );
+      assert.equal(await page.locator('.cp-agent__stat').count(), 4, `${lang}: four figures`);
+      assert.match(
+        await page
+          .locator('.cp-agent__stat dd')
+          .first()
+          .evaluate((el) => getComputedStyle(el).fontVariantNumeric),
+        /tabular-nums/,
+      );
+      assert.equal(await page.locator('.cp-badge--licence').isVisible(), true, `${lang}: licence badge`);
+      assert.equal((await page.locator('.cp-agent-listings .c-card, .cp-agent-listings li').count()) > 0, true);
+      assert.equal(await page.locator('.cp-agent-areas .cp-district').count(), 3, `${lang}: three neighbourhoods`);
+      const area = await page.locator('.cp-agent-areas a').first().getAttribute('href');
+      assert.match(area, new RegExp(`^/${lang}/properties/\\?q=`));
+    }
+    // A listing card opens the listing; a neighbourhood card opens the listings there.
+    await page.goto(`${base}/en/agents/faisal-al-otaibi/`, { waitUntil: 'networkidle' });
+    await Promise.all([
+      page.waitForURL(/\/en\/properties\/villa-hittin\/$/),
+      page.locator('.cp-agent-listings a[href="/en/properties/villa-hittin/"]').first().click(),
+    ]);
+    await page.goto(`${base}/en/agents/faisal-al-otaibi/`, { waitUntil: 'networkidle' });
+    await Promise.all([
+      page.waitForURL(/\/en\/properties\/\?q=Hittin$/),
+      page.locator('.cp-agent-areas a').first().click(),
+    ]);
+    assert.equal((await visibleItems()).length > 0, true, 'the neighbourhood shows its homes');
+  },
+);
+
+await step('the agent page’s form sends the lead with the agent, addressed to them', async () => {
+  await page.goto(`${base}/en/agents/noura-al-dossary/`, { waitUntil: 'networkidle' });
+  const form = page.locator('.cp-agent-contact form');
+  assert.match(await page.locator('.cp-agent-contact__to').innerText(), /To\s+Noura Al-Dossary/);
+  leads.length = 0;
+  await form.locator('[name="name"]').fill('Agent QA');
+  await form.locator('[name="phone"]').fill('+966500000003');
+  await form.locator('[name="message"]').fill('Is the penthouse still available?');
+  await form.locator('button[type="submit"]').click();
+  await page.waitForTimeout(800);
+  assert.equal(leads.length, 1, 'one lead');
+  assert.equal(leads[0].form, 'agent');
+  assert.equal(leads[0].fields.agent, 'noura-al-dossary');
+  const wa = await page.locator('.cp-agent__actions a[href^="https://wa.me/"]').getAttribute('href');
+  assert.match(wa, /^https:\/\/wa\.me\/966500000004\?text=/);
+});
+
+await step('on a phone the floating WhatsApp button never covers the agent form’s button', async () => {
+  for (const lang of ['en', 'ar']) {
+    const ctx = await browser.newContext({ viewport: { width: 375, height: 740 } });
+    const p = await ctx.newPage();
+    await p.goto(`${base}/${lang}/agents/reem-al-harbi/`, { waitUntil: 'networkidle' });
+    const submit = p.locator('.cp-agent-contact button[type="submit"]');
+    for (const where of ['center', 'end']) {
+      await submit.evaluate((el, block) => el.scrollIntoView({ block }), where);
+      await p.waitForTimeout(300);
+      const [a, b] = [await submit.boundingBox(), await p.locator('.fab-whatsapp').boundingBox()];
+      const overlap =
+        a && b && a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+      assert.equal(Boolean(overlap), false, `${lang} (${where}): the WhatsApp button covers the form's button`);
+    }
+    await ctx.close();
+  }
+});
+
 await step('no sideways scrolling on phones, tablets and desktops, in both languages', async () => {
   for (const width of [375, 430, 768, 1440]) {
     const ctx = await browser.newContext({ viewport: { width, height: 860 } });
     const p = await ctx.newPage();
     for (const lang of ['ar', 'en']) {
-      for (const path of ['', 'properties/', 'properties/villa-hittin/', 'about/', 'contact/']) {
+      for (const path of [
+        '',
+        'properties/',
+        'properties/villa-hittin/',
+        'about/',
+        'contact/',
+        'agents/',
+        'agents/omar-bakr/',
+      ]) {
         await p.goto(`${base}/${lang}/${path}`, { waitUntil: 'networkidle' });
         const over = await p.evaluate(
           () => document.documentElement.scrollWidth - document.documentElement.clientWidth,

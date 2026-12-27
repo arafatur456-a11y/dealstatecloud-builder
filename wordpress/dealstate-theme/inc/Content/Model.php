@@ -21,6 +21,7 @@ defined( 'ABSPATH' ) || defined( 'DEALSTATE_CLI' ) || exit;
 final class Model {
 	const PROPERTY = 'property';
 	const PROJECT  = 'dsb_project';
+	const AGENT    = 'dsb_agent';
 
 	const TAX_CITY     = 'property_city';
 	const TAX_DISTRICT = 'property_area';
@@ -55,6 +56,8 @@ final class Model {
 	const META_GALLERY     = '_dsb_gallery';
 	const META_FLOORPLANS  = '_dsb_floorplans';
 	const META_PROJECT     = '_dsb_project';
+	/** The listing's agent: an agent post's slug (content.agents). Profiles::META_AGENT is a user id. */
+	const META_AGENT_SLUG = '_dsb_agent_slug';
 
 	/** Units: the project post they belong to, and their own fields. */
 	const UNIT_OF        = '_dsb_unit_of';
@@ -81,6 +84,33 @@ final class Model {
 		'brochures'          => '_dsb_brochures',
 		'amenities'          => '_dsb_amenities',
 	);
+
+	/**
+	 * Agent fields (content.agents; texts in both languages, areas as an array in the @dsb/schema shape). One
+	 * meta key each, so ACF or another plugin can map them (wordpress/ACF-MAPPING.md).
+	 */
+	const AGENT_FIELDS = array(
+		'name'             => '_dsb_agent_name',
+		'role'             => '_dsb_agent_role',
+		'region'           => '_dsb_agent_region',
+		'bio'              => '_dsb_agent_bio',
+		'photo'            => '_dsb_agent_photo',
+		'fal'              => '_dsb_agent_fal',
+		'languages'        => '_dsb_agent_languages',
+		'phone'            => '_dsb_agent_phone',
+		'whatsapp'         => '_dsb_agent_whatsapp',
+		'email'            => '_dsb_agent_email',
+		'years'            => '_dsb_agent_years',
+		'closed_sar'       => '_dsb_agent_closed',
+		'response_minutes' => '_dsb_agent_response',
+		'areas'            => '_dsb_agent_areas',
+	);
+
+	/** Agent fields that are texts in both languages. */
+	const AGENT_TEXTS = array( 'name', 'role', 'region', 'bio', 'languages' );
+
+	/** Agent fields that are numbers. */
+	const AGENT_NUMBERS = array( 'years', 'closed_sar', 'response_minutes' );
 
 	/** The property types the designs know, with their names (@dsb/schema PROPERTY_TYPES). */
 	const TYPES = array(
@@ -157,6 +187,21 @@ final class Model {
 				'menu_position' => 20,
 				'supports'      => array( 'thumbnail' ),
 				'rewrite'       => array( 'slug' => 'projects' ),
+				'has_archive'   => false,
+			)
+		);
+		register_post_type(
+			self::AGENT,
+			array(
+				'labels'        => $labels( __( 'Agent', 'dealstate' ), __( 'Agents', 'dealstate' ) ),
+				// Served at /<lang>/agents/<slug>/ by the router (the design's "agent" page), not by WordPress.
+				'public'        => false,
+				'show_ui'       => true,
+				'show_in_rest'  => false,
+				'menu_icon'     => 'dashicons-id',
+				'menu_position' => 22,
+				'supports'      => array( 'thumbnail' ),
+				'rewrite'       => false,
 				'has_archive'   => false,
 			)
 		);

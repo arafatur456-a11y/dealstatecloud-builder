@@ -421,7 +421,8 @@
           "sell",
           "neighbourhoods",
           "agents",
-          "journal"
+          "journal",
+          "agent"
         ]
       },
       "additionalProperties": {

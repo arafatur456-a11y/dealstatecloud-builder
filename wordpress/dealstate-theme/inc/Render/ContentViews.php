@@ -473,4 +473,124 @@ final class ContentViews {
 			'map'             => $map,
 		);
 	}
+
+	/**
+	 * An agent's profile page view (the renderer's agentVM): details, figures, own active listings and areas.
+	 *
+	 * @param array   $agent      Agent (content.agents item).
+	 * @param Locale  $locale     Locale.
+	 * @param Media   $media      Media.
+	 * @param array[] $properties The site's listings.
+	 * @return array
+	 */
+	public static function agent( array $agent, Locale $locale, Media $media, array $properties ): array {
+		$lang   = $locale->lang;
+		$own    = array_values(
+			array_filter(
+				$properties,
+				static function ( $p ) use ( $agent ) {
+					return ( $p['agent'] ?? null ) === $agent['slug'];
+				}
+			)
+		);
+		$active = array_values(
+			array_filter(
+				$own,
+				static function ( $p ) {
+					return 'available' === $p['status'] || 'reserved' === $p['status'];
+				}
+			)
+		);
+		$count  = static function ( int $n ) use ( $locale ) {
+			return 1 === $n ? $locale->t( 'listings.one' ) : $locale->t( 'listings.count', array( 'count' => $locale->number( $n ) ) );
+		};
+		$stats  = array(
+			array(
+				'key'   => 'listings',
+				'value' => $locale->number( count( $active ) ),
+				'label' => $locale->t( 'agent.statListings' ),
+			),
+		);
+		if ( ! empty( $agent['closed_sar'] ) ) {
+			$stats[] = array(
+				'key'   => 'closed',
+				'value' => $locale->t( 'agent.closedValue', array( 'amount' => $locale->number( round( $agent['closed_sar'] / 1000000 ) ) ) ),
+				'label' => $locale->t( 'agent.statClosed' ),
+			);
+		}
+		if ( isset( $agent['years'] ) ) {
+			$stats[] = array(
+				'key'   => 'years',
+				'value' => $locale->number( $agent['years'] ),
+				'label' => $locale->t( 'agent.statYears' ),
+			);
+		}
+		if ( ! empty( $agent['response_minutes'] ) ) {
+			$minutes = (int) $agent['response_minutes'];
+			$stats[] = array(
+				'key'   => 'response',
+				'value' => $minutes < 60 ? $locale->plural( 'agent.minutes', $minutes ) : $locale->plural( 'agent.hours', (int) round( $minutes / 60 ) ),
+				'label' => $locale->t( 'agent.statResponse' ),
+			);
+		}
+		$name     = $agent['name'][ $lang ];
+		$phone    = $agent['phone'] ?? '';
+		$whatsapp = $agent['whatsapp'] ?? '';
+		$email    = $agent['email'] ?? '';
+		$fal      = $agent['fal'] ?? '';
+		$areas    = array_values( (array) ( $agent['areas'] ?? array() ) );
+		return array(
+			'slug'          => $agent['slug'],
+			'url'           => self::page_url( $lang, 'agents/' . $agent['slug'] ),
+			'name'          => $name,
+			'role'          => $agent['role'][ $lang ],
+			'region'        => $agent['region'][ $lang ] ?? '',
+			'bioHtml'       => Html::rich_text( $agent['bio'][ $lang ] ),
+			'photo'         => $media->url( $agent['photo'] ),
+			'fal'           => $fal,
+			'falLabel'      => '' !== $fal ? $locale->t( 'agent.fal', array( 'fal' => $fal ) ) : '',
+			'languages'     => $agent['languages'][ $lang ] ?? '',
+			'phone'         => $phone,
+			'phoneHref'     => '' !== $phone ? 'tel:' . $phone : '',
+			'phoneDisplay'  => '' !== $phone ? Site::display_phone( $phone ) : '',
+			'whatsappHref'  => '' !== $whatsapp
+				? 'https://wa.me/' . preg_replace( '/[^\d]/', '', $whatsapp ) . '?text=' . Html::encode_uri_component( $locale->t( 'agent.whatsappText', array( 'name' => $name ) ) )
+				: '',
+			'email'         => $email,
+			'emailHref'     => '' !== $email ? 'mailto:' . $email : '',
+			'hasContact'    => '' !== $phone || '' !== $whatsapp || '' !== $email,
+			'stats'         => $stats,
+			'listings'      => array_map(
+				static function ( $p ) use ( $locale, $media ) {
+					return self::property( $p, $locale, $media );
+				},
+				$active
+			),
+			'hasListings'   => count( $active ) > 0,
+			'listingsLabel' => $count( count( $active ) ),
+			'closedCount'   => count( $own ) - count( $active ),
+			'areas'         => array_map(
+				static function ( $area ) use ( $lang, $media, $properties, $count ) {
+					$homes = count(
+						array_filter(
+							$properties,
+							static function ( $p ) use ( $area ) {
+								return ( $p['district']['en'] ?? null ) === $area['name']['en'];
+							}
+						)
+					);
+					return array(
+						'name'       => $area['name'][ $lang ],
+						'city'       => $area['city'][ $lang ] ?? '',
+						'image'      => $media->url( $area['image'] ?? null ),
+						'url'        => self::page_url( $lang, 'properties' ) . '?q=' . Html::encode_uri_component( $area['name'][ $lang ] ),
+						'homes'      => $homes,
+						'homesLabel' => $count( $homes ),
+					);
+				},
+				$areas
+			),
+			'hasAreas'      => count( $areas ) > 0,
+		);
+	}
 }

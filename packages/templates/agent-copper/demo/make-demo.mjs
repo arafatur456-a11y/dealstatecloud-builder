@@ -275,6 +275,20 @@ const roomPool = [
 
 const covers = specs.map((spec) => photo(`listings/${spec[0]}.jpg`));
 
+// Who markets each listing (one of the agents below); their profile page lists it.
+const LISTING_AGENT = {
+  'villa-hittin': 'faisal-al-otaibi',
+  'villa-hittin-sold': 'faisal-al-otaibi',
+  'villa-yasmin': 'faisal-al-otaibi',
+  'apartment-malqa': 'reem-al-harbi',
+  'townhouse-yasmin': 'reem-al-harbi',
+  'duplex-malqa': 'reem-al-harbi',
+  'villa-obhur': 'omar-bakr',
+  'apartment-shati': 'omar-bakr',
+  'penthouse-corniche': 'noura-al-dossary',
+  'apartment-corniche': 'noura-al-dossary',
+};
+
 const properties = specs.map(
   ([slug, type, purpose, status, price, beds, baths, area, c, d, features, featured, art, title, description], i) => {
     void art;
@@ -302,6 +316,7 @@ const properties = specs.map(
       gallery,
       floorplans: [out.save(`plans/${plan}.svg`, floorplan(PLANS[plan], '#0e0f10', '#d4955e'))],
       featured,
+      agent: LISTING_AGENT[slug],
     };
   },
 );
@@ -321,6 +336,91 @@ const media = {
   favicon: out.save('favicon.svg', favicon('#0e0f10', '#d4955e')),
   og: photo('og.jpg'),
 };
+
+// The agency's advisers: each has a profile page at /<lang>/agents/<slug>/ (the "agent" page).
+const area = (d, c) => ({ name: district[d], city: city[c], image: media.districts[d] });
+const agents = [
+  {
+    slug: 'faisal-al-otaibi',
+    name: L('Faisal Al-Otaibi', 'فيصل العتيبي'),
+    role: L('Managing partner', 'الشريك المدير'),
+    region: L('Riyadh', 'الرياض'),
+    bio: L(
+      'Faisal started selling homes in north Riyadh in 2009 and still walks every villa before it is listed. He leads the agency, prices the largest homes himself and stays with sellers from the first valuation to the transfer at the notary.\n\nHe is known for honest pricing from recent sales, and for saying no when a home is not ready for the market yet.',
+      'بدأ فيصل بيع المنازل شمال الرياض عام 2009، وما زال يزور كل فيلا قبل عرضها. يقود الوكالة ويسعّر المنازل الكبرى بنفسه، ويرافق البائعين من التقييم الأول حتى الإفراغ.\n\nيُعرف بتسعير صادق مبني على الصفقات الأخيرة، وبقول «لا» حين لا يكون المنزل جاهزاً للسوق بعد.',
+    ),
+    photo: media.members[0],
+    fal: '1100000101',
+    languages: L('Arabic, English', 'العربية، الإنجليزية'),
+    phone: '+966500000001',
+    whatsapp: '+966500000001',
+    email: 'faisal@agency.example',
+    years: 16,
+    closed_sar: 412_000_000,
+    response_minutes: 30,
+    areas: [area('hittin', 'riyadh'), area('yasmin', 'riyadh'), area('malqa', 'riyadh')],
+  },
+  {
+    slug: 'reem-al-harbi',
+    name: L('Reem Al-Harbi', 'ريم الحربي'),
+    role: L('Riyadh sales', 'مبيعات الرياض'),
+    region: L('North Riyadh', 'شمال الرياض'),
+    bio: L(
+      'Reem helps families and first-time buyers find apartments and townhouses in Al Malqa and Al Yasmin. She knows which compounds have the best schools nearby and which streets stay quiet at night.\n\nBefore every viewing she sends a short note with the price history of the building, so you arrive knowing what to ask.',
+      'تساعد ريم العائلات ومن يشترون لأول مرة في إيجاد الشقق والتاون هاوس في الملقا والياسمين. تعرف أي المجمعات قريبة من أفضل المدارس وأي الشوارع تبقى هادئة ليلاً.\n\nقبل كل معاينة ترسل ملاحظة قصيرة بتاريخ أسعار المبنى، لتصل وأنت تعرف ما تسأل عنه.',
+    ),
+    photo: media.members[1],
+    fal: '1100000102',
+    languages: L('Arabic, English', 'العربية، الإنجليزية'),
+    phone: '+966500000002',
+    whatsapp: '+966500000002',
+    email: 'reem@agency.example',
+    years: 7,
+    closed_sar: 138_000_000,
+    response_minutes: 15,
+    areas: [area('malqa', 'riyadh'), area('yasmin', 'riyadh')],
+  },
+  {
+    slug: 'omar-bakr',
+    name: L('Omar Bakr', 'عمر بكر'),
+    role: L('Jeddah coast', 'ساحل جدة'),
+    region: L('Jeddah', 'جدة'),
+    bio: L(
+      'Omar covers the Jeddah coast from Al Shati to Obhur Al Shamaliyah: sea-view villas, furnished apartments and homes for families moving from abroad. He grew up by the Corniche and still swims there on Fridays.\n\nHe arranges virtual viewings for buyers outside the Kingdom and checks every lease before it is signed.',
+      'يغطي عمر ساحل جدة من الشاطئ حتى أبحر الشمالية: فلل بإطلالة بحرية وشقق مفروشة ومنازل للعائلات القادمة من الخارج. نشأ قرب الكورنيش وما زال يسبح هناك أيام الجمعة.\n\nينظّم معاينات افتراضية للمشترين خارج المملكة، ويراجع كل عقد إيجار قبل توقيعه.',
+    ),
+    photo: media.members[2],
+    fal: '1100000103',
+    languages: L('Arabic, English, Urdu', 'العربية، الإنجليزية، الأردية'),
+    phone: '+966500000003',
+    whatsapp: '+966500000003',
+    email: 'omar@agency.example',
+    years: 9,
+    closed_sar: 196_000_000,
+    response_minutes: 20,
+    areas: [area('obhur', 'jeddah'), area('shati', 'jeddah')],
+  },
+  {
+    slug: 'noura-al-dossary',
+    name: L('Noura Al-Dossary', 'نورة الدوسري'),
+    role: L('Eastern Province', 'المنطقة الشرقية'),
+    region: L('Al Khobar and Dammam', 'الخبر والدمام'),
+    bio: L(
+      'Noura looks after homes along the Al Khobar Corniche, from penthouses with Gulf views to family apartments near the waterfront. Many of her clients move to the Eastern Province for work, so she plans viewings around their first week in the city.\n\nShe answers in Arabic or English, and usually within the hour.',
+      'تهتم نورة بالمنازل على امتداد كورنيش الخبر، من البنتهاوس المطلة على الخليج إلى الشقق العائلية قرب الواجهة البحرية. كثير من عملائها ينتقلون إلى المنطقة الشرقية للعمل، فتخطط المعاينات حول أسبوعهم الأول في المدينة.\n\nتجيب بالعربية أو الإنجليزية، وغالباً خلال ساعة.',
+    ),
+    photo: media.members[3],
+    fal: '1100000104',
+    languages: L('Arabic, English', 'العربية، الإنجليزية'),
+    phone: '+966500000004',
+    whatsapp: '+966500000004',
+    email: 'noura@agency.example',
+    years: 11,
+    closed_sar: 164_000_000,
+    response_minutes: 45,
+    areas: [area('corniche', 'khobar')],
+  },
+];
 
 const h = L;
 const agent = agentForms();
@@ -364,6 +464,24 @@ const forms = {
       'شكراً لك. سيتصل بك مستشار تمويل خلال يوم.',
     ),
     erp: { category: 'buyer', opportunity_stage: 'new', tag: 'financing' },
+  },
+  // On an agent's profile page: the lead carries the agent ("agent" context) to the ERP notes.
+  agent: {
+    purpose: 'viewing',
+    title: L('Message this adviser', 'راسل هذا المستشار'),
+    intro: L(
+      'Ask about a home or a neighbourhood. They will reply in person.',
+      'اسأل عن منزل أو حي، وسيرد عليك شخصياً.',
+    ),
+    fields: [
+      agent.valuation.fields[0],
+      agent.valuation.fields[1],
+      { name: 'email', kind: 'email', label: L('Email', 'البريد الإلكتروني') },
+      { name: 'message', kind: 'textarea', label: L('Your question', 'سؤالك') },
+    ],
+    submitLabel: L('Send to the adviser', 'أرسل إلى المستشار'),
+    success: L('Thank you. The adviser will be in touch shortly.', 'شكراً لك. سيتواصل معك المستشار قريباً.'),
+    erp: { category: 'buyer', opportunity_stage: 'new', tag: 'agent-profile' },
   },
   newsletter: {
     purpose: 'contact',
@@ -513,13 +631,25 @@ const teamSection = (uid, cta = link('Meet the team', 'تعرّف على الف�
         name: h('Faisal Al-Otaibi', 'فيصل العتيبي'),
         role: h('Managing partner', 'الشريك المدير'),
         photo: media.members[0],
+        agent: 'faisal-al-otaibi',
       },
-      { name: h('Reem Al-Harbi', 'ريم الحربي'), role: h('Riyadh sales', 'مبيعات الرياض'), photo: media.members[1] },
-      { name: h('Omar Bakr', 'عمر بكر'), role: h('Jeddah coast', 'ساحل جدة'), photo: media.members[2] },
+      {
+        name: h('Reem Al-Harbi', 'ريم الحربي'),
+        role: h('Riyadh sales', 'مبيعات الرياض'),
+        photo: media.members[1],
+        agent: 'reem-al-harbi',
+      },
+      {
+        name: h('Omar Bakr', 'عمر بكر'),
+        role: h('Jeddah coast', 'ساحل جدة'),
+        photo: media.members[2],
+        agent: 'omar-bakr',
+      },
       {
         name: h('Noura Al-Dossary', 'نورة الدوسري'),
         role: h('Eastern Province', 'المنطقة الشرقية'),
         photo: media.members[3],
+        agent: 'noura-al-dossary',
       },
     ],
   },
@@ -918,6 +1048,46 @@ pages.agents = {
     newsletter(),
   ],
 };
+// One page per agent (content.agents), at /agents/<slug>/.
+pages.agent = {
+  sections: [
+    { uid: 'agent-profile', type: 'cp-agent-profile', data: {} },
+    {
+      uid: 'agent-listings',
+      type: 'cp-agent-listings',
+      data: {
+        title: h('On the market now', 'معروضة الآن'),
+        intro: h(
+          'Homes this adviser is marketing now. Each opens its own page with photos, plans and a viewing form.',
+          'منازل يسوّقها هذا المستشار الآن، ولكل منها صفحتها بالصور والمخططات ونموذج المعاينة.',
+        ),
+      },
+    },
+    {
+      uid: 'agent-areas',
+      type: 'cp-agent-areas',
+      data: {
+        title: h('Streets they know by heart', 'شوارع يعرفها عن ظهر قلب'),
+        intro: h(
+          'The neighbourhoods this adviser covers. Open one to see every home on the market there.',
+          'الأحياء التي يغطيها هذا المستشار. افتح أحدها لترى كل المنازل المعروضة فيه.',
+        ),
+      },
+    },
+    {
+      uid: 'agent-contact',
+      type: 'cp-agent-contact',
+      data: {
+        title: h('Book a viewing or ask a question', 'احجز معاينة أو اطرح سؤالاً'),
+        form: 'agent',
+        intro: h(
+          'Write to this adviser directly, or call and WhatsApp them during office hours.',
+          'راسل هذا المستشار مباشرة، أو اتصل به وراسله عبر واتساب خلال ساعات العمل.',
+        ),
+      },
+    },
+  ],
+};
 pages.journal = {
   sections: [
     hero(
@@ -968,6 +1138,6 @@ out.site({
       ),
     },
   }),
-  content: { projects: [], properties },
+  content: { projects: [], properties, agents },
 });
 console.log('agent-copper demo written');

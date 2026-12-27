@@ -354,7 +354,8 @@ final class Router {
 					$urls[] = self::url( $lang, $page['path'] );
 				}
 			}
-			$urls = array_merge( $urls, Profiles::urls() );
+			// An account profile with an agent page's address is served as the agent page: listed once.
+			$urls = array_values( array_unique( array_merge( $urls, Profiles::urls() ) ) );
 		}
 		return $urls;
 	}

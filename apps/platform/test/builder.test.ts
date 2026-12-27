@@ -113,6 +113,10 @@ describe('builder model', () => {
     expect(pageFromPath('projects/')).toBe('projects');
     expect(pageFromPath('contact/')).toBe('contact');
     expect(pageFromPath('')).toBe('home');
+    expect(pagePath('agent', content)).toBeNull();
+    expect(pagePath('agent', { ...content, agents: [{ slug: 'reem' } as never] })).toBe('agents/reem/');
+    expect(pageFromPath('agents/reem/')).toBe('agent');
+    expect(pageFromPath('agents/')).toBe('agents');
   });
 
   it('describes site settings that exist in the config, and removes emptied optional ones', () => {

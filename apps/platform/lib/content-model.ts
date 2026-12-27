@@ -1,9 +1,10 @@
 /**
- * The projects and listings manager's model, used in the browser and in tests: new items, field descriptions
+ * The projects, listings and agents manager's model, used in the browser and in tests: new items, field descriptions
  * (so the builder's editors serve here too), units in bulk, payment plan totals and masterplan polygons.
  */
 import {
   PROPERTY_TYPES,
+  type Agent,
   type FieldDef,
   type LocalizedText,
   type PageKey,
@@ -94,6 +95,21 @@ export function blankProperty(content: SiteContent): NewProperty {
     gallery: [],
     floorplans: [],
     featured: false,
+  };
+}
+
+/** A new agent: name, role and bio to write, the portrait to choose (a problem shown on save). */
+export function blankAgent(content: SiteContent, photo = ''): Agent {
+  return {
+    slug: uniqueSlug(
+      'new-agent',
+      content.agents.map((a) => a.slug),
+    ),
+    name: t('New agent', 'مستشار جديد'),
+    role: t('Property adviser', 'مستشار عقاري'),
+    bio: empty(),
+    photo,
+    areas: [],
   };
 }
 
@@ -237,12 +253,17 @@ export const boxAround = ([x, y]: Point, size = 6): Point[] => [
 
 /* ---------- where an item shows on the site ---------- */
 
-/** The preview address of a project or listing (en/… or ar/…), or the page that lists it. */
+/** The preview address of a project, listing or agent (en/… or ar/…), or the page that lists it. */
 export function itemPagePath(
   pages: readonly PageKey[],
-  item: { kind: 'project'; slug: string } | { kind: 'property'; slug: string; project?: string },
+  item:
+    | { kind: 'project'; slug: string }
+    | { kind: 'property'; slug: string; project?: string }
+    | { kind: 'agent'; slug: string },
 ): string {
   if (item.kind === 'project') return pages.includes('project') ? `projects/${item.slug}/` : '';
+  if (item.kind === 'agent')
+    return pages.includes('agent') ? `agents/${item.slug}/` : pages.includes('agents') ? 'agents/' : '';
   if (pages.includes('property')) return `properties/${item.slug}/`;
   if (item.project && pages.includes('project')) return `projects/${item.project}/`;
   if (pages.includes('listings')) return 'properties/';
@@ -365,7 +386,90 @@ export const progressListDef = {
   },
 } as unknown as Extract<FieldDef, { kind: 'list' }>;
 
-export const propertyFields = (projects: readonly Project[]): ItemField[] => [
+const plainText = (label: LocalizedText, max: number, help?: LocalizedText) =>
+  textDef(label, { localized: false, max, ...(help ? { help } : {}) });
+
+export const agentAreaListDef = {
+  ...base,
+  kind: 'list',
+  label: t('Neighbourhood focus', 'الأحياء التي يغطيها'),
+  itemLabel: t('Neighbourhood', 'حي'),
+  min: 0,
+  max: 12,
+  item: {
+    name: textDef(t('District', 'الحي'), {
+      max: 80,
+      required: true,
+      help: t(
+        'As the listings name it: the card counts and links to the homes there.',
+        'كما تسميه العقارات: تعدّ البطاقة المنازل هناك وترتبط بها.',
+      ),
+    }),
+    city: textDef(t('City', 'المدينة'), { max: 80 }),
+    image: imageDef(t('Photo', 'الصورة')),
+  },
+} as unknown as Extract<FieldDef, { kind: 'list' }>;
+
+/** An agent's profile page (/agents/<slug>/): their listings are those that name them. */
+export const agentFields: ItemField[] = [
+  { key: 'name', def: textDef(t('Name', 'الاسم'), { max: 80, required: true }) },
+  {
+    key: 'slug',
+    def: textDef(t('Address on the site', 'العنوان في الموقع'), {
+      localized: false,
+      max: 80,
+      required: true,
+      help: t(
+        'Their page is /agents/<address>/. Lowercase English letters, digits and dashes.',
+        'صفحته ‎/agents/<العنوان>/‎. حروف إنجليزية صغيرة وأرقام وشرطات.',
+      ),
+    }),
+  },
+  { key: 'role', def: textDef(t('Role', 'المسمى'), { max: 80, required: true }) },
+  {
+    key: 'region',
+    def: textDef(t('Licensed region or city', 'المنطقة أو المدينة المرخصة'), { max: 80 }),
+    optional: true,
+  },
+  { key: 'photo', def: imageDef(t('Portrait', 'الصورة الشخصية'), true) },
+  { key: 'bio', def: richDef(t('Biography', 'نبذة'), 3000) },
+  { key: 'languages', def: textDef(t('Languages', 'اللغات'), { max: 120 }), optional: true },
+  {
+    key: 'fal',
+    def: plainText(t('FAL licence (REGA)', 'رخصة فال (الهيئة العامة للعقار)'), 10, t('10 digits.', '10 أرقام.')),
+    optional: true,
+  },
+  {
+    key: 'phone',
+    def: plainText(t('Phone', 'الجوال'), 16, t('International form: +9665…', 'بالصيغة الدولية: ‎+9665…')),
+    optional: true,
+  },
+  { key: 'whatsapp', def: plainText(t('WhatsApp', 'واتساب'), 16), optional: true },
+  { key: 'email', def: plainText(t('Email', 'البريد الإلكتروني'), 200), optional: true },
+  {
+    key: 'years',
+    def: numberDef(t('Years in the market', 'سنوات في السوق'), { min: 0, max: 80, step: 1 }),
+    optional: true,
+  },
+  {
+    key: 'closed_sar',
+    def: numberDef(t('Closed volume', 'قيمة الصفقات المنجزة'), { min: 0, step: 100000, unit: SAR }),
+    optional: true,
+  },
+  {
+    key: 'response_minutes',
+    def: numberDef(t('Usual reply time', 'زمن الرد المعتاد'), {
+      min: 1,
+      max: 10080,
+      step: 5,
+      unit: t('min', 'دقيقة'),
+    }),
+    optional: true,
+  },
+  { key: 'areas', def: agentAreaListDef },
+];
+
+export const propertyFields = (projects: readonly Project[], agents: readonly Agent[] = []): ItemField[] => [
   { key: 'title', def: textDef(t('Title', 'العنوان'), { max: 150, required: true }) },
   {
     key: 'slug',
@@ -438,6 +542,18 @@ export const propertyFields = (projects: readonly Project[]): ItemField[] => [
     ]),
     optional: true,
   },
+  ...(agents.length
+    ? [
+        {
+          key: 'agent',
+          def: selectDef(t('Agent', 'المستشار'), [
+            { value: '', label: t('None', 'لا يوجد') },
+            ...agents.map((a) => ({ value: a.slug, label: a.name })),
+          ]),
+          optional: true,
+        },
+      ]
+    : []),
   { key: 'gallery', def: imagesDef(t('Photos', 'الصور'), 60) },
   { key: 'floorplans', def: imagesDef(t('Floor plans', 'المخططات'), 20) },
   {

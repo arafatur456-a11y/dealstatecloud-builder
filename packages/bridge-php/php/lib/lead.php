@@ -14,7 +14,7 @@ if (!defined('DSB_BRIDGE')) {
 }
 
 /** Hidden or link-filled values a form may carry besides its own fields. */
-const DSB_CONTEXT_FIELDS = ['project', 'unit', 'unit_type', 'brochure', 'property'];
+const DSB_CONTEXT_FIELDS = ['project', 'unit', 'unit_type', 'brochure', 'property', 'agent'];
 const DSB_UTM_FIELDS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
 
 function dsb_len(string $value): int
@@ -211,17 +211,17 @@ function dsb_validate_lead(array $input, array $spec, array $config, int $now): 
 const DSB_NOTE_LABELS = [
     'ar' => [
         'form' => 'النموذج', 'page' => 'الصفحة', 'language' => 'لغة الزائر', 'project' => 'المشروع', 'unit' => 'الوحدة',
-        'unit_type' => 'نوع الوحدة', 'brochure' => 'الكتيّب', 'property' => 'العقار', 'campaign' => 'الحملة',
+        'unit_type' => 'نوع الوحدة', 'brochure' => 'الكتيّب', 'property' => 'العقار', 'agent' => 'المستشار', 'campaign' => 'الحملة',
         'yes' => 'نعم', 'no' => 'لا', 'en' => 'الإنجليزية', 'ar' => 'العربية', 'actor' => 'نموذج الموقع',
     ],
     'en' => [
         'form' => 'Form', 'page' => 'Page', 'language' => 'Visitor language', 'project' => 'Project', 'unit' => 'Unit',
-        'unit_type' => 'Unit type', 'brochure' => 'Brochure', 'property' => 'Property', 'campaign' => 'Campaign',
+        'unit_type' => 'Unit type', 'brochure' => 'Brochure', 'property' => 'Property', 'agent' => 'Agent', 'campaign' => 'Campaign',
         'yes' => 'Yes', 'no' => 'No', 'en' => 'English', 'ar' => 'Arabic', 'actor' => 'Website form',
     ],
 ];
 
-/** A catalog name (project or unit type) in $lang, else the stored value. */
+/** A catalog name (project, unit type or agent) in $lang, else the stored value. */
 function dsb_catalog_name(array $spec, string $group, string $value, string $lang): string
 {
     $names = $spec['catalog'][$group][$value] ?? null;
@@ -240,7 +240,8 @@ function dsb_lead_notes(array $lead, array $spec): string
     ];
     foreach ($lead['context'] as $name => $value) {
         $shown = $name === 'project' ? dsb_catalog_name($spec, 'projects', $value, $lang)
-            : ($name === 'unit_type' ? dsb_catalog_name($spec, 'unitTypes', $value, $lang) : $value);
+            : ($name === 'unit_type' ? dsb_catalog_name($spec, 'unitTypes', $value, $lang)
+                : ($name === 'agent' ? dsb_catalog_name($spec, 'agents', $value, $lang) : $value));
         $lines[] = $l[$name] . ': ' . $shown;
     }
     foreach ($lead['answers'] as $answer) {

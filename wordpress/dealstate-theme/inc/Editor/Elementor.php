@@ -118,7 +118,7 @@ final class Elementor {
 	}
 
 	/**
-	 * The page of the site a page key stands for: detail pages show the first project or property.
+	 * The page of the site a page key stands for: detail pages show the first project, property or agent.
 	 *
 	 * @param string $key Page key.
 	 * @return array
@@ -135,6 +135,7 @@ final class Elementor {
 			'path'     => Site::PAGE_PATH[ $key ] ?? $key,
 			'project'  => null,
 			'property' => null,
+			'agent'    => null,
 		);
 	}
 

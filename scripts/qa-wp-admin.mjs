@@ -7,7 +7,9 @@
  * Imports dev-skyline's demo content first (tests/content-roundtrip.php). Then, as an editor would:
  * - a new listing in English and Arabic is published and reads back as entered;
  * - a rental without a rent period stays a draft and the editor says why;
- * - a unit added to a project in the units table becomes a property post of its own, and removing it deletes it.
+ * - a unit added to a project in the units table becomes a property post of its own, and removing it deletes it;
+ * - a new agent (profile page content) in English and Arabic reads back as entered, with a neighbourhood, and a
+ *   listing assigned to the agent keeps the agent's address.
  * Then the theme's own admin markup is checked with axe-core (WCAG 2.1 A and AA), with the admin in English and
  * in Arabic: the listing and project editor boxes, "Site pages", "Import a demo" and an agent's profile fields.
  * (WordPress's own screens around them are WordPress's.)
@@ -122,6 +124,50 @@ check(
 check(await page.locator('.dsb-errors').getByText('rent_period').isVisible(), 'the editor says what to fix');
 await shot('listing-invalid');
 
+// 2b. A new agent, then a listing assigned to them.
+await page.goto(`${base}/wp-admin/post-new.php?post_type=dsb_agent`);
+await noWarnings('new agent');
+await f('name][en').fill('Huda Al-Shehri');
+await f('name][ar').fill('هدى الشهري');
+await f('role][en').fill('Senior adviser');
+await f('role][ar').fill('مستشارة أولى');
+await f('region][en').fill('Riyadh');
+await f('region][ar').fill('الرياض');
+await f('bio][en').fill('Huda sells family homes in north Riyadh.\nShe answers within the hour.');
+await f('bio][ar').fill('تبيع هدى المنازل العائلية شمال الرياض.');
+await f('fal').fill('1100000999');
+await f('phone').fill('+966 50 000 0099');
+await f('email').fill('huda@example.com');
+await f('years').fill('6');
+await f('closed_sar').fill('48,000,000');
+await f('response_minutes').fill('20');
+await f('photo').evaluate((input) => (input.value = 'media/team/1.jpg'));
+await page.locator('#dsb-agent-areas .dsb-row-add').click();
+await page.locator('[name="dsb[areas][n0][name][en]"]').fill('Al Malqa');
+await page.locator('[name="dsb[areas][n0][name][ar]"]').fill('الملقا');
+await shot('agent-new');
+await Promise.all([page.waitForURL(/post\.php\?post=\d+&action=edit/), page.click('#publish')]);
+await noWarnings('agent saved');
+const agentPostId = Number(new URL(page.url()).searchParams.get('post'));
+const agentBack = php(
+  `echo wp_json_encode( array( get_post_status( ${agentPostId} ), DealState\\Content\\Store::agent( ${agentPostId} ) ) );`,
+);
+const a = agentBack[1];
+check(agentBack[0] === 'publish', `agent published (${agentBack[0]})`);
+check(a.slug === 'huda-al-shehri' && a.name.ar === 'هدى الشهري', `agent slug and names (${a.slug})`);
+check(a.bio.en.includes('\n') && a.role.ar === 'مستشارة أولى', 'agent biography and role');
+check(a.phone === '+966500000099' && a.fal === '1100000999', `agent phone and licence (${a.phone})`);
+check(a.closed_sar === 48000000 && a.years === 6 && a.response_minutes === 20, 'agent figures');
+check(a.areas.length === 1 && a.areas[0].name.ar === 'الملقا', 'agent neighbourhood');
+await page.goto(`${base}/wp-admin/post.php?post=${listingId}&action=edit`);
+await f('agent').selectOption('huda-al-shehri');
+await Promise.all([page.waitForURL(/post\.php\?post=\d+&action=edit/), page.click('#publish')]);
+check(
+  php(`echo wp_json_encode( DealState\\Content\\Store::property( ${listingId} )['agent'] ?? null );`) ===
+    'huda-al-shehri',
+  'the listing keeps its agent',
+);
+
 // 3. A unit added in a project's units table, then removed.
 const projectId = Number(
   wp(
@@ -205,6 +251,10 @@ for (const locale of ['en_US', 'ar']) {
   const lang = locale === 'ar' ? 'ar' : 'en';
   await audit(`${lang} new listing`, '/wp-admin/post-new.php?post_type=property', editors);
   await audit(`${lang} project`, `/wp-admin/post.php?post=${projectId}&action=edit`, projectBoxes);
+  await audit(`${lang} agent`, `/wp-admin/post.php?post=${agentPostId}&action=edit`, [
+    '#dsb-agent',
+    '#dsb-agent-areas',
+  ]);
   await audit(`${lang} site pages`, '/wp-admin/themes.php?page=dealstate-pages', ['#wpbody-content .wrap']);
   await audit(`${lang} import a demo`, '/wp-admin/themes.php?page=dealstate-import', ['#wpbody-content .wrap']);
   await audit(`${lang} agent profile fields`, `/wp-admin/user-edit.php?user_id=${agentId}`, ['#dsb-profile']);

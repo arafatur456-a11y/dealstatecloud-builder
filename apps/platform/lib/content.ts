@@ -1,5 +1,5 @@
 /**
- * Saving projects and listings (the site's content). Each save changes one item in a transaction that locks
+ * Saving projects, listings and agents (the site's content). Each save changes one item in a transaction that locks
  * the site row: it checks the whole site again, keeps the builder's references valid when an item is renamed
  * or deleted, gives new listings and units their ERP ids, and puts the ERP changes in the outbox.
  *
@@ -9,11 +9,13 @@
 import { createHash } from 'node:crypto';
 import { and, eq } from 'drizzle-orm';
 import {
+  agentSchema,
   describeIssue,
   projectSchema,
   propertySchema,
   siteContentSchema,
   validateSite,
+  type Agent,
   type FieldDef,
   type Problem,
   type Project,
@@ -42,7 +44,7 @@ export type ContentResult =
       key: string;
       etag: string | null;
       /** The item as stored (with the ids the platform gave), null after a delete. */
-      item: Project | Property | null;
+      item: Project | Property | Agent | null;
       revision: number;
       updatedAt: string;
       erpChanges: number;
@@ -175,7 +177,9 @@ async function apply(
         ? null
         : result.prefix.startsWith('projects.')
           ? content.data.projects.find((p) => p.slug === result.key)
-          : content.data.properties.find((p) => String(p.property_id) === result.key);
+          : result.prefix.startsWith('agents.')
+            ? content.data.agents.find((a) => a.slug === result.key)
+            : content.data.properties.find((p) => String(p.property_id) === result.key);
     return {
       ok: true,
       key: result.key,
@@ -234,6 +238,7 @@ export function deleteProject(db: Db, site: SiteRow, slug: string): Promise<Cont
     if (!content.projects.some((p) => p.slug === slug)) return { ok: false, reason: 'not-found' };
     return {
       content: {
+        ...content,
         projects: content.projects.filter((p) => p.slug !== slug),
         properties: content.properties.map((p) => {
           if (p.project !== slug) return p;
@@ -292,6 +297,96 @@ export function deleteProperty(db: Db, site: SiteRow, id: number): Promise<Conte
       content: { ...content, properties: content.properties.filter((p) => p.property_id !== id) },
       config: renameRefs(config, manifest, 'properties', id, null),
       key: String(id),
+      prefix: null,
+    };
+  });
+}
+
+/**
+ * The config with a design's links to an agent (text fields named "agent", such as a team member's) renamed
+ * (to) or cleared (to = null). Null when nothing changed.
+ */
+export function renameAgentLinks(
+  config: SiteConfig,
+  manifest: TemplateManifest,
+  from: string,
+  to: string | null,
+): SiteConfig | null {
+  const next = structuredClone(config);
+  let changed = false;
+  const defs = new Map(manifest.sections.map((d) => [d.type, d]));
+  const walk = (fields: Record<string, FieldDef>, data: Record<string, unknown>) => {
+    for (const [key, field] of Object.entries(fields)) {
+      const value = data[key];
+      if (field.kind === 'text' && key === 'agent' && value === from) {
+        changed = true;
+        if (to === null) delete data[key];
+        else data[key] = to;
+      }
+      if (field.kind === 'list' && Array.isArray(value))
+        for (const item of value)
+          if (item && typeof item === 'object') walk(field.item, item as Record<string, unknown>);
+    }
+  };
+  for (const page of Object.values(next.pages))
+    for (const section of page?.sections ?? []) {
+      const def = defs.get(section.type);
+      if (def) walk(def.fields, section.data as Record<string, unknown>);
+    }
+  return changed ? next : null;
+}
+
+/** Creates (slug null) or replaces an agent; a new slug renames it on their listings and team rows too. */
+export function saveAgent(
+  db: Db,
+  site: SiteRow,
+  slug: string | null,
+  etag: string | null,
+  input: unknown,
+): Promise<ContentResult> {
+  return apply(db, site, (content, config, manifest) => {
+    const parsed = parseItem<Agent>(agentSchema, input);
+    if (!parsed.ok) return { ok: false, reason: 'invalid', problems: parsed.problems };
+    const agent = parsed.value;
+    const index = slug === null ? -1 : content.agents.findIndex((a) => a.slug === slug);
+    if (slug !== null && index < 0) return { ok: false, reason: 'not-found' };
+    const old = index >= 0 ? content.agents[index]! : null;
+    if (old && etagOf(old) !== etag) return { ok: false, reason: 'conflict', etag: etagOf(old) };
+    const agents = [...content.agents];
+    let properties = content.properties;
+    let nextConfig: SiteConfig | null = null;
+    if (old) {
+      agents[index] = agent;
+      if (old.slug !== agent.slug) {
+        properties = properties.map((p) => (p.agent === old.slug ? { ...p, agent: agent.slug } : p));
+        nextConfig = renameAgentLinks(config, manifest, old.slug, agent.slug);
+      }
+    } else agents.push(agent);
+    return {
+      content: { ...content, agents, properties },
+      config: nextConfig,
+      key: agent.slug,
+      prefix: `agents.${old ? index : agents.length - 1}`,
+    };
+  });
+}
+
+/** Removes an agent: their listings keep going without one, team rows stop linking to them. */
+export function deleteAgent(db: Db, site: SiteRow, slug: string): Promise<ContentResult> {
+  return apply(db, site, (content, config, manifest) => {
+    if (!content.agents.some((a) => a.slug === slug)) return { ok: false, reason: 'not-found' };
+    return {
+      content: {
+        ...content,
+        agents: content.agents.filter((a) => a.slug !== slug),
+        properties: content.properties.map((p) => {
+          if (p.agent !== slug) return p;
+          const { agent: _gone, ...rest } = p;
+          return rest;
+        }),
+      },
+      config: renameAgentLinks(config, manifest, slug, null),
+      key: slug,
       prefix: null,
     };
   });

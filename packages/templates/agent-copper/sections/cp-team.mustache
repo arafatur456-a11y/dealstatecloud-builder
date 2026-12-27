@@ -7,9 +7,10 @@
       {{#data.members.length}}
       <ul class="cp-team__members" role="list">
         {{#data.members}}
-        <li class="cp-member" data-reveal>
+        <li class="cp-member{{#agent}} cp-member--link{{/agent}}" data-reveal>
           {{#photo}}<img src="{{photo}}" alt="" width="120" height="120" loading="lazy">{{/photo}}
-          <p><strong>{{name}}</strong>{{#role}}<span>{{role}}</span>{{/role}}</p>
+          <p>{{#agent}}<a class="cp-member__link" href="{{site.links.agents.url}}{{agent}}/"><strong><bdi>{{name}}</bdi></strong></a>{{/agent}}{{^agent}}<strong><bdi>{{name}}</bdi></strong>{{/agent}}{{#role}}<span>{{role}}</span>{{/role}}</p>
+          {{#agent}}<svg class="icon icon--flip cp-member__go" aria-hidden="true"><use href="#i-arrow"></use></svg>{{/agent}}
         </li>
         {{/data.members}}
       </ul>

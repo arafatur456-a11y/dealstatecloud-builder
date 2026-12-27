@@ -85,7 +85,11 @@ lists repeat the same names inside each item.
 | `dsb-listings-grid` | home, listings, property, about        | shared: `eyebrow`, `title`, `intro`, `source` (listings), `filters`, `layout`, `cta`. Copper's own card: photo with price and title over it |
 | `dsb-cp-districts`  | home, about, listings                  | `eyebrow`, `title`*, `intro`, `cta`, `items[]` (max 9) → `name`*, `city`, `note`, `image`, `link`                   |
 | `dsb-cp-services`   | home, about, contact                   | `eyebrow`, `title`*, `intro`, `items[]` (max 4, numbered /01…) → `title`*, `text`, `link`                         |
-| `dsb-cp-team`       | home, about                            | `eyebrow`, `title`*, `text`, `cta`, `image`, `members[]` (max 6) → `name`*, `role`, `photo`                        |
+| `dsb-cp-team`       | home, about, agents                    | `eyebrow`, `title`*, `text`, `cta`, `image`, `members[]` (max 6) → `name`*, `role`, `photo`, `agent` (an agent's address, e.g. `faisal-al-otaibi`: the row links to `/agents/<agent>/`) |
+| `dsb-cp-agent-profile`  | agent                              | `eyebrow`, `back` (link), `stats` (toggle). Name, portrait, role, region, FAL licence, languages, bio, phone, WhatsApp, email and the four figures come from the agent (§7b) |
+| `dsb-cp-agent-listings` | agent                              | `eyebrow`, `title`*, `intro`, `cta`, `empty`. The cards are the agent's available and reserved listings                     |
+| `dsb-cp-agent-areas`    | agent                              | `eyebrow`, `title`*, `intro`. The cards are the agent's `areas`, each linking to `/properties?q=<district>`         |
+| `dsb-cp-agent-contact`  | agent                              | `eyebrow`, `title`*, `intro`, `form`* (default `agent`). The lead carries the agent's address as `agent`            |
 | `dsb-testimonials`  | home, about, listings, contact         | shared fields `eyebrow`, `title`, `items[]` → `quote`, `name`, `role`, `rating`. Copper draws them as a carousel  |
 | `dsb-cp-journal`    | home, about                            | `eyebrow`, `title`*, `intro`, `cta`, `items[]` (max 6) → `topic`, `date`, `title`*, `summary`, `image`, `link`      |
 | `dsb-cp-valuation`  | all but the hero's | `eyebrow`, `title`*, `text`, `points[]` → `text`, `areas[]` (max 40) → `city`*, `district`*, `sale`* (SAR/m²), `rent` (SAR/m²/year), `spread` (%), `note`, `form`* (default `valuation`), `image` |
@@ -152,6 +156,7 @@ static site: the PHP ERP bridge). The ERP secret is never sent to the browser.
 | `financing`  | `contact`   | name*, phone*, budget (filled by the calculator) | category `buyer`, stage `new`, tag `financing` |
 | `newsletter` | `contact`   | name*, email*                              | category `buyer`, stage `new`, tag `newsletter` |
 | `viewing`    | `viewing`   | name*, phone*, preferred day (property page) | category `buyer`, stage `hot`, tag `viewing` |
+| `agent`      | `viewing`   | name*, phone*, email, question (agent page) | category `buyer`, stage `new`, tag `agent-profile`; the deal notes name the agent |
 
 Forms are part of the site config: edited in the builder, and brought into WordPress with the design's import.
 The widget's `form` field picks which one a band shows.
@@ -182,6 +187,31 @@ these **field names**. ACF then reads and writes the same meta.
 | Features          | taxonomy `property_feature` (keys such as `pool`, `sea_view`) | Taxonomy field (checkbox)                 |
 
 The `_dsb_*` fields hold bilingual or structured values. Keep editing them in the theme's listing editor.
+
+## 7b. Agent profiles (and ACF)
+
+Each agent has a page at `/en/agents/<slug>/` and `/ar/agents/<slug>/` (the design's `agent` page, its sections as
+in §5). In WordPress an agent is a post of the `dsb_agent` type (**Agents** in the admin menu), edited in both
+languages in the theme's agent editor and imported with the demo. A listing names its agent in the listing
+editor (**Agent (profile page)**), stored as the agent's slug. The agent's page lists those listings.
+
+Agents with a WordPress account (Houzez roles, `/agents/<user>/`) keep their account profile. If an agent post
+and an account have the same address, the agent post's page is shown.
+
+| Data                 | Meta key (on `dsb_agent`)       | ACF Free field (name → type)                         |
+| -------------------- | ------------------------------- | ---------------------------------------------------- |
+| Name, role, region, languages, bio (AR+EN) | `_dsb_agent_name`, `_dsb_agent_role`, `_dsb_agent_region`, `_dsb_agent_languages`, `_dsb_agent_bio` | keep the theme's editor: the fields are bilingual JSON `{en, ar}` |
+| Portrait             | `_dsb_agent_photo` (`wp:<id>`) and the featured image | Image (the featured image)                    |
+| FAL licence (REGA)   | `_dsb_agent_fal` (10 digits)    | `_dsb_agent_fal` → Text                              |
+| Phone, WhatsApp      | `_dsb_agent_phone`, `_dsb_agent_whatsapp` (`+9665…`) | `_dsb_agent_phone` → Text, `_dsb_agent_whatsapp` → Text |
+| Email                | `_dsb_agent_email`              | `_dsb_agent_email` → Email                           |
+| Years in the market  | `_dsb_agent_years`              | `_dsb_agent_years` → Number                          |
+| Closed volume (SAR)  | `_dsb_agent_closed`             | `_dsb_agent_closed` → Number                         |
+| Usual reply (minutes)| `_dsb_agent_response`           | `_dsb_agent_response` → Number                       |
+| Neighbourhoods       | `_dsb_agent_areas` (list of `{name, city, image}`) | read-only in ACF (Repeater is ACF Pro)    |
+| Listing → agent      | `_dsb_agent_slug` (on `property`) | `_dsb_agent_slug` → Text (the agent's slug)        |
+
+`_dsb_agent` on a listing stays the account agent's user id (§ Profiles in the theme README). It is a separate key.
 
 ## 8. Photographs
 

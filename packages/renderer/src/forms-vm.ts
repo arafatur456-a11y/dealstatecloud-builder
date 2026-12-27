@@ -19,6 +19,8 @@ export interface FormContext {
   content: SiteContent;
   /** Listing the form is shown for (property pages): sent with the lead as "property". */
   property?: string | null;
+  /** Agent the form is shown for (agent profile pages): sent with the lead as "agent". */
+  agent?: string | null;
   /** Gated brochure download revealed after a successful submit. */
   download?: string;
 }
@@ -98,6 +100,7 @@ export function formVM(key: string, form: LeadForm, ctx: FormContext, locale: Lo
   const hidden: { name: string; value: string }[] = [{ name: 'purpose', value: form.purpose }];
   if (ctx.project) hidden.push({ name: 'project', value: ctx.project.slug });
   if (ctx.property) hidden.push({ name: 'property', value: ctx.property });
+  if (ctx.agent) hidden.push({ name: 'agent', value: ctx.agent });
   return {
     id: `${ctx.idPrefix}-form`,
     key,

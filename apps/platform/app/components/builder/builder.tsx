@@ -411,6 +411,7 @@ export function Builder({ site, manifest, config: initial, content, lang }: Prop
                 ) : (
                   <>
                     {page === 'project' ? <p className="mb-3 text-xs text-muted">{t('page.detailNote')}</p> : null}
+                    {page === 'agent' ? <p className="mb-3 text-xs text-muted">{t('page.agentNote')}</p> : null}
                     <SectionList
                       sections={sections}
                       manifest={manifest}

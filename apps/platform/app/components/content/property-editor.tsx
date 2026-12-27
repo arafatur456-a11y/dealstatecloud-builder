@@ -1,6 +1,6 @@
 'use client';
 /** One listing: what the site shows and what the ERP matches client requests against. */
-import type { Project, Property } from '@dsb/schema';
+import type { Agent, Project, Property } from '@dsb/schema';
 import type { CT } from '../../../lib/content-i18n';
 import { propertyFields, withValue, type NewProperty } from '../../../lib/content-model';
 import { GeoEditor, inputClass, ItemFields, KeysEditor, PlainField } from './widgets';
@@ -8,17 +8,19 @@ import { GeoEditor, inputClass, ItemFields, KeysEditor, PlainField } from './wid
 export function PropertyEditor({
   property,
   projects,
+  agents = [],
   onChange,
   ct,
   features,
 }: {
   property: NewProperty & { property_id?: number };
   projects: readonly Project[];
+  agents?: readonly Agent[];
   onChange: (next: NewProperty & { property_id?: number }) => void;
   ct: CT;
   features: { key: string; label: string }[];
 }) {
-  const fields = propertyFields(projects);
+  const fields = propertyFields(projects, agents);
   const before = fields.findIndex((f) => f.key === 'type');
   // Rent needs a period, sale has none; a sold listing is for sale and a rented one for rent.
   const change = (next: typeof property) => {

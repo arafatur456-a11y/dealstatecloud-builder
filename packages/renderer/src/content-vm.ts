@@ -1,4 +1,4 @@
-import type { Language, Project, Property } from '@dsb/schema';
+import type { Agent, Language, Project, Property } from '@dsb/schema';
 import type { MediaRegistry } from './media';
 import { inlineJson, richText } from './html';
 import type { Locale } from './strings';
@@ -254,3 +254,87 @@ export function propertyVM(property: Property, locale: Locale, media: MediaRegis
   };
 }
 export type PropertyVM = ReturnType<typeof propertyVM>;
+
+/** "+966500000000" → "+966 50 000 0000"; other countries keep their E.164 form. */
+export function displayPhone(phone: string): string {
+  const saudi = /^\+966(5\d)(\d{3})(\d{4})$/.exec(phone) ?? /^\+966(1\d)(\d{3})(\d{4})$/.exec(phone);
+  if (saudi) return `+966 ${saudi[1]} ${saudi[2]} ${saudi[3]}`;
+  const toll = /^\+?(800|920)(\d{3})(\d{3,4})$/.exec(phone);
+  return toll ? `${toll[1]} ${toll[2]} ${toll[3]}` : phone;
+}
+
+/**
+ * An agent as their profile page and team sections see them. `listings` are the listings that name the agent and
+ * are still on the market; `areas` link to the site's listings in each neighbourhood.
+ */
+export function agentVM(agent: Agent, locale: Locale, media: MediaRegistry, properties: readonly Property[]) {
+  const lang = locale.lang;
+  const own = properties.filter((p) => p.agent === agent.slug);
+  const active = own.filter((p) => p.status === 'available' || p.status === 'reserved');
+  const closed = own.length - active.length;
+  const stats: { key: string; value: string; label: string }[] = [
+    { key: 'listings', value: locale.number(active.length), label: locale.t('agent.statListings') },
+  ];
+  if (agent.closed_sar)
+    stats.push({
+      key: 'closed',
+      value: locale.t('agent.closedValue', { amount: locale.number(Math.round(agent.closed_sar / 1_000_000)) }),
+      label: locale.t('agent.statClosed'),
+    });
+  if (agent.years !== undefined)
+    stats.push({ key: 'years', value: locale.number(agent.years), label: locale.t('agent.statYears') });
+  if (agent.response_minutes)
+    stats.push({
+      key: 'response',
+      value:
+        agent.response_minutes < 60
+          ? locale.plural('agent.minutes', agent.response_minutes)
+          : locale.plural('agent.hours', Math.round(agent.response_minutes / 60)),
+      label: locale.t('agent.statResponse'),
+    });
+  const digitsOnly = (phone: string) => phone.replace(/[^\d]/g, '');
+  const name = agent.name[lang];
+  return {
+    slug: agent.slug,
+    url: pageUrl(lang, `agents/${agent.slug}`),
+    name,
+    role: agent.role[lang],
+    region: agent.region?.[lang] ?? '',
+    bioHtml: richText(agent.bio[lang]),
+    photo: media.url(agent.photo),
+    fal: agent.fal ?? '',
+    falLabel: agent.fal ? locale.t('agent.fal', { fal: agent.fal }) : '',
+    languages: agent.languages?.[lang] ?? '',
+    phone: agent.phone ?? '',
+    phoneHref: agent.phone ? `tel:${agent.phone}` : '',
+    phoneDisplay: agent.phone ? displayPhone(agent.phone) : '',
+    whatsappHref: agent.whatsapp
+      ? `https://wa.me/${digitsOnly(agent.whatsapp)}?text=${encodeURIComponent(locale.t('agent.whatsappText', { name }))}`
+      : '',
+    email: agent.email ?? '',
+    emailHref: agent.email ? `mailto:${agent.email}` : '',
+    hasContact: Boolean(agent.phone || agent.whatsapp || agent.email),
+    stats,
+    listings: active.map((p) => propertyVM(p, locale, media)),
+    hasListings: active.length > 0,
+    listingsLabel:
+      active.length === 1
+        ? locale.t('listings.one')
+        : locale.t('listings.count', { count: locale.number(active.length) }),
+    closedCount: closed,
+    areas: agent.areas.map((area) => {
+      const homes = properties.filter((p) => p.district.en === area.name.en).length;
+      return {
+        name: area.name[lang],
+        city: area.city?.[lang] ?? '',
+        image: media.url(area.image),
+        url: `${pageUrl(lang, 'properties')}?q=${encodeURIComponent(area.name[lang])}`,
+        homes,
+        homesLabel:
+          homes === 1 ? locale.t('listings.one') : locale.t('listings.count', { count: locale.number(homes) }),
+      };
+    }),
+    hasAreas: agent.areas.length > 0,
+  };
+}
+export type AgentVM = ReturnType<typeof agentVM>;
