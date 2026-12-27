@@ -1651,6 +1651,296 @@ html:not(.js) [data-valuator-tool] {
   }
 }
 
+/* ---------- Home finance calculator ---------- */
+
+.cp-finance {
+  background: var(--cp-cream);
+}
+
+.cp-finance__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.cp-finance__text {
+  position: sticky;
+  inset-block-start: 7rem;
+}
+
+.cp-finance__text h2 {
+  margin-block: var(--space-3);
+}
+
+.cp-finance__note {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  margin-block-start: var(--space-5);
+  padding: var(--space-4);
+  border: 1px solid rgb(0 0 0 / 0.06);
+  border-radius: var(--cp-radius);
+  background: var(--cp-paper);
+  font-size: var(--fs-sm);
+}
+
+.cp-finance__note .icon {
+  flex: none;
+  margin-block-start: 0.2rem;
+  color: var(--cp-copper-deep);
+}
+
+.cp-finance__card {
+  min-inline-size: 0;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  border: 1px solid rgb(0 0 0 / 0.06);
+  border-radius: calc(var(--cp-radius) + 4px);
+  background: var(--cp-paper);
+  box-shadow: var(--card-shadow);
+}
+
+.cp-finance__presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block-end: var(--space-5);
+}
+
+.cp-finance__preset {
+  padding: 0.55rem 1rem;
+  border: 1px solid rgb(0 0 0 / 0.12);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cp-ink);
+  font: inherit;
+  font-size: var(--fs-sm);
+  cursor: pointer;
+  transition:
+    background-color 0.3s var(--ease),
+    color 0.3s var(--ease),
+    border-color 0.3s var(--ease);
+}
+
+.cp-finance__preset:hover {
+  border-color: var(--cp-ink);
+}
+
+.cp-finance__preset[aria-pressed='true'] {
+  border-color: var(--cp-ink);
+  background: var(--cp-ink);
+  color: var(--cp-cream);
+}
+
+.cp-finance__preset:focus-visible {
+  outline: 2px solid var(--cp-copper-deep);
+  outline-offset: 2px;
+}
+
+.cp-finance__inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4) var(--space-5);
+}
+
+.cp-finance__inputs .field {
+  margin: 0;
+  min-inline-size: 0;
+}
+
+.cp-finance__wide {
+  grid-column: 1 / -1;
+}
+
+.cp-finance__unit {
+  color: var(--c-muted);
+  font-weight: 400;
+}
+
+.cp-finance__pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(7.5rem, 11rem);
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.cp-finance input.num {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Numbers are typed left to right in both languages; in Arabic they sit at the start of the field. */
+[dir='rtl'] .cp-finance input[dir='ltr'] {
+  text-align: right;
+}
+
+.cp-finance__hint {
+  margin: var(--space-2) 0 0;
+  font-size: var(--fs-xs);
+  color: var(--c-muted);
+}
+
+.cp-finance__result {
+  margin-block-start: var(--space-5);
+  padding: var(--space-5);
+  border-radius: var(--cp-radius);
+  background: var(--cp-ink);
+  color: var(--cp-cream);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+}
+
+.cp-finance__label {
+  margin: 0;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cp-on-dark);
+}
+
+:root:lang(ar) .cp-finance__label {
+  letter-spacing: 0;
+}
+
+.cp-finance__monthly {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.6rem;
+  margin: var(--space-2) 0 var(--space-4);
+}
+
+.cp-finance__monthly bdi {
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 1.3rem + 1.8vw, 2.6rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: var(--cp-copper-light);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+:root:lang(ar) .cp-finance__monthly bdi {
+  letter-spacing: 0;
+}
+
+.cp-finance__monthly span {
+  color: var(--cp-on-dark);
+}
+
+.cp-finance__bar {
+  --principal: 50%;
+  block-size: 0.5rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.14);
+}
+
+/* Fills from the start of the line: left in English, right in Arabic. */
+.cp-finance__bar span {
+  display: block;
+  inline-size: var(--principal);
+  block-size: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--cp-copper-deep), var(--cp-copper-light));
+  transition: inline-size 0.6s var(--ease);
+}
+
+[dir='rtl'] .cp-finance__bar span {
+  background: linear-gradient(270deg, var(--cp-copper-deep), var(--cp-copper-light));
+}
+
+.cp-finance__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-sm);
+  color: var(--cp-on-dark);
+}
+
+.cp-finance__legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cp-finance__legend bdi {
+  color: var(--cp-cream);
+}
+
+.cp-finance__dot {
+  inline-size: 0.6rem;
+  block-size: 0.6rem;
+  border-radius: 50%;
+  background: var(--cp-copper-light);
+}
+
+.cp-finance__dot--profit {
+  background: rgb(255 255 255 / 0.3);
+}
+
+.cp-finance__facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: var(--space-4) 0 0;
+  padding-block-start: var(--space-4);
+  border-block-start: 1px solid rgb(255 255 255 / 0.08);
+}
+
+.cp-finance__facts dt {
+  font-size: var(--fs-xs);
+  color: var(--cp-on-dark);
+}
+
+.cp-finance__facts dd {
+  margin: 0.25rem 0 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.cp-finance__send {
+  margin-block-start: var(--space-5);
+}
+
+.cp-finance__send .c-lead__form-title {
+  margin-block: 0 var(--space-2);
+  font-size: var(--fs-h3);
+}
+
+.cp-finance__send .c-lead__form-intro {
+  margin-block: 0 var(--space-4);
+  color: var(--c-muted);
+}
+
+@media (max-width: 900px) {
+  .cp-finance__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cp-finance__text {
+    position: static;
+  }
+}
+
+@media (max-width: 560px) {
+  .cp-finance__inputs,
+  .cp-finance__facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cp-finance__pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cp-finance__bar span {
+    transition: none;
+  }
+}
+
 /* ---------- Newsletter, joined to the footer ---------- */
 
 .cp-newsletter {

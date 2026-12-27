@@ -365,6 +365,26 @@ const forms = {
       'شكراً لك. سيتصل بك مستشار خلال يوم بتقدير مُراجَع.',
     ),
   },
+  // The finance calculator writes its figures into "details"; contact details are asked only to send them.
+  financing: {
+    purpose: 'contact',
+    title: L('Talk to a financing adviser', 'تحدث إلى مستشار تمويل'),
+    intro: L(
+      'We compare offers from Saudi banks for this budget and call you within a day.',
+      'نقارن عروض البنوك السعودية لهذه الميزانية ونتصل بك خلال يوم.',
+    ),
+    fields: [
+      agent.valuation.fields[0],
+      agent.valuation.fields[1],
+      { name: 'details', kind: 'textarea', label: L('Your budget', 'ميزانيتك') },
+    ],
+    submitLabel: L('Send my estimate', 'أرسل تقديري'),
+    success: L(
+      'Thank you. A financing adviser will call you within a day.',
+      'شكراً لك. سيتصل بك مستشار تمويل خلال يوم.',
+    ),
+    erp: { category: 'buyer', opportunity_stage: 'new', tag: 'financing' },
+  },
   newsletter: {
     purpose: 'contact',
     title: L('Monthly market letter', 'نشرة السوق الشهرية'),
@@ -822,6 +842,53 @@ pages.sell = {
     newsletter(),
   ],
 };
+// Typical home prices per neighbourhood (SAR), for the finance calculator and its ?area= links.
+const AREAS = [
+  ['hittin', district.hittin, 3600000],
+  ['malqa', district.malqa, 3200000],
+  ['yasmin', district.yasmin, 2400000],
+  ['obhur', district.obhur, 4200000],
+  ['shati', district.shati, 3900000],
+  ['corniche', district.corniche, 1900000],
+];
+const mortgageSection = (uid) => ({
+  uid,
+  type: 'cp-mortgage',
+  data: {
+    eyebrow: h('Home finance', 'التمويل العقاري'),
+    title: h('What would your monthly instalment be?', 'كم سيكون قسطك الشهري؟'),
+    intro: h(
+      'Pick a neighbourhood or a budget and adjust the down payment, term and profit rate. The figures update as you go.',
+      'اختر حياً أو ميزانية وعدّل الدفعة الأولى والمدة ونسبة الربح. تتحدث الأرقام فوراً.',
+    ),
+    note: h(
+      'Saudi banks usually finance up to 90% of a first home (10% down) and 70% of other homes. Rates here are estimates; your bank sets the final profit rate.',
+      'تموّل البنوك السعودية عادة حتى 90٪ من المنزل الأول (دفعة 10٪) و70٪ من غيره. النسب هنا تقديرية، ويحدد البنك نسبة الربح النهائية.',
+    ),
+    price: 2400000,
+    down: 20,
+    downNote: h('First home: from 10%. Second home: from 30%.', 'المنزل الأول: من 10٪. المنزل الثاني: من 30٪.'),
+    rate: 5.5,
+    years: 25,
+    areas: AREAS.map(([slug, name, price]) => ({ name, slug, price })),
+    presets: [
+      { label: h('First home · 1.2M', 'المنزل الأول · 1.2 مليون'), price: 1200000, down: 10, years: 25 },
+      { label: h('Family villa · 3.5M', 'فيلا عائلية · 3.5 مليون'), price: 3500000, down: 20, years: 25 },
+      { label: h('Investment flat · 900K', 'شقة استثمارية · 900 ألف'), price: 900000, down: 30, years: 15 },
+    ],
+    form: 'financing',
+  },
+});
+// On this page each neighbourhood opens the calculator on itself.
+const neighbourhoodCards = districts('neighbourhood-list', link('All properties', 'جميع العقارات', '/properties'));
+neighbourhoodCards.data.items = neighbourhoodCards.data.items.map((item, index) => ({
+  ...item,
+  link: link(
+    `Finance a home in ${item.name.en}`,
+    `موّل منزلاً في ${item.name.ar}`,
+    `/neighbourhoods?area=${AREAS[index][0]}#mortgage`,
+  ),
+}));
 pages.neighbourhoods = {
   sections: [
     hero(
@@ -834,7 +901,8 @@ pages.neighbourhoods = {
       ),
       media.districts.yasmin,
     ),
-    districts('neighbourhood-list', link('All properties', 'جميع العقارات', '/properties')),
+    neighbourhoodCards,
+    mortgageSection('mortgage'),
     stats('neighbourhood-numbers'),
     {
       uid: 'neighbourhood-homes',

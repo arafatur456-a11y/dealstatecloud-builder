@@ -89,6 +89,7 @@ lists repeat the same names inside each item.
 | `dsb-testimonials`  | home, about, listings, contact         | shared fields `eyebrow`, `title`, `items[]` → `quote`, `name`, `role`, `rating`. Copper draws them as a carousel  |
 | `dsb-cp-journal`    | home, about                            | `eyebrow`, `title`*, `intro`, `cta`, `items[]` (max 6) → `topic`, `date`, `title`*, `summary`, `image`, `link`      |
 | `dsb-cp-valuation`  | all but the hero's | `eyebrow`, `title`*, `text`, `points[]` → `text`, `areas[]` (max 40) → `city`*, `district`*, `sale`* (SAR/m²), `rent` (SAR/m²/year), `spread` (%), `note`, `form`* (default `valuation`), `image` |
+| `dsb-cp-mortgage`   | all but the hero's | `eyebrow`, `title`*, `intro`, `note`, `price`* (SAR), `down`* (%), `downNote`, `rate`* (% a year), `years`* (5–30), `areas[]` (max 20) → `name`*, `slug`*, `price`* (SAR), `presets[]` (max 4) → `label`*, `price`*, `down`*, `years`*, `form` (the demo uses `financing`) |
 | `dsb-cp-newsletter` | home, about, contact, listings, property | `title`*, `text`, `form`* (default `newsletter`)                                                               |
 
 Sections other than the hero can also go on the four menu pages: `sell`, `neighbourhoods`, `agents` and `journal`.
@@ -113,6 +114,18 @@ estimate. The choices and the range go in the form's `details` field, which the 
 ERP lead (owner, `valuation`) carries them in its notes. With no districts, or without JavaScript, the section shows
 the form alone.
 
+**Home finance calculator.** `dsb-cp-mortgage` (on the Neighbourhoods page in the demo) estimates the monthly
+instalment, the financed amount, the total profit and the total repaid as you type, with a bar showing principal
+against profit (it fills from the start of the line: left in English, right in Arabic). Figures are in `<bdi>` with
+tabular numbers; prices are typed left to right in both languages. The down payment is a slider in % and a field
+in SAR, each following the other. A neighbourhood from `areas[]` sets its typical price, and a link with
+`?area=<slug>` opens the calculator on it (the neighbourhood cards link to `/neighbourhoods?area=hittin#mortgage`
+and so on). `presets[]` are quick budgets that set price, down payment and term. The instalment is a standard
+monthly annuity: loan × r / (1 − (1 + r)^−n), with r the yearly profit rate / 12 and n = years × 12. On a property
+page it starts from that property's sale price. With a `form`, name and mobile are asked to send the estimate:
+the calculator writes the neighbourhood, price, down payment, term, rate, instalment and totals into the form's
+`details` field and hides it, so the ERP lead (buyer, `financing`) carries them in its notes.
+
 Link fields take a site path with a query or anchor: `/properties?q=hittin` becomes `/ar/properties/?q=hittin`
 on Arabic pages. Each listing card carries its slug and feature keys (`sea_view`, `garden`, `furnished`, …) as
 hidden search words, so these links filter the same way in both languages, in the browser and in the theme's
@@ -126,6 +139,7 @@ static site: the PHP ERP bridge). The ERP secret is never sent to the browser.
 | Form         | Purpose     | Fields                                     | ERP                                       |
 | ------------ | ----------- | ------------------------------------------ | ----------------------------------------- |
 | `valuation`  | `valuation` | name*, phone*, property type, city, message | category `owner`, stage `new`, tag `valuation` |
+| `financing`  | `contact`   | name*, phone*, budget (filled by the calculator) | category `buyer`, stage `new`, tag `financing` |
 | `newsletter` | `contact`   | name*, email*                              | category `buyer`, stage `new`, tag `newsletter` |
 | `viewing`    | `viewing`   | name*, phone*, preferred day (property page) | category `buyer`, stage `hot`, tag `viewing` |
 
@@ -184,6 +198,7 @@ in it.
 | Staggered fade-up reveal        | `[data-reveal]`, `[data-intro] style="--i:n"`   | `reveal.ts`, CSS       |
 | Count-up (decimals too)         | `[data-count-to="3.2"]`                         | `counter.ts`           |
 | Magnetic buttons                | `[data-magnetic]`                               | `magnetic.ts`          |
+| Finance and valuation calculators | `[data-finance]`, `[data-valuator]`     | `calculators.ts`       |
 | Reviews carousel                | `[data-carousel]`, `[data-carousel-track]`, `[data-slide]` | `carousel.ts` |
 | Flag language menu              | `[data-menu]`, `[data-menu-trigger]`            | `menu.ts`, `language.ts` |
 

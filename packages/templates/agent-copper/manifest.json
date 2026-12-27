@@ -917,6 +917,255 @@
       }
     },
     {
+      "type": "cp-mortgage",
+      "label": {
+        "en": "Home finance calculator",
+        "ar": "حاسبة التمويل العقاري"
+      },
+      "description": {
+        "en": "Monthly instalment, financed amount, total profit and total repaid, with neighbourhood prices, quick budgets and a financing enquiry sent to the ERP. On a property page it starts from that price.",
+        "ar": "القسط الشهري ومبلغ التمويل وإجمالي الربح والسداد، مع أسعار الأحياء وميزانيات جاهزة واستفسار تمويل يُرسل إلى النظام. في صفحة العقار يبدأ بسعره."
+      },
+      "pages": ["home", "listings", "property", "about", "contact", "sell", "neighbourhoods", "agents", "journal"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 140,
+          "required": true
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "max": 400,
+          "multiline": true
+        },
+        "note": {
+          "kind": "text",
+          "label": {
+            "en": "Financing note",
+            "ar": "ملاحظة التمويل"
+          },
+          "max": 240,
+          "multiline": true
+        },
+        "price": {
+          "kind": "number",
+          "label": {
+            "en": "Starting price",
+            "ar": "السعر المبدئي"
+          },
+          "min": 0,
+          "step": 10000,
+          "unit": {
+            "en": "SAR",
+            "ar": "ريال"
+          },
+          "required": true
+        },
+        "down": {
+          "kind": "number",
+          "label": {
+            "en": "Down payment",
+            "ar": "الدفعة الأولى"
+          },
+          "min": 0,
+          "max": 90,
+          "step": 1,
+          "unit": {
+            "en": "%",
+            "ar": "٪"
+          },
+          "required": true
+        },
+        "downNote": {
+          "kind": "text",
+          "label": {
+            "en": "Down payment hint",
+            "ar": "تلميح الدفعة الأولى"
+          },
+          "max": 200
+        },
+        "rate": {
+          "kind": "number",
+          "label": {
+            "en": "Profit rate",
+            "ar": "نسبة الربح"
+          },
+          "min": 1,
+          "max": 15,
+          "step": 0.05,
+          "unit": {
+            "en": "% a year",
+            "ar": "٪ سنوياً"
+          },
+          "required": true
+        },
+        "years": {
+          "kind": "number",
+          "label": {
+            "en": "Term",
+            "ar": "المدة"
+          },
+          "min": 5,
+          "max": 30,
+          "step": 1,
+          "unit": {
+            "en": "years",
+            "ar": "سنة"
+          },
+          "required": true
+        },
+        "areas": {
+          "kind": "list",
+          "label": {
+            "en": "Neighbourhoods",
+            "ar": "الأحياء"
+          },
+          "help": {
+            "en": "Typical home price in each neighbourhood. ?area=<slug> in a link opens the calculator on it.",
+            "ar": "متوسط سعر المنزل في كل حي. ‎?area=<slug>‎ في الرابط يفتح الحاسبة عليه."
+          },
+          "item": {
+            "name": {
+              "kind": "text",
+              "label": {
+                "en": "Neighbourhood",
+                "ar": "الحي"
+              },
+              "max": 40,
+              "required": true
+            },
+            "slug": {
+              "kind": "text",
+              "label": {
+                "en": "Link key",
+                "ar": "مفتاح الرابط"
+              },
+              "localized": false,
+              "max": 40,
+              "required": true
+            },
+            "price": {
+              "kind": "number",
+              "label": {
+                "en": "Typical price",
+                "ar": "السعر المعتاد"
+              },
+              "min": 0,
+              "step": 10000,
+              "unit": {
+                "en": "SAR",
+                "ar": "ريال"
+              },
+              "required": true
+            }
+          },
+          "max": 20,
+          "itemLabel": {
+            "en": "Neighbourhood",
+            "ar": "حي"
+          }
+        },
+        "presets": {
+          "kind": "list",
+          "label": {
+            "en": "Quick budgets",
+            "ar": "ميزانيات سريعة"
+          },
+          "item": {
+            "label": {
+              "kind": "text",
+              "label": {
+                "en": "Label",
+                "ar": "التسمية"
+              },
+              "max": 40,
+              "required": true
+            },
+            "price": {
+              "kind": "number",
+              "label": {
+                "en": "Price",
+                "ar": "السعر"
+              },
+              "min": 0,
+              "step": 10000,
+              "unit": {
+                "en": "SAR",
+                "ar": "ريال"
+              },
+              "required": true
+            },
+            "down": {
+              "kind": "number",
+              "label": {
+                "en": "Down payment",
+                "ar": "الدفعة الأولى"
+              },
+              "min": 0,
+              "max": 90,
+              "unit": {
+                "en": "%",
+                "ar": "٪"
+              },
+              "required": true
+            },
+            "years": {
+              "kind": "number",
+              "label": {
+                "en": "Term",
+                "ar": "المدة"
+              },
+              "min": 5,
+              "max": 30,
+              "unit": {
+                "en": "years",
+                "ar": "سنة"
+              },
+              "required": true
+            }
+          },
+          "max": 4,
+          "itemLabel": {
+            "en": "Budget",
+            "ar": "ميزانية"
+          }
+        },
+        "form": {
+          "kind": "form",
+          "label": {
+            "en": "Financing enquiry form",
+            "ar": "نموذج استفسار التمويل"
+          }
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "What would your monthly instalment be?",
+          "ar": "كم سيكون قسطك الشهري؟"
+        },
+        "price": 2400000,
+        "down": 20,
+        "rate": 5.5,
+        "years": 25
+      }
+    },
+    {
       "type": "cp-newsletter",
       "label": {
         "en": "Newsletter",

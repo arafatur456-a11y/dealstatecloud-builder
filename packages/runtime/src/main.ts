@@ -9,7 +9,7 @@ import { initListings, initMaps } from './modules/listings';
 import { initMagnetic } from './modules/magnetic';
 import { initMasterplans } from './modules/masterplan';
 import { initMenus } from './modules/menu';
-import { initMortgage, initPaymentPlans, initValuator } from './modules/calculators';
+import { initFinance, initMortgage, initPaymentPlans, initValuator } from './modules/calculators';
 import { initParallax } from './modules/parallax';
 import { initReveal } from './modules/reveal';
 import { initTilt } from './modules/tilt';
@@ -35,6 +35,7 @@ function start(): void {
     ['counters', () => initCounters(ctx)],
     ['mortgage', () => initMortgage(ctx)],
     ['valuator', () => initValuator(ctx)],
+    ['finance', () => initFinance(ctx)],
     ['payment-plans', () => initPaymentPlans(ctx)],
     ['masterplans', () => initMasterplans()],
     ['listings', () => initListings(ctx)],
@@ -61,6 +62,7 @@ function refresh(root: ParentNode): void {
   const modules: [string, () => void][] = [
     ['mortgage', () => initMortgage(ctx, root)],
     ['valuator', () => initValuator(ctx, root)],
+    ['finance', () => initFinance(ctx, root)],
     ['payment-plans', () => initPaymentPlans(ctx, root)],
     ['masterplans', () => initMasterplans(root)],
     ['listings', () => initListings(ctx, root)],

@@ -265,3 +265,128 @@ export function initValuator(ctx: PageContext, root: ParentNode = document): voi
     update();
   }
 }
+
+export interface FinanceResult extends MortgageResult {
+  downAmount: number;
+  total: number;
+  /** Share of the total repaid that is the financed amount (0–100); the rest is profit. */
+  principalShare: number;
+}
+
+/** A home finance estimate: mortgage() plus the down payment in SAR, the total repaid and the principal share. */
+export function finance(price: number, downPercent: number, annualRatePercent: number, years: number): FinanceResult {
+  const down = Math.min(90, Math.max(0, downPercent));
+  const result = mortgage(price, down, annualRatePercent, years);
+  const total = result.loan + result.totalInterest;
+  return {
+    ...result,
+    downAmount: Math.max(0, price) * (down / 100),
+    total,
+    principalShare: total > 0 ? (result.loan / total) * 100 : 0,
+  };
+}
+
+/**
+ * Home finance calculator: [data-finance] with inputs named price, down (range, %), down_amount (SAR), years
+ * (range) and rate, an optional neighbourhood select [name="area"] whose options carry data-price, and preset
+ * buttons [data-preset] with data-price, data-down and data-years. The down payment can be typed as a percentage
+ * or in SAR; each follows the other. ?area=<slug> in the address picks the neighbourhood. Outputs:
+ * [data-out="monthly|loan|interest|total|down|years|principal|profit"] and [data-share] (sets --principal). The
+ * figures are written into the lead form's textarea (worded from data-down-label, data-years-unit, data-rate-label,
+ * data-per-month, data-loan-label and data-total-label), so a financing enquiry carries them to the ERP.
+ */
+export function initFinance(ctx: PageContext, root: ParentNode = document): void {
+  for (const calc of all('[data-finance]', root)) {
+    if (calc.dataset.financeReady) continue;
+    const input = <T extends HTMLElement = HTMLInputElement>(name: string) => calc.querySelector<T>(`[name="${name}"]`);
+    const price = input('price');
+    const down = input('down');
+    const downAmount = input('down_amount');
+    const years = input('years');
+    const rate = input('rate');
+    if (!price || !down || !years || !rate) continue;
+    calc.dataset.financeReady = '1';
+    const area = input<HTMLSelectElement>('area');
+    const presets = all<HTMLButtonElement>('[data-preset]', calc);
+    const share = calc.querySelector<HTMLElement>('[data-share]');
+    const details = calc.querySelector<HTMLTextAreaElement>('form textarea');
+    const detailsField = details?.closest<HTMLElement>('.field');
+    if (detailsField) detailsField.hidden = true;
+    const set = (name: string, text: string) => {
+      for (const el of all(`[data-out="${name}"]`, calc)) el.textContent = text;
+    };
+    const money = (n: number) => formatCurrency(n, ctx);
+    const amountText = (n: number) => formatNumber(Math.round(n), ctx);
+
+    const update = (source?: Element) => {
+      const priceValue = parseNumber(price.value);
+      // The down payment in SAR, typed: it sets the percentage (the slider moves to the nearest whole percent).
+      if (source === downAmount && downAmount && priceValue > 0) {
+        down.value = String(Math.round(Math.min(90, (parseNumber(downAmount.value) / priceValue) * 100)));
+      }
+      const result = finance(priceValue, parseNumber(down.value), parseNumber(rate.value), parseNumber(years.value));
+      if (downAmount && source !== downAmount) downAmount.value = amountText(result.downAmount);
+      set('monthly', money(result.monthly));
+      set('loan', money(result.loan));
+      set('interest', money(result.totalInterest));
+      set('total', money(result.total));
+      set('down', formatNumber(parseNumber(down.value), ctx));
+      set('years', formatNumber(parseNumber(years.value), ctx));
+      const principal = Math.round(result.principalShare);
+      set('principal', `${formatNumber(principal, ctx)}%`);
+      set('profit', `${formatNumber(result.total > 0 ? 100 - principal : 0, ctx)}%`);
+      if (share) share.style.setProperty('--principal', `${result.principalShare.toFixed(2)}%`);
+      for (const button of presets) {
+        const same =
+          parseNumber(button.dataset.price ?? '') === priceValue &&
+          parseNumber(button.dataset.down ?? '') === parseNumber(down.value) &&
+          parseNumber(button.dataset.years ?? '') === parseNumber(years.value);
+        button.setAttribute('aria-pressed', String(same));
+      }
+      if (details) {
+        const place = area && area.value ? (area.options[area.selectedIndex]?.text.trim() ?? '') : '';
+        const words = calc.dataset;
+        const facts = [
+          place,
+          money(priceValue),
+          `${words.downLabel ?? ''} ${formatNumber(parseNumber(down.value), ctx)}% (${money(result.downAmount)})`.trim(),
+          `${formatNumber(parseNumber(years.value), ctx)} ${words.yearsUnit ?? ''}`.trim(),
+          `${words.rateLabel ?? ''} ${formatNumber(parseNumber(rate.value), ctx, 2)}%`.trim(),
+        ].filter(Boolean);
+        details.value = [
+          facts.join(' · '),
+          `${money(result.monthly)} ${words.perMonth ?? ''}`.trim(),
+          `${words.loanLabel ?? ''} ${money(result.loan)} · ${words.totalLabel ?? ''} ${money(result.total)}`.trim(),
+        ].join('\n');
+      }
+    };
+
+    area?.addEventListener('change', () => {
+      const preset = parseNumber(area.options[area.selectedIndex]?.dataset.price ?? '');
+      if (preset > 0) price.value = String(preset);
+      update();
+    });
+    for (const button of presets) {
+      button.addEventListener('click', () => {
+        if (button.dataset.price) price.value = button.dataset.price;
+        if (button.dataset.down) down.value = button.dataset.down;
+        if (button.dataset.years) years.value = button.dataset.years;
+        update();
+      });
+    }
+    calc.addEventListener('input', (event) => {
+      const target = event.target as Element;
+      if (target.closest('form') || target === area) return;
+      update(target);
+    });
+    // Leaving the SAR field writes it back neatly (with separators), from the percentage it set.
+    downAmount?.addEventListener('change', () => update());
+
+    const wanted = new URLSearchParams(calc.ownerDocument.defaultView?.location.search ?? '').get('area');
+    const match = wanted && area ? Array.from(area.options).find((o) => o.dataset.slug === wanted) : undefined;
+    if (area && match) {
+      area.value = match.value;
+      area.dispatchEvent(new Event('change'));
+    } else update();
+  }
+}

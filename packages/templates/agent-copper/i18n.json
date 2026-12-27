@@ -50,7 +50,15 @@
     "calcConfHigh": "Good: in line with recent sales nearby",
     "calcConfLow": "Indicative: few comparable homes of this size",
     "calcSend": "Send this estimate to an adviser",
-    "calcSummary": "Estimate"
+    "calcSummary": "Estimate",
+    "financePresets": "Quick budgets",
+    "financeArea": "Neighbourhood",
+    "financeAnyArea": "Any neighbourhood",
+    "financeSar": "SAR",
+    "financeDownAmount": "Down payment in SAR",
+    "financeRate": "Annual profit rate, %",
+    "financePerMonth": "/ month",
+    "financeTotal": "Total repaid"
   },
   "ar": {
     "cta.header": "احجز تقييماً عقارياً",
@@ -102,6 +110,14 @@
     "calcConfHigh": "جيدة: متوافقة مع الصفقات الحديثة القريبة",
     "calcConfLow": "استرشادية: قلة المنازل المماثلة بهذه المساحة",
     "calcSend": "أرسل هذا التقدير إلى مستشار",
-    "calcSummary": "التقدير"
+    "calcSummary": "التقدير",
+    "financePresets": "ميزانيات سريعة",
+    "financeArea": "الحي",
+    "financeAnyArea": "أي حي",
+    "financeSar": "ريال",
+    "financeDownAmount": "الدفعة الأولى بالريال",
+    "financeRate": "نسبة الربح السنوية، ٪",
+    "financePerMonth": "/ شهرياً",
+    "financeTotal": "إجمالي السداد"
   }
 }

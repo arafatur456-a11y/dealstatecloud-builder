@@ -157,6 +157,74 @@ await step('the valuation calculator estimates live and sends the estimate to th
 });
 
 await step(
+  'the home finance calculator computes live in both languages and sends the estimate to the ERP bridge',
+  async () => {
+    leads.length = 0;
+    await page.goto(`${base}/en/neighbourhoods/#mortgage`, { waitUntil: 'networkidle' });
+    const calc = page.locator('#mortgage [data-finance]');
+    // Defaults: 2.4 M, 20% down, 5.5%, 25 years → 1.92 M financed, 11,790 a month.
+    assert.equal(await text(calc.locator('[data-out="monthly"]')), 'SAR 11,790');
+    assert.equal(await text(calc.locator('[data-out="loan"]')), 'SAR 1,920,000');
+    assert.equal(await calc.locator('[name="down_amount"]').inputValue(), '480,000');
+    assert.equal(await calc.locator('[data-out="monthly"]').evaluate((el) => el.tagName), 'BDI');
+    assert.equal(
+      await calc.locator('.cp-finance__monthly bdi').evaluate((el) => getComputedStyle(el).fontVariantNumeric),
+      'lining-nums tabular-nums',
+    );
+    // Typing the down payment in SAR moves the slider; the rate field and term slider update the figures.
+    await calc.locator('[name="down_amount"]').fill('720000');
+    assert.equal(await calc.locator('[name="down"]').inputValue(), '30');
+    await calc.locator('[name="rate"]').fill('4.5');
+    await calc.locator('[name="years"]').fill('20');
+    // 1.68 M at 4.5% over 20 years → 10,628.51 a month; total 2,550,842; principal 66%
+    assert.equal(await text(calc.locator('[data-out="monthly"]')), 'SAR 10,629');
+    assert.equal(await text(calc.locator('[data-out="total"]')), 'SAR 2,550,842');
+    assert.equal(await calc.locator('[data-out="principal"]').textContent(), '66%');
+    await page.waitForTimeout(800); // the bar eases to its new width over 0.6 s
+    const share = await calc
+      .locator('[data-share] span')
+      .evaluate((el) => el.getBoundingClientRect().width / el.parentElement.getBoundingClientRect().width);
+    assert.ok(Math.abs(share - 0.6586) < 0.02, `the bar shows the principal share (${share})`);
+    // A preset sets price, down payment and term, and shows as pressed.
+    await calc.locator('[data-preset]').first().click();
+    assert.equal(await calc.locator('[name="price"]').inputValue(), '1200000');
+    assert.equal(await calc.locator('[data-preset]').first().getAttribute('aria-pressed'), 'true');
+    assert.equal(await calc.locator('textarea[name="details"]').isVisible(), false, 'the estimate travels hidden');
+
+    const form = calc.locator('form');
+    await form.locator('[name="name"]').fill('Finance QA');
+    await form.locator('[name="phone"]').fill('+966500000003');
+    await form.locator('button[type="submit"]').click();
+    await page.waitForTimeout(800);
+    assert.equal(leads.length, 1, 'one lead');
+    assert.equal(leads[0].form, 'financing');
+    assert.match(
+      leads[0].fields.details.replace(/[^\S\n]/g, ' '),
+      /^SAR 1,200,000 · Down payment 10% \(SAR 120,000\) · 25 years · Profit rate 4\.5%\nSAR 6,003 \/ month\nFinancing amount SAR 1,080,000 · Total repaid SAR 1,800,/,
+    );
+
+    // A neighbourhood card opens the calculator on that neighbourhood, in Arabic too; the bar fills from the right.
+    await page.goto(`${base}/ar/neighbourhoods/`, { waitUntil: 'networkidle' });
+    await page.locator('a[href*="area=obhur"]').first().click();
+    await page.waitForURL('**/ar/neighbourhoods/?area=obhur#mortgage');
+    const ar = page.locator('#mortgage [data-finance]');
+    await ar.locator('[data-out="monthly"]').filter({ hasText: /\d/ }).waitFor();
+    assert.equal(await ar.locator('[name="price"]').inputValue(), '4200000');
+    assert.equal((await text(ar.locator('[data-out="monthly"]'))).replace(/\u200f/g, ''), '20,633 ر.س.');
+    const [bar, fill] = await ar
+      .locator('[data-share] span')
+      .evaluate((el) => [el.parentElement.getBoundingClientRect(), el.getBoundingClientRect()].map((r) => r.right));
+    assert.ok(Math.abs(bar - fill) < 1, 'in Arabic the bar fills from the right');
+    // The flag keeps the neighbourhood.
+    await page.locator('[data-menu-trigger]').click();
+    await page.locator('#cp-lang-list a[hreflang="en"]').click();
+    await page.waitForURL('**/en/neighbourhoods/?area=obhur');
+    assert.equal(await page.locator('#mortgage [name="area"]').inputValue(), 'Obhur Al Shamaliyah');
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
+  },
+);
+
+await step(
   'every menu item opens its own page, marked current, in the drawer too, and the flag keeps the page',
   async () => {
     const expectations = [

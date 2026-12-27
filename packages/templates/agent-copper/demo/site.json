@@ -247,6 +247,62 @@
           "tag": "contact"
         }
       },
+      "financing": {
+        "purpose": "contact",
+        "title": {
+          "en": "Talk to a financing adviser",
+          "ar": "تحدث إلى مستشار تمويل"
+        },
+        "intro": {
+          "en": "We compare offers from Saudi banks for this budget and call you within a day.",
+          "ar": "نقارن عروض البنوك السعودية لهذه الميزانية ونتصل بك خلال يوم."
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Full name",
+              "ar": "الاسم الكامل"
+            }
+          },
+          {
+            "name": "phone",
+            "kind": "phone",
+            "required": true,
+            "label": {
+              "en": "Mobile",
+              "ar": "الجوال"
+            },
+            "placeholder": {
+              "en": "+966 5x xxx xxxx",
+              "ar": "‎+966 5x xxx xxxx"
+            }
+          },
+          {
+            "name": "details",
+            "kind": "textarea",
+            "label": {
+              "en": "Your budget",
+              "ar": "ميزانيتك"
+            }
+          }
+        ],
+        "submitLabel": {
+          "en": "Send my estimate",
+          "ar": "أرسل تقديري"
+        },
+        "success": {
+          "en": "Thank you. A financing adviser will call you within a day.",
+          "ar": "شكراً لك. سيتصل بك مستشار تمويل خلال يوم."
+        },
+        "erp": {
+          "category": "buyer",
+          "opportunity_stage": "new",
+          "tag": "financing"
+        }
+      },
       "newsletter": {
         "purpose": "contact",
         "title": {
@@ -2638,10 +2694,10 @@
                   "image": "media/districts/hittin.jpg",
                   "link": {
                     "label": {
-                      "en": "Hittin homes",
-                      "ar": "منازل حطين"
+                      "en": "Finance a home in Hittin",
+                      "ar": "موّل منزلاً في حطين"
                     },
-                    "href": "/properties?q=hittin"
+                    "href": "/neighbourhoods?area=hittin#mortgage"
                   }
                 },
                 {
@@ -2660,10 +2716,10 @@
                   "image": "media/districts/malqa.jpg",
                   "link": {
                     "label": {
-                      "en": "Al Malqa homes",
-                      "ar": "منازل الملقا"
+                      "en": "Finance a home in Al Malqa",
+                      "ar": "موّل منزلاً في الملقا"
                     },
-                    "href": "/properties?q=malqa"
+                    "href": "/neighbourhoods?area=malqa#mortgage"
                   }
                 },
                 {
@@ -2682,10 +2738,10 @@
                   "image": "media/districts/yasmin.jpg",
                   "link": {
                     "label": {
-                      "en": "Al Yasmin homes",
-                      "ar": "منازل الياسمين"
+                      "en": "Finance a home in Al Yasmin",
+                      "ar": "موّل منزلاً في الياسمين"
                     },
-                    "href": "/properties?q=yasmin"
+                    "href": "/neighbourhoods?area=yasmin#mortgage"
                   }
                 },
                 {
@@ -2704,10 +2760,10 @@
                   "image": "media/districts/obhur.jpg",
                   "link": {
                     "label": {
-                      "en": "Obhur homes",
-                      "ar": "منازل أبحر"
+                      "en": "Finance a home in Obhur Al Shamaliyah",
+                      "ar": "موّل منزلاً في أبحر الشمالية"
                     },
-                    "href": "/properties?q=obhur"
+                    "href": "/neighbourhoods?area=obhur#mortgage"
                   }
                 },
                 {
@@ -2726,10 +2782,10 @@
                   "image": "media/districts/shati.jpg",
                   "link": {
                     "label": {
-                      "en": "Al Shati homes",
-                      "ar": "منازل الشاطئ"
+                      "en": "Finance a home in Al Shati",
+                      "ar": "موّل منزلاً في الشاطئ"
                     },
-                    "href": "/properties?q=shati"
+                    "href": "/neighbourhoods?area=shati#mortgage"
                   }
                 },
                 {
@@ -2748,13 +2804,123 @@
                   "image": "media/districts/corniche.jpg",
                   "link": {
                     "label": {
-                      "en": "Al Khobar homes",
-                      "ar": "منازل الخبر"
+                      "en": "Finance a home in Corniche",
+                      "ar": "موّل منزلاً في الكورنيش"
                     },
-                    "href": "/properties?q=corniche"
+                    "href": "/neighbourhoods?area=corniche#mortgage"
                   }
                 }
               ]
+            }
+          },
+          {
+            "uid": "mortgage",
+            "type": "cp-mortgage",
+            "data": {
+              "eyebrow": {
+                "en": "Home finance",
+                "ar": "التمويل العقاري"
+              },
+              "title": {
+                "en": "What would your monthly instalment be?",
+                "ar": "كم سيكون قسطك الشهري؟"
+              },
+              "intro": {
+                "en": "Pick a neighbourhood or a budget and adjust the down payment, term and profit rate. The figures update as you go.",
+                "ar": "اختر حياً أو ميزانية وعدّل الدفعة الأولى والمدة ونسبة الربح. تتحدث الأرقام فوراً."
+              },
+              "note": {
+                "en": "Saudi banks usually finance up to 90% of a first home (10% down) and 70% of other homes. Rates here are estimates; your bank sets the final profit rate.",
+                "ar": "تموّل البنوك السعودية عادة حتى 90٪ من المنزل الأول (دفعة 10٪) و70٪ من غيره. النسب هنا تقديرية، ويحدد البنك نسبة الربح النهائية."
+              },
+              "price": 2400000,
+              "down": 20,
+              "downNote": {
+                "en": "First home: from 10%. Second home: from 30%.",
+                "ar": "المنزل الأول: من 10٪. المنزل الثاني: من 30٪."
+              },
+              "rate": 5.5,
+              "years": 25,
+              "areas": [
+                {
+                  "name": {
+                    "en": "Hittin",
+                    "ar": "حطين"
+                  },
+                  "slug": "hittin",
+                  "price": 3600000
+                },
+                {
+                  "name": {
+                    "en": "Al Malqa",
+                    "ar": "الملقا"
+                  },
+                  "slug": "malqa",
+                  "price": 3200000
+                },
+                {
+                  "name": {
+                    "en": "Al Yasmin",
+                    "ar": "الياسمين"
+                  },
+                  "slug": "yasmin",
+                  "price": 2400000
+                },
+                {
+                  "name": {
+                    "en": "Obhur Al Shamaliyah",
+                    "ar": "أبحر الشمالية"
+                  },
+                  "slug": "obhur",
+                  "price": 4200000
+                },
+                {
+                  "name": {
+                    "en": "Al Shati",
+                    "ar": "الشاطئ"
+                  },
+                  "slug": "shati",
+                  "price": 3900000
+                },
+                {
+                  "name": {
+                    "en": "Corniche",
+                    "ar": "الكورنيش"
+                  },
+                  "slug": "corniche",
+                  "price": 1900000
+                }
+              ],
+              "presets": [
+                {
+                  "label": {
+                    "en": "First home · 1.2M",
+                    "ar": "المنزل الأول · 1.2 مليون"
+                  },
+                  "price": 1200000,
+                  "down": 10,
+                  "years": 25
+                },
+                {
+                  "label": {
+                    "en": "Family villa · 3.5M",
+                    "ar": "فيلا عائلية · 3.5 مليون"
+                  },
+                  "price": 3500000,
+                  "down": 20,
+                  "years": 25
+                },
+                {
+                  "label": {
+                    "en": "Investment flat · 900K",
+                    "ar": "شقة استثمارية · 900 ألف"
+                  },
+                  "price": 900000,
+                  "down": 30,
+                  "years": 15
+                }
+              ],
+              "form": "financing"
             }
           },
           {
