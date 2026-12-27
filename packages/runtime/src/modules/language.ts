@@ -22,11 +22,11 @@ export function initLanguage(win: Window = window): void {
   const doc = win.document;
   for (const link of all<HTMLAnchorElement>('a[data-lang-switch]', doc)) {
     link.addEventListener('click', () => {
-      // Keep the filters and the anchor (/en/properties/?purpose=rent#… → /ar/properties/?purpose=rent#…).
+      // Keep the filters (/en/properties/?purpose=rent → /ar/properties/?purpose=rent). The place on the page
+      // comes back from the scroll position below, so an anchor followed earlier is not carried over.
       const target = new URL(link.href, win.location.href);
-      if (!target.search && !target.hash && (win.location.search || win.location.hash)) {
+      if (!target.search && win.location.search) {
         target.search = win.location.search;
-        target.hash = win.location.hash;
         link.href = target.href;
       }
       try {

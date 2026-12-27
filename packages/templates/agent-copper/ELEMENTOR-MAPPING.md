@@ -102,7 +102,7 @@ Copper's colours.
 `/neighbourhoods/`, `/agents/` and `/journal/`. In WordPress each is a page under *Site pages* with "Edit with
 Elementor". The header and footer link to whichever of them the site has (`site.links.<page>.url`) and mark the open
 one with `aria-current="page"`; Buy and Rent are marked from the listings filter. The language flag opens the same
-page in the other language and keeps its filter and anchor. "Book a valuation" goes to `/contact/#valuation`.
+page in the other language and keeps its filter and the place on the page. "Book a valuation" goes to `/contact/#valuation`.
 
 **Valuation calculator.** With districts in `areas[]`, the valuation section is a live estimate: city (built from the
 districts), district (filtered by city), type, area, finish and purpose. It shows a SAR range in `<bdi>` with tabular
