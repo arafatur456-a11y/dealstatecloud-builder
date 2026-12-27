@@ -72,4 +72,8 @@ GNU General Public License for more details.
   Space Grotesk, Manrope, Cormorant Garamond, Tajawal, Amiri, Almarai, El Messiri, Reem Kufi and Cairo.
 * Demo illustrations, plans and brochures, the icons and assets/profile.svg are original works made for this
   theme and are distributed under the theme's licence (GPLv2 or later).
+* The Copper design's demo photographs (dist/designs/agent-copper/demo/media/*.jpg) are from Unsplash
+  (https://unsplash.com), under the Unsplash License (https://unsplash.com/license), not the GPL. Each file's
+  photographer and source are listed in dist/designs/agent-copper/demo/media/unsplash-credits.json. They are
+  demo content: a site replaces them with its own photos.
 * screenshot.jpg shows the theme's own dev-skyline design with its demo content.

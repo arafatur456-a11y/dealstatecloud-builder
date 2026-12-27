@@ -93,7 +93,7 @@ W8's "done when". The same marks: ✅ verified (where), ⏳ needs the live setup
 | ✅ | PHPCS (WordPress security, database, i18n; PHP 8.0+ compatibility): 0 errors, 0 warnings (`theme-standards`) |
 | ✅ | Every entry point reviewed: lead REST route (public, rate-limited), importer AJAX, demo removal, site pages, editors, profile fields, Elementor language, Customizer, redirects |
 | ✅ | No ERP key or password stored by the theme |
-| ✅ | Accepted on purpose, written down: own content types, taxonomies and roles (not for the WordPress.org directory); `ini_set( 'serialize_precision' )` around one `json_encode`; the ZIP's folder (`dealstate-theme`) differs from the text domain (`dealstate`) |
+| ✅ | Accepted on purpose, written down: own content types, taxonomies and roles (not for the WordPress.org directory); `ini_set( 'serialize_precision' )` around one `json_encode`; the reference to unsplash.com in Copper's photo credits (its demo photos are under the Unsplash License, declared in `readme.txt`); the ZIP's folder (`dealstate-theme`) differs from the text domain (`dealstate`) |
 
 ## T3. Package
 

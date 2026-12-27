@@ -5,7 +5,9 @@
 #   - register_post_type / register_taxonomy / add_role: the theme owns the listing model and the agent and
 #     developer roles (it is set up by DealState, not offered in the WordPress.org directory);
 #   - ini_set: Html::json() sets serialize_precision for one json_encode call and restores it, so numbers
-#     print exactly as the JavaScript runtime prints them.
+#     print exactly as the JavaScript runtime prints them;
+#   - unsplash.com: agent-copper's demo photos are from Unsplash, under the Unsplash License (not GPL), and
+#     credited in its demo/media/unsplash-credits.json; readme.txt says so, and a site replaces them.
 set -eu
 root="$(cd "$(dirname "$0")/.." && pwd)"
 wp="$root/.tmp/wordpress/wp --path=$root/.tmp/wordpress/core"
@@ -27,7 +29,7 @@ rm -rf "$themes/dealstate-release"
 $wp plugin deactivate theme-check --quiet
 
 echo "$report" | grep -E '^(REQUIRED|WARNING)' | cut -c1-240 || true
-accepted='register_post_type\(\)|register_taxonomy\(\)|add_role\(\)|Found ini_set in the file inc/Render/Html\.php'
+accepted='register_post_type\(\)|register_taxonomy\(\)|add_role\(\)|Found ini_set in the file inc/Render/Html\.php|Found a reference to unsplash\.com'
 left="$(echo "$report" | grep '^REQUIRED' | grep -Ev "$accepted" || true)"
 if [ -n "$left" ]; then
   echo; echo "Theme Check: REQUIRED results to fix:"; echo "$left" | cut -c1-400
