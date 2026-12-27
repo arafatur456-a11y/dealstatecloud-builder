@@ -134,12 +134,12 @@
       "valuation": {
         "purpose": "valuation",
         "title": {
-          "en": "Free valuation",
-          "ar": "تقييم مجاني"
+          "en": "Send this estimate to an adviser",
+          "ar": "أرسل هذا التقدير إلى مستشار"
         },
         "intro": {
-          "en": "Thinking of selling or letting? Get a market valuation within 48 hours.",
-          "ar": "تفكر في البيع أو التأجير؟ احصل على تقييم للسوق خلال 48 ساعة."
+          "en": "We check it against live sales nearby and call you within a day.",
+          "ar": "نراجعه مقابل الصفقات الحالية القريبة ونتصل بك خلال يوم."
         },
         "fields": [
           {
@@ -165,39 +165,21 @@
             }
           },
           {
-            "name": "type",
-            "kind": "select",
-            "optionsFrom": "properties.types",
-            "label": {
-              "en": "Property type",
-              "ar": "نوع العقار"
-            }
-          },
-          {
-            "name": "city",
-            "kind": "select",
-            "optionsFrom": "properties.cities",
-            "label": {
-              "en": "City",
-              "ar": "المدينة"
-            }
-          },
-          {
-            "name": "message",
+            "name": "details",
             "kind": "textarea",
             "label": {
-              "en": "Message",
-              "ar": "الرسالة"
+              "en": "Your property",
+              "ar": "عقارك"
             }
           }
         ],
         "submitLabel": {
-          "en": "Request valuation",
-          "ar": "اطلب التقييم"
+          "en": "Request an adviser review",
+          "ar": "اطلب مراجعة مستشار"
         },
         "success": {
-          "en": "Thank you. Your valuation request has been received.",
-          "ar": "شكراً لك. تم استلام طلب التقييم."
+          "en": "Thank you. An adviser will call you within a day with a checked estimate.",
+          "ar": "شكراً لك. سيتصل بك مستشار خلال يوم بتقدير مُراجَع."
         },
         "erp": {
           "category": "owner",
@@ -508,10 +490,10 @@
               },
               "cta": {
                 "label": {
-                  "en": "All properties",
-                  "ar": "جميع العقارات"
+                  "en": "All neighbourhoods",
+                  "ar": "جميع الأحياء"
                 },
-                "href": "/properties"
+                "href": "/neighbourhoods"
               },
               "items": [
                 {
@@ -676,7 +658,7 @@
                       "en": "Start selling",
                       "ar": "ابدأ البيع"
                     },
-                    "href": "/contact#valuation"
+                    "href": "/sell"
                   }
                 },
                 {
@@ -693,7 +675,7 @@
                       "en": "Let your home",
                       "ar": "أجّر منزلك"
                     },
-                    "href": "/contact#valuation"
+                    "href": "/sell"
                   }
                 },
                 {
@@ -710,7 +692,7 @@
                       "en": "Free valuation",
                       "ar": "تقييم مجاني"
                     },
-                    "href": "/contact#valuation"
+                    "href": "/sell#valuation"
                   }
                 }
               ]
@@ -737,7 +719,7 @@
                   "en": "Meet the team",
                   "ar": "تعرّف على الفريق"
                 },
-                "href": "/about"
+                "href": "/agents"
               },
               "image": "media/team.jpg",
               "members": [
@@ -876,6 +858,13 @@
                 "en": "Ideas and insight for your next move",
                 "ar": "أفكار ورؤى لخطوتك القادمة"
               },
+              "cta": {
+                "label": {
+                  "en": "All articles",
+                  "ar": "جميع المقالات"
+                },
+                "href": "/journal"
+              },
               "items": [
                 {
                   "topic": {
@@ -926,7 +915,7 @@
                       "en": "Book a valuation",
                       "ar": "احجز تقييماً"
                     },
-                    "href": "/contact#valuation"
+                    "href": "/sell#valuation"
                   }
                 },
                 {
@@ -953,6 +942,84 @@
                       "ar": "منازل بإطلالة بحرية"
                     },
                     "href": "/properties?q=sea_view"
+                  }
+                },
+                {
+                  "topic": {
+                    "en": "Renting",
+                    "ar": "الإيجار"
+                  },
+                  "date": {
+                    "en": "September 2026",
+                    "ar": "سبتمبر 2026"
+                  },
+                  "title": {
+                    "en": "Renting a family home: the contract, line by line",
+                    "ar": "استئجار منزل عائلي: العقد بنداً بنداً"
+                  },
+                  "summary": {
+                    "en": "Ejar, deposits, maintenance and what to agree before you sign.",
+                    "ar": "منصة إيجار والتأمين والصيانة، وما يجب الاتفاق عليه قبل التوقيع."
+                  },
+                  "image": "media/rooms/living-pale.jpg",
+                  "link": {
+                    "label": {
+                      "en": "Homes to rent",
+                      "ar": "منازل للإيجار"
+                    },
+                    "href": "/properties?purpose=rent"
+                  }
+                },
+                {
+                  "topic": {
+                    "en": "Design",
+                    "ar": "التصميم"
+                  },
+                  "date": {
+                    "en": "August 2026",
+                    "ar": "أغسطس 2026"
+                  },
+                  "title": {
+                    "en": "Light, shade and the Najdi courtyard",
+                    "ar": "الضوء والظل والفناء النجدي"
+                  },
+                  "summary": {
+                    "en": "How new villas borrow old ideas to stay cool through the summer.",
+                    "ar": "كيف تستعير الفلل الجديدة أفكاراً قديمة لتبقى باردة طوال الصيف."
+                  },
+                  "image": "media/rooms/arcade.jpg",
+                  "link": {
+                    "label": {
+                      "en": "Villas for sale",
+                      "ar": "فلل للبيع"
+                    },
+                    "href": "/properties?type=villa"
+                  }
+                },
+                {
+                  "topic": {
+                    "en": "Selling",
+                    "ar": "البيع"
+                  },
+                  "date": {
+                    "en": "July 2026",
+                    "ar": "يوليو 2026"
+                  },
+                  "title": {
+                    "en": "What the price per square metre does not tell you",
+                    "ar": "ما لا يخبرك به سعر المتر المربع"
+                  },
+                  "summary": {
+                    "en": "Orientation, street width and finish: why two homes on one street sell apart.",
+                    "ar": "الاتجاه وعرض الشارع والتشطيب: لماذا يختلف سعر منزلين في الشارع نفسه."
+                  },
+                  "image": "media/rooms/curve-warm.jpg",
+                  "link": {
+                    "label": {
+                      "en": "Estimate your home",
+                      "ar": "قدّر قيمة منزلك"
+                    },
+                    "href": "/sell#valuation"
                   }
                 }
               ]
@@ -994,6 +1061,133 @@
                   }
                 }
               ],
+              "areas": [
+                {
+                  "city": {
+                    "en": "Riyadh",
+                    "ar": "الرياض"
+                  },
+                  "district": {
+                    "en": "Hittin",
+                    "ar": "حطين"
+                  },
+                  "sale": 7900,
+                  "rent": 480
+                },
+                {
+                  "city": {
+                    "en": "Riyadh",
+                    "ar": "الرياض"
+                  },
+                  "district": {
+                    "en": "Al Malqa",
+                    "ar": "الملقا"
+                  },
+                  "sale": 7600,
+                  "rent": 450
+                },
+                {
+                  "city": {
+                    "en": "Riyadh",
+                    "ar": "الرياض"
+                  },
+                  "district": {
+                    "en": "Al Yasmin",
+                    "ar": "الياسمين"
+                  },
+                  "sale": 5400,
+                  "rent": 360
+                },
+                {
+                  "city": {
+                    "en": "Riyadh",
+                    "ar": "الرياض"
+                  },
+                  "district": {
+                    "en": "Al Nakheel",
+                    "ar": "النخيل"
+                  },
+                  "sale": 8100,
+                  "rent": 460
+                },
+                {
+                  "city": {
+                    "en": "Jeddah",
+                    "ar": "جدة"
+                  },
+                  "district": {
+                    "en": "Obhur Al Shamaliyah",
+                    "ar": "أبحر الشمالية"
+                  },
+                  "sale": 9200,
+                  "rent": 520
+                },
+                {
+                  "city": {
+                    "en": "Jeddah",
+                    "ar": "جدة"
+                  },
+                  "district": {
+                    "en": "Al Shati",
+                    "ar": "الشاطئ"
+                  },
+                  "sale": 8100,
+                  "rent": 470
+                },
+                {
+                  "city": {
+                    "en": "Jeddah",
+                    "ar": "جدة"
+                  },
+                  "district": {
+                    "en": "Al Rawdah",
+                    "ar": "الروضة"
+                  },
+                  "sale": 6200,
+                  "rent": 380
+                },
+                {
+                  "city": {
+                    "en": "Al Khobar",
+                    "ar": "الخبر"
+                  },
+                  "district": {
+                    "en": "Corniche",
+                    "ar": "الكورنيش"
+                  },
+                  "sale": 6300,
+                  "rent": 400
+                },
+                {
+                  "city": {
+                    "en": "Al Khobar",
+                    "ar": "الخبر"
+                  },
+                  "district": {
+                    "en": "Al Hamra",
+                    "ar": "الحمراء"
+                  },
+                  "sale": 5600,
+                  "rent": 360
+                },
+                {
+                  "city": {
+                    "en": "Al Khobar",
+                    "ar": "الخبر"
+                  },
+                  "district": {
+                    "en": "Al Olaya",
+                    "ar": "العليا"
+                  },
+                  "sale": 5200,
+                  "rent": 340
+                }
+              ],
+              "spread": 8,
+              "note": {
+                "en": "A starting point from recent sales in each district, not a formal valuation. An adviser checks it before you decide.",
+                "ar": "نقطة بداية من الصفقات الحديثة في كل حي، وليست تقييماً رسمياً. يراجعه مستشار قبل أن تقرر."
+              },
               "form": "valuation",
               "image": "media/valuation.jpg"
             }
@@ -1050,10 +1244,10 @@
               },
               "cta": {
                 "label": {
-                  "en": "All properties",
-                  "ar": "جميع العقارات"
+                  "en": "All neighbourhoods",
+                  "ar": "جميع الأحياء"
                 },
-                "href": "/properties"
+                "href": "/neighbourhoods"
               },
               "items": [
                 {
@@ -1361,6 +1555,133 @@
                   }
                 }
               ],
+              "areas": [
+                {
+                  "city": {
+                    "en": "Riyadh",
+                    "ar": "الرياض"
+                  },
+                  "district": {
+                    "en": "Hittin",
+                    "ar": "حطين"
+                  },
+                  "sale": 7900,
+                  "rent": 480
+                },
+                {
+                  "city": {
+                    "en": "Riyadh",
+                    "ar": "الرياض"
+                  },
+                  "district": {
+                    "en": "Al Malqa",
+                    "ar": "الملقا"
+                  },
+                  "sale": 7600,
+                  "rent": 450
+                },
+                {
+                  "city": {
+                    "en": "Riyadh",
+                    "ar": "الرياض"
+                  },
+                  "district": {
+                    "en": "Al Yasmin",
+                    "ar": "الياسمين"
+                  },
+                  "sale": 5400,
+                  "rent": 360
+                },
+                {
+                  "city": {
+                    "en": "Riyadh",
+                    "ar": "الرياض"
+                  },
+                  "district": {
+                    "en": "Al Nakheel",
+                    "ar": "النخيل"
+                  },
+                  "sale": 8100,
+                  "rent": 460
+                },
+                {
+                  "city": {
+                    "en": "Jeddah",
+                    "ar": "جدة"
+                  },
+                  "district": {
+                    "en": "Obhur Al Shamaliyah",
+                    "ar": "أبحر الشمالية"
+                  },
+                  "sale": 9200,
+                  "rent": 520
+                },
+                {
+                  "city": {
+                    "en": "Jeddah",
+                    "ar": "جدة"
+                  },
+                  "district": {
+                    "en": "Al Shati",
+                    "ar": "الشاطئ"
+                  },
+                  "sale": 8100,
+                  "rent": 470
+                },
+                {
+                  "city": {
+                    "en": "Jeddah",
+                    "ar": "جدة"
+                  },
+                  "district": {
+                    "en": "Al Rawdah",
+                    "ar": "الروضة"
+                  },
+                  "sale": 6200,
+                  "rent": 380
+                },
+                {
+                  "city": {
+                    "en": "Al Khobar",
+                    "ar": "الخبر"
+                  },
+                  "district": {
+                    "en": "Corniche",
+                    "ar": "الكورنيش"
+                  },
+                  "sale": 6300,
+                  "rent": 400
+                },
+                {
+                  "city": {
+                    "en": "Al Khobar",
+                    "ar": "الخبر"
+                  },
+                  "district": {
+                    "en": "Al Hamra",
+                    "ar": "الحمراء"
+                  },
+                  "sale": 5600,
+                  "rent": 360
+                },
+                {
+                  "city": {
+                    "en": "Al Khobar",
+                    "ar": "الخبر"
+                  },
+                  "district": {
+                    "en": "Al Olaya",
+                    "ar": "العليا"
+                  },
+                  "sale": 5200,
+                  "rent": 340
+                }
+              ],
+              "spread": 8,
+              "note": {
+                "en": "A starting point from recent sales in each district, not a formal valuation. An adviser checks it before you decide.",
+                "ar": "نقطة بداية من الصفقات الحديثة في كل حي، وليست تقييماً رسمياً. يراجعه مستشار قبل أن تقرر."
+              },
               "form": "valuation",
               "image": "media/wide.jpg"
             }
@@ -1392,7 +1713,7 @@
                       "en": "Start selling",
                       "ar": "ابدأ البيع"
                     },
-                    "href": "/contact#valuation"
+                    "href": "/sell"
                   }
                 },
                 {
@@ -1409,7 +1730,7 @@
                       "en": "Let your home",
                       "ar": "أجّر منزلك"
                     },
-                    "href": "/contact#valuation"
+                    "href": "/sell"
                   }
                 },
                 {
@@ -1426,7 +1747,7 @@
                       "en": "Free valuation",
                       "ar": "تقييم مجاني"
                     },
-                    "href": "/contact#valuation"
+                    "href": "/sell#valuation"
                   }
                 }
               ]
@@ -1487,7 +1808,7 @@
                   "en": "Meet the team",
                   "ar": "تعرّف على الفريق"
                 },
-                "href": "/about"
+                "href": "/agents"
               },
               "image": "media/team.jpg",
               "members": [
@@ -1624,7 +1945,7 @@
                       "en": "Start selling",
                       "ar": "ابدأ البيع"
                     },
-                    "href": "/contact#valuation"
+                    "href": "/sell"
                   }
                 },
                 {
@@ -1641,7 +1962,7 @@
                       "en": "Let your home",
                       "ar": "أجّر منزلك"
                     },
-                    "href": "/contact#valuation"
+                    "href": "/sell"
                   }
                 },
                 {
@@ -1658,7 +1979,7 @@
                       "en": "Free valuation",
                       "ar": "تقييم مجاني"
                     },
-                    "href": "/contact#valuation"
+                    "href": "/sell#valuation"
                   }
                 }
               ]
@@ -1781,6 +2102,1207 @@
                   "answer": {
                     "en": "Yes, viewings run until 10pm, weekends included.",
                     "ar": "نعم، المعاينات حتى العاشرة مساءً، بما في ذلك عطلة نهاية الأسبوع."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "newsletter",
+            "type": "cp-newsletter",
+            "data": {
+              "title": {
+                "en": "The market, once a month",
+                "ar": "السوق، مرة كل شهر"
+              },
+              "text": {
+                "en": "Prices, new listings and one honest opinion. No spam, unsubscribe any time.",
+                "ar": "الأسعار والعروض الجديدة ورأي صريح واحد. دون رسائل مزعجة، ويمكنك إلغاء الاشتراك متى شئت."
+              },
+              "form": "newsletter"
+            }
+          }
+        ]
+      },
+      "sell": {
+        "sections": [
+          {
+            "uid": "sell-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Sell or let",
+                "ar": "بيع أو تأجير"
+              },
+              "title": {
+                "en": "Know your price before you decide",
+                "ar": "اعرف سعرك قبل أن تقرر"
+              },
+              "intro": {
+                "en": "An instant estimate from recent sales in your district, then a written valuation from an adviser who knows the street.",
+                "ar": "تقدير فوري من الصفقات الحديثة في حيك، ثم تقييم مكتوب من مستشار يعرف الشارع."
+              },
+              "image": "media/valuation.jpg"
+            }
+          },
+          {
+            "uid": "valuation",
+            "type": "cp-valuation",
+            "data": {
+              "eyebrow": {
+                "en": "Free valuation",
+                "ar": "تقييم مجاني"
+              },
+              "title": {
+                "en": "Wondering what your property is worth?",
+                "ar": "هل تتساءل كم يساوي عقارك؟"
+              },
+              "text": {
+                "en": "Tell us where it is. An adviser who knows the street calls you within a day with a written estimate.",
+                "ar": "أخبرنا بموقعه، وسيتصل بك مستشار يعرف الشارع خلال يوم بتقدير مكتوب."
+              },
+              "points": [
+                {
+                  "text": {
+                    "en": "Compared with every recent sale nearby",
+                    "ar": "مقارنة بكل صفقة حديثة قريبة"
+                  }
+                },
+                {
+                  "text": {
+                    "en": "Written estimate within 48 hours",
+                    "ar": "تقدير مكتوب خلال 48 ساعة"
+                  }
+                },
+                {
+                  "text": {
+                    "en": "No fee and no obligation",
+                    "ar": "دون رسوم ودون التزام"
+                  }
+                }
+              ],
+              "areas": [
+                {
+                  "city": {
+                    "en": "Riyadh",
+                    "ar": "الرياض"
+                  },
+                  "district": {
+                    "en": "Hittin",
+                    "ar": "حطين"
+                  },
+                  "sale": 7900,
+                  "rent": 480
+                },
+                {
+                  "city": {
+                    "en": "Riyadh",
+                    "ar": "الرياض"
+                  },
+                  "district": {
+                    "en": "Al Malqa",
+                    "ar": "الملقا"
+                  },
+                  "sale": 7600,
+                  "rent": 450
+                },
+                {
+                  "city": {
+                    "en": "Riyadh",
+                    "ar": "الرياض"
+                  },
+                  "district": {
+                    "en": "Al Yasmin",
+                    "ar": "الياسمين"
+                  },
+                  "sale": 5400,
+                  "rent": 360
+                },
+                {
+                  "city": {
+                    "en": "Riyadh",
+                    "ar": "الرياض"
+                  },
+                  "district": {
+                    "en": "Al Nakheel",
+                    "ar": "النخيل"
+                  },
+                  "sale": 8100,
+                  "rent": 460
+                },
+                {
+                  "city": {
+                    "en": "Jeddah",
+                    "ar": "جدة"
+                  },
+                  "district": {
+                    "en": "Obhur Al Shamaliyah",
+                    "ar": "أبحر الشمالية"
+                  },
+                  "sale": 9200,
+                  "rent": 520
+                },
+                {
+                  "city": {
+                    "en": "Jeddah",
+                    "ar": "جدة"
+                  },
+                  "district": {
+                    "en": "Al Shati",
+                    "ar": "الشاطئ"
+                  },
+                  "sale": 8100,
+                  "rent": 470
+                },
+                {
+                  "city": {
+                    "en": "Jeddah",
+                    "ar": "جدة"
+                  },
+                  "district": {
+                    "en": "Al Rawdah",
+                    "ar": "الروضة"
+                  },
+                  "sale": 6200,
+                  "rent": 380
+                },
+                {
+                  "city": {
+                    "en": "Al Khobar",
+                    "ar": "الخبر"
+                  },
+                  "district": {
+                    "en": "Corniche",
+                    "ar": "الكورنيش"
+                  },
+                  "sale": 6300,
+                  "rent": 400
+                },
+                {
+                  "city": {
+                    "en": "Al Khobar",
+                    "ar": "الخبر"
+                  },
+                  "district": {
+                    "en": "Al Hamra",
+                    "ar": "الحمراء"
+                  },
+                  "sale": 5600,
+                  "rent": 360
+                },
+                {
+                  "city": {
+                    "en": "Al Khobar",
+                    "ar": "الخبر"
+                  },
+                  "district": {
+                    "en": "Al Olaya",
+                    "ar": "العليا"
+                  },
+                  "sale": 5200,
+                  "rent": 340
+                }
+              ],
+              "spread": 8,
+              "note": {
+                "en": "A starting point from recent sales in each district, not a formal valuation. An adviser checks it before you decide.",
+                "ar": "نقطة بداية من الصفقات الحديثة في كل حي، وليست تقييماً رسمياً. يراجعه مستشار قبل أن تقرر."
+              },
+              "form": "valuation",
+              "image": "media/wide.jpg"
+            }
+          },
+          {
+            "uid": "sell-services",
+            "type": "cp-services",
+            "data": {
+              "eyebrow": {
+                "en": "Services",
+                "ar": "الخدمات"
+              },
+              "title": {
+                "en": "Your property in good hands",
+                "ar": "عقارك في أيدٍ أمينة"
+              },
+              "items": [
+                {
+                  "title": {
+                    "en": "Sell with confidence",
+                    "ar": "بع بثقة"
+                  },
+                  "text": {
+                    "en": "Pricing from recent deals, professional photography and a buyer list that is already waiting.",
+                    "ar": "تسعير من أحدث الصفقات، وتصوير احترافي، وقائمة مشترين جاهزة بالفعل."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Start selling",
+                      "ar": "ابدأ البيع"
+                    },
+                    "href": "/sell"
+                  }
+                },
+                {
+                  "title": {
+                    "en": "Let with care",
+                    "ar": "أجّر بعناية"
+                  },
+                  "text": {
+                    "en": "Checked tenants, Ejar contracts and rent collected on time, with one person to call.",
+                    "ar": "مستأجرون موثوقون وعقود عبر منصة إيجار وتحصيل الإيجار في موعده، مع شخص واحد تتواصل معه."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Let your home",
+                      "ar": "أجّر منزلك"
+                    },
+                    "href": "/sell"
+                  }
+                },
+                {
+                  "title": {
+                    "en": "Know your value",
+                    "ar": "اعرف قيمة عقارك"
+                  },
+                  "text": {
+                    "en": "A written valuation in 48 hours, compared with every similar sale in the neighbourhood.",
+                    "ar": "تقييم مكتوب خلال 48 ساعة، مقارنةً بكل صفقة مماثلة في الحي."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Free valuation",
+                      "ar": "تقييم مجاني"
+                    },
+                    "href": "/sell#valuation"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "sell-numbers",
+            "type": "cp-stats",
+            "data": {
+              "eyebrow": {
+                "en": "By the numbers",
+                "ar": "بالأرقام"
+              },
+              "title": {
+                "en": "Local knowledge. Real results.",
+                "ar": "معرفة محلية. نتائج ملموسة."
+              },
+              "intro": {
+                "en": "Twelve years in Riyadh, Jeddah and Al-Khobar, measured in homes sold and families settled.",
+                "ar": "اثنا عشر عاماً في الرياض وجدة والخبر، تُقاس بالمنازل المباعة والعائلات التي استقرت."
+              },
+              "items": [
+                {
+                  "prefix": "+",
+                  "value": 3.2,
+                  "unit": {
+                    "en": "bn SAR sold",
+                    "ar": "مليار ر.س مبيعات"
+                  },
+                  "label": {
+                    "en": "Property sold since 2014",
+                    "ar": "قيمة العقارات المباعة منذ 2014"
+                  }
+                },
+                {
+                  "value": 18,
+                  "unit": {
+                    "en": "days",
+                    "ar": "يوماً"
+                  },
+                  "label": {
+                    "en": "Average time to sell",
+                    "ar": "متوسط مدة البيع"
+                  }
+                },
+                {
+                  "value": 97,
+                  "suffix": "%",
+                  "label": {
+                    "en": "Of the asking price achieved",
+                    "ar": "من السعر المطلوب يتحقق"
+                  }
+                },
+                {
+                  "value": 4.9,
+                  "suffix": "/5",
+                  "label": {
+                    "en": "Client rating, 640 reviews",
+                    "ar": "تقييم العملاء من 640 رأياً"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "sell-reviews",
+            "type": "testimonials",
+            "data": {
+              "eyebrow": {
+                "en": "Clients",
+                "ar": "العملاء"
+              },
+              "title": {
+                "en": "Good moves start with good advice",
+                "ar": "الخطوات الناجحة تبدأ بنصيحة جيدة"
+              },
+              "items": [
+                {
+                  "quote": {
+                    "en": "They priced our Hittin villa from real sales, not hopes. It sold in three weeks.",
+                    "ar": "سعّروا فيلتنا في حطين من صفقات حقيقية لا من التمنيات، وبيعت خلال ثلاثة أسابيع."
+                  },
+                  "name": {
+                    "en": "Abdullah S.",
+                    "ar": "عبدالله س."
+                  },
+                  "role": {
+                    "en": "Sold in Hittin",
+                    "ar": "باع في حطين"
+                  },
+                  "rating": 5
+                },
+                {
+                  "quote": {
+                    "en": "We moved from Dubai and found a sea-view home in Obhur without a single wasted viewing.",
+                    "ar": "انتقلنا من دبي ووجدنا منزلاً بإطلالة بحرية في أبحر دون معاينة واحدة ضائعة."
+                  },
+                  "name": {
+                    "en": "Sara & Khalid",
+                    "ar": "سارة وخالد"
+                  },
+                  "role": {
+                    "en": "Bought in Jeddah",
+                    "ar": "اشتريا في جدة"
+                  },
+                  "rating": 5
+                },
+                {
+                  "quote": {
+                    "en": "Our flat on the Corniche has been let for two years with no empty month.",
+                    "ar": "شقتنا على الكورنيش مؤجرة منذ عامين دون شهر شاغر واحد."
+                  },
+                  "name": {
+                    "en": "Mohammed A.",
+                    "ar": "محمد ع."
+                  },
+                  "role": {
+                    "en": "Landlord, Al-Khobar",
+                    "ar": "مالك، الخبر"
+                  },
+                  "rating": 5
+                },
+                {
+                  "quote": {
+                    "en": "Clear advice, quick answers on WhatsApp and a valuation that matched the final price.",
+                    "ar": "نصيحة واضحة وردود سريعة على واتساب وتقييم طابق سعر البيع النهائي."
+                  },
+                  "name": {
+                    "en": "Hessa M.",
+                    "ar": "حصة م."
+                  },
+                  "role": {
+                    "en": "Sold in Al Malqa",
+                    "ar": "باعت في الملقا"
+                  },
+                  "rating": 4.8
+                }
+              ]
+            }
+          },
+          {
+            "uid": "faq",
+            "type": "faq",
+            "data": {
+              "eyebrow": {
+                "en": "Questions",
+                "ar": "أسئلة"
+              },
+              "title": {
+                "en": "Before you call",
+                "ar": "قبل أن تتصل"
+              },
+              "items": [
+                {
+                  "question": {
+                    "en": "Are you licensed?",
+                    "ar": "هل أنتم مرخصون؟"
+                  },
+                  "answer": {
+                    "en": "Yes. Our FAL licence number is shown at the foot of every page.",
+                    "ar": "نعم، رقم رخصة فال ظاهر في أسفل كل صفحة."
+                  }
+                },
+                {
+                  "question": {
+                    "en": "What does a valuation cost?",
+                    "ar": "كم تكلفة التقييم؟"
+                  },
+                  "answer": {
+                    "en": "Nothing. We visit, compare recent sales nearby and send a written estimate.",
+                    "ar": "لا شيء. نزور العقار ونقارن الصفقات القريبة ونرسل تقديراً مكتوباً."
+                  }
+                },
+                {
+                  "question": {
+                    "en": "Can I view in the evening?",
+                    "ar": "هل يمكن المعاينة مساءً؟"
+                  },
+                  "answer": {
+                    "en": "Yes, viewings run until 10pm, weekends included.",
+                    "ar": "نعم، المعاينات حتى العاشرة مساءً، بما في ذلك عطلة نهاية الأسبوع."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "newsletter",
+            "type": "cp-newsletter",
+            "data": {
+              "title": {
+                "en": "The market, once a month",
+                "ar": "السوق، مرة كل شهر"
+              },
+              "text": {
+                "en": "Prices, new listings and one honest opinion. No spam, unsubscribe any time.",
+                "ar": "الأسعار والعروض الجديدة ورأي صريح واحد. دون رسائل مزعجة، ويمكنك إلغاء الاشتراك متى شئت."
+              },
+              "form": "newsletter"
+            }
+          }
+        ]
+      },
+      "neighbourhoods": {
+        "sections": [
+          {
+            "uid": "neighbourhoods-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Neighbourhoods",
+                "ar": "الأحياء"
+              },
+              "title": {
+                "en": "Where to live, street by street",
+                "ar": "أين تسكن، شارعاً شارعاً"
+              },
+              "intro": {
+                "en": "Prices, schools and the everyday feel of six neighbourhoods in Riyadh, Jeddah and Al-Khobar.",
+                "ar": "الأسعار والمدارس وطابع الحياة اليومية في ستة أحياء بالرياض وجدة والخبر."
+              },
+              "image": "media/districts/yasmin.jpg"
+            }
+          },
+          {
+            "uid": "neighbourhood-list",
+            "type": "cp-districts",
+            "data": {
+              "eyebrow": {
+                "en": "Neighbourhoods",
+                "ar": "الأحياء"
+              },
+              "title": {
+                "en": "The Kingdom, one neighbourhood at a time",
+                "ar": "المملكة، حياً تلو الآخر"
+              },
+              "intro": {
+                "en": "Six neighbourhoods we know street by street: schools, prices and the corners families love.",
+                "ar": "ستة أحياء نعرفها شارعاً شارعاً: المدارس والأسعار والزوايا التي تحبها العائلات."
+              },
+              "cta": {
+                "label": {
+                  "en": "All properties",
+                  "ar": "جميع العقارات"
+                },
+                "href": "/properties"
+              },
+              "items": [
+                {
+                  "name": {
+                    "en": "Hittin",
+                    "ar": "حطين"
+                  },
+                  "city": {
+                    "en": "Riyadh",
+                    "ar": "الرياض"
+                  },
+                  "note": {
+                    "en": "From 7,900 SAR/m²",
+                    "ar": "من 7,900 ر.س/م²"
+                  },
+                  "image": "media/districts/hittin.jpg",
+                  "link": {
+                    "label": {
+                      "en": "Hittin homes",
+                      "ar": "منازل حطين"
+                    },
+                    "href": "/properties?q=hittin"
+                  }
+                },
+                {
+                  "name": {
+                    "en": "Al Malqa",
+                    "ar": "الملقا"
+                  },
+                  "city": {
+                    "en": "Riyadh",
+                    "ar": "الرياض"
+                  },
+                  "note": {
+                    "en": "From 7,600 SAR/m²",
+                    "ar": "من 7,600 ر.س/م²"
+                  },
+                  "image": "media/districts/malqa.jpg",
+                  "link": {
+                    "label": {
+                      "en": "Al Malqa homes",
+                      "ar": "منازل الملقا"
+                    },
+                    "href": "/properties?q=malqa"
+                  }
+                },
+                {
+                  "name": {
+                    "en": "Al Yasmin",
+                    "ar": "الياسمين"
+                  },
+                  "city": {
+                    "en": "Riyadh",
+                    "ar": "الرياض"
+                  },
+                  "note": {
+                    "en": "From 5,400 SAR/m²",
+                    "ar": "من 5,400 ر.س/م²"
+                  },
+                  "image": "media/districts/yasmin.jpg",
+                  "link": {
+                    "label": {
+                      "en": "Al Yasmin homes",
+                      "ar": "منازل الياسمين"
+                    },
+                    "href": "/properties?q=yasmin"
+                  }
+                },
+                {
+                  "name": {
+                    "en": "Obhur Al Shamaliyah",
+                    "ar": "أبحر الشمالية"
+                  },
+                  "city": {
+                    "en": "Jeddah",
+                    "ar": "جدة"
+                  },
+                  "note": {
+                    "en": "Sea front, from 9,200 SAR/m²",
+                    "ar": "واجهة بحرية، من 9,200 ر.س/م²"
+                  },
+                  "image": "media/districts/obhur.jpg",
+                  "link": {
+                    "label": {
+                      "en": "Obhur homes",
+                      "ar": "منازل أبحر"
+                    },
+                    "href": "/properties?q=obhur"
+                  }
+                },
+                {
+                  "name": {
+                    "en": "Al Shati",
+                    "ar": "الشاطئ"
+                  },
+                  "city": {
+                    "en": "Jeddah",
+                    "ar": "جدة"
+                  },
+                  "note": {
+                    "en": "From 8,100 SAR/m²",
+                    "ar": "من 8,100 ر.س/م²"
+                  },
+                  "image": "media/districts/shati.jpg",
+                  "link": {
+                    "label": {
+                      "en": "Al Shati homes",
+                      "ar": "منازل الشاطئ"
+                    },
+                    "href": "/properties?q=shati"
+                  }
+                },
+                {
+                  "name": {
+                    "en": "Corniche",
+                    "ar": "الكورنيش"
+                  },
+                  "city": {
+                    "en": "Al Khobar",
+                    "ar": "الخبر"
+                  },
+                  "note": {
+                    "en": "From 6,300 SAR/m²",
+                    "ar": "من 6,300 ر.س/م²"
+                  },
+                  "image": "media/districts/corniche.jpg",
+                  "link": {
+                    "label": {
+                      "en": "Al Khobar homes",
+                      "ar": "منازل الخبر"
+                    },
+                    "href": "/properties?q=corniche"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "neighbourhood-numbers",
+            "type": "cp-stats",
+            "data": {
+              "eyebrow": {
+                "en": "By the numbers",
+                "ar": "بالأرقام"
+              },
+              "title": {
+                "en": "Local knowledge. Real results.",
+                "ar": "معرفة محلية. نتائج ملموسة."
+              },
+              "intro": {
+                "en": "Twelve years in Riyadh, Jeddah and Al-Khobar, measured in homes sold and families settled.",
+                "ar": "اثنا عشر عاماً في الرياض وجدة والخبر، تُقاس بالمنازل المباعة والعائلات التي استقرت."
+              },
+              "items": [
+                {
+                  "prefix": "+",
+                  "value": 3.2,
+                  "unit": {
+                    "en": "bn SAR sold",
+                    "ar": "مليار ر.س مبيعات"
+                  },
+                  "label": {
+                    "en": "Property sold since 2014",
+                    "ar": "قيمة العقارات المباعة منذ 2014"
+                  }
+                },
+                {
+                  "value": 18,
+                  "unit": {
+                    "en": "days",
+                    "ar": "يوماً"
+                  },
+                  "label": {
+                    "en": "Average time to sell",
+                    "ar": "متوسط مدة البيع"
+                  }
+                },
+                {
+                  "value": 97,
+                  "suffix": "%",
+                  "label": {
+                    "en": "Of the asking price achieved",
+                    "ar": "من السعر المطلوب يتحقق"
+                  }
+                },
+                {
+                  "value": 4.9,
+                  "suffix": "/5",
+                  "label": {
+                    "en": "Client rating, 640 reviews",
+                    "ar": "تقييم العملاء من 640 رأياً"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "neighbourhood-homes",
+            "type": "listings-grid",
+            "data": {
+              "eyebrow": {
+                "en": "Available now",
+                "ar": "متاح الآن"
+              },
+              "title": {
+                "en": "Homes in these neighbourhoods",
+                "ar": "منازل في هذه الأحياء"
+              },
+              "source": {
+                "filter": {
+                  "status": "available"
+                },
+                "sort": "newest",
+                "limit": 3
+              },
+              "layout": "grid",
+              "cta": {
+                "label": {
+                  "en": "All properties",
+                  "ar": "جميع العقارات"
+                },
+                "href": "/properties"
+              }
+            }
+          },
+          {
+            "uid": "newsletter",
+            "type": "cp-newsletter",
+            "data": {
+              "title": {
+                "en": "The market, once a month",
+                "ar": "السوق، مرة كل شهر"
+              },
+              "text": {
+                "en": "Prices, new listings and one honest opinion. No spam, unsubscribe any time.",
+                "ar": "الأسعار والعروض الجديدة ورأي صريح واحد. دون رسائل مزعجة، ويمكنك إلغاء الاشتراك متى شئت."
+              },
+              "form": "newsletter"
+            }
+          }
+        ]
+      },
+      "agents": {
+        "sections": [
+          {
+            "uid": "agents-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Agents",
+                "ar": "المستشارون"
+              },
+              "title": {
+                "en": "Advisers who live where they sell",
+                "ar": "مستشارون يسكنون حيث يبيعون"
+              },
+              "intro": {
+                "en": "Every adviser is licensed by the Real Estate General Authority and stays with you from the first call to the keys.",
+                "ar": "كل مستشار مرخص من الهيئة العامة للعقار ويرافقك من أول اتصال حتى تسليم المفاتيح."
+              },
+              "image": "media/team.jpg"
+            }
+          },
+          {
+            "uid": "agents-team",
+            "type": "cp-team",
+            "data": {
+              "eyebrow": {
+                "en": "The team",
+                "ar": "الفريق"
+              },
+              "title": {
+                "en": "A local team. A personal service.",
+                "ar": "فريق محلي. خدمة شخصية."
+              },
+              "text": {
+                "en": "Eighteen licensed advisers who live in the neighbourhoods they sell. One adviser stays with you from the first viewing to the keys.",
+                "ar": "ثمانية عشر مستشاراً مرخصاً يسكنون الأحياء التي يبيعون فيها. مستشار واحد يرافقك من أول معاينة حتى تسليم المفاتيح."
+              },
+              "cta": {
+                "label": {
+                  "en": "Talk to an adviser",
+                  "ar": "تحدث إلى مستشار"
+                },
+                "href": "/contact"
+              },
+              "image": "media/team.jpg",
+              "members": [
+                {
+                  "name": {
+                    "en": "Faisal Al-Otaibi",
+                    "ar": "فيصل العتيبي"
+                  },
+                  "role": {
+                    "en": "Managing partner",
+                    "ar": "الشريك المدير"
+                  },
+                  "photo": "media/team/1.jpg"
+                },
+                {
+                  "name": {
+                    "en": "Reem Al-Harbi",
+                    "ar": "ريم الحربي"
+                  },
+                  "role": {
+                    "en": "Riyadh sales",
+                    "ar": "مبيعات الرياض"
+                  },
+                  "photo": "media/team/2.jpg"
+                },
+                {
+                  "name": {
+                    "en": "Omar Bakr",
+                    "ar": "عمر بكر"
+                  },
+                  "role": {
+                    "en": "Jeddah coast",
+                    "ar": "ساحل جدة"
+                  },
+                  "photo": "media/team/3.jpg"
+                },
+                {
+                  "name": {
+                    "en": "Noura Al-Dossary",
+                    "ar": "نورة الدوسري"
+                  },
+                  "role": {
+                    "en": "Eastern Province",
+                    "ar": "المنطقة الشرقية"
+                  },
+                  "photo": "media/team/4.jpg"
+                }
+              ]
+            }
+          },
+          {
+            "uid": "agents-services",
+            "type": "cp-services",
+            "data": {
+              "eyebrow": {
+                "en": "Services",
+                "ar": "الخدمات"
+              },
+              "title": {
+                "en": "Your property in good hands",
+                "ar": "عقارك في أيدٍ أمينة"
+              },
+              "items": [
+                {
+                  "title": {
+                    "en": "Sell with confidence",
+                    "ar": "بع بثقة"
+                  },
+                  "text": {
+                    "en": "Pricing from recent deals, professional photography and a buyer list that is already waiting.",
+                    "ar": "تسعير من أحدث الصفقات، وتصوير احترافي، وقائمة مشترين جاهزة بالفعل."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Start selling",
+                      "ar": "ابدأ البيع"
+                    },
+                    "href": "/sell"
+                  }
+                },
+                {
+                  "title": {
+                    "en": "Let with care",
+                    "ar": "أجّر بعناية"
+                  },
+                  "text": {
+                    "en": "Checked tenants, Ejar contracts and rent collected on time, with one person to call.",
+                    "ar": "مستأجرون موثوقون وعقود عبر منصة إيجار وتحصيل الإيجار في موعده، مع شخص واحد تتواصل معه."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Let your home",
+                      "ar": "أجّر منزلك"
+                    },
+                    "href": "/sell"
+                  }
+                },
+                {
+                  "title": {
+                    "en": "Know your value",
+                    "ar": "اعرف قيمة عقارك"
+                  },
+                  "text": {
+                    "en": "A written valuation in 48 hours, compared with every similar sale in the neighbourhood.",
+                    "ar": "تقييم مكتوب خلال 48 ساعة، مقارنةً بكل صفقة مماثلة في الحي."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Free valuation",
+                      "ar": "تقييم مجاني"
+                    },
+                    "href": "/sell#valuation"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "agents-reviews",
+            "type": "testimonials",
+            "data": {
+              "eyebrow": {
+                "en": "Clients",
+                "ar": "العملاء"
+              },
+              "title": {
+                "en": "Good moves start with good advice",
+                "ar": "الخطوات الناجحة تبدأ بنصيحة جيدة"
+              },
+              "items": [
+                {
+                  "quote": {
+                    "en": "They priced our Hittin villa from real sales, not hopes. It sold in three weeks.",
+                    "ar": "سعّروا فيلتنا في حطين من صفقات حقيقية لا من التمنيات، وبيعت خلال ثلاثة أسابيع."
+                  },
+                  "name": {
+                    "en": "Abdullah S.",
+                    "ar": "عبدالله س."
+                  },
+                  "role": {
+                    "en": "Sold in Hittin",
+                    "ar": "باع في حطين"
+                  },
+                  "rating": 5
+                },
+                {
+                  "quote": {
+                    "en": "We moved from Dubai and found a sea-view home in Obhur without a single wasted viewing.",
+                    "ar": "انتقلنا من دبي ووجدنا منزلاً بإطلالة بحرية في أبحر دون معاينة واحدة ضائعة."
+                  },
+                  "name": {
+                    "en": "Sara & Khalid",
+                    "ar": "سارة وخالد"
+                  },
+                  "role": {
+                    "en": "Bought in Jeddah",
+                    "ar": "اشتريا في جدة"
+                  },
+                  "rating": 5
+                },
+                {
+                  "quote": {
+                    "en": "Our flat on the Corniche has been let for two years with no empty month.",
+                    "ar": "شقتنا على الكورنيش مؤجرة منذ عامين دون شهر شاغر واحد."
+                  },
+                  "name": {
+                    "en": "Mohammed A.",
+                    "ar": "محمد ع."
+                  },
+                  "role": {
+                    "en": "Landlord, Al-Khobar",
+                    "ar": "مالك، الخبر"
+                  },
+                  "rating": 5
+                },
+                {
+                  "quote": {
+                    "en": "Clear advice, quick answers on WhatsApp and a valuation that matched the final price.",
+                    "ar": "نصيحة واضحة وردود سريعة على واتساب وتقييم طابق سعر البيع النهائي."
+                  },
+                  "name": {
+                    "en": "Hessa M.",
+                    "ar": "حصة م."
+                  },
+                  "role": {
+                    "en": "Sold in Al Malqa",
+                    "ar": "باعت في الملقا"
+                  },
+                  "rating": 4.8
+                }
+              ]
+            }
+          },
+          {
+            "uid": "newsletter",
+            "type": "cp-newsletter",
+            "data": {
+              "title": {
+                "en": "The market, once a month",
+                "ar": "السوق، مرة كل شهر"
+              },
+              "text": {
+                "en": "Prices, new listings and one honest opinion. No spam, unsubscribe any time.",
+                "ar": "الأسعار والعروض الجديدة ورأي صريح واحد. دون رسائل مزعجة، ويمكنك إلغاء الاشتراك متى شئت."
+              },
+              "form": "newsletter"
+            }
+          }
+        ]
+      },
+      "journal": {
+        "sections": [
+          {
+            "uid": "journal-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Journal",
+                "ar": "المجلة"
+              },
+              "title": {
+                "en": "Notes from the market",
+                "ar": "ملاحظات من السوق"
+              },
+              "intro": {
+                "en": "Guides, prices and honest advice for buying, selling and renting in the Kingdom.",
+                "ar": "أدلة وأسعار ونصائح صريحة للشراء والبيع والإيجار في المملكة."
+              },
+              "image": "media/journal/1.jpg"
+            }
+          },
+          {
+            "uid": "journal-list",
+            "type": "cp-journal",
+            "data": {
+              "eyebrow": {
+                "en": "Journal",
+                "ar": "المجلة"
+              },
+              "title": {
+                "en": "Ideas and insight for your next move",
+                "ar": "أفكار ورؤى لخطوتك القادمة"
+              },
+              "items": [
+                {
+                  "topic": {
+                    "en": "Guide",
+                    "ar": "دليل"
+                  },
+                  "date": {
+                    "en": "December 2026",
+                    "ar": "ديسمبر 2026"
+                  },
+                  "title": {
+                    "en": "Buying in north Riyadh: what a square metre gets you",
+                    "ar": "الشراء شمال الرياض: ماذا يمنحك المتر المربع"
+                  },
+                  "summary": {
+                    "en": "Hittin, Al Malqa and Al Yasmin side by side: prices, schools and commute times.",
+                    "ar": "حطين والملقا والياسمين جنباً إلى جنب: الأسعار والمدارس وأوقات التنقل."
+                  },
+                  "image": "media/journal/1.jpg",
+                  "link": {
+                    "label": {
+                      "en": "Homes in north Riyadh",
+                      "ar": "منازل شمال الرياض"
+                    },
+                    "href": "/properties?city=Riyadh"
+                  }
+                },
+                {
+                  "topic": {
+                    "en": "Selling",
+                    "ar": "البيع"
+                  },
+                  "date": {
+                    "en": "November 2026",
+                    "ar": "نوفمبر 2026"
+                  },
+                  "title": {
+                    "en": "Five things to fix before you list",
+                    "ar": "خمسة أمور تصلحها قبل عرض عقارك"
+                  },
+                  "summary": {
+                    "en": "Small repairs that buyers notice first, and the ones that are not worth the money.",
+                    "ar": "إصلاحات صغيرة يلاحظها المشترون أولاً، وأخرى لا تستحق التكلفة."
+                  },
+                  "image": "media/journal/2.jpg",
+                  "link": {
+                    "label": {
+                      "en": "Book a valuation",
+                      "ar": "احجز تقييماً"
+                    },
+                    "href": "/sell#valuation"
+                  }
+                },
+                {
+                  "topic": {
+                    "en": "Market",
+                    "ar": "السوق"
+                  },
+                  "date": {
+                    "en": "October 2026",
+                    "ar": "أكتوبر 2026"
+                  },
+                  "title": {
+                    "en": "Living by the sea: Jeddah and Al-Khobar compared",
+                    "ar": "العيش قرب البحر: مقارنة بين جدة والخبر"
+                  },
+                  "summary": {
+                    "en": "Two coasts, two markets. Where rents rose, where prices held, and why.",
+                    "ar": "ساحلان وسوقان. أين ارتفعت الإيجارات وأين ثبتت الأسعار، ولماذا."
+                  },
+                  "image": "media/journal/3.jpg",
+                  "link": {
+                    "label": {
+                      "en": "Sea-view homes",
+                      "ar": "منازل بإطلالة بحرية"
+                    },
+                    "href": "/properties?q=sea_view"
+                  }
+                },
+                {
+                  "topic": {
+                    "en": "Renting",
+                    "ar": "الإيجار"
+                  },
+                  "date": {
+                    "en": "September 2026",
+                    "ar": "سبتمبر 2026"
+                  },
+                  "title": {
+                    "en": "Renting a family home: the contract, line by line",
+                    "ar": "استئجار منزل عائلي: العقد بنداً بنداً"
+                  },
+                  "summary": {
+                    "en": "Ejar, deposits, maintenance and what to agree before you sign.",
+                    "ar": "منصة إيجار والتأمين والصيانة، وما يجب الاتفاق عليه قبل التوقيع."
+                  },
+                  "image": "media/rooms/living-pale.jpg",
+                  "link": {
+                    "label": {
+                      "en": "Homes to rent",
+                      "ar": "منازل للإيجار"
+                    },
+                    "href": "/properties?purpose=rent"
+                  }
+                },
+                {
+                  "topic": {
+                    "en": "Design",
+                    "ar": "التصميم"
+                  },
+                  "date": {
+                    "en": "August 2026",
+                    "ar": "أغسطس 2026"
+                  },
+                  "title": {
+                    "en": "Light, shade and the Najdi courtyard",
+                    "ar": "الضوء والظل والفناء النجدي"
+                  },
+                  "summary": {
+                    "en": "How new villas borrow old ideas to stay cool through the summer.",
+                    "ar": "كيف تستعير الفلل الجديدة أفكاراً قديمة لتبقى باردة طوال الصيف."
+                  },
+                  "image": "media/rooms/arcade.jpg",
+                  "link": {
+                    "label": {
+                      "en": "Villas for sale",
+                      "ar": "فلل للبيع"
+                    },
+                    "href": "/properties?type=villa"
+                  }
+                },
+                {
+                  "topic": {
+                    "en": "Selling",
+                    "ar": "البيع"
+                  },
+                  "date": {
+                    "en": "July 2026",
+                    "ar": "يوليو 2026"
+                  },
+                  "title": {
+                    "en": "What the price per square metre does not tell you",
+                    "ar": "ما لا يخبرك به سعر المتر المربع"
+                  },
+                  "summary": {
+                    "en": "Orientation, street width and finish: why two homes on one street sell apart.",
+                    "ar": "الاتجاه وعرض الشارع والتشطيب: لماذا يختلف سعر منزلين في الشارع نفسه."
+                  },
+                  "image": "media/rooms/curve-warm.jpg",
+                  "link": {
+                    "label": {
+                      "en": "Estimate your home",
+                      "ar": "قدّر قيمة منزلك"
+                    },
+                    "href": "/sell#valuation"
                   }
                 }
               ]

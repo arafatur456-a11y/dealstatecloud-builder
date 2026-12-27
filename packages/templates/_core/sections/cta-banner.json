@@ -4,7 +4,19 @@
     "en": "Call to action",
     "ar": "دعوة لاتخاذ إجراء"
   },
-  "pages": ["home", "projects", "listings", "about", "contact", "project", "property"],
+  "pages": [
+    "home",
+    "projects",
+    "listings",
+    "about",
+    "contact",
+    "project",
+    "property",
+    "sell",
+    "neighbourhoods",
+    "agents",
+    "journal"
+  ],
   "repeatable": true,
   "fields": {
     "title": {

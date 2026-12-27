@@ -343,8 +343,28 @@ const media = {
 };
 
 const h = L;
+const agent = agentForms();
 const forms = {
-  ...agentForms(),
+  ...agent,
+  // The calculator asks for contact details only to send the estimate; it writes the estimate into "details".
+  valuation: {
+    ...agent.valuation,
+    title: L('Send this estimate to an adviser', 'أرسل هذا التقدير إلى مستشار'),
+    intro: L(
+      'We check it against live sales nearby and call you within a day.',
+      'نراجعه مقابل الصفقات الحالية القريبة ونتصل بك خلال يوم.',
+    ),
+    fields: [
+      agent.valuation.fields[0],
+      agent.valuation.fields[1],
+      { name: 'details', kind: 'textarea', label: L('Your property', 'عقارك') },
+    ],
+    submitLabel: L('Request an adviser review', 'اطلب مراجعة مستشار'),
+    success: L(
+      'Thank you. An adviser will call you within a day with a checked estimate.',
+      'شكراً لك. سيتصل بك مستشار خلال يوم بتقدير مُراجَع.',
+    ),
+  },
   newsletter: {
     purpose: 'contact',
     title: L('Monthly market letter', 'نشرة السوق الشهرية'),
@@ -382,7 +402,7 @@ const stats = (uid) => ({
   },
 });
 
-const districts = (uid) => ({
+const districts = (uid, cta = link('All neighbourhoods', 'جميع الأحياء', '/neighbourhoods')) => ({
   uid,
   type: 'cp-districts',
   data: {
@@ -392,7 +412,7 @@ const districts = (uid) => ({
       'Six neighbourhoods we know street by street: schools, prices and the corners families love.',
       'ستة أحياء نعرفها شارعاً شارعاً: المدارس والأسعار والزوايا التي تحبها العائلات.',
     ),
-    cta: link('All properties', 'جميع العقارات', '/properties'),
+    cta,
     items: [
       {
         name: district.hittin,
@@ -453,7 +473,7 @@ const services = (uid) => ({
           'Pricing from recent deals, professional photography and a buyer list that is already waiting.',
           'تسعير من أحدث الصفقات، وتصوير احترافي، وقائمة مشترين جاهزة بالفعل.',
         ),
-        link: link('Start selling', 'ابدأ البيع', '/contact#valuation'),
+        link: link('Start selling', 'ابدأ البيع', '/sell'),
       },
       {
         title: h('Let with care', 'أجّر بعناية'),
@@ -461,7 +481,7 @@ const services = (uid) => ({
           'Checked tenants, Ejar contracts and rent collected on time, with one person to call.',
           'مستأجرون موثوقون وعقود عبر منصة إيجار وتحصيل الإيجار في موعده، مع شخص واحد تتواصل معه.',
         ),
-        link: link('Let your home', 'أجّر منزلك', '/contact#valuation'),
+        link: link('Let your home', 'أجّر منزلك', '/sell'),
       },
       {
         title: h('Know your value', 'اعرف قيمة عقارك'),
@@ -469,13 +489,13 @@ const services = (uid) => ({
           'A written valuation in 48 hours, compared with every similar sale in the neighbourhood.',
           'تقييم مكتوب خلال 48 ساعة، مقارنةً بكل صفقة مماثلة في الحي.',
         ),
-        link: link('Free valuation', 'تقييم مجاني', '/contact#valuation'),
+        link: link('Free valuation', 'تقييم مجاني', '/sell#valuation'),
       },
     ],
   },
 });
 
-const teamSection = (uid) => ({
+const teamSection = (uid, cta = link('Meet the team', 'تعرّف على الفريق', '/agents')) => ({
   uid,
   type: 'cp-team',
   data: {
@@ -485,7 +505,7 @@ const teamSection = (uid) => ({
       'Eighteen licensed advisers who live in the neighbourhoods they sell. One adviser stays with you from the first viewing to the keys.',
       'ثمانية عشر مستشاراً مرخصاً يسكنون الأحياء التي يبيعون فيها. مستشار واحد يرافقك من أول معاينة حتى تسليم المفاتيح.',
     ),
-    cta: link('Meet the team', 'تعرّف على الفريق', '/about'),
+    cta,
     image: media.team,
     members: [
       {
@@ -551,12 +571,13 @@ const reviews = (uid) => ({
   },
 });
 
-const journal = (uid) => ({
+const journal = (uid, { cta = link('All articles', 'جميع المقالات', '/journal'), more = [] } = {}) => ({
   uid,
   type: 'cp-journal',
   data: {
     eyebrow: h('Journal', 'المجلة'),
     title: h('Ideas and insight for your next move', 'أفكار ورؤى لخطوتك القادمة'),
+    ...(cta ? { cta } : {}),
     items: [
       {
         topic: h('Guide', 'دليل'),
@@ -578,7 +599,7 @@ const journal = (uid) => ({
           'إصلاحات صغيرة يلاحظها المشترون أولاً، وأخرى لا تستحق التكلفة.',
         ),
         image: media.journal[1],
-        link: link('Book a valuation', 'احجز تقييماً', '/contact#valuation'),
+        link: link('Book a valuation', 'احجز تقييماً', '/sell#valuation'),
       },
       {
         topic: h('Market', 'السوق'),
@@ -591,6 +612,43 @@ const journal = (uid) => ({
         image: media.journal[2],
         link: link('Sea-view homes', 'منازل بإطلالة بحرية', '/properties?q=sea_view'),
       },
+      ...(more
+        ? [
+            {
+              topic: h('Renting', 'الإيجار'),
+              date: h('September 2026', 'سبتمبر 2026'),
+              title: h('Renting a family home: the contract, line by line', 'استئجار منزل عائلي: العقد بنداً بنداً'),
+              summary: h(
+                'Ejar, deposits, maintenance and what to agree before you sign.',
+                'منصة إيجار والتأمين والصيانة، وما يجب الاتفاق عليه قبل التوقيع.',
+              ),
+              image: rooms.livingPale,
+              link: link('Homes to rent', 'منازل للإيجار', '/properties?purpose=rent'),
+            },
+            {
+              topic: h('Design', 'التصميم'),
+              date: h('August 2026', 'أغسطس 2026'),
+              title: h('Light, shade and the Najdi courtyard', 'الضوء والظل والفناء النجدي'),
+              summary: h(
+                'How new villas borrow old ideas to stay cool through the summer.',
+                'كيف تستعير الفلل الجديدة أفكاراً قديمة لتبقى باردة طوال الصيف.',
+              ),
+              image: rooms.arcade,
+              link: link('Villas for sale', 'فلل للبيع', '/properties?type=villa'),
+            },
+            {
+              topic: h('Selling', 'البيع'),
+              date: h('July 2026', 'يوليو 2026'),
+              title: h('What the price per square metre does not tell you', 'ما لا يخبرك به سعر المتر المربع'),
+              summary: h(
+                'Orientation, street width and finish: why two homes on one street sell apart.',
+                'الاتجاه وعرض الشارع والتشطيب: لماذا يختلف سعر منزلين في الشارع نفسه.',
+              ),
+              image: rooms.curveWarm,
+              link: link('Estimate your home', 'قدّر قيمة منزلك', '/sell#valuation'),
+            },
+          ]
+        : []),
     ],
   },
 });
@@ -610,6 +668,24 @@ const valuation = (uid, image = media.valuation) => ({
       { text: h('Written estimate within 48 hours', 'تقدير مكتوب خلال 48 ساعة') },
       { text: h('No fee and no obligation', 'دون رسوم ودون التزام') },
     ],
+    // Typical recent prices per m² (sale) and per m² a year (rent), by district.
+    areas: [
+      [city.riyadh, district.hittin, 7900, 480],
+      [city.riyadh, district.malqa, 7600, 450],
+      [city.riyadh, district.yasmin, 5400, 360],
+      [city.riyadh, L('Al Nakheel', 'النخيل'), 8100, 460],
+      [city.jeddah, district.obhur, 9200, 520],
+      [city.jeddah, district.shati, 8100, 470],
+      [city.jeddah, L('Al Rawdah', 'الروضة'), 6200, 380],
+      [city.khobar, district.corniche, 6300, 400],
+      [city.khobar, L('Al Hamra', 'الحمراء'), 5600, 360],
+      [city.khobar, L('Al Olaya', 'العليا'), 5200, 340],
+    ].map(([c, d, sale, rent]) => ({ city: c, district: d, sale, rent })),
+    spread: 8,
+    note: h(
+      'A starting point from recent sales in each district, not a formal valuation. An adviser checks it before you decide.',
+      'نقطة بداية من الصفقات الحديثة في كل حي، وليست تقييماً رسمياً. يراجعه مستشار قبل أن تقرر.',
+    ),
     form: 'valuation',
     image,
   },
@@ -718,6 +794,95 @@ const pages = {
       newsletter(),
     ],
   },
+};
+
+// Standalone pages for the header menu: /sell/, /neighbourhoods/, /agents/ and /journal/.
+const hero = (uid, eyebrow, title, intro, image) => ({
+  uid,
+  type: 'page-hero',
+  data: { eyebrow, title, intro, image },
+});
+pages.sell = {
+  sections: [
+    hero(
+      'sell-hero',
+      h('Sell or let', 'بيع أو تأجير'),
+      h('Know your price before you decide', 'اعرف سعرك قبل أن تقرر'),
+      h(
+        'An instant estimate from recent sales in your district, then a written valuation from an adviser who knows the street.',
+        'تقدير فوري من الصفقات الحديثة في حيك، ثم تقييم مكتوب من مستشار يعرف الشارع.',
+      ),
+      media.valuation,
+    ),
+    valuation('valuation', media.wide),
+    services('sell-services'),
+    stats('sell-numbers'),
+    reviews('sell-reviews'),
+    agentFaq(),
+    newsletter(),
+  ],
+};
+pages.neighbourhoods = {
+  sections: [
+    hero(
+      'neighbourhoods-hero',
+      h('Neighbourhoods', 'الأحياء'),
+      h('Where to live, street by street', 'أين تسكن، شارعاً شارعاً'),
+      h(
+        'Prices, schools and the everyday feel of six neighbourhoods in Riyadh, Jeddah and Al-Khobar.',
+        'الأسعار والمدارس وطابع الحياة اليومية في ستة أحياء بالرياض وجدة والخبر.',
+      ),
+      media.districts.yasmin,
+    ),
+    districts('neighbourhood-list', link('All properties', 'جميع العقارات', '/properties')),
+    stats('neighbourhood-numbers'),
+    {
+      uid: 'neighbourhood-homes',
+      type: 'listings-grid',
+      data: {
+        eyebrow: h('Available now', 'متاح الآن'),
+        title: h('Homes in these neighbourhoods', 'منازل في هذه الأحياء'),
+        source: { filter: { status: 'available' }, sort: 'newest', limit: 3 },
+        layout: 'grid',
+        cta: link('All properties', 'جميع العقارات', '/properties'),
+      },
+    },
+    newsletter(),
+  ],
+};
+pages.agents = {
+  sections: [
+    hero(
+      'agents-hero',
+      h('Agents', 'المستشارون'),
+      h('Advisers who live where they sell', 'مستشارون يسكنون حيث يبيعون'),
+      h(
+        'Every adviser is licensed by the Real Estate General Authority and stays with you from the first call to the keys.',
+        'كل مستشار مرخص من الهيئة العامة للعقار ويرافقك من أول اتصال حتى تسليم المفاتيح.',
+      ),
+      media.team,
+    ),
+    teamSection('agents-team', link('Talk to an adviser', 'تحدث إلى مستشار', '/contact')),
+    services('agents-services'),
+    reviews('agents-reviews'),
+    newsletter(),
+  ],
+};
+pages.journal = {
+  sections: [
+    hero(
+      'journal-hero',
+      h('Journal', 'المجلة'),
+      h('Notes from the market', 'ملاحظات من السوق'),
+      h(
+        'Guides, prices and honest advice for buying, selling and renting in the Kingdom.',
+        'أدلة وأسعار ونصائح صريحة للشراء والبيع والإيجار في المملكة.',
+      ),
+      media.journal[0],
+    ),
+    journal('journal-list', { cta: null, more: true }),
+    newsletter(),
+  ],
 };
 
 out.site({

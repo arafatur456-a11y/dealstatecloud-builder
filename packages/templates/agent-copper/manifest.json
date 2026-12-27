@@ -35,7 +35,7 @@
     "radius": "lg",
     "motion": "full"
   },
-  "pages": ["home", "listings", "property", "about", "contact"],
+  "pages": ["home", "listings", "property", "about", "contact", "sell", "neighbourhoods", "agents", "journal"],
   "use": [
     "listings-grid",
     "agent-bio",
@@ -169,7 +169,7 @@
         "en": "Search by purpose, city, type, bedrooms and budget, with quick links below it. Results open on the listings page.",
         "ar": "بحث حسب نوع العملية والمدينة ونوع العقار والغرف والميزانية، مع روابط سريعة. تظهر النتائج في صفحة العقارات."
       },
-      "pages": ["home", "about", "listings"],
+      "pages": ["home", "about", "listings", "sell", "neighbourhoods", "agents", "journal"],
       "fields": {
         "eyebrow": {
           "kind": "text",
@@ -231,7 +231,7 @@
         "en": "Four figures on a dark band that count up as they appear; the last one is set in copper.",
         "ar": "أربعة أرقام على شريط داكن تتزايد عند ظهورها، والأخير باللون النحاسي."
       },
-      "pages": ["home", "about"],
+      "pages": ["home", "about", "sell", "neighbourhoods", "agents", "journal"],
       "fields": {
         "eyebrow": {
           "kind": "text",
@@ -341,7 +341,7 @@
         "en": "A grid of neighbourhood cards with a photo, the city and a short note.",
         "ar": "شبكة بطاقات للأحياء بصورة والمدينة وملاحظة قصيرة."
       },
-      "pages": ["home", "about", "listings"],
+      "pages": ["home", "about", "listings", "sell", "neighbourhoods", "agents", "journal"],
       "fields": {
         "eyebrow": {
           "kind": "text",
@@ -448,7 +448,7 @@
         "en": "Three or four services numbered /01, /02…, each with a short text and a link.",
         "ar": "ثلاث أو أربع خدمات مرقمة ‎/01 و‎/02… لكل منها نص قصير ورابط."
       },
-      "pages": ["home", "about", "contact"],
+      "pages": ["home", "about", "contact", "sell", "neighbourhoods", "agents", "journal"],
       "fields": {
         "eyebrow": {
           "kind": "text",
@@ -534,7 +534,7 @@
         "en": "Text and a button beside a large photo, with the team's portraits below it.",
         "ar": "نص وزر بجانب صورة كبيرة، وصور أعضاء الفريق أسفلها."
       },
-      "pages": ["home", "about"],
+      "pages": ["home", "about", "sell", "neighbourhoods", "agents", "journal"],
       "fields": {
         "eyebrow": {
           "kind": "text",
@@ -632,7 +632,7 @@
         "en": "Three article cards with a photo, topic, date and summary.",
         "ar": "ثلاث بطاقات مقالات بصورة وموضوع وتاريخ وملخص."
       },
-      "pages": ["home", "about"],
+      "pages": ["home", "about", "sell", "neighbourhoods", "agents", "journal"],
       "fields": {
         "eyebrow": {
           "kind": "text",
@@ -741,14 +741,14 @@
     {
       "type": "cp-valuation",
       "label": {
-        "en": "Valuation band",
-        "ar": "شريط التقييم"
+        "en": "Valuation calculator",
+        "ar": "حاسبة التقييم"
       },
       "description": {
-        "en": "A copper-lit band with a short pitch, three points and a valuation form that sends the lead to the ERP.",
-        "ar": "شريط بإضاءة نحاسية مع نص قصير وثلاث نقاط ونموذج تقييم يرسل الطلب إلى نظام ERP."
+        "en": "Live price estimate from the district, type, area and finish, then a request for an adviser's review sent to the ERP. Without districts it shows the form alone.",
+        "ar": "تقدير فوري للسعر حسب الحي والنوع والمساحة والتشطيب، ثم طلب مراجعة مستشار يُرسل إلى النظام. دون أحياء يظهر النموذج وحده."
       },
-      "pages": ["home", "about", "contact", "listings", "property"],
+      "pages": ["home", "about", "contact", "listings", "property", "sell", "neighbourhoods", "agents", "journal"],
       "fields": {
         "eyebrow": {
           "kind": "text",
@@ -799,6 +799,98 @@
             "ar": "نقطة"
           }
         },
+        "areas": {
+          "kind": "list",
+          "label": {
+            "en": "Districts and prices",
+            "ar": "الأحياء والأسعار"
+          },
+          "help": {
+            "en": "One row per district. Prices are typical recent figures per square metre; the calculator adjusts them for type and finish.",
+            "ar": "سطر لكل حي. الأسعار متوسط الصفقات الحديثة للمتر المربع، وتعدّلها الحاسبة حسب النوع والتشطيب."
+          },
+          "item": {
+            "city": {
+              "kind": "text",
+              "label": {
+                "en": "City",
+                "ar": "المدينة"
+              },
+              "max": 40,
+              "required": true
+            },
+            "district": {
+              "kind": "text",
+              "label": {
+                "en": "District",
+                "ar": "الحي"
+              },
+              "max": 40,
+              "required": true
+            },
+            "sale": {
+              "kind": "number",
+              "label": {
+                "en": "Sale price per m²",
+                "ar": "سعر البيع للمتر"
+              },
+              "min": 0,
+              "max": 200000,
+              "step": 100,
+              "unit": {
+                "en": "SAR / m²",
+                "ar": "ريال / م²"
+              },
+              "required": true
+            },
+            "rent": {
+              "kind": "number",
+              "label": {
+                "en": "Annual rent per m²",
+                "ar": "الإيجار السنوي للمتر"
+              },
+              "min": 0,
+              "max": 20000,
+              "step": 10,
+              "unit": {
+                "en": "SAR / m² / year",
+                "ar": "ريال / م² / سنة"
+              }
+            }
+          },
+          "max": 40,
+          "itemLabel": {
+            "en": "District",
+            "ar": "حي"
+          }
+        },
+        "spread": {
+          "kind": "number",
+          "label": {
+            "en": "Range either side",
+            "ar": "هامش التقدير"
+          },
+          "min": 2,
+          "max": 25,
+          "step": 1,
+          "unit": {
+            "en": "%",
+            "ar": "٪"
+          },
+          "help": {
+            "en": "How far the low and high figures sit from the middle estimate.",
+            "ar": "بُعد الحدين الأدنى والأعلى عن التقدير الأوسط."
+          }
+        },
+        "note": {
+          "kind": "text",
+          "label": {
+            "en": "Market note",
+            "ar": "ملاحظة السوق"
+          },
+          "max": 240,
+          "multiline": true
+        },
         "form": {
           "kind": "form",
           "label": {
@@ -820,7 +912,8 @@
           "en": "Wondering what your property is worth?",
           "ar": "هل تتساءل كم يساوي عقارك؟"
         },
-        "form": "valuation"
+        "form": "valuation",
+        "spread": 8
       }
     },
     {
@@ -833,7 +926,7 @@
         "en": "A slim band above the footer: name and email for the monthly market letter, sent to the ERP as a lead.",
         "ar": "شريط رفيع فوق التذييل: الاسم والبريد لنشرة السوق الشهرية، ويُرسل إلى نظام ERP كعميل محتمل."
       },
-      "pages": ["home", "about", "contact", "listings", "property"],
+      "pages": ["home", "about", "contact", "listings", "property", "sell", "neighbourhoods", "agents", "journal"],
       "fields": {
         "title": {
           "kind": "text",

@@ -8,7 +8,19 @@
     "en": "Questions and answers that open on click.",
     "ar": "أسئلة وأجوبة تُفتح عند النقر."
   },
-  "pages": ["home", "about", "contact", "listings", "projects", "project", "property"],
+  "pages": [
+    "home",
+    "about",
+    "contact",
+    "listings",
+    "projects",
+    "project",
+    "property",
+    "sell",
+    "neighbourhoods",
+    "agents",
+    "journal"
+  ],
   "repeatable": false,
   "fields": {
     "eyebrow": {

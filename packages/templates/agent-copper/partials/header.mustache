@@ -6,15 +6,13 @@
     <nav class="site-nav cp-nav" id="site-nav" aria-label="{{t.mainNav}}">
       <ul class="site-nav__list">
         {{#site.listingsUrl}}
-        <li><a href="{{site.listingsUrl}}?purpose=sale">{{t.navBuy}}</a></li>
-        <li><a href="{{site.listingsUrl}}?purpose=rent">{{t.navRent}}</a></li>
+        <li><a href="{{site.listingsUrl}}?purpose=sale" data-nav-query="purpose=sale">{{t.navBuy}}</a></li>
+        <li><a href="{{site.listingsUrl}}?purpose=rent" data-nav-query="purpose=rent">{{t.navRent}}</a></li>
         {{/site.listingsUrl}}
-        {{#site.headerCta}}
-        <li><a href="{{href}}#valuation">{{t.navSell}}</a></li>
-        {{/site.headerCta}}
-        <li><a href="{{site.homeUrl}}#districts">{{t.navDistricts}}</a></li>
-        <li><a href="{{site.homeUrl}}#team">{{t.navAgents}}</a></li>
-        <li><a href="{{site.homeUrl}}#journal">{{t.navJournal}}</a></li>
+        {{#site.links.sell}}<li><a href="{{url}}"{{#current}} aria-current="page"{{/current}}>{{t.navSell}}</a></li>{{/site.links.sell}}
+        {{#site.links.neighbourhoods}}<li><a href="{{url}}"{{#current}} aria-current="page"{{/current}}>{{t.navDistricts}}</a></li>{{/site.links.neighbourhoods}}
+        {{#site.links.agents}}<li><a href="{{url}}"{{#current}} aria-current="page"{{/current}}>{{t.navAgents}}</a></li>{{/site.links.agents}}
+        {{#site.links.journal}}<li><a href="{{url}}"{{#current}} aria-current="page"{{/current}}>{{t.navJournal}}</a></li>{{/site.links.journal}}
       </ul>
       {{#site.headerCta}}
       <a class="btn btn--sm cp-header__cta" href="{{href}}#valuation" data-magnetic="4">{{label}}</a>

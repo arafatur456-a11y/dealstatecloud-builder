@@ -1,4 +1,4 @@
-<section class="cp-valuation" id="{{uid}}"{{#data.image}} style="--cp-val-image: url('{{data.image}}')"{{/data.image}}>
+<section class="cp-valuation{{#data.areas.length}} cp-valuation--calc{{/data.areas.length}}" id="{{uid}}"{{#data.image}} style="--cp-val-image: url('{{data.image}}')"{{/data.image}}>
   <div class="container cp-valuation__grid">
     <div class="cp-valuation__text">
       {{#data.eyebrow}}<p class="eyebrow" data-reveal>{{data.eyebrow}}</p>{{/data.eyebrow}}
@@ -10,10 +10,66 @@
       </ul>
       {{/data.points.length}}
     </div>
-    <div class="cp-valuation__card" data-reveal="zoom">
+    <div class="cp-valuation__card" data-reveal="zoom"{{#data.areas.length}} data-valuator data-spread="{{data.spread}}"{{/data.areas.length}}>
+      {{#data.areas.length}}
+      <div class="cp-calc" data-valuator-tool>
+        <h3 class="c-lead__form-title">{{t.calcTitle}}</h3>
+        <div class="cp-calc__grid">
+          <div class="field">
+            <label for="{{uid}}-city">{{t.calcCity}}</label>
+            <select id="{{uid}}-city" name="calc-city" data-calc="city"></select>
+          </div>
+          <div class="field">
+            <label for="{{uid}}-district">{{t.calcDistrict}}</label>
+            <select id="{{uid}}-district" name="calc-district" data-calc="district">
+              {{#data.areas}}<option value="{{district}}" data-city="{{city}}" data-sale="{{sale}}" data-rent="{{rent}}">{{district}}</option>{{/data.areas}}
+            </select>
+          </div>
+          <div class="field">
+            <label for="{{uid}}-type">{{t.calcType}}</label>
+            <select id="{{uid}}-type" name="calc-type" data-calc="type">
+              <option value="villa">{{t.calcVilla}}</option>
+              <option value="apartment">{{t.calcApartment}}</option>
+              <option value="duplex">{{t.calcDuplex}}</option>
+              <option value="penthouse">{{t.calcPenthouse}}</option>
+              <option value="land">{{t.calcLand}}</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="{{uid}}-area" data-area-label data-built="{{t.calcAreaBuilt}}" data-plot="{{t.calcAreaPlot}}">{{t.calcAreaBuilt}}</label>
+            <input id="{{uid}}-area" name="calc-area" type="text" inputmode="numeric" value="450" data-calc="area" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="{{uid}}-finish">{{t.calcFinish}}</label>
+            <select id="{{uid}}-finish" name="calc-finish" data-calc="finish">
+              <option value="shell">{{t.calcShell}}</option>
+              <option value="standard" selected>{{t.calcStandard}}</option>
+              <option value="luxury">{{t.calcLuxury}}</option>
+            </select>
+          </div>
+          <fieldset class="field cp-calc__purpose">
+            <legend>{{t.calcPurpose}}</legend>
+            <label><input type="radio" name="{{uid}}-purpose" value="sale" data-calc="purpose" checked> <span>{{t.calcSale}}</span></label>
+            <label><input type="radio" name="{{uid}}-purpose" value="rent" data-calc="purpose"> <span>{{t.calcRent}}</span></label>
+          </fieldset>
+        </div>
+        <div class="cp-calc__result" aria-live="polite">
+          <p class="cp-calc__label" data-out="label" data-sale="{{t.calcResult}}" data-rent="{{t.calcResultRent}}">{{t.calcResult}}</p>
+          <p class="cp-calc__range num"><bdi data-out="min">–</bdi> <span aria-hidden="true">–</span> <bdi data-out="max">–</bdi></p>
+          <dl class="cp-calc__facts">
+            <div><dt>{{t.calcPerM2}}</dt><dd class="num"><bdi data-out="rate">–</bdi></dd></div>
+            <div><dt>{{t.calcConfidence}}</dt><dd data-out="confidence" data-high="{{t.calcConfHigh}}" data-low="{{t.calcConfLow}}">–</dd></div>
+          </dl>
+          {{#data.note}}<p class="cp-calc__note">{{data.note}}</p>{{/data.note}}
+        </div>
+        <p class="cp-calc__send">{{t.calcSend}}</p>
+      </div>
+      {{/data.areas.length}}
       {{#data.form}}
+      {{^data.areas.length}}
       <h3 class="c-lead__form-title">{{title}}</h3>
       {{#intro}}<p class="c-lead__form-intro">{{intro}}</p>{{/intro}}
+      {{/data.areas.length}}
       {{> lead-form}}
       {{/data.form}}
     </div>

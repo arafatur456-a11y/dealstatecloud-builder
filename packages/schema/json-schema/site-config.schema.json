@@ -410,7 +410,19 @@
       "type": "object",
       "propertyNames": {
         "type": "string",
-        "enum": ["home", "listings", "property", "projects", "project", "about", "contact"]
+        "enum": [
+          "home",
+          "listings",
+          "property",
+          "projects",
+          "project",
+          "about",
+          "contact",
+          "sell",
+          "neighbourhoods",
+          "agents",
+          "journal"
+        ]
       },
       "additionalProperties": {
         "type": "object",

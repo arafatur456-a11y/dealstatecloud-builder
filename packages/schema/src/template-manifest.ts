@@ -13,7 +13,20 @@ import { sectionDataSchema } from './section-data';
 import { describeIssue } from './messages';
 
 /** Pages a template can provide. Detail pages ("property", "project") render once per item. */
-export const PAGE_KEYS = ['home', 'listings', 'property', 'projects', 'project', 'about', 'contact'] as const;
+export const PAGE_KEYS = [
+  'home',
+  'listings',
+  'property',
+  'projects',
+  'project',
+  'about',
+  'contact',
+  // Optional pages a design may add, each at its own address (/sell/, /neighbourhoods/, …).
+  'sell',
+  'neighbourhoods',
+  'agents',
+  'journal',
+] as const;
 export const pageKeySchema = z.enum(PAGE_KEYS);
 export type PageKey = z.infer<typeof pageKeySchema>;
 

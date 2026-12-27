@@ -302,6 +302,22 @@ final class Pages {
 				'en' => 'Contact',
 				'ar' => 'تواصل معنا',
 			),
+			'sell'           => array(
+				'en' => 'Sell',
+				'ar' => 'بيع عقارك',
+			),
+			'neighbourhoods' => array(
+				'en' => 'Neighbourhoods',
+				'ar' => 'الأحياء',
+			),
+			'agents'         => array(
+				'en' => 'Agents',
+				'ar' => 'المستشارون',
+			),
+			'journal'        => array(
+				'en' => 'Journal',
+				'ar' => 'المجلة',
+			),
 		);
 	}
 

@@ -163,7 +163,8 @@ export function pageFromPath(path: string): PageKey {
   const parts = path.split('/').filter(Boolean);
   if (parts[0] === 'projects') return parts[1] ? 'project' : 'projects';
   if (parts[0] === 'properties') return parts[1] ? 'property' : 'listings';
-  if (parts[0] === 'about' || parts[0] === 'contact') return parts[0];
+  const standalone: readonly string[] = ['about', 'contact', 'sell', 'neighbourhoods', 'agents', 'journal'];
+  if (parts[0] && standalone.includes(parts[0])) return parts[0] as PageKey;
   return 'home';
 }
 

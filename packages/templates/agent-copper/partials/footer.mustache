@@ -27,18 +27,16 @@
           <li><a href="{{site.listingsUrl}}?purpose=sale">{{t.navBuy}}</a></li>
           <li><a href="{{site.listingsUrl}}?purpose=rent">{{t.navRent}}</a></li>
           {{/site.listingsUrl}}
-          {{#site.headerCta}}
-          <li><a href="{{href}}#valuation">{{t.navSell}}</a></li>
-          <li><a href="{{href}}#valuation">{{t.footerValuation}}</a></li>
-          {{/site.headerCta}}
+          {{#site.links.sell}}<li><a href="{{url}}">{{t.navSell}}</a></li>{{/site.links.sell}}
+          {{#site.headerCta}}<li><a href="{{href}}#valuation">{{t.footerValuation}}</a></li>{{/site.headerCta}}
         </ul>
       </div>
       <div data-reveal>
         <h2>{{t.footerCompany}}</h2>
         <ul>
-          <li><a href="{{site.homeUrl}}#districts">{{t.navDistricts}}</a></li>
-          <li><a href="{{site.homeUrl}}#team">{{t.navAgents}}</a></li>
-          <li><a href="{{site.homeUrl}}#journal">{{t.navJournal}}</a></li>
+          {{#site.links.neighbourhoods}}<li><a href="{{url}}">{{t.navDistricts}}</a></li>{{/site.links.neighbourhoods}}
+          {{#site.links.agents}}<li><a href="{{url}}">{{t.navAgents}}</a></li>{{/site.links.agents}}
+          {{#site.links.journal}}<li><a href="{{url}}">{{t.navJournal}}</a></li>{{/site.links.journal}}
         </ul>
       </div>
       <div data-reveal>
@@ -54,7 +52,6 @@
         </ul>
       </div>
     </div>
-    <p class="cp-footer__mark" aria-hidden="true" data-reveal="fade">{{site.name}}</p>
     <div class="site-footer__bottom cp-footer__bottom">
       <p>© {{site.year}} {{site.name}}. {{t.rights}}</p>
       {{#site.licenses}}

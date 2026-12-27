@@ -4,7 +4,7 @@
     "en": "Page header",
     "ar": "ترويسة الصفحة"
   },
-  "pages": ["projects", "listings", "about", "contact"],
+  "pages": ["projects", "listings", "about", "contact", "sell", "neighbourhoods", "agents", "journal"],
   "fields": {
     "eyebrow": {
       "kind": "text",

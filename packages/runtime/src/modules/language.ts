@@ -22,6 +22,13 @@ export function initLanguage(win: Window = window): void {
   const doc = win.document;
   for (const link of all<HTMLAnchorElement>('a[data-lang-switch]', doc)) {
     link.addEventListener('click', () => {
+      // Keep the filters and the anchor (/en/properties/?purpose=rent#… → /ar/properties/?purpose=rent#…).
+      const target = new URL(link.href, win.location.href);
+      if (!target.search && !target.hash && (win.location.search || win.location.hash)) {
+        target.search = win.location.search;
+        target.hash = win.location.hash;
+        link.href = target.href;
+      }
       try {
         // A cookie too, for servers that pick the language (NEXT_LOCALE is the name Next.js reads).
         win.document.cookie = `NEXT_LOCALE=${link.hreflang}; path=/; max-age=31536000; SameSite=Lax`;

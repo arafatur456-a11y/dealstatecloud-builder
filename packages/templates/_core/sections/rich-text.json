@@ -4,7 +4,19 @@
     "en": "Text block",
     "ar": "كتلة نصية"
   },
-  "pages": ["home", "about", "contact", "projects", "listings", "project", "property"],
+  "pages": [
+    "home",
+    "about",
+    "contact",
+    "projects",
+    "listings",
+    "project",
+    "property",
+    "sell",
+    "neighbourhoods",
+    "agents",
+    "journal"
+  ],
   "repeatable": true,
   "fields": {
     "eyebrow": {

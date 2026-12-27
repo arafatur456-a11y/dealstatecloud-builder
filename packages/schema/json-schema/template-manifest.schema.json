@@ -166,7 +166,19 @@
     },
     "__schema11": {
       "type": "string",
-      "enum": ["home", "listings", "property", "projects", "project", "about", "contact"]
+      "enum": [
+        "home",
+        "listings",
+        "property",
+        "projects",
+        "project",
+        "about",
+        "contact",
+        "sell",
+        "neighbourhoods",
+        "agents",
+        "journal"
+      ]
     },
     "__schema12": {
       "maxItems": 80,

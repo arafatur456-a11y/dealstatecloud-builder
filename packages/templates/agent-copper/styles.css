@@ -1480,6 +1480,171 @@ a.cp-lang__item:focus-visible {
   color: var(--c-muted);
 }
 
+/* Valuation calculator: the estimate first, the adviser request under it. */
+.cp-valuation--calc .cp-valuation__grid {
+  align-items: start;
+}
+
+.cp-valuation--calc .cp-valuation__text {
+  position: sticky;
+  inset-block-start: 7rem;
+}
+
+html:not(.js) [data-valuator-tool] {
+  display: none;
+}
+
+.cp-calc__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-4);
+}
+
+.cp-calc .field {
+  margin: 0;
+}
+
+.cp-calc__purpose {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.cp-calc__purpose legend {
+  inline-size: 100%;
+  margin-block-end: var(--space-2);
+  padding: 0;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.cp-calc__purpose label {
+  position: relative;
+  flex: 1;
+  cursor: pointer;
+}
+
+.cp-calc__purpose input {
+  position: absolute;
+  opacity: 0;
+}
+
+.cp-calc__purpose span {
+  display: block;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid rgb(0 0 0 / 0.12);
+  border-radius: 999px;
+  text-align: center;
+  font-size: var(--fs-sm);
+  transition:
+    background-color 0.3s var(--ease),
+    color 0.3s var(--ease),
+    border-color 0.3s var(--ease);
+}
+
+.cp-calc__purpose input:checked + span {
+  border-color: var(--cp-ink);
+  background: var(--cp-ink);
+  color: var(--cp-cream);
+}
+
+.cp-calc__purpose input:focus-visible + span {
+  outline: 2px solid var(--cp-copper-deep);
+  outline-offset: 2px;
+}
+
+.cp-calc__result {
+  margin-block: var(--space-5) var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--cp-radius);
+  background: var(--cp-ink);
+  color: var(--cp-cream);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+}
+
+.cp-calc__label {
+  margin: 0;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cp-on-dark);
+}
+
+:root:lang(ar) .cp-calc__label {
+  letter-spacing: 0;
+}
+
+.cp-calc__range {
+  margin: var(--space-2) 0 var(--space-3);
+  font-family: var(--font-heading);
+  font-size: clamp(1.3rem, 1rem + 1vw, 1.65rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--cp-copper-light);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+:root:lang(ar) .cp-calc__range {
+  letter-spacing: 0;
+}
+
+.cp-calc__range bdi {
+  white-space: nowrap;
+}
+
+.cp-calc__facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-3) var(--space-5);
+  margin: 0;
+  padding-block-start: var(--space-3);
+  border-block-start: 1px solid rgb(255 255 255 / 0.08);
+  font-size: var(--fs-sm);
+}
+
+.cp-calc__facts dt {
+  color: var(--cp-on-dark);
+}
+
+.cp-calc__facts dd {
+  margin: 0.15rem 0 0;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.cp-calc__facts [data-level='low'] {
+  color: var(--cp-copper-light);
+}
+
+.cp-calc__note {
+  margin: var(--space-3) 0 0;
+  font-size: var(--fs-xs);
+  line-height: 1.6;
+  color: var(--cp-on-dark);
+}
+
+.cp-calc__send {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-heading);
+  font-size: var(--fs-lg, 1.15rem);
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .cp-valuation--calc .cp-valuation__text {
+    position: static;
+  }
+}
+
+@media (max-width: 480px) {
+  .cp-calc__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 900px) {
   .cp-valuation__grid {
     grid-template-columns: minmax(0, 1fr);
@@ -1626,28 +1791,8 @@ a.cp-lang__item:focus-visible {
 }
 
 /* The big wordmark at the foot of every page. */
-.cp-footer__mark {
-  margin: var(--space-7) 0 var(--space-4);
-  font-family: var(--font-heading);
-  font-size: clamp(4rem, 16vw, 15rem);
-  font-weight: 600;
-  line-height: 0.85;
-  letter-spacing: -0.045em;
-  text-align: center;
-  white-space: nowrap;
-  color: transparent;
-  background: linear-gradient(180deg, var(--cp-copper-light), rgb(212 149 94 / 0.05));
-  -webkit-background-clip: text;
-  background-clip: text;
-  user-select: none;
-}
-
-:root:lang(ar) .cp-footer__mark {
-  letter-spacing: 0;
-  line-height: 1.05;
-}
-
 .cp-footer__bottom {
+  margin-block-start: clamp(3rem, 6vw, 4.5rem);
   display: flex;
   flex-wrap: wrap;
   align-items: center;

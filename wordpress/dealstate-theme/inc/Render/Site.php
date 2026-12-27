@@ -27,6 +27,10 @@ final class Site {
 		'contact'  => 'contact',
 		'project'  => 'projects',
 		'property' => 'properties',
+		'sell'           => 'sell',
+		'neighbourhoods' => 'neighbourhoods',
+		'agents'         => 'agents',
+		'journal'        => 'journal',
 	);
 
 	const RADIUS = array(
@@ -502,6 +506,27 @@ final class Site {
 	}
 
 	/**
+	 * Every page the site has, by key: its address and whether it is the one shown (for a design's own menu).
+	 *
+	 * @param string $lang    Language.
+	 * @param string $current Current page key.
+	 * @return array<string, array{url: string, current: bool}>
+	 */
+	private function page_links( string $lang, string $current ): array {
+		$links = array();
+		foreach ( array_keys( (array) $this->config['pages'] ) as $key ) {
+			if ( 'project' === $key || 'property' === $key ) {
+				continue;
+			}
+			$links[ $key ] = array(
+				'url'     => ContentViews::page_url( $lang, self::PAGE_PATH[ $key ] ?? $key ),
+				'current' => $key === $current || ( 'project' === $current && 'projects' === $key ) || ( 'property' === $current && 'listings' === $key ),
+			);
+		}
+		return $links;
+	}
+
+	/**
 	 * Brand, menu and contact details every template may use.
 	 *
 	 * @param Locale $locale  Locale.
@@ -550,6 +575,7 @@ final class Site {
 			'homeUrl'     => ContentViews::page_url( $lang ),
 			'listingsUrl' => isset( $config['pages']['listings'] ) ? ContentViews::page_url( $lang, 'properties' ) : '',
 			'nav'         => $nav,
+			'links'       => $this->page_links( $lang, $current ),
 			'headerCta'   => isset( $config['pages']['contact'] )
 				? array(
 					'label' => $locale->t( 'cta.header' ),

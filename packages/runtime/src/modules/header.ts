@@ -26,6 +26,14 @@ export function initHeader(win: Window = window): void {
     update();
   }
 
+  // Menu items that are a filter of a page (Buy → /properties/?purpose=sale): current when that filter is on.
+  const query = new URLSearchParams(win.location.search);
+  for (const link of all<HTMLAnchorElement>('a[data-nav-query]', doc)) {
+    const [key = '', value = ''] = (link.dataset.navQuery ?? '').split('=');
+    const samePage = new URL(link.href, win.location.href).pathname === win.location.pathname;
+    if (samePage && key && query.get(key) === value) link.setAttribute('aria-current', 'page');
+  }
+
   for (const toggle of all<HTMLButtonElement>('[data-nav-toggle]', doc)) {
     const menu = doc.getElementById(toggle.getAttribute('aria-controls') ?? '');
     if (!menu) continue;

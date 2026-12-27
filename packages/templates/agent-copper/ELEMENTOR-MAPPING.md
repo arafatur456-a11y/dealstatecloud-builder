@@ -88,12 +88,30 @@ lists repeat the same names inside each item.
 | `dsb-cp-team`       | home, about                            | `eyebrow`, `title`*, `text`, `cta`, `image`, `members[]` (max 6) → `name`*, `role`, `photo`                        |
 | `dsb-testimonials`  | home, about, listings, contact         | shared fields `eyebrow`, `title`, `items[]` → `quote`, `name`, `role`, `rating`. Copper draws them as a carousel  |
 | `dsb-cp-journal`    | home, about                            | `eyebrow`, `title`*, `intro`, `cta`, `items[]` (max 6) → `topic`, `date`, `title`*, `summary`, `image`, `link`      |
-| `dsb-cp-valuation`  | home, about, contact, listings, property | `eyebrow`, `title`*, `text`, `points[]` → `text`, `form`* (default `valuation`), `image`                        |
+| `dsb-cp-valuation`  | all but the hero's | `eyebrow`, `title`*, `text`, `points[]` → `text`, `areas[]` (max 40) → `city`*, `district`*, `sale`* (SAR/m²), `rent` (SAR/m²/year), `spread` (%), `note`, `form`* (default `valuation`), `image` |
 | `dsb-cp-newsletter` | home, about, contact, listings, property | `title`*, `text`, `form`* (default `newsletter`)                                                               |
+
+Sections other than the hero can also go on the four menu pages: `sell`, `neighbourhoods`, `agents` and `journal`.
 
 \* required. Shared sections (page hero, property hero and details, mortgage, contact details, lead form, FAQ, rich
 text, CTA banner, agent bio, sold portfolio, viewing CTA, about split, stats) keep their usual fields and take
 Copper's colours.
+
+**Pages and menu.** Copper has nine pages, each at its own address under `/ar/` and `/en/`: home, properties
+(`/properties/`, with Buy = `?purpose=sale` and Rent = `?purpose=rent`), property pages, about, contact, `/sell/`,
+`/neighbourhoods/`, `/agents/` and `/journal/`. In WordPress each is a page under *Site pages* with "Edit with
+Elementor". The header and footer link to whichever of them the site has (`site.links.<page>.url`) and mark the open
+one with `aria-current="page"`; Buy and Rent are marked from the listings filter. The language flag opens the same
+page in the other language and keeps its filter and anchor. "Book a valuation" goes to `/contact/#valuation`.
+
+**Valuation calculator.** With districts in `areas[]`, the valuation section is a live estimate: city (built from the
+districts), district (filtered by city), type, area, finish and purpose. It shows a SAR range in `<bdi>` with tabular
+figures, the price per m² and a confidence note. Estimate = district rate × type (villa 1, apartment 0.92, duplex
+0.96, penthouse 1.22, land 0.55 per plot m²) × finish (shell and core 0.8, standard 1, luxury 1.2; none for land) ×
+area, ± `spread` (×1.6 for sizes outside what the type usually trades). Name and mobile are asked only to send the
+estimate. The choices and the range go in the form's `details` field, which the calculator fills and hides, so the
+ERP lead (owner, `valuation`) carries them in its notes. With no districts, or without JavaScript, the section shows
+the form alone.
 
 Link fields take a site path with a query or anchor: `/properties?q=hittin` becomes `/ar/properties/?q=hittin`
 on Arabic pages. Each listing card carries its slug and feature keys (`sea_view`, `garden`, `furnished`, …) as

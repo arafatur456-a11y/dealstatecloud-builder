@@ -61,7 +61,27 @@ const PAGE_PATH: Record<PageKey, string> = {
   contact: 'contact',
   project: 'projects',
   property: 'properties',
+  sell: 'sell',
+  neighbourhoods: 'neighbourhoods',
+  agents: 'agents',
+  journal: 'journal',
 };
+
+/** Every page the site has, by key: its address and whether it is the one shown (for a design's own menu). */
+function pageLinks(config: SiteConfig, lang: Parameters<typeof pageUrl>[0], currentKey: PageKey) {
+  const links: Partial<Record<PageKey, { url: string; current: boolean }>> = {};
+  for (const key of Object.keys(config.pages) as PageKey[]) {
+    if (key === 'project' || key === 'property') continue;
+    links[key] = {
+      url: pageUrl(lang, PAGE_PATH[key]),
+      current:
+        key === currentKey ||
+        (currentKey === 'project' && key === 'projects') ||
+        (currentKey === 'property' && key === 'listings'),
+    };
+  }
+  return links;
+}
 
 function absolute(config: SiteConfig, path: string): string {
   return config.site.domain ? `${config.site.domain}${path}` : path;
@@ -97,6 +117,7 @@ function siteVM(config: SiteConfig, locale: Locale, media: MediaRegistry, curren
     homeUrl: pageUrl(lang),
     listingsUrl: config.pages.listings ? pageUrl(lang, 'properties') : '',
     nav,
+    links: pageLinks(config, lang, currentKey),
     headerCta: config.pages.contact ? { label: locale.t('cta.header'), href: pageUrl(lang, 'contact') } : null,
     contact: {
       phone: brand.contact.phone,

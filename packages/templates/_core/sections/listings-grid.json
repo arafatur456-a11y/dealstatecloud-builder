@@ -8,7 +8,7 @@
     "en": "Listings from your properties, with optional search filters.",
     "ar": "عقارات من قائمتك مع فلاتر بحث اختيارية."
   },
-  "pages": ["home", "listings", "property", "about"],
+  "pages": ["home", "listings", "property", "about", "sell", "neighbourhoods", "agents", "journal"],
   "repeatable": false,
   "fields": {
     "eyebrow": {

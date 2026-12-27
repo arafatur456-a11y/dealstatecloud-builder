@@ -2,7 +2,8 @@
  * End-to-end checks of the agent-copper design in a real browser (run against `npm run preview -- agent-copper`):
  *   node scripts/qa-copper.mjs [baseUrl]
  * Arabic first, flag language menu (keyboard, outside click, switch, remembered choice), search bar and its quick
- * links → listings, a property page, the valuation band sending its lead (owner, valuation) and the newsletter,
+ * links → listings, a property page, the valuation calculator sending its estimate (owner, valuation), the menu's
+ * own pages (current state, phone drawer, the flag keeping the page and filter), the newsletter,
  * the reviews carousel (arrows, dots, autoplay and pause), motion (count-up, tilt) and reduced motion, and no
  * sideways scrolling at 375, 430, 768 and 1440 px in both languages.
  */
@@ -103,20 +104,101 @@ await step('a featured card opens its property page with gallery and viewing for
   assert.ok(await page.locator('#viewing form').count(), 'viewing form');
 });
 
-await step('the valuation band sends an owner lead with its purpose to the ERP bridge', async () => {
+const text = async (locator) => ((await locator.textContent()) ?? '').replace(/\s/g, ' ');
+
+await step('the valuation calculator estimates live and sends the estimate to the ERP bridge', async () => {
   leads.length = 0;
-  await page.goto(`${base}/ar/#valuation`, { waitUntil: 'networkidle' });
-  const form = page.locator('#valuation form');
-  await form.locator('[name="name"]').fill('اختبار التقييم');
+  await page.goto(`${base}/en/sell/#valuation`, { waitUntil: 'networkidle' });
+  const calc = page.locator('#valuation [data-valuator]');
+  const cities = await calc.locator('[data-calc="city"] option').allTextContents();
+  assert.deepEqual(cities, ['Riyadh', 'Jeddah', 'Al Khobar']);
+  await calc.locator('[data-calc="city"]').selectOption('Jeddah');
+  const districts = await calc.locator('[data-calc="district"] option').allTextContents();
+  assert.deepEqual(districts, ['Obhur Al Shamaliyah', 'Al Shati', 'Al Rawdah'], 'districts follow the city');
+  await calc.locator('[data-calc="district"]').selectOption('Al Shati');
+  await calc.locator('[data-calc="type"]').selectOption('villa');
+  await calc.locator('[data-calc="area"]').fill('500');
+  await calc.locator('[data-calc="finish"]').selectOption('luxury');
+  // 8,100 × 1.2 = 9,720 SAR/m² × 500 = 4.86 M, ± 8% → 4.47 M – 5.25 M
+  assert.equal(await text(calc.locator('[data-out="rate"]')), 'SAR 9,720');
+  assert.equal(await text(calc.locator('[data-out="min"]')), 'SAR 4,470,000');
+  assert.equal(await text(calc.locator('[data-out="max"]')), 'SAR 5,250,000');
+  assert.match(await calc.locator('[data-out="confidence"]').textContent(), /^Good/);
+  assert.equal(
+    await calc.locator('.cp-calc__range').evaluate((el) => getComputedStyle(el).fontVariantNumeric),
+    'lining-nums tabular-nums',
+  );
+  await calc.locator('.cp-calc__purpose label').nth(1).click();
+  assert.equal(await calc.locator('[data-out="label"]').textContent(), 'Estimated annual rent');
+  assert.equal(await calc.locator('[data-calc="finish"]').isDisabled(), false);
+  await calc.locator('[data-calc="type"]').selectOption('land');
+  assert.equal(await calc.locator('[data-calc="finish"]').isDisabled(), true, 'finish does not apply to land');
+  await calc.locator('.cp-calc__purpose label').nth(0).click();
+  await calc.locator('[data-calc="type"]').selectOption('villa');
+  assert.equal(await calc.locator('textarea[name="details"]').isVisible(), false, 'the estimate travels hidden');
+
+  const form = calc.locator('form');
+  await form.locator('[name="name"]').fill('Valuation QA');
   await form.locator('[name="phone"]').fill('+966500000002');
-  await form.locator('[name="type"]').selectOption('villa');
   await form.locator('button[type="submit"]').click();
   await page.waitForTimeout(800);
   assert.equal(leads.length, 1, 'one lead');
-  const lead = JSON.stringify(leads[0]);
-  assert.ok(lead.includes('valuation'), `the lead is a valuation: ${lead.slice(0, 200)}`);
-  assert.ok(lead.includes('+966500000002'));
+  assert.equal(leads[0].form, 'valuation');
+  assert.equal(leads[0].fields.phone, '+966500000002');
+  assert.match(
+    leads[0].fields.details.replace(/[^\S\n]/g, ' '),
+    /^Jeddah · Al Shati · Villa · 500 m² · Luxury \/ upgraded · Sale\nSAR 4,470,000 – SAR 5,250,000/,
+  );
+
+  // The contact page's #valuation is the same calculator, in Arabic too.
+  await page.goto(`${base}/ar/contact/#valuation`, { waitUntil: 'networkidle' });
+  assert.match((await page.locator('#valuation [data-out="min"]').textContent()) ?? '', /\d/);
+  assert.equal(await page.locator('#valuation [data-out="min"]').evaluate((el) => el.tagName), 'BDI');
 });
+
+await step(
+  'every menu item opens its own page, marked current, in the drawer too, and the flag keeps the page',
+  async () => {
+    const expectations = [
+      ['sell', 'Sell'],
+      ['neighbourhoods', 'Neighbourhoods'],
+      ['agents', 'Agents'],
+      ['journal', 'Journal'],
+    ];
+    for (const [path, label] of expectations) {
+      await page.goto(`${base}/en/`, { waitUntil: 'networkidle' });
+      await page.locator('#site-nav').getByRole('link', { name: label, exact: true }).click();
+      await page.waitForURL(`**/en/${path}/`);
+      const current = page.locator('#site-nav a[aria-current="page"]');
+      assert.equal(await current.textContent(), label, `${label} is current`);
+      assert.equal((await page.locator(`main section`).count()) > 1, true, `${path} has its own sections`);
+    }
+    await page.goto(`${base}/en/properties/?purpose=rent`, { waitUntil: 'networkidle' });
+    assert.equal(await page.locator('#site-nav a[aria-current="page"]').textContent(), 'Rent');
+    // The language flag opens the same page with the same filter.
+    await page.locator('[data-menu-trigger]').click();
+    await page.locator('a[data-lang-switch]').click();
+    await page.waitForURL('**/ar/properties/?purpose=rent');
+    assert.equal(await page.getAttribute('html', 'dir'), 'rtl');
+    assert.equal(await page.locator('#site-nav a[aria-current="page"]').textContent(), 'إيجار');
+    await page.goto(`${base}/ar/journal/`, { waitUntil: 'networkidle' });
+    await page.locator('[data-menu-trigger]').click();
+    await page.locator('a[data-lang-switch]').click();
+    await page.waitForURL('**/en/journal/');
+    // Phone drawer.
+    const phone = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await phone.goto(`${base}/ar/`, { waitUntil: 'networkidle' });
+    await phone.locator('[data-nav-toggle]').click();
+    await phone.locator('#site-nav').getByRole('link', { name: 'الأحياء', exact: true }).click();
+    await phone.waitForURL('**/ar/neighbourhoods/');
+    assert.equal(await phone.locator('#site-nav a[aria-current="page"]').textContent(), 'الأحياء');
+    await phone.close();
+    // The footer: no oversized wordmark, the columns and the bottom line stay.
+    assert.equal(await page.locator('.cp-footer__mark').count(), 0);
+    assert.equal(await page.locator('.cp-footer__grid h2').count(), 4);
+    assert.equal(await page.locator('.cp-footer__bottom .cp-footer__top').count(), 1);
+  },
+);
 
 await step('the newsletter sends name and email', async () => {
   leads.length = 0;
