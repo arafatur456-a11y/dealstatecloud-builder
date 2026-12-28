@@ -152,5 +152,16 @@ function dsb_flush(array $config, array $spec, DsbStore $store, float $budget = 
         flock($lock, LOCK_UN);
         fclose($lock);
     }
+    // A lead queued after this run's last look found the lock taken and left its delivery to this run: look once
+    // more now that the lock is free (that lead was queued before its own try failed, so it shows here). If another
+    // request takes the lock first, it sends the lead and this call answers "busy".
+    $left = $budget - (microtime(true) - $started);
+    if ($summary['code'] === '' && $left > 0 && $store->due(time(), 1)) {
+        $more = dsb_flush($config, $spec, $store, $left);
+        $summary['sent'] += $more['sent'];
+        if ($more['code'] !== 'busy') {
+            $summary = array_merge($summary, array_diff_key($more, ['sent' => 0]));
+        }
+    }
     return $summary;
 }
