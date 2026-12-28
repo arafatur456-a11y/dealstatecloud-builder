@@ -1,5 +1,5 @@
 // The platform's public pages and the template → builder handoff, in Chromium:
-// / → /products (filters, product pages) → /templates (all 12, filters) → live preview (EN/AR, phone) →
+// / → /products (filters, product pages) → /templates (all 13, filters) → live preview (EN/AR, phone) →
 // "Use this template" → sign-up → wizard at the brand step with that design → builder → publish page.
 // Fails on console errors, failed requests and sideways scrolling on a phone.
 //   node scripts/qa-templates.mjs [--url http://localhost:3000] [--shots qa-shots/templates]
@@ -91,10 +91,10 @@ const broken = await page.evaluate(async () => {
 check(broken.length === 0, `every template card has its picture ${broken.join(' ')}`);
 await shot(page, '02-templates');
 for (const [filter, expected] of [
-  ['Developer', 5],
+  ['Developer', 6],
   ['Broker / Agent', 7],
-  ['Bilingual EN/AR', 12],
-  ['Luxury', 6],
+  ['Bilingual EN/AR', 13],
+  ['Luxury', 7],
 ]) {
   await page
     .getByRole('navigation', { name: 'Filter templates' })
