@@ -1,7 +1,7 @@
 # Emarat Floors (`dev-emarat-floors`) in WordPress and Elementor
 
 Emarat Floors is a native developer design of the builder. Its sections are Mustache templates, its look is
-`styles.css`, and its behaviour comes from the shared runtime (`dsb.js`: scroll stage, drifting strips, tabs,
+`styles.css`, and its behaviour comes from the shared runtime (`dsb.js`: drifting strips, tabs,
 currency, menus, the callback drawer). The WordPress theme (`wordpress/dealstate-theme`) renders the **same
 templates** with mustache.php, and `tests/parity.php` checks that the PHP output is byte for byte what the static
 site gets. Change the design once and both formats follow.
@@ -91,7 +91,7 @@ Widget name = `dsb-<section type>`. Text in both languages is `<key>__ar` / `<ke
 
 | Widget               | Pages                                                         | Fields (keys)                                                                                                                                         |
 | -------------------- | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `dsb-ef-floor-entry` | home                                                          | `eyebrow`, `title`*, `cue`, `facadeTitle`, `facadeText`, `interiorTitle`, `interiorText`, `cta`, `exterior`*, `exteriorAlt`, `facade`*, `facadeAlt`, `interior`*, `interiorAlt`, `length` (select: short, medium, long), `preview` (select: play, exterior, facade, interior) |
+| `dsb-ef-hero` | home | `eyebrow`, `title`*, `text`, `cta`, `cta2` (links), `image`*, `imageAlt`, `scrim` (select: light, medium, strong) |
 | `dsb-ef-luxury`      | home, projects, corporate, project (repeatable)               | `eyebrow`, `title`, `intro`, `cta`, `items[]` → `image`*, `alt`, `title`*, `caption`                                                                  |
 | `dsb-ef-customize`   | home, project, corporate                                      | `eyebrow`, `title`, `intro`, `cta`, `upper[]` and `lower[]` → `image`*, `alt`, `label`                                                                |
 | `dsb-ef-residences`  | home, projects, upcoming, destination                         | `eyebrow`, `title`, `intro`, `items` (projects: ids, filter, sort, limit; up to 8 tabs), `viewLabel`, `enquire` (link)                                |
@@ -109,20 +109,14 @@ Shared widgets used by the demo: `dsb-page-hero`, `dsb-about-split`, `dsb-stats`
 `dsb-contact-details`, `dsb-faq` and `dsb-cta-banner` (also available: `dsb-projects-grid`, `dsb-brochures`,
 `dsb-lead-form`, `dsb-rich-text`).
 
-### The floor entry in the editor
+### The hero in the editor
 
-The home page opens with a tall band (`length`: short 260vh, medium 290vh, long 320vh) holding a 100vh sticky
-stage, moved only with `transform`, `clip-path` and `opacity` so it stays at 60 fps:
-
-1. **0–30%**: the exterior, with the title and the scroll cue.
-2. **30–65%**: the camera pans sideways (the other way in Arabic) and zooms into the facade; "Designed With
-   Quality That Lasts" gives way to "Creating Value For Years To Come".
-3. **65–100%**: a window opens from the middle of the facade into the sunlit interior, with its title, text and
-   button.
-
-With reduced motion (or no JavaScript) the three scenes stand one after another at normal height. Inside the
-Elementor editor the stage holds the scene chosen in **preview** (`exterior`, `facade` or `interior`), so each
-scene's text can be edited in place; `play` previews the scroll.
+The home page opens with a still hero: one full-width photo of the building (`image`, 2400 px wide or more) at
+`min(92vh, 860px)` tall, with the eyebrow, title, subtitle and up to two buttons on its lower start side (left in
+English, right in Arabic). A forest scrim darkens the photo under the header and behind the words; **scrim**
+(`light`, `medium`, `strong`) sets how much. Nothing in the hero moves as the page scrolls, so the editor shows it
+exactly as the site does, and every field can be edited in place. The header's currency (SAR by default) and the
+language flags are site settings, not hero fields: they live in the shared header.
 
 The two strips (**Luxury Redefined** and **Customize Your Interior**) drift sideways as the page scrolls, the
 customize rows in opposite directions; on phones and with reduced motion they become rows that scroll by touch.

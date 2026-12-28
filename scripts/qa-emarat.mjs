@@ -2,9 +2,10 @@
  * End-to-end checks of the dev-emarat-floors design in a real browser (run against
  * `npm run preview -- dev-emarat-floors`):
  *   node scripts/qa-emarat.mjs [baseUrl]
- * The floor entry moves through its three scenes as the page scrolls, and its sideways pan runs the other way in
- * Arabic; with reduced motion the three scenes stand one after another with no tall scroll track; the header turns
- * solid once the page scrolls; the residences tabs switch projects and the spec table lists prices that the
+ * The hero is one still screen (no scroll track, nothing scaled, clipped or moved as the page scrolls) with its
+ * photo loaded and its words readable at first paint, on the start side (left in English, right in Arabic), the
+ * same with reduced motion; SAR is the currency first chosen; the rail stays clear of the hero's buttons; the
+ * header turns solid once the page scrolls; the residences tabs switch projects and the spec table lists prices that the
  * currency menu converts (SAR, USD, AED, EUR) with numbers kept left to right in Arabic; the rail's Call button
  * opens the callback drawer, which Escape closes and focus returns; the language menu leads to the same page in the
  * other language; destination and article pages link back; the callback form sends a lead; the rail never covers
@@ -42,57 +43,103 @@ async function step(name, fn) {
   }
 }
 
-/** Scrolls so the floor entry is `fraction` of the way through its track, then reads its progress and step. */
-async function stageAt(page, fraction) {
-  await page.evaluate((f) => {
-    const stage = document.querySelector('[data-stage]');
-    const top = stage.getBoundingClientRect().top + scrollY;
-    scrollTo({ top: top + f * (stage.offsetHeight - innerHeight), behavior: 'instant' });
-  }, fraction);
-  await page.waitForTimeout(250);
+/** The hero's geometry and styles at the current scroll position. */
+function heroState(page) {
   return page.evaluate(() => {
-    const stage = document.querySelector('[data-stage]');
-    const img = stage.querySelector('.ef-entry__ext img');
+    const hero = document.querySelector('.ef-hero');
+    const img = hero.querySelector('.ef-hero__img');
+    const title = hero.querySelector('.ef-hero__title');
+    const box = (el) => el.getBoundingClientRect().toJSON();
+    const actions = [...hero.querySelectorAll('.ef-hero__actions a')].map(box);
+    const rail = document.querySelector('.ef-rail');
+    const cs = (el) => getComputedStyle(el);
     return {
-      p: Number(getComputedStyle(stage).getPropertyValue('--p')),
-      step: stage.dataset.step,
-      panX: new DOMMatrix(getComputedStyle(img).transform).m41,
+      stages: document.querySelectorAll('[data-stage], .ef-entry').length,
+      dir: document.documentElement.dir,
+      vw: innerWidth,
+      vh: innerHeight,
+      hero: box(hero),
+      img: box(img),
+      loaded: img.complete && img.naturalWidth >= 2000,
+      transforms: [hero, img, title, hero.querySelector('.ef-hero__copy')].map((el) => cs(el).transform),
+      clips: [hero, img].map((el) => cs(el).clipPath),
+      sticky: [hero, img].some((el) => ['sticky', 'fixed'].includes(cs(el).position)),
+      title: box(title),
+      titleOpacity: Number(cs(title).opacity) * Number(cs(title.parentElement).opacity),
+      actions,
+      rail: rail ? [...rail.querySelectorAll('a, button')].map(box) : [],
+      currency: document.querySelector('[data-currency-set="SAR"]')?.getAttribute('aria-pressed'),
     };
   });
 }
 
-await step('the floor entry moves through three scenes, panning the other way in Arabic', async () => {
-  const pans = {};
-  for (const lang of ['en', 'ar']) {
-    const page = await open(`/${lang}/`);
-    const stage = page.locator('[data-stage]');
-    assert.ok(await stage.evaluate((el) => el.classList.contains('is-live')), 'live');
-    const height = await stage.evaluate((el) => el.offsetHeight / innerHeight);
-    assert.ok(height >= 2.6 && height <= 3.2, `track ${height.toFixed(2)} screens tall`);
-    const a = await stageAt(page, 0.1);
-    const b = await stageAt(page, 0.5);
-    const c = await stageAt(page, 0.9);
-    assert.deepEqual([a.step, b.step, c.step], ['1', '2', '3'], 'steps');
-    assert.ok(a.p < b.p && b.p < c.p, 'progress rises');
-    pans[lang] = b.panX;
-    // The header is solid once the page has scrolled.
-    assert.ok(await page.locator('.ef-header').evaluate((el) => el.classList.contains('is-scrolled')), 'solid header');
-    await page.context().close();
-  }
-  assert.ok(pans.en < 0 && pans.ar > 0, `pans en ${pans.en} ar ${pans.ar}`);
+const overlaps = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+
+await step('the hero is one still screen, readable at first paint and mirrored in Arabic', async () => {
+  for (const lang of ['en', 'ar'])
+    for (const viewport of [
+      { width: 1440, height: 900 },
+      { width: 390, height: 844 },
+    ]) {
+      const page = await open(`/${lang}/`, { viewport });
+      const tag = `${lang} ${viewport.width}`;
+      const first = await heroState(page);
+      assert.equal(first.stages, 0, `${tag}: no scroll stage`);
+      assert.equal(first.dir, lang === 'ar' ? 'rtl' : 'ltr', `${tag}: dir`);
+      assert.ok(first.loaded, `${tag}: photo loaded`);
+      assert.ok(!first.sticky, `${tag}: nothing sticky`);
+      assert.ok(
+        first.transforms.every((t) => t === 'none'),
+        `${tag}: no transforms ${first.transforms}`,
+      );
+      assert.ok(
+        first.clips.every((c) => c === 'none'),
+        `${tag}: no clip-path`,
+      );
+      const expected = Math.min(0.92 * first.vh, 860);
+      assert.ok(
+        first.hero.height >= expected - 1 && first.hero.height <= first.vh * 1.2,
+        `${tag}: height ${first.hero.height}`,
+      );
+      assert.ok(
+        Math.abs(first.img.width - first.vw) <= 1 && Math.abs(first.img.height - first.hero.height) <= 1,
+        `${tag}: full bleed`,
+      );
+      assert.ok(
+        first.titleOpacity === 1 && first.title.bottom <= first.vh && first.title.top >= 0,
+        `${tag}: title on screen`,
+      );
+      const middle = first.title.left + first.title.width / 2;
+      assert.ok(
+        lang === 'ar' ? middle > first.vw / 2 - 1 : middle < first.vw / 2 + 1,
+        `${tag}: title on the start side`,
+      );
+      assert.ok(first.actions.length === 2, `${tag}: two buttons`);
+      for (const button of first.actions)
+        for (const r of first.rail) assert.ok(!overlaps(button, r), `${tag}: rail clear of the hero buttons`);
+      assert.equal(first.currency, 'true', `${tag}: SAR first`);
+      // Scrolling moves the hero with the page, unscaled: the photo keeps its size and travels by the scroll.
+      await page.evaluate(() => scrollTo({ top: 300, behavior: 'instant' }));
+      await page.waitForTimeout(200);
+      const later = await heroState(page);
+      assert.ok(Math.abs(first.img.top - 300 - later.img.top) <= 1, `${tag}: photo scrolls with the page`);
+      assert.ok(Math.abs(later.img.width - first.img.width) <= 0.5, `${tag}: photo not scaled`);
+      assert.ok(
+        later.transforms.every((t) => t === 'none'),
+        `${tag}: still no transforms`,
+      );
+      assert.ok(
+        await page.locator('.ef-header').evaluate((el) => el.classList.contains('is-scrolled')),
+        `${tag}: solid header`,
+      );
+      await page.context().close();
+    }
 });
 
-await step('with reduced motion the scenes stand one after another', async () => {
-  const page = await open('/en/', { reducedMotion: 'reduce' });
-  const stage = page.locator('[data-stage]');
-  assert.ok(await stage.evaluate((el) => el.classList.contains('is-static')), 'static');
-  const tall = await stage.evaluate((el) => el.offsetHeight / innerHeight);
-  assert.ok(tall < 3.4, `height ${tall}`);
-  for (const sel of ['.ef-entry__copy--1 h1', '.ef-entry__copy--2 .ef-entry__line--a', '.ef-entry__copy--3 h2']) {
-    const box = await page.locator(sel).boundingBox();
-    const opacity = await page.locator(sel).evaluate((el) => Number(getComputedStyle(el.parentElement).opacity));
-    assert.ok(box && box.height > 0 && opacity > 0.9, `${sel} visible`);
-  }
+await step('with reduced motion the hero looks the same', async () => {
+  const page = await open('/ar/', { reducedMotion: 'reduce' });
+  const state = await heroState(page);
+  assert.ok(state.loaded && state.titleOpacity === 1 && state.transforms.every((t) => t === 'none'));
   await page.context().close();
 });
 

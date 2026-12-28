@@ -47,8 +47,7 @@ const media = {
     'favicon.svg',
     svg(64, 64, `<rect width="64" height="64" rx="10" fill="${FOREST}"/>${floors(GOLD, 4, 4)}`),
   ),
-  exterior: photo('hero/exterior.jpg'),
-  facade: photo('hero/facade.jpg'),
+  hero: photo('hero/residence.jpg'),
   interior: photo('hero/interior.jpg'),
   location: photo('location.jpg'),
   lobby: photo('lobby.jpg'),
@@ -583,37 +582,23 @@ const pages = {
   home: {
     sections: [
       {
-        uid: 'entry',
-        type: 'ef-floor-entry',
+        uid: 'hero',
+        type: 'ef-hero',
         data: {
           eyebrow: L('Dar Altawabiq · Riyadh', 'دار الطوابق · الرياض'),
           title: L('Building Spaces That Feel Like Home', 'نبني مساحات تشعر فيها بأنك في بيتك'),
-          cue: L('Scroll to step inside', 'مرّر للدخول'),
-          facadeTitle: L('Designed With Quality That Lasts', 'مصممة بجودة تدوم'),
-          facadeText: L('Creating Value For Years To Come', 'نصنع قيمة للسنوات القادمة'),
-          interiorTitle: L('Light on every floor', 'ضوء في كل طابق'),
-          interiorText: L(
-            'Floor-to-ceiling windows, deep shaded balconies and rooms planned around the sun.',
-            'نوافذ من الأرض إلى السقف، وشرفات عميقة مظللة، وغرف مخططة حول الشمس.',
+          text: L(
+            'Low-rise residences in Riyadh, the Red Sea and the Asir highlands, planned around light, shade and privacy.',
+            'مساكن منخفضة الارتفاع في الرياض والبحر الأحمر ومرتفعات عسير، مخططة حول الضوء والظل والخصوصية.',
           ),
           cta: link('View our homes', 'شاهد منازلنا', '/projects'),
-          exterior: media.exterior,
-          exteriorAlt: L(
-            'A slender residential tower with curved white balconies against a pale sky',
-            'برج سكني نحيل بشرفات بيضاء منحنية أمام سماء صافية',
+          cta2: link('Request a callback', 'اطلب معاودة الاتصال', '/enquire#callback'),
+          image: media.hero,
+          imageAlt: L(
+            'A white low-rise residence with timber screens and wide glass terraces behind tall palms',
+            'مسكن أبيض منخفض الارتفاع بستائر خشبية وشرفات زجاجية واسعة خلف نخيل باسقة',
           ),
-          facade: media.facade,
-          facadeAlt: L(
-            'Rows of tall windows and white balconies on a residential facade',
-            'صفوف من النوافذ الطويلة والشرفات البيضاء على واجهة سكنية',
-          ),
-          interior: media.interior,
-          interiorAlt: L(
-            'A sunlit living room with pale sofas and tall black-framed windows',
-            'غرفة معيشة مشمسة بأرائك فاتحة ونوافذ طويلة بإطارات سوداء',
-          ),
-          length: 'medium',
-          preview: 'play',
+          scrim: 'medium',
         },
       },
       {
@@ -1152,7 +1137,7 @@ const config = siteConfig({
       'وحدات سكنية في الرياض وبيوت عطلات على ساحل البحر الأحمر وفي مرتفعات عسير، من تصميم وتنفيذ دار الطوابق.',
     ),
   },
-  ogImage: media.exterior,
+  ogImage: media.hero,
   forms,
   pages,
   fal: '1100000031',

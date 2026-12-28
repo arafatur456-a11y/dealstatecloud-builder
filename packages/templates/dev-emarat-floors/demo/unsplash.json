@@ -59,26 +59,23 @@
     "lobby": {
       "query": "luxury residential lobby interior",
       "orientation": "landscape"
+    },
+    "hero": {
+      "query": "luxury low rise residential building exterior",
+      "orientation": "landscape"
     }
   },
   "slots": {
-    "hero/exterior.jpg": {
-      "id": "wRduPx2dMck",
-      "width": 2000,
-      "height": 1250,
+    "hero/residence.jpg": {
+      "id": "_tEBCVrEnyo",
+      "width": 2400,
+      "height": 1600,
       "alt": {
-        "en": "A slender residential tower with curved white balconies against a pale sky",
-        "ar": "برج سكني نحيل بشرفات بيضاء منحنية أمام سماء صافية"
-      }
-    },
-    "hero/facade.jpg": {
-      "id": "Z0NqAvbCI2Y",
-      "width": 2000,
-      "height": 1250,
-      "alt": {
-        "en": "Rows of tall windows and white balconies on a residential facade",
-        "ar": "صفوف من النوافذ الطويلة والشرفات البيضاء على واجهة سكنية"
-      }
+        "en": "A white low-rise residence with timber screens and wide glass terraces behind tall palms",
+        "ar": "مسكن أبيض منخفض الارتفاع بستائر خشبية وشرفات زجاجية واسعة خلف نخيل باسقة"
+      },
+      "focus": "center",
+      "quality": 70
     },
     "hero/interior.jpg": {
       "id": "M_Xd4ddcyNk",

@@ -148,11 +148,11 @@ if (mode === 'fetch') {
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([file, f]) => {
       const p = credits.photos[f.id];
-      return `| \`media/${file}\` | ${f.alt?.en ?? ''} | [${p.author.name}](${p.author.profile}${utm}) | [${f.id}](${p.html}${utm}) |`;
+      return `| \`media/${file}\` | ${f.alt?.en ?? ''} | ${f.alt?.ar ?? ''} | [${p.author.name}](${p.author.profile}${utm}) | [${f.id}](${p.html}${utm}) |`;
     });
   writeFileSync(
     join(demoDir, '..', 'MEDIA-CREDITS.md'),
-    `# Photo credits\n\nThe demo's photographs are from [Unsplash](https://unsplash.com/${utm}), used under the\n[Unsplash License](https://unsplash.com/license) (free to use; credit is appreciated, not required). They were found\nwith the Unsplash API and downloaded with \`npm run media:unsplash -- fetch ${design}\`, which records each download\nwith Unsplash. A site built from this design should replace them with photos of its own listings, team and city:\nthe team portraits are of real people, not of the demo's fictional advisers.\n\nFloor plans, logos and the favicon are drawn for the demo, not photographs.${plan.creditsNote ? `\n\n${plan.creditsNote}` : ''}\n\n| File | Shows | Photographer | Unsplash photo |\n| ---- | ----- | ------------ | -------------- |\n${rows.join('\n')}\n`,
+    `# Photo credits\n\nThe demo's photographs are from [Unsplash](https://unsplash.com/${utm}), used under the\n[Unsplash License](https://unsplash.com/license) (free to use; credit is appreciated, not required). They were found\nwith the Unsplash API and downloaded with \`npm run media:unsplash -- fetch ${design}\`, which records each download\nwith Unsplash. A site built from this design should replace them with photos of its own listings, team and city:\nthe team portraits are of real people, not of the demo's fictional advisers.\n\nFloor plans, logos and the favicon are drawn for the demo, not photographs.${plan.creditsNote ? `\n\n${plan.creditsNote}` : ''}\n\n| File | Shows | يُظهر | Photographer | Unsplash photo |\n| ---- | ----- | ----- | ------------ | -------------- |\n${rows.join('\n')}\n`,
   );
   console.log(
     `${Object.keys(credits.files).length} files, ${used.size} photos; ${remaining === Infinity ? 'no API requests needed' : `${remaining} API requests left this hour`}`,

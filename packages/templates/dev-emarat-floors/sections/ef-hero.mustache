@@ -1,0 +1,10 @@
+<section class="ef-hero ef-hero--{{data.scrim}}" id="{{uid}}" aria-labelledby="{{uid}}-title">
+  <img class="ef-hero__img" src="{{data.image}}" alt="{{data.imageAlt}}" width="2400" height="1600" fetchpriority="high">
+  <div class="ef-hero__veil" aria-hidden="true"></div>
+  <div class="container ef-hero__copy">
+    {{#data.eyebrow}}<p class="ef-eyebrow">{{data.eyebrow}}</p>{{/data.eyebrow}}
+    <h1 class="ef-hero__title" id="{{uid}}-title">{{data.title}}</h1>
+    {{#data.text}}<p class="ef-hero__text">{{data.text}}</p>{{/data.text}}
+    <div class="ef-hero__actions">{{#data.cta}}<a class="ef-pill" href="{{href}}">{{label}} <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{{/data.cta}}{{#data.cta2}}<a class="ef-pill ef-pill--glass" href="{{href}}">{{label}}</a>{{/data.cta2}}</div>
+  </div>
+</section>

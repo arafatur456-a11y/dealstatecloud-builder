@@ -60,7 +60,7 @@
         "en": "Residences in Riyadh and holiday homes on the Red Sea coast and in the Asir highlands, designed and built by Dar Altawabiq.",
         "ar": "وحدات سكنية في الرياض وبيوت عطلات على ساحل البحر الأحمر وفي مرتفعات عسير، من تصميم وتنفيذ دار الطوابق."
       },
-      "ogImage": "media/hero/exterior.jpg"
+      "ogImage": "media/hero/residence.jpg"
     },
     "forms": {
       "register-interest": {
@@ -453,8 +453,8 @@
       "home": {
         "sections": [
           {
-            "uid": "entry",
-            "type": "ef-floor-entry",
+            "uid": "hero",
+            "type": "ef-hero",
             "data": {
               "eyebrow": {
                 "en": "Dar Altawabiq · Riyadh",
@@ -464,25 +464,9 @@
                 "en": "Building Spaces That Feel Like Home",
                 "ar": "نبني مساحات تشعر فيها بأنك في بيتك"
               },
-              "cue": {
-                "en": "Scroll to step inside",
-                "ar": "مرّر للدخول"
-              },
-              "facadeTitle": {
-                "en": "Designed With Quality That Lasts",
-                "ar": "مصممة بجودة تدوم"
-              },
-              "facadeText": {
-                "en": "Creating Value For Years To Come",
-                "ar": "نصنع قيمة للسنوات القادمة"
-              },
-              "interiorTitle": {
-                "en": "Light on every floor",
-                "ar": "ضوء في كل طابق"
-              },
-              "interiorText": {
-                "en": "Floor-to-ceiling windows, deep shaded balconies and rooms planned around the sun.",
-                "ar": "نوافذ من الأرض إلى السقف، وشرفات عميقة مظللة، وغرف مخططة حول الشمس."
+              "text": {
+                "en": "Low-rise residences in Riyadh, the Red Sea and the Asir highlands, planned around light, shade and privacy.",
+                "ar": "مساكن منخفضة الارتفاع في الرياض والبحر الأحمر ومرتفعات عسير، مخططة حول الضوء والظل والخصوصية."
               },
               "cta": {
                 "label": {
@@ -491,23 +475,19 @@
                 },
                 "href": "/projects"
               },
-              "exterior": "media/hero/exterior.jpg",
-              "exteriorAlt": {
-                "en": "A slender residential tower with curved white balconies against a pale sky",
-                "ar": "برج سكني نحيل بشرفات بيضاء منحنية أمام سماء صافية"
+              "cta2": {
+                "label": {
+                  "en": "Request a callback",
+                  "ar": "اطلب معاودة الاتصال"
+                },
+                "href": "/enquire#callback"
               },
-              "facade": "media/hero/facade.jpg",
-              "facadeAlt": {
-                "en": "Rows of tall windows and white balconies on a residential facade",
-                "ar": "صفوف من النوافذ الطويلة والشرفات البيضاء على واجهة سكنية"
+              "image": "media/hero/residence.jpg",
+              "imageAlt": {
+                "en": "A white low-rise residence with timber screens and wide glass terraces behind tall palms",
+                "ar": "مسكن أبيض منخفض الارتفاع بستائر خشبية وشرفات زجاجية واسعة خلف نخيل باسقة"
               },
-              "interior": "media/hero/interior.jpg",
-              "interiorAlt": {
-                "en": "A sunlit living room with pale sofas and tall black-framed windows",
-                "ar": "غرفة معيشة مشمسة بأرائك فاتحة ونوافذ طويلة بإطارات سوداء"
-              },
-              "length": "medium",
-              "preview": "play"
+              "scrim": "medium"
             }
           },
           {

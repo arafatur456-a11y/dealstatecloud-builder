@@ -71,14 +71,14 @@
   ],
   "sections": [
     {
-      "type": "ef-floor-entry",
+      "type": "ef-hero",
       "label": {
-        "en": "Floor entry hero",
-        "ar": "واجهة الدخول إلى الطابق"
+        "en": "Hero",
+        "ar": "الواجهة الرئيسية"
       },
       "description": {
-        "en": "A scroll-driven entrance in three scenes: the building outside, a lateral pan into its facade, then a window that opens into a sunlit home. Holds still for visitors who prefer less motion.",
-        "ar": "مدخل يتحرك مع التمرير في ثلاثة مشاهد: المبنى من الخارج، ثم انتقال جانبي إلى واجهته، ثم نافذة تنفتح على منزل مشمس. يبقى ثابتاً لمن يفضّل حركة أقل."
+        "en": "A full-width photo of the building under a forest scrim, with the headline, a short line and up to two buttons. It stays still: nothing moves as the page scrolls.",
+        "ar": "صورة المبنى بعرض الصفحة تحت طبقة خضراء داكنة، مع العنوان وسطر قصير وزرّين بحدّ أقصى. تبقى ثابتة: لا شيء يتحرك مع التمرير."
       },
       "pages": ["home"],
       "fields": {
@@ -93,73 +93,52 @@
         "title": {
           "kind": "text",
           "label": {
-            "en": "Scene 1 – title",
-            "ar": "المشهد 1 – العنوان"
+            "en": "Title",
+            "ar": "العنوان"
           },
           "max": 110,
           "required": true
         },
-        "cue": {
+        "text": {
           "kind": "text",
           "label": {
-            "en": "Scene 1 – scroll cue",
-            "ar": "المشهد 1 – دعوة التمرير"
+            "en": "Subtitle",
+            "ar": "العنوان الفرعي"
           },
-          "max": 40
-        },
-        "facadeTitle": {
-          "kind": "text",
-          "label": {
-            "en": "Scene 2 – first line",
-            "ar": "المشهد 2 – السطر الأول"
-          },
-          "max": 110
-        },
-        "facadeText": {
-          "kind": "text",
-          "label": {
-            "en": "Scene 2 – second line",
-            "ar": "المشهد 2 – السطر الثاني"
-          },
-          "max": 110
-        },
-        "interiorTitle": {
-          "kind": "text",
-          "label": {
-            "en": "Scene 3 – title",
-            "ar": "المشهد 3 – العنوان"
-          },
-          "max": 110
-        },
-        "interiorText": {
-          "kind": "text",
-          "label": {
-            "en": "Scene 3 – text",
-            "ar": "المشهد 3 – النص"
-          },
-          "max": 320,
+          "max": 240,
           "multiline": true
         },
         "cta": {
           "kind": "link",
           "label": {
-            "en": "Scene 3 – button",
-            "ar": "المشهد 3 – الزر"
+            "en": "Main button",
+            "ar": "الزر الرئيسي"
           }
         },
-        "exterior": {
+        "cta2": {
+          "kind": "link",
+          "label": {
+            "en": "Second button",
+            "ar": "الزر الثاني"
+          }
+        },
+        "image": {
           "kind": "image",
           "label": {
-            "en": "Scene 1 – building photo",
-            "ar": "المشهد 1 – صورة المبنى"
+            "en": "Background photo",
+            "ar": "صورة الخلفية"
           },
-          "required": true
+          "required": true,
+          "help": {
+            "en": "A wide photo of the building, 2400 px across or more. The words sit on its lower start side.",
+            "ar": "صورة عريضة للمبنى بعرض 2400 بكسل أو أكثر. يظهر النص في أسفلها من جهة البداية."
+          }
         },
-        "exteriorAlt": {
+        "imageAlt": {
           "kind": "text",
           "label": {
-            "en": "Building photo description",
-            "ar": "وصف صورة المبنى"
+            "en": "Photo description",
+            "ar": "وصف الصورة"
           },
           "max": 200,
           "help": {
@@ -167,109 +146,36 @@
             "ar": "ما تُظهره الصورة، لقارئات الشاشة ومحركات البحث. اتركه فارغاً إن كانت الصورة زخرفية فقط."
           }
         },
-        "facade": {
-          "kind": "image",
-          "label": {
-            "en": "Scene 2 – facade photo",
-            "ar": "المشهد 2 – صورة الواجهة"
-          },
-          "required": true
-        },
-        "facadeAlt": {
-          "kind": "text",
-          "label": {
-            "en": "Facade photo description",
-            "ar": "وصف صورة الواجهة"
-          },
-          "max": 200,
-          "help": {
-            "en": "What the photo shows, for screen readers and search. Leave empty for a purely decorative photo.",
-            "ar": "ما تُظهره الصورة، لقارئات الشاشة ومحركات البحث. اتركه فارغاً إن كانت الصورة زخرفية فقط."
-          }
-        },
-        "interior": {
-          "kind": "image",
-          "label": {
-            "en": "Scene 3 – interior photo",
-            "ar": "المشهد 3 – الصورة الداخلية"
-          },
-          "required": true
-        },
-        "interiorAlt": {
-          "kind": "text",
-          "label": {
-            "en": "Interior photo description",
-            "ar": "وصف الصورة الداخلية"
-          },
-          "max": 200,
-          "help": {
-            "en": "What the photo shows, for screen readers and search. Leave empty for a purely decorative photo.",
-            "ar": "ما تُظهره الصورة، لقارئات الشاشة ومحركات البحث. اتركه فارغاً إن كانت الصورة زخرفية فقط."
-          }
-        },
-        "length": {
+        "scrim": {
           "kind": "select",
           "label": {
-            "en": "Scroll length",
-            "ar": "طول التمرير"
+            "en": "Scrim strength",
+            "ar": "قوة الطبقة الداكنة"
+          },
+          "help": {
+            "en": "How much the photo is darkened behind the words and the menu.",
+            "ar": "مقدار تعتيم الصورة خلف النص والقائمة."
           },
           "options": [
             {
-              "value": "short",
+              "value": "light",
               "label": {
-                "en": "Short (2.6 screens)",
-                "ar": "قصير (2.6 شاشة)"
+                "en": "Light",
+                "ar": "خفيفة"
               }
             },
             {
               "value": "medium",
               "label": {
-                "en": "Medium (2.9 screens)",
-                "ar": "متوسط (2.9 شاشة)"
+                "en": "Medium",
+                "ar": "متوسطة"
               }
             },
             {
-              "value": "long",
+              "value": "strong",
               "label": {
-                "en": "Long (3.2 screens)",
-                "ar": "طويل (3.2 شاشة)"
-              }
-            }
-          ]
-        },
-        "preview": {
-          "kind": "select",
-          "label": {
-            "en": "Scene shown while editing",
-            "ar": "المشهد المعروض أثناء التحرير"
-          },
-          "options": [
-            {
-              "value": "play",
-              "label": {
-                "en": "Play with scrolling",
-                "ar": "يتحرك مع التمرير"
-              }
-            },
-            {
-              "value": "exterior",
-              "label": {
-                "en": "Scene 1 – building",
-                "ar": "المشهد 1 – المبنى"
-              }
-            },
-            {
-              "value": "facade",
-              "label": {
-                "en": "Scene 2 – facade",
-                "ar": "المشهد 2 – الواجهة"
-              }
-            },
-            {
-              "value": "interior",
-              "label": {
-                "en": "Scene 3 – interior",
-                "ar": "المشهد 3 – الداخل"
+                "en": "Strong",
+                "ar": "قوية"
               }
             }
           ]
@@ -280,24 +186,11 @@
           "en": "Building Spaces That Feel Like Home",
           "ar": "نبني مساحات تشعر فيها بأنك في بيتك"
         },
-        "cue": {
-          "en": "Scroll to step inside",
-          "ar": "مرّر للدخول"
+        "text": {
+          "en": "Low-rise residences in Riyadh, the Red Sea and the Asir highlands, planned around light, shade and privacy.",
+          "ar": "مساكن منخفضة الارتفاع في الرياض والبحر الأحمر ومرتفعات عسير، مخططة حول الضوء والظل والخصوصية."
         },
-        "facadeTitle": {
-          "en": "Designed With Quality That Lasts",
-          "ar": "مصممة بجودة تدوم"
-        },
-        "facadeText": {
-          "en": "Creating Value For Years To Come",
-          "ar": "نصنع قيمة للسنوات القادمة"
-        },
-        "interiorTitle": {
-          "en": "Light on every floor",
-          "ar": "ضوء في كل طابق"
-        },
-        "length": "medium",
-        "preview": "play"
+        "scrim": "medium"
       }
     },
     {

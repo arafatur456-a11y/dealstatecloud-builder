@@ -1,41 +1,5 @@
 {
   "photos": {
-    "wRduPx2dMck": {
-      "id": "wRduPx2dMck",
-      "width": 6270,
-      "height": 4703,
-      "color": "#c0d9d9",
-      "description": null,
-      "alt_description": "a tall building with lots of windows against a blue sky",
-      "raw": "https://images.unsplash.com/photo-1694117195033-879b252fa25e?ixid=M3wxMTc3MTczfDB8MXxzZWFyY2h8NHx8bW9kZXJuJTIwbHV4dXJ5JTIwcmVzaWRlbnRpYWwlMjB0b3dlciUyMGV4dGVyaW9yfGVufDF8MHx8fDE3OTg0NjgxODh8MA&ixlib=rb-4.1.0",
-      "thumb": "https://images.unsplash.com/photo-1694117195033-879b252fa25e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc3MTczfDB8MXxzZWFyY2h8NHx8bW9kZXJuJTIwbHV4dXJ5JTIwcmVzaWRlbnRpYWwlMjB0b3dlciUyMGV4dGVyaW9yfGVufDF8MHx8fDE3OTg0NjgxODh8MA&ixlib=rb-4.1.0&q=80&w=400",
-      "html": "https://unsplash.com/photos/a-tall-building-with-lots-of-windows-against-a-blue-sky-wRduPx2dMck",
-      "download_location": "https://api.unsplash.com/photos/wRduPx2dMck/download?ixid=M3wxMTc3MTczfDB8MXxzZWFyY2h8NHx8bW9kZXJuJTIwbHV4dXJ5JTIwcmVzaWRlbnRpYWwlMjB0b3dlciUyMGV4dGVyaW9yfGVufDF8MHx8fDE3OTg0NjgxODh8MA",
-      "author": {
-        "name": "Lukas S",
-        "username": "hamburgphoto",
-        "profile": "https://unsplash.com/@hamburgphoto"
-      },
-      "tracked": "2026-12-28"
-    },
-    "Z0NqAvbCI2Y": {
-      "id": "Z0NqAvbCI2Y",
-      "width": 2718,
-      "height": 1882,
-      "color": "#d9d9d9",
-      "description": "OLYMPUS DIGITAL CAMERA",
-      "alt_description": "Rows of balconies and windows on a building",
-      "raw": "https://images.unsplash.com/photo-1767583921814-909238e2b9f9?ixid=M3wxMTc3MTczfDB8MXxzZWFyY2h8Nnx8YXBhcnRtZW50JTIwYnVpbGRpbmclMjBmYWNhZGUlMjB3aW5kb3dzJTIwYmFsY29uaWVzfGVufDF8MHx8fDE3OTg0NjgxODh8MA&ixlib=rb-4.1.0",
-      "thumb": "https://images.unsplash.com/photo-1767583921814-909238e2b9f9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc3MTczfDB8MXxzZWFyY2h8Nnx8YXBhcnRtZW50JTIwYnVpbGRpbmclMjBmYWNhZGUlMjB3aW5kb3dzJTIwYmFsY29uaWVzfGVufDF8MHx8fDE3OTg0NjgxODh8MA&ixlib=rb-4.1.0&q=80&w=400",
-      "html": "https://unsplash.com/photos/rows-of-balconies-and-windows-on-a-building-Z0NqAvbCI2Y",
-      "download_location": "https://api.unsplash.com/photos/Z0NqAvbCI2Y/download?ixid=M3wxMTc3MTczfDB8MXxzZWFyY2h8Nnx8YXBhcnRtZW50JTIwYnVpbGRpbmclMjBmYWNhZGUlMjB3aW5kb3dzJTIwYmFsY29uaWVzfGVufDF8MHx8fDE3OTg0NjgxODh8MA",
-      "author": {
-        "name": "Ruth Leong",
-        "username": "ruthietoothy",
-        "profile": "https://unsplash.com/@ruthietoothy"
-      },
-      "tracked": "2026-12-28"
-    },
     "M_Xd4ddcyNk": {
       "id": "M_Xd4ddcyNk",
       "width": 9504,
@@ -557,27 +521,27 @@
         "profile": "https://unsplash.com/@aalolens"
       },
       "tracked": "2026-12-28"
+    },
+    "_tEBCVrEnyo": {
+      "id": "_tEBCVrEnyo",
+      "width": 6048,
+      "height": 4032,
+      "color": "#598cc0",
+      "description": null,
+      "alt_description": "A modern, luxurious house sits among palm trees",
+      "raw": "https://images.unsplash.com/photo-1745761320791-5ae142edee8c?ixid=M3wxMTc3MTczfDB8MXxzZWFyY2h8NHx8bHV4dXJ5JTIwbG93JTIwcmlzZSUyMHJlc2lkZW50aWFsJTIwYnVpbGRpbmclMjBleHRlcmlvcnxlbnwxfDB8fHwxNzk4NDgxNzQxfDA&ixlib=rb-4.1.0",
+      "thumb": "https://images.unsplash.com/photo-1745761320791-5ae142edee8c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc3MTczfDB8MXxzZWFyY2h8NHx8bHV4dXJ5JTIwbG93JTIwcmlzZSUyMHJlc2lkZW50aWFsJTIwYnVpbGRpbmclMjBleHRlcmlvcnxlbnwxfDB8fHwxNzk4NDgxNzQxfDA&ixlib=rb-4.1.0&q=80&w=400",
+      "html": "https://unsplash.com/photos/a-modern-luxurious-house-sits-among-palm-trees-_tEBCVrEnyo",
+      "download_location": "https://api.unsplash.com/photos/_tEBCVrEnyo/download?ixid=M3wxMTc3MTczfDB8MXxzZWFyY2h8NHx8bHV4dXJ5JTIwbG93JTIwcmlzZSUyMHJlc2lkZW50aWFsJTIwYnVpbGRpbmclMjBleHRlcmlvcnxlbnwxfDB8fHwxNzk4NDgxNzQxfDA",
+      "author": {
+        "name": "Tim Schmidbauer",
+        "username": "timschmidbauer",
+        "profile": "https://unsplash.com/@timschmidbauer"
+      },
+      "tracked": "2026-12-28"
     }
   },
   "files": {
-    "hero/exterior.jpg": {
-      "id": "wRduPx2dMck",
-      "width": 2000,
-      "height": 1250,
-      "alt": {
-        "en": "A slender residential tower with curved white balconies against a pale sky",
-        "ar": "برج سكني نحيل بشرفات بيضاء منحنية أمام سماء صافية"
-      }
-    },
-    "hero/facade.jpg": {
-      "id": "Z0NqAvbCI2Y",
-      "width": 2000,
-      "height": 1250,
-      "alt": {
-        "en": "Rows of tall windows and white balconies on a residential facade",
-        "ar": "صفوف من النوافذ الطويلة والشرفات البيضاء على واجهة سكنية"
-      }
-    },
     "hero/interior.jpg": {
       "id": "M_Xd4ddcyNk",
       "width": 2000,
@@ -837,6 +801,15 @@
       "alt": {
         "en": "A double-height lobby with a lit screen wall and lounge chairs",
         "ar": "ردهة بارتفاع مزدوج بجدار مضاء ومقاعد استراحة"
+      }
+    },
+    "hero/residence.jpg": {
+      "id": "_tEBCVrEnyo",
+      "width": 2400,
+      "height": 1600,
+      "alt": {
+        "en": "A white low-rise residence with timber screens and wide glass terraces behind tall palms",
+        "ar": "مسكن أبيض منخفض الارتفاع بستائر خشبية وشرفات زجاجية واسعة خلف نخيل باسقة"
       }
     }
   }

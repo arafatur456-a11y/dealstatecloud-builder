@@ -1,51 +1,11 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { initDialogs } from '../src/modules/dialog';
-import { driftProgress, initStages, stageProgress, stageStep } from '../src/modules/stage';
+import { driftProgress, initDrifts } from '../src/modules/drift';
 import { initToggles } from '../src/modules/toggle';
 
 beforeEach(() => {
   document.body.innerHTML = '';
   document.documentElement.className = '';
-});
-
-describe('scroll stage', () => {
-  it('goes from 0 to 1 while the track scrolls past', () => {
-    expect(stageProgress(0, 3000, 1000)).toBe(0);
-    expect(stageProgress(-1000, 3000, 1000)).toBe(0.5);
-    expect(stageProgress(-2000, 3000, 1000)).toBe(1);
-    expect(stageProgress(-9000, 3000, 1000)).toBe(1);
-    expect(stageProgress(300, 3000, 1000)).toBe(0);
-    expect(stageProgress(0, 900, 1000)).toBe(0);
-  });
-  it('names the scene from the boundaries', () => {
-    expect(stageStep(0)).toBe(1);
-    expect(stageStep(0.29)).toBe(1);
-    expect(stageStep(0.3)).toBe(2);
-    expect(stageStep(0.64)).toBe(2);
-    expect(stageStep(0.65)).toBe(3);
-    expect(stageStep(1)).toBe(3);
-    expect(stageStep(0.5, [0.25, 0.75])).toBe(2);
-  });
-  it('holds still with reduced motion', () => {
-    document.documentElement.classList.add('motion-reduced');
-    document.body.innerHTML = '<section data-stage></section><div data-drift></div>';
-    initStages();
-    const stage = document.querySelector<HTMLElement>('[data-stage]')!;
-    expect(stage.classList.contains('is-static')).toBe(true);
-    expect(stage.style.getPropertyValue('--p')).toBe('0.0000');
-    expect(stage.dataset.step).toBe('1');
-    expect(document.querySelector<HTMLElement>('[data-drift]')!.style.getPropertyValue('--drift')).toBe('0.5');
-  });
-  it('holds the chosen scene in a page editor', () => {
-    document.body.innerHTML = '<section data-stage data-stage-preview="interior"></section>';
-    document.body.classList.add('elementor-editor-active');
-    initStages();
-    const stage = document.querySelector<HTMLElement>('[data-stage]')!;
-    expect(stage.style.getPropertyValue('--p')).toBe('1.0000');
-    expect(stage.dataset.step).toBe('3');
-    expect(stage.dataset.stageHeld).toBe('1');
-    document.body.classList.remove('elementor-editor-active');
-  });
 });
 
 describe('drift', () => {
@@ -54,6 +14,12 @@ describe('drift', () => {
     expect(driftProgress(300, 400, 1000)).toBe(0.5);
     expect(driftProgress(-400, 400, 1000)).toBe(1);
     expect(driftProgress(-2000, 400, 1000)).toBe(1);
+  });
+  it('holds still with reduced motion', () => {
+    document.documentElement.classList.add('motion-reduced');
+    document.body.innerHTML = '<div data-drift></div>';
+    initDrifts();
+    expect(document.querySelector<HTMLElement>('[data-drift]')!.style.getPropertyValue('--drift')).toBe('0.5');
   });
 });
 
