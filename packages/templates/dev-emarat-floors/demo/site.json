@@ -1,0 +1,3842 @@
+{
+  "config": {
+    "$schema": "../../../schema/json-schema/site-config.schema.json",
+    "schemaVersion": 1,
+    "site": {
+      "id": "dar-altawabiq-demo",
+      "category": "developer",
+      "template": {
+        "id": "dev-emarat-floors",
+        "version": "1.0.0"
+      },
+      "languages": {
+        "default": "ar",
+        "enabled": ["ar", "en"],
+        "digits": "latn"
+      },
+      "domain": null
+    },
+    "brand": {
+      "name": {
+        "en": "Dar Altawabiq",
+        "ar": "دار الطوابق"
+      },
+      "tagline": {
+        "en": "Homes built floor by floor, to last.",
+        "ar": "منازل تُبنى طابقاً بعد طابق، لتدوم."
+      },
+      "logo": {
+        "light": "media/logo-light.svg",
+        "dark": "media/logo-dark.svg"
+      },
+      "favicon": "media/favicon.svg",
+      "contact": {
+        "phone": "+966500000000",
+        "whatsapp": "+966500000000",
+        "email": "sales@agency.example",
+        "address": {
+          "en": "Sales centre, King Abdulaziz Road, Hittin, Riyadh",
+          "ar": "مركز المبيعات، طريق الملك عبدالعزيز، حطين، الرياض"
+        },
+        "hours": {
+          "en": "Sat–Thu, 10am–10pm",
+          "ar": "السبت–الخميس، 10 ص – 10 م"
+        },
+        "social": {
+          "instagram": "https://instagram.com/dar-altawabiq.example"
+        }
+      },
+      "licenses": {
+        "fal": "1100000031",
+        "cr": "1010000031"
+      }
+    },
+    "seo": {
+      "title": {
+        "en": "Dar Altawabiq | Homes in Riyadh, by the sea and in the mountains",
+        "ar": "دار الطوابق | منازل في الرياض وعلى البحر وفي الجبال"
+      },
+      "description": {
+        "en": "Residences in Riyadh and holiday homes on the Red Sea coast and in the Asir highlands, designed and built by Dar Altawabiq.",
+        "ar": "وحدات سكنية في الرياض وبيوت عطلات على ساحل البحر الأحمر وفي مرتفعات عسير، من تصميم وتنفيذ دار الطوابق."
+      },
+      "ogImage": "media/hero/exterior.jpg"
+    },
+    "forms": {
+      "register-interest": {
+        "purpose": "register-interest",
+        "title": {
+          "en": "Register your interest",
+          "ar": "سجّل اهتمامك"
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Full name",
+              "ar": "الاسم الكامل"
+            }
+          },
+          {
+            "name": "phone",
+            "kind": "phone",
+            "required": true,
+            "label": {
+              "en": "Mobile",
+              "ar": "الجوال"
+            },
+            "placeholder": {
+              "en": "+966 5x xxx xxxx",
+              "ar": "‎+966 5x xxx xxxx"
+            }
+          },
+          {
+            "name": "email",
+            "kind": "email",
+            "label": {
+              "en": "Email",
+              "ar": "البريد الإلكتروني"
+            }
+          },
+          {
+            "name": "unit_type",
+            "kind": "select",
+            "optionsFrom": "units.types",
+            "label": {
+              "en": "Home type",
+              "ar": "نوع الوحدة"
+            }
+          }
+        ],
+        "submitLabel": {
+          "en": "Register",
+          "ar": "سجّل"
+        },
+        "success": {
+          "en": "Thank you. A sales advisor will call you shortly.",
+          "ar": "شكراً لك. سيتواصل معك أحد مستشاري المبيعات قريباً."
+        },
+        "consent": {
+          "en": "I agree to be contacted about Dar Altawabiq projects.",
+          "ar": "أوافق على التواصل معي بخصوص مشاريع دار الطوابق."
+        },
+        "erp": {
+          "category": "buyer",
+          "opportunity_stage": "interested",
+          "tag": "website"
+        }
+      },
+      "brochure": {
+        "purpose": "brochure",
+        "title": {
+          "en": "Get the brochure",
+          "ar": "احصل على الكتيّب"
+        },
+        "intro": {
+          "en": "Leave your details and the download starts straight away.",
+          "ar": "اترك بياناتك ويبدأ التحميل مباشرة."
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Full name",
+              "ar": "الاسم الكامل"
+            }
+          },
+          {
+            "name": "phone",
+            "kind": "phone",
+            "required": true,
+            "label": {
+              "en": "Mobile",
+              "ar": "الجوال"
+            },
+            "placeholder": {
+              "en": "+966 5x xxx xxxx",
+              "ar": "‎+966 5x xxx xxxx"
+            }
+          }
+        ],
+        "submitLabel": {
+          "en": "Get the brochure",
+          "ar": "احصل على الكتيّب"
+        },
+        "success": {
+          "en": "Thank you, your brochure is ready.",
+          "ar": "شكراً لك، الكتيّب جاهز للتحميل."
+        },
+        "erp": {
+          "category": "buyer",
+          "opportunity_stage": "new",
+          "tag": "brochure"
+        }
+      },
+      "contact": {
+        "purpose": "contact",
+        "title": {
+          "en": "Send a message",
+          "ar": "أرسل رسالة"
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Full name",
+              "ar": "الاسم الكامل"
+            }
+          },
+          {
+            "name": "phone",
+            "kind": "phone",
+            "required": true,
+            "label": {
+              "en": "Mobile",
+              "ar": "الجوال"
+            },
+            "placeholder": {
+              "en": "+966 5x xxx xxxx",
+              "ar": "‎+966 5x xxx xxxx"
+            }
+          },
+          {
+            "name": "email",
+            "kind": "email",
+            "label": {
+              "en": "Email",
+              "ar": "البريد الإلكتروني"
+            }
+          },
+          {
+            "name": "project",
+            "kind": "select",
+            "optionsFrom": "projects",
+            "label": {
+              "en": "Project",
+              "ar": "المشروع"
+            }
+          },
+          {
+            "name": "message",
+            "kind": "textarea",
+            "label": {
+              "en": "Message",
+              "ar": "الرسالة"
+            }
+          }
+        ],
+        "submitLabel": {
+          "en": "Send",
+          "ar": "إرسال"
+        },
+        "success": {
+          "en": "Thanks, your message has been sent.",
+          "ar": "شكراً، تم إرسال رسالتك."
+        },
+        "erp": {
+          "category": "buyer",
+          "opportunity_stage": "new",
+          "tag": "contact"
+        }
+      },
+      "callback": {
+        "purpose": "contact",
+        "title": {
+          "en": "We will call you back",
+          "ar": "سنعاود الاتصال بك"
+        },
+        "intro": {
+          "en": "Choose a time and an adviser will call you.",
+          "ar": "اختر الوقت المناسب وسيتصل بك أحد المستشارين."
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Full name",
+              "ar": "الاسم الكامل"
+            }
+          },
+          {
+            "name": "phone",
+            "kind": "phone",
+            "required": true,
+            "label": {
+              "en": "Mobile",
+              "ar": "الجوال"
+            },
+            "placeholder": {
+              "en": "+966 5x xxx xxxx",
+              "ar": "‎+966 5x xxx xxxx"
+            }
+          },
+          {
+            "name": "project",
+            "kind": "select",
+            "optionsFrom": "projects",
+            "label": {
+              "en": "Project",
+              "ar": "المشروع"
+            }
+          },
+          {
+            "name": "time",
+            "kind": "select",
+            "required": true,
+            "label": {
+              "en": "Best time to call",
+              "ar": "أنسب وقت للاتصال"
+            },
+            "options": [
+              {
+                "value": "morning",
+                "label": {
+                  "en": "Morning (9–12)",
+                  "ar": "صباحاً (9–12)"
+                }
+              },
+              {
+                "value": "afternoon",
+                "label": {
+                  "en": "Afternoon (12–5)",
+                  "ar": "ظهراً (12–5)"
+                }
+              },
+              {
+                "value": "evening",
+                "label": {
+                  "en": "Evening (5–9)",
+                  "ar": "مساءً (5–9)"
+                }
+              }
+            ]
+          }
+        ],
+        "submitLabel": {
+          "en": "Request a callback",
+          "ar": "اطلب معاودة الاتصال"
+        },
+        "success": {
+          "en": "Thank you. An adviser will call you at the time you chose.",
+          "ar": "شكراً لك. سيتصل بك أحد المستشارين في الوقت الذي اخترته."
+        },
+        "consent": {
+          "en": "I agree to be contacted about Dar Altawabiq projects.",
+          "ar": "أوافق على التواصل معي بخصوص مشاريع دار الطوابق."
+        },
+        "erp": {
+          "category": "buyer",
+          "opportunity_stage": "new",
+          "tag": "callback"
+        }
+      },
+      "careers": {
+        "purpose": "contact",
+        "title": {
+          "en": "Apply",
+          "ar": "قدّم طلبك"
+        },
+        "intro": {
+          "en": "Tell us about yourself. We reply to every application within two weeks.",
+          "ar": "أخبرنا عن نفسك. نرد على كل طلب خلال أسبوعين."
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Full name",
+              "ar": "الاسم الكامل"
+            }
+          },
+          {
+            "name": "phone",
+            "kind": "phone",
+            "required": true,
+            "label": {
+              "en": "Mobile",
+              "ar": "الجوال"
+            },
+            "placeholder": {
+              "en": "+966 5x xxx xxxx",
+              "ar": "‎+966 5x xxx xxxx"
+            }
+          },
+          {
+            "name": "email",
+            "kind": "email",
+            "required": true,
+            "label": {
+              "en": "Email",
+              "ar": "البريد الإلكتروني"
+            }
+          },
+          {
+            "name": "role",
+            "kind": "select",
+            "required": true,
+            "label": {
+              "en": "Role",
+              "ar": "الوظيفة"
+            },
+            "options": [
+              {
+                "value": "site-engineer",
+                "label": {
+                  "en": "Site engineer",
+                  "ar": "مهندس موقع"
+                }
+              },
+              {
+                "value": "sales-adviser",
+                "label": {
+                  "en": "Sales adviser",
+                  "ar": "مستشار مبيعات"
+                }
+              },
+              {
+                "value": "interior-designer",
+                "label": {
+                  "en": "Interior designer",
+                  "ar": "مصمم داخلي"
+                }
+              },
+              {
+                "value": "graduate",
+                "label": {
+                  "en": "Graduate programme",
+                  "ar": "برنامج الخريجين"
+                }
+              },
+              {
+                "value": "other",
+                "label": {
+                  "en": "Something else",
+                  "ar": "وظيفة أخرى"
+                }
+              }
+            ]
+          },
+          {
+            "name": "message",
+            "kind": "textarea",
+            "label": {
+              "en": "About you",
+              "ar": "نبذة عنك"
+            }
+          }
+        ],
+        "submitLabel": {
+          "en": "Send application",
+          "ar": "أرسل الطلب"
+        },
+        "success": {
+          "en": "Thank you, we have your application.",
+          "ar": "شكراً لك، وصلنا طلبك."
+        },
+        "erp": {
+          "category": "employee",
+          "tag": "careers"
+        }
+      }
+    },
+    "pages": {
+      "home": {
+        "sections": [
+          {
+            "uid": "entry",
+            "type": "ef-floor-entry",
+            "data": {
+              "eyebrow": {
+                "en": "Dar Altawabiq · Riyadh",
+                "ar": "دار الطوابق · الرياض"
+              },
+              "title": {
+                "en": "Building Spaces That Feel Like Home",
+                "ar": "نبني مساحات تشعر فيها بأنك في بيتك"
+              },
+              "cue": {
+                "en": "Scroll to step inside",
+                "ar": "مرّر للدخول"
+              },
+              "facadeTitle": {
+                "en": "Designed With Quality That Lasts",
+                "ar": "مصممة بجودة تدوم"
+              },
+              "facadeText": {
+                "en": "Creating Value For Years To Come",
+                "ar": "نصنع قيمة للسنوات القادمة"
+              },
+              "interiorTitle": {
+                "en": "Light on every floor",
+                "ar": "ضوء في كل طابق"
+              },
+              "interiorText": {
+                "en": "Floor-to-ceiling windows, deep shaded balconies and rooms planned around the sun.",
+                "ar": "نوافذ من الأرض إلى السقف، وشرفات عميقة مظللة، وغرف مخططة حول الشمس."
+              },
+              "cta": {
+                "label": {
+                  "en": "View our homes",
+                  "ar": "شاهد منازلنا"
+                },
+                "href": "/projects"
+              },
+              "exterior": "media/hero/exterior.jpg",
+              "exteriorAlt": {
+                "en": "A slender residential tower with curved white balconies against a pale sky",
+                "ar": "برج سكني نحيل بشرفات بيضاء منحنية أمام سماء صافية"
+              },
+              "facade": "media/hero/facade.jpg",
+              "facadeAlt": {
+                "en": "Rows of tall windows and white balconies on a residential facade",
+                "ar": "صفوف من النوافذ الطويلة والشرفات البيضاء على واجهة سكنية"
+              },
+              "interior": "media/hero/interior.jpg",
+              "interiorAlt": {
+                "en": "A sunlit living room with pale sofas and tall black-framed windows",
+                "ar": "غرفة معيشة مشمسة بأرائك فاتحة ونوافذ طويلة بإطارات سوداء"
+              },
+              "length": "medium",
+              "preview": "play"
+            }
+          },
+          {
+            "uid": "luxury",
+            "type": "ef-luxury",
+            "data": {
+              "eyebrow": {
+                "en": "Interiors",
+                "ar": "التصميم الداخلي"
+              },
+              "title": {
+                "en": "Luxury Redefined",
+                "ar": "الفخامة بمفهوم جديد"
+              },
+              "intro": {
+                "en": "Rooms in proportion, natural stone and oak, and light from two sides.",
+                "ar": "غرف متناسبة، وحجر طبيعي وخشب بلوط، وضوء من جهتين."
+              },
+              "cta": {
+                "label": {
+                  "en": "View our homes",
+                  "ar": "شاهد منازلنا"
+                },
+                "href": "/projects"
+              },
+              "items": [
+                {
+                  "image": "media/interiors/living.jpg",
+                  "alt": {
+                    "en": "A double-height living room with a fireplace wall",
+                    "ar": "غرفة معيشة بارتفاع مزدوج وجدار مدفأة"
+                  },
+                  "title": {
+                    "en": "Living",
+                    "ar": "المعيشة"
+                  },
+                  "caption": {
+                    "en": "Double height, garden on two sides",
+                    "ar": "ارتفاع مزدوج وحديقة من جهتين"
+                  }
+                },
+                {
+                  "image": "media/interiors/kitchen.jpg",
+                  "alt": {
+                    "en": "A marble kitchen with a waterfall island",
+                    "ar": "مطبخ رخامي بجزيرة متدفقة"
+                  },
+                  "title": {
+                    "en": "Kitchen",
+                    "ar": "المطبخ"
+                  },
+                  "caption": {
+                    "en": "Calacatta island, hidden pantry",
+                    "ar": "جزيرة من رخام كالاكاتا ومخزن مخفي"
+                  }
+                },
+                {
+                  "image": "media/interiors/dining.jpg",
+                  "alt": {
+                    "en": "A white dining room under a chandelier",
+                    "ar": "غرفة طعام بيضاء تحت ثريا"
+                  },
+                  "title": {
+                    "en": "Dining",
+                    "ar": "الطعام"
+                  },
+                  "caption": {
+                    "en": "Seats twelve, opens to the majlis",
+                    "ar": "تتسع لاثني عشر وتنفتح على المجلس"
+                  }
+                },
+                {
+                  "image": "media/interiors/bedroom.jpg",
+                  "alt": {
+                    "en": "A bedroom with an arched oak headboard",
+                    "ar": "غرفة نوم بلوح سرير مقوّس من البلوط"
+                  },
+                  "title": {
+                    "en": "Bedroom",
+                    "ar": "غرفة النوم"
+                  },
+                  "caption": {
+                    "en": "Oak joinery and soft cove light",
+                    "ar": "نجارة من البلوط وإضاءة ناعمة"
+                  }
+                },
+                {
+                  "image": "media/interiors/bath.jpg",
+                  "alt": {
+                    "en": "A freestanding bathtub beside a tall window",
+                    "ar": "حوض استحمام قائم بجانب نافذة طويلة"
+                  },
+                  "title": {
+                    "en": "Bath",
+                    "ar": "الحمّام"
+                  },
+                  "caption": {
+                    "en": "Freestanding tub, heated floors",
+                    "ar": "حوض قائم وأرضيات مدفأة"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "customize",
+            "type": "ef-customize",
+            "data": {
+              "eyebrow": {
+                "en": "Finishes",
+                "ar": "التشطيبات"
+              },
+              "title": {
+                "en": "Customize Your Interior To Perfection",
+                "ar": "خصّص منزلك من الداخل حتى الكمال"
+              },
+              "intro": {
+                "en": "Choose your stone, wood and colours with our design studio before your floor is finished.",
+                "ar": "اختر الحجر والخشب والألوان مع استوديو التصميم لدينا قبل اكتمال طابقك."
+              },
+              "cta": {
+                "label": {
+                  "en": "Book a design session",
+                  "ar": "احجز جلسة تصميم"
+                },
+                "href": "/enquire"
+              },
+              "upper": [
+                {
+                  "image": "media/customize/marble-oak.jpg",
+                  "alt": {
+                    "en": "Samples of veined marble, oak and stone",
+                    "ar": "عينات من الرخام المعرّق والبلوط والحجر"
+                  },
+                  "label": {
+                    "en": "Marble & oak",
+                    "ar": "رخام وبلوط"
+                  }
+                },
+                {
+                  "image": "media/customize/swatches.jpg",
+                  "alt": {
+                    "en": "Paint swatches in warm neutral tones",
+                    "ar": "عينات ألوان بدرجات محايدة دافئة"
+                  },
+                  "label": {
+                    "en": "Colours",
+                    "ar": "الألوان"
+                  }
+                },
+                {
+                  "image": "media/interiors/kitchen.jpg",
+                  "alt": {
+                    "en": "A marble kitchen island",
+                    "ar": "جزيرة مطبخ رخامية"
+                  },
+                  "label": {
+                    "en": "Kitchens",
+                    "ar": "المطابخ"
+                  }
+                },
+                {
+                  "image": "media/customize/panelling.jpg",
+                  "alt": {
+                    "en": "A wall clad in dark walnut panels",
+                    "ar": "جدار مكسو بألواح الجوز الداكن"
+                  },
+                  "label": {
+                    "en": "Walnut panels",
+                    "ar": "ألواح الجوز"
+                  }
+                }
+              ],
+              "lower": [
+                {
+                  "image": "media/customize/samples.jpg",
+                  "alt": {
+                    "en": "Finish samples of metal, marble and stone",
+                    "ar": "عينات تشطيب من المعدن والرخام والحجر"
+                  },
+                  "label": {
+                    "en": "Metals",
+                    "ar": "المعادن"
+                  }
+                },
+                {
+                  "image": "media/interiors/bath.jpg",
+                  "alt": {
+                    "en": "A marble bathroom with a freestanding tub",
+                    "ar": "حمّام رخامي بحوض قائم"
+                  },
+                  "label": {
+                    "en": "Bathrooms",
+                    "ar": "الحمّامات"
+                  }
+                },
+                {
+                  "image": "media/interiors/bedroom.jpg",
+                  "alt": {
+                    "en": "An oak headboard in a calm bedroom",
+                    "ar": "لوح سرير من البلوط في غرفة نوم هادئة"
+                  },
+                  "label": {
+                    "en": "Joinery",
+                    "ar": "النجارة"
+                  }
+                },
+                {
+                  "image": "media/customize/marble-oak.jpg",
+                  "alt": {
+                    "en": "Stone samples side by side",
+                    "ar": "عينات من الحجر جنباً إلى جنب"
+                  },
+                  "label": {
+                    "en": "Stone",
+                    "ar": "الحجر"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "residences",
+            "type": "ef-residences",
+            "data": {
+              "eyebrow": {
+                "en": "Residences",
+                "ar": "الوحدات السكنية"
+              },
+              "title": {
+                "en": "Choose your floor",
+                "ar": "اختر طابقك"
+              },
+              "intro": {
+                "en": "Pick a project to see its homes, sizes and starting prices. Prices are for the lowest floor available.",
+                "ar": "اختر مشروعاً لترى منازله ومساحاتها وأسعارها الابتدائية. الأسعار لأدنى طابق متاح."
+              },
+              "items": {
+                "limit": 4
+              },
+              "viewLabel": {
+                "en": "View residence",
+                "ar": "عرض الوحدة"
+              },
+              "enquire": {
+                "label": {
+                  "en": "Enquire now",
+                  "ar": "استفسر الآن"
+                },
+                "href": "/enquire"
+              }
+            }
+          },
+          {
+            "uid": "destinations",
+            "type": "ef-destinations",
+            "data": {
+              "eyebrow": {
+                "en": "Holiday homes",
+                "ar": "بيوت العطلات"
+              },
+              "title": {
+                "en": "Escape to Nature",
+                "ar": "اهرب إلى الطبيعة"
+              },
+              "intro": {
+                "en": "A second home by the sea or in the mountains, built and looked after by the same team.",
+                "ar": "بيت ثانٍ على البحر أو في الجبال، يبنيه ويعتني به الفريق نفسه."
+              },
+              "linkLabel": {
+                "en": "Explore",
+                "ar": "استكشف"
+              }
+            }
+          },
+          {
+            "uid": "location",
+            "type": "ef-location",
+            "data": {
+              "eyebrow": {
+                "en": "Location & connectivity",
+                "ar": "الموقع وسهولة الوصول"
+              },
+              "title": {
+                "en": "Close to everything that matters",
+                "ar": "قريب من كل ما يهم"
+              },
+              "intro": {
+                "en": "Our Riyadh towers sit on the northern ring, between the business districts and the escarpment.",
+                "ar": "تقع أبراجنا في الرياض على الطريق الدائري الشمالي، بين المراكز المالية وجبال طويق."
+              },
+              "image": "media/location.jpg",
+              "imageAlt": {
+                "en": "A city tower against a warm orange evening sky",
+                "ar": "برج في المدينة أمام سماء مسائية برتقالية دافئة"
+              },
+              "pillars": [
+                {
+                  "figure": {
+                    "en": "12 min",
+                    "ar": "12 دقيقة"
+                  },
+                  "title": {
+                    "en": "To the financial district",
+                    "ar": "إلى المركز المالي"
+                  },
+                  "text": {
+                    "en": "By the northern ring road, outside the rush hour.",
+                    "ar": "عبر الطريق الدائري الشمالي خارج أوقات الذروة."
+                  }
+                },
+                {
+                  "figure": {
+                    "en": "20 min",
+                    "ar": "20 دقيقة"
+                  },
+                  "title": {
+                    "en": "To the airport",
+                    "ar": "إلى المطار"
+                  },
+                  "text": {
+                    "en": "Direct by the airport road, with no city traffic.",
+                    "ar": "مباشرة عبر طريق المطار دون زحام المدينة."
+                  }
+                },
+                {
+                  "figure": {
+                    "en": "5 min",
+                    "ar": "5 دقائق"
+                  },
+                  "title": {
+                    "en": "To schools and the hospital",
+                    "ar": "إلى المدارس والمستشفى"
+                  },
+                  "text": {
+                    "en": "Three international schools and a hospital nearby.",
+                    "ar": "ثلاث مدارس دولية ومستشفى على مقربة."
+                  }
+                }
+              ],
+              "cta": {
+                "label": {
+                  "en": "Plan a visit",
+                  "ar": "خطط لزيارتك"
+                },
+                "href": "/contact"
+              }
+            }
+          },
+          {
+            "uid": "insights",
+            "type": "ef-insights",
+            "data": {
+              "eyebrow": {
+                "en": "Insights",
+                "ar": "المقالات"
+              },
+              "title": {
+                "en": "Insights & Updates",
+                "ar": "مقالات وأخبار"
+              },
+              "count": "three",
+              "cta": {
+                "label": {
+                  "en": "All insights",
+                  "ar": "كل المقالات"
+                },
+                "href": "/media"
+              }
+            }
+          },
+          {
+            "uid": "callback",
+            "type": "ef-callback",
+            "data": {
+              "eyebrow": {
+                "en": "Speak to us",
+                "ar": "تحدّث إلينا"
+              },
+              "title": {
+                "en": "Request a Callback",
+                "ar": "اطلب معاودة الاتصال"
+              },
+              "intro": {
+                "en": "Leave your number and an adviser will call you about prices, floors and payment plans.",
+                "ar": "اترك رقمك وسيتصل بك مستشار بخصوص الأسعار والطوابق وخطط السداد."
+              },
+              "form": "callback",
+              "image": "media/lobby.jpg",
+              "imageAlt": {
+                "en": "A double-height lobby with a lit screen wall and lounge chairs",
+                "ar": "ردهة بارتفاع مزدوج بجدار مضاء ومقاعد استراحة"
+              },
+              "showContact": true,
+              "note": {
+                "en": "We use your details only to call you back. We never share them.",
+                "ar": "نستخدم بياناتك لمعاودة الاتصال بك فقط، ولا نشاركها مع أحد."
+              }
+            }
+          }
+        ]
+      },
+      "corporate": {
+        "sections": [
+          {
+            "uid": "corporate-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Corporate",
+                "ar": "الشركة"
+              },
+              "title": {
+                "en": "A developer that builds floor by floor",
+                "ar": "مطوّر يبني طابقاً بعد طابق"
+              },
+              "intro": {
+                "en": "Since 2008 we have designed, built and handed over homes in Riyadh, and now on the coast and in the mountains.",
+                "ar": "منذ 2008 نصمم ونبني ونسلّم المنازل في الرياض، والآن على الساحل وفي الجبال."
+              },
+              "image": "media/corporate/facade.jpg"
+            }
+          },
+          {
+            "uid": "approach",
+            "type": "about-split",
+            "data": {
+              "eyebrow": {
+                "en": "Our approach",
+                "ar": "نهجنا"
+              },
+              "title": {
+                "en": "We draw every floor ourselves",
+                "ar": "نرسم كل طابق بأنفسنا"
+              },
+              "body": {
+                "en": "Our architects, engineers and site teams work under one roof. That is how we keep the details that matter, from the depth of a balcony to the height of a window sill, all the way to handover.",
+                "ar": "يعمل معماريونا ومهندسونا وفرق مواقعنا تحت سقف واحد. وبهذا نحافظ على التفاصيل المهمة، من عمق الشرفة إلى ارتفاع عتبة النافذة، حتى التسليم."
+              },
+              "image": "media/corporate/drafting.jpg",
+              "points": [
+                {
+                  "text": {
+                    "en": "In-house design and construction",
+                    "ar": "تصميم وتنفيذ داخلي"
+                  }
+                },
+                {
+                  "text": {
+                    "en": "Escrow-protected payments under Wafi",
+                    "ar": "دفعات محمية بحساب ضمان وفق وافي"
+                  }
+                },
+                {
+                  "text": {
+                    "en": "Ten-year structural warranty",
+                    "ar": "ضمان إنشائي لعشر سنوات"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "numbers",
+            "type": "stats",
+            "data": {
+              "eyebrow": {
+                "en": "In numbers",
+                "ar": "بالأرقام"
+              },
+              "items": [
+                {
+                  "value": 18,
+                  "suffix": "",
+                  "label": {
+                    "en": "Years building",
+                    "ar": "عاماً من البناء"
+                  }
+                },
+                {
+                  "value": 2400,
+                  "suffix": "+",
+                  "label": {
+                    "en": "Homes handed over",
+                    "ar": "منزل مُسلَّم"
+                  }
+                },
+                {
+                  "value": 97,
+                  "suffix": "%",
+                  "label": {
+                    "en": "Delivered on time",
+                    "ar": "سُلّمت في موعدها"
+                  }
+                },
+                {
+                  "value": 3,
+                  "suffix": "",
+                  "label": {
+                    "en": "Regions",
+                    "ar": "مناطق"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "milestones",
+            "type": "ef-milestones",
+            "data": {
+              "eyebrow": {
+                "en": "Our story",
+                "ar": "قصتنا"
+              },
+              "title": {
+                "en": "Floor by floor",
+                "ar": "طابقاً بعد طابق"
+              },
+              "items": [
+                {
+                  "year": "2008",
+                  "title": {
+                    "en": "Founded in Riyadh",
+                    "ar": "التأسيس في الرياض"
+                  },
+                  "text": {
+                    "en": "Our first building: twelve apartments in Al Nakheel.",
+                    "ar": "مبنانا الأول: اثنتا عشرة شقة في النخيل."
+                  }
+                },
+                {
+                  "year": "2014",
+                  "title": {
+                    "en": "First tower",
+                    "ar": "البرج الأول"
+                  },
+                  "text": {
+                    "en": "Sixteen floors in Al Sahafa, sold out before handover.",
+                    "ar": "ستة عشر طابقاً في الصحافة، بيعت قبل التسليم."
+                  }
+                },
+                {
+                  "year": "2019",
+                  "title": {
+                    "en": "Design studio opens",
+                    "ar": "افتتاح استوديو التصميم"
+                  },
+                  "text": {
+                    "en": "Buyers choose their finishes with our own designers.",
+                    "ar": "يختار المشترون تشطيباتهم مع مصممينا."
+                  }
+                },
+                {
+                  "year": "2024",
+                  "title": {
+                    "en": "C2 Residences launches",
+                    "ar": "إطلاق مساكن C2"
+                  },
+                  "text": {
+                    "en": "Our tallest tower, in Hittin.",
+                    "ar": "أطول أبراجنا، في حطين."
+                  }
+                },
+                {
+                  "year": "2026",
+                  "title": {
+                    "en": "Holiday homes",
+                    "ar": "بيوت العطلات"
+                  },
+                  "text": {
+                    "en": "E4 on the Red Sea and EA 04 in the Asir highlands.",
+                    "ar": "E4 على البحر الأحمر وEA 04 في مرتفعات عسير."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "location",
+            "type": "ef-location",
+            "data": {
+              "eyebrow": {
+                "en": "Location & connectivity",
+                "ar": "الموقع وسهولة الوصول"
+              },
+              "title": {
+                "en": "Close to everything that matters",
+                "ar": "قريب من كل ما يهم"
+              },
+              "intro": {
+                "en": "Our Riyadh towers sit on the northern ring, between the business districts and the escarpment.",
+                "ar": "تقع أبراجنا في الرياض على الطريق الدائري الشمالي، بين المراكز المالية وجبال طويق."
+              },
+              "image": "media/location.jpg",
+              "imageAlt": {
+                "en": "A city tower against a warm orange evening sky",
+                "ar": "برج في المدينة أمام سماء مسائية برتقالية دافئة"
+              },
+              "pillars": [
+                {
+                  "figure": {
+                    "en": "12 min",
+                    "ar": "12 دقيقة"
+                  },
+                  "title": {
+                    "en": "To the financial district",
+                    "ar": "إلى المركز المالي"
+                  },
+                  "text": {
+                    "en": "By the northern ring road, outside the rush hour.",
+                    "ar": "عبر الطريق الدائري الشمالي خارج أوقات الذروة."
+                  }
+                },
+                {
+                  "figure": {
+                    "en": "20 min",
+                    "ar": "20 دقيقة"
+                  },
+                  "title": {
+                    "en": "To the airport",
+                    "ar": "إلى المطار"
+                  },
+                  "text": {
+                    "en": "Direct by the airport road, with no city traffic.",
+                    "ar": "مباشرة عبر طريق المطار دون زحام المدينة."
+                  }
+                },
+                {
+                  "figure": {
+                    "en": "5 min",
+                    "ar": "5 دقائق"
+                  },
+                  "title": {
+                    "en": "To schools and the hospital",
+                    "ar": "إلى المدارس والمستشفى"
+                  },
+                  "text": {
+                    "en": "Three international schools and a hospital nearby.",
+                    "ar": "ثلاث مدارس دولية ومستشفى على مقربة."
+                  }
+                }
+              ],
+              "cta": {
+                "label": {
+                  "en": "Plan a visit",
+                  "ar": "خطط لزيارتك"
+                },
+                "href": "/contact"
+              }
+            }
+          },
+          {
+            "uid": "corporate-news",
+            "type": "ef-insights",
+            "data": {
+              "eyebrow": {
+                "en": "Insights",
+                "ar": "المقالات"
+              },
+              "title": {
+                "en": "Latest news",
+                "ar": "آخر الأخبار"
+              },
+              "count": "three",
+              "cta": {
+                "label": {
+                  "en": "Media centre",
+                  "ar": "المركز الإعلامي"
+                },
+                "href": "/media"
+              }
+            }
+          },
+          {
+            "uid": "callback",
+            "type": "ef-callback",
+            "data": {
+              "eyebrow": {
+                "en": "Speak to us",
+                "ar": "تحدّث إلينا"
+              },
+              "title": {
+                "en": "Request a Callback",
+                "ar": "اطلب معاودة الاتصال"
+              },
+              "intro": {
+                "en": "Leave your number and an adviser will call you about prices, floors and payment plans.",
+                "ar": "اترك رقمك وسيتصل بك مستشار بخصوص الأسعار والطوابق وخطط السداد."
+              },
+              "form": "callback",
+              "image": "media/lobby.jpg",
+              "imageAlt": {
+                "en": "A double-height lobby with a lit screen wall and lounge chairs",
+                "ar": "ردهة بارتفاع مزدوج بجدار مضاء ومقاعد استراحة"
+              },
+              "showContact": true,
+              "note": {
+                "en": "We use your details only to call you back. We never share them.",
+                "ar": "نستخدم بياناتك لمعاودة الاتصال بك فقط، ولا نشاركها مع أحد."
+              }
+            }
+          }
+        ]
+      },
+      "projects": {
+        "sections": [
+          {
+            "uid": "projects-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Projects",
+                "ar": "المشاريع"
+              },
+              "title": {
+                "en": "Homes in Riyadh, by the sea and in the mountains",
+                "ar": "منازل في الرياض وعلى البحر وفي الجبال"
+              },
+              "image": "media/projects/c2.jpg"
+            }
+          },
+          {
+            "uid": "residences",
+            "type": "ef-residences",
+            "data": {
+              "eyebrow": {
+                "en": "Residences",
+                "ar": "الوحدات السكنية"
+              },
+              "title": {
+                "en": "All projects",
+                "ar": "كل المشاريع"
+              },
+              "intro": {
+                "en": "Pick a project to see its homes, sizes and starting prices. Prices are for the lowest floor available.",
+                "ar": "اختر مشروعاً لترى منازله ومساحاتها وأسعارها الابتدائية. الأسعار لأدنى طابق متاح."
+              },
+              "items": {
+                "limit": 8
+              },
+              "viewLabel": {
+                "en": "View residence",
+                "ar": "عرض الوحدة"
+              },
+              "enquire": {
+                "label": {
+                  "en": "Enquire now",
+                  "ar": "استفسر الآن"
+                },
+                "href": "/enquire"
+              }
+            }
+          },
+          {
+            "uid": "interiors",
+            "type": "ef-luxury",
+            "data": {
+              "eyebrow": {
+                "en": "Interiors",
+                "ar": "التصميم الداخلي"
+              },
+              "title": {
+                "en": "Inside our homes",
+                "ar": "من داخل منازلنا"
+              },
+              "items": [
+                {
+                  "image": "media/interiors/living.jpg",
+                  "alt": {
+                    "en": "A living room with a fireplace wall",
+                    "ar": "غرفة معيشة بجدار مدفأة"
+                  },
+                  "title": {
+                    "en": "Living",
+                    "ar": "المعيشة"
+                  }
+                },
+                {
+                  "image": "media/interiors/kitchen.jpg",
+                  "alt": {
+                    "en": "A marble kitchen",
+                    "ar": "مطبخ رخامي"
+                  },
+                  "title": {
+                    "en": "Kitchen",
+                    "ar": "المطبخ"
+                  }
+                },
+                {
+                  "image": "media/interiors/bedroom.jpg",
+                  "alt": {
+                    "en": "An oak-panelled bedroom",
+                    "ar": "غرفة نوم بألواح البلوط"
+                  },
+                  "title": {
+                    "en": "Bedroom",
+                    "ar": "غرفة النوم"
+                  }
+                },
+                {
+                  "image": "media/interiors/bath.jpg",
+                  "alt": {
+                    "en": "A marble bathroom",
+                    "ar": "حمّام رخامي"
+                  },
+                  "title": {
+                    "en": "Bath",
+                    "ar": "الحمّام"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "destinations",
+            "type": "ef-destinations",
+            "data": {
+              "eyebrow": {
+                "en": "Holiday homes",
+                "ar": "بيوت العطلات"
+              },
+              "title": {
+                "en": "Escape to Nature",
+                "ar": "اهرب إلى الطبيعة"
+              },
+              "intro": {
+                "en": "A second home by the sea or in the mountains, built and looked after by the same team.",
+                "ar": "بيت ثانٍ على البحر أو في الجبال، يبنيه ويعتني به الفريق نفسه."
+              },
+              "linkLabel": {
+                "en": "Explore",
+                "ar": "استكشف"
+              }
+            }
+          },
+          {
+            "uid": "location",
+            "type": "ef-location",
+            "data": {
+              "eyebrow": {
+                "en": "Location & connectivity",
+                "ar": "الموقع وسهولة الوصول"
+              },
+              "title": {
+                "en": "Close to everything that matters",
+                "ar": "قريب من كل ما يهم"
+              },
+              "intro": {
+                "en": "Our Riyadh towers sit on the northern ring, between the business districts and the escarpment.",
+                "ar": "تقع أبراجنا في الرياض على الطريق الدائري الشمالي، بين المراكز المالية وجبال طويق."
+              },
+              "image": "media/location.jpg",
+              "imageAlt": {
+                "en": "A city tower against a warm orange evening sky",
+                "ar": "برج في المدينة أمام سماء مسائية برتقالية دافئة"
+              },
+              "pillars": [
+                {
+                  "figure": {
+                    "en": "12 min",
+                    "ar": "12 دقيقة"
+                  },
+                  "title": {
+                    "en": "To the financial district",
+                    "ar": "إلى المركز المالي"
+                  },
+                  "text": {
+                    "en": "By the northern ring road, outside the rush hour.",
+                    "ar": "عبر الطريق الدائري الشمالي خارج أوقات الذروة."
+                  }
+                },
+                {
+                  "figure": {
+                    "en": "20 min",
+                    "ar": "20 دقيقة"
+                  },
+                  "title": {
+                    "en": "To the airport",
+                    "ar": "إلى المطار"
+                  },
+                  "text": {
+                    "en": "Direct by the airport road, with no city traffic.",
+                    "ar": "مباشرة عبر طريق المطار دون زحام المدينة."
+                  }
+                },
+                {
+                  "figure": {
+                    "en": "5 min",
+                    "ar": "5 دقائق"
+                  },
+                  "title": {
+                    "en": "To schools and the hospital",
+                    "ar": "إلى المدارس والمستشفى"
+                  },
+                  "text": {
+                    "en": "Three international schools and a hospital nearby.",
+                    "ar": "ثلاث مدارس دولية ومستشفى على مقربة."
+                  }
+                }
+              ],
+              "cta": {
+                "label": {
+                  "en": "Plan a visit",
+                  "ar": "خطط لزيارتك"
+                },
+                "href": "/contact"
+              }
+            }
+          },
+          {
+            "uid": "callback",
+            "type": "ef-callback",
+            "data": {
+              "eyebrow": {
+                "en": "Speak to us",
+                "ar": "تحدّث إلينا"
+              },
+              "title": {
+                "en": "Request a Callback",
+                "ar": "اطلب معاودة الاتصال"
+              },
+              "intro": {
+                "en": "Leave your number and an adviser will call you about prices, floors and payment plans.",
+                "ar": "اترك رقمك وسيتصل بك مستشار بخصوص الأسعار والطوابق وخطط السداد."
+              },
+              "form": "callback",
+              "image": "media/lobby.jpg",
+              "imageAlt": {
+                "en": "A double-height lobby with a lit screen wall and lounge chairs",
+                "ar": "ردهة بارتفاع مزدوج بجدار مضاء ومقاعد استراحة"
+              },
+              "showContact": true,
+              "note": {
+                "en": "We use your details only to call you back. We never share them.",
+                "ar": "نستخدم بياناتك لمعاودة الاتصال بك فقط، ولا نشاركها مع أحد."
+              }
+            }
+          }
+        ]
+      },
+      "project": {
+        "sections": [
+          {
+            "uid": "project-hero",
+            "type": "project-hero",
+            "data": {
+              "cta": {
+                "label": {
+                  "en": "Register interest",
+                  "ar": "سجّل اهتمامك"
+                },
+                "href": "#register"
+              },
+              "showBrochure": false
+            }
+          },
+          {
+            "uid": "overview",
+            "type": "project-overview",
+            "data": {
+              "eyebrow": {
+                "en": "Overview",
+                "ar": "نظرة عامة"
+              },
+              "title": {
+                "en": "About the project",
+                "ar": "عن المشروع"
+              },
+              "showAmenities": true
+            }
+          },
+          {
+            "uid": "gallery",
+            "type": "project-gallery",
+            "data": {
+              "eyebrow": {
+                "en": "Gallery",
+                "ar": "المعرض"
+              },
+              "title": {
+                "en": "Inside the homes",
+                "ar": "من داخل المنازل"
+              }
+            }
+          },
+          {
+            "uid": "homes",
+            "type": "unit-types",
+            "data": {
+              "eyebrow": {
+                "en": "Residences",
+                "ar": "الوحدات"
+              },
+              "title": {
+                "en": "Homes and floors",
+                "ar": "المنازل والطوابق"
+              },
+              "showUnitsTable": true
+            }
+          },
+          {
+            "uid": "payment",
+            "type": "payment-plan",
+            "data": {
+              "eyebrow": {
+                "en": "Payment plans",
+                "ar": "خطط الدفع"
+              },
+              "title": {
+                "en": "Pay as it rises",
+                "ar": "ادفع مع ارتفاع البناء"
+              },
+              "note": {
+                "en": "Escrow-protected under Wafi regulations.",
+                "ar": "محمية بحساب ضمان وفق أنظمة وافي."
+              }
+            }
+          },
+          {
+            "uid": "progress",
+            "type": "construction-progress",
+            "data": {
+              "eyebrow": {
+                "en": "Construction",
+                "ar": "الإنشاء"
+              },
+              "title": {
+                "en": "Progress on site",
+                "ar": "سير العمل في الموقع"
+              }
+            }
+          },
+          {
+            "uid": "register",
+            "type": "ef-callback",
+            "data": {
+              "eyebrow": {
+                "en": "Register interest",
+                "ar": "سجّل اهتمامك"
+              },
+              "title": {
+                "en": "Reserve your floor",
+                "ar": "احجز طابقك"
+              },
+              "intro": {
+                "en": "Leave your number and an adviser will call you about prices, floors and payment plans.",
+                "ar": "اترك رقمك وسيتصل بك مستشار بخصوص الأسعار والطوابق وخطط السداد."
+              },
+              "form": "register-interest",
+              "image": "media/lobby.jpg",
+              "imageAlt": {
+                "en": "A double-height lobby with a lit screen wall and lounge chairs",
+                "ar": "ردهة بارتفاع مزدوج بجدار مضاء ومقاعد استراحة"
+              },
+              "showContact": true,
+              "note": {
+                "en": "We use your details only to call you back. We never share them.",
+                "ar": "نستخدم بياناتك لمعاودة الاتصال بك فقط، ولا نشاركها مع أحد."
+              }
+            }
+          }
+        ]
+      },
+      "upcoming": {
+        "sections": [
+          {
+            "uid": "upcoming-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Upcoming projects",
+                "ar": "المشاريع القادمة"
+              },
+              "title": {
+                "en": "Be first in line",
+                "ar": "كن أول من يحجز"
+              },
+              "intro": {
+                "en": "Projects launching soon and off-plan homes, offered to registered buyers first.",
+                "ar": "مشاريع تُطلق قريباً ومنازل على المخطط، تُعرض على المسجلين أولاً."
+              },
+              "image": "media/insights/cranes.jpg"
+            }
+          },
+          {
+            "uid": "upcoming",
+            "type": "ef-residences",
+            "data": {
+              "eyebrow": {
+                "en": "Residences",
+                "ar": "الوحدات السكنية"
+              },
+              "title": {
+                "en": "Launching soon",
+                "ar": "تُطلق قريباً"
+              },
+              "intro": {
+                "en": "Pick a project to see its homes, sizes and starting prices. Prices are for the lowest floor available.",
+                "ar": "اختر مشروعاً لترى منازله ومساحاتها وأسعارها الابتدائية. الأسعار لأدنى طابق متاح."
+              },
+              "items": {
+                "filter": {
+                  "status": "off-plan|launching"
+                }
+              },
+              "viewLabel": {
+                "en": "View residence",
+                "ar": "عرض الوحدة"
+              },
+              "enquire": {
+                "label": {
+                  "en": "Enquire now",
+                  "ar": "استفسر الآن"
+                },
+                "href": "/enquire"
+              }
+            }
+          },
+          {
+            "uid": "destinations",
+            "type": "ef-destinations",
+            "data": {
+              "eyebrow": {
+                "en": "Holiday homes",
+                "ar": "بيوت العطلات"
+              },
+              "title": {
+                "en": "Escape to Nature",
+                "ar": "اهرب إلى الطبيعة"
+              },
+              "intro": {
+                "en": "A second home by the sea or in the mountains, built and looked after by the same team.",
+                "ar": "بيت ثانٍ على البحر أو في الجبال، يبنيه ويعتني به الفريق نفسه."
+              },
+              "linkLabel": {
+                "en": "Explore",
+                "ar": "استكشف"
+              }
+            }
+          },
+          {
+            "uid": "register",
+            "type": "ef-callback",
+            "data": {
+              "eyebrow": {
+                "en": "Register interest",
+                "ar": "سجّل اهتمامك"
+              },
+              "title": {
+                "en": "Hear about launches first",
+                "ar": "اعرف عن الإطلاقات أولاً"
+              },
+              "intro": {
+                "en": "Leave your number and an adviser will call you about prices, floors and payment plans.",
+                "ar": "اترك رقمك وسيتصل بك مستشار بخصوص الأسعار والطوابق وخطط السداد."
+              },
+              "form": "register-interest",
+              "image": "media/lobby.jpg",
+              "imageAlt": {
+                "en": "A double-height lobby with a lit screen wall and lounge chairs",
+                "ar": "ردهة بارتفاع مزدوج بجدار مضاء ومقاعد استراحة"
+              },
+              "showContact": true,
+              "note": {
+                "en": "We use your details only to call you back. We never share them.",
+                "ar": "نستخدم بياناتك لمعاودة الاتصال بك فقط، ولا نشاركها مع أحد."
+              }
+            }
+          }
+        ]
+      },
+      "destination": {
+        "sections": [
+          {
+            "uid": "destination",
+            "type": "ef-destination",
+            "data": {
+              "eyebrow": {
+                "en": "Holiday homes",
+                "ar": "بيوت العطلات"
+              },
+              "galleryTitle": {
+                "en": "A closer look",
+                "ar": "نظرة أقرب"
+              },
+              "projectsTitle": {
+                "en": "Homes here",
+                "ar": "المنازل هنا"
+              },
+              "cta": {
+                "label": {
+                  "en": "Ask about holiday homes",
+                  "ar": "استفسر عن بيوت العطلات"
+                },
+                "href": "/enquire"
+              }
+            }
+          },
+          {
+            "uid": "more-destinations",
+            "type": "ef-destinations",
+            "data": {
+              "eyebrow": {
+                "en": "More escapes",
+                "ar": "وجهات أخرى"
+              },
+              "title": {
+                "en": "Our destinations",
+                "ar": "وجهاتنا"
+              },
+              "linkLabel": {
+                "en": "Explore",
+                "ar": "استكشف"
+              }
+            }
+          },
+          {
+            "uid": "callback",
+            "type": "ef-callback",
+            "data": {
+              "eyebrow": {
+                "en": "Speak to us",
+                "ar": "تحدّث إلينا"
+              },
+              "title": {
+                "en": "Request a Callback",
+                "ar": "اطلب معاودة الاتصال"
+              },
+              "intro": {
+                "en": "Leave your number and an adviser will call you about prices, floors and payment plans.",
+                "ar": "اترك رقمك وسيتصل بك مستشار بخصوص الأسعار والطوابق وخطط السداد."
+              },
+              "form": "callback",
+              "image": "media/lobby.jpg",
+              "imageAlt": {
+                "en": "A double-height lobby with a lit screen wall and lounge chairs",
+                "ar": "ردهة بارتفاع مزدوج بجدار مضاء ومقاعد استراحة"
+              },
+              "showContact": true,
+              "note": {
+                "en": "We use your details only to call you back. We never share them.",
+                "ar": "نستخدم بياناتك لمعاودة الاتصال بك فقط، ولا نشاركها مع أحد."
+              }
+            }
+          }
+        ]
+      },
+      "careers": {
+        "sections": [
+          {
+            "uid": "careers-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Careers",
+                "ar": "الوظائف"
+              },
+              "title": {
+                "en": "Build homes that last, with us",
+                "ar": "ابنِ معنا منازل تدوم"
+              },
+              "intro": {
+                "en": "Engineers, designers and advisers who care about the details.",
+                "ar": "مهندسون ومصممون ومستشارون يهتمون بالتفاصيل."
+              },
+              "image": "media/careers.jpg"
+            }
+          },
+          {
+            "uid": "openings",
+            "type": "ef-careers",
+            "data": {
+              "eyebrow": {
+                "en": "Open positions",
+                "ar": "الوظائف المتاحة"
+              },
+              "title": {
+                "en": "Join the team",
+                "ar": "انضم إلى الفريق"
+              },
+              "intro": {
+                "en": "We train our people and promote from within. Saudi graduates join a two-year programme across design, site and sales.",
+                "ar": "ندرّب فريقنا ونرقّي من داخله. ينضم الخريجون السعوديون إلى برنامج لعامين بين التصميم والموقع والمبيعات."
+              },
+              "openings": [
+                {
+                  "title": {
+                    "en": "Site engineer",
+                    "ar": "مهندس موقع"
+                  },
+                  "department": {
+                    "en": "Construction",
+                    "ar": "الإنشاء"
+                  },
+                  "location": {
+                    "en": "Riyadh",
+                    "ar": "الرياض"
+                  },
+                  "type": "full_time",
+                  "summary": {
+                    "en": "Supervise structure and finishes on C2 Residences, from the podium to the roof.",
+                    "ar": "الإشراف على الهيكل والتشطيبات في مساكن C2، من المنصة إلى السطح."
+                  }
+                },
+                {
+                  "title": {
+                    "en": "Sales adviser",
+                    "ar": "مستشار مبيعات"
+                  },
+                  "department": {
+                    "en": "Sales",
+                    "ar": "المبيعات"
+                  },
+                  "location": {
+                    "en": "Riyadh",
+                    "ar": "الرياض"
+                  },
+                  "type": "full_time",
+                  "summary": {
+                    "en": "Guide buyers from the first visit to handover. Arabic and English.",
+                    "ar": "رافق المشترين من الزيارة الأولى حتى التسليم. العربية والإنجليزية."
+                  }
+                },
+                {
+                  "title": {
+                    "en": "Interior designer",
+                    "ar": "مصمم داخلي"
+                  },
+                  "department": {
+                    "en": "Design studio",
+                    "ar": "استوديو التصميم"
+                  },
+                  "location": {
+                    "en": "Riyadh",
+                    "ar": "الرياض"
+                  },
+                  "type": "contract",
+                  "summary": {
+                    "en": "Help buyers choose finishes and plan their rooms.",
+                    "ar": "ساعد المشترين في اختيار التشطيبات وتخطيط غرفهم."
+                  }
+                },
+                {
+                  "title": {
+                    "en": "Graduate programme",
+                    "ar": "برنامج الخريجين"
+                  },
+                  "department": {
+                    "en": "All departments",
+                    "ar": "جميع الأقسام"
+                  },
+                  "location": {
+                    "en": "Riyadh, Umluj, Abha",
+                    "ar": "الرياض، أملج، أبها"
+                  },
+                  "type": "internship",
+                  "summary": {
+                    "en": "Two years across design, site and sales, starting each September.",
+                    "ar": "عامان بين التصميم والموقع والمبيعات، يبدأ كل سبتمبر."
+                  }
+                }
+              ],
+              "note": {
+                "en": "Don’t see a role for you? Send us your CV anyway; we keep it for the next opening.",
+                "ar": "لم تجد الوظيفة المناسبة؟ أرسل سيرتك الذاتية على أي حال، وسنحتفظ بها للفرصة القادمة."
+              },
+              "applyLabel": {
+                "en": "Apply",
+                "ar": "قدّم الآن"
+              },
+              "formTitle": {
+                "en": "Apply for a role",
+                "ar": "قدّم على وظيفة"
+              },
+              "form": "careers"
+            }
+          }
+        ]
+      },
+      "media": {
+        "sections": [
+          {
+            "uid": "media-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Media centre",
+                "ar": "المركز الإعلامي"
+              },
+              "title": {
+                "en": "News, launches and guides",
+                "ar": "أخبار وإطلاقات وأدلة"
+              },
+              "image": "media/corporate/facade.jpg"
+            }
+          },
+          {
+            "uid": "all-insights",
+            "type": "ef-insights",
+            "data": {
+              "eyebrow": {
+                "en": "Latest",
+                "ar": "الأحدث"
+              },
+              "title": {
+                "en": "Insights & Updates",
+                "ar": "مقالات وأخبار"
+              },
+              "count": "all"
+            }
+          },
+          {
+            "uid": "press",
+            "type": "cta-banner",
+            "data": {
+              "title": {
+                "en": "Writing about us?",
+                "ar": "تكتب عنا؟"
+              },
+              "text": {
+                "en": "Our press office sends photographs, figures and interviews on request.",
+                "ar": "يرسل مكتبنا الإعلامي الصور والأرقام والمقابلات عند الطلب."
+              },
+              "cta": {
+                "label": {
+                  "en": "Contact the press office",
+                  "ar": "تواصل مع المكتب الإعلامي"
+                },
+                "href": "/contact"
+              },
+              "image": "media/location.jpg"
+            }
+          }
+        ]
+      },
+      "insight": {
+        "sections": [
+          {
+            "uid": "article",
+            "type": "ef-insight",
+            "data": {
+              "backLabel": {
+                "en": "All insights",
+                "ar": "كل المقالات"
+              },
+              "ctaTitle": {
+                "en": "Want to talk about a home?",
+                "ar": "تريد التحدث عن منزل؟"
+              },
+              "cta": {
+                "label": {
+                  "en": "Request a callback",
+                  "ar": "اطلب معاودة الاتصال"
+                },
+                "href": "/enquire"
+              }
+            }
+          },
+          {
+            "uid": "more-insights",
+            "type": "ef-insights",
+            "data": {
+              "eyebrow": {
+                "en": "Keep reading",
+                "ar": "تابع القراءة"
+              },
+              "title": {
+                "en": "More insights",
+                "ar": "مقالات أخرى"
+              },
+              "count": "three"
+            }
+          }
+        ]
+      },
+      "contact": {
+        "sections": [
+          {
+            "uid": "contact-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Contact",
+                "ar": "تواصل معنا"
+              },
+              "title": {
+                "en": "Visit our sales centre",
+                "ar": "زر مركز المبيعات"
+              },
+              "intro": {
+                "en": "See the show apartment and the finishes, every day except Friday.",
+                "ar": "شاهد الشقة النموذجية والتشطيبات، كل يوم عدا الجمعة."
+              },
+              "image": "media/lobby.jpg"
+            }
+          },
+          {
+            "uid": "contact-details",
+            "type": "contact-details",
+            "data": {}
+          },
+          {
+            "uid": "location",
+            "type": "ef-location",
+            "data": {
+              "eyebrow": {
+                "en": "Location & connectivity",
+                "ar": "الموقع وسهولة الوصول"
+              },
+              "title": {
+                "en": "Close to everything that matters",
+                "ar": "قريب من كل ما يهم"
+              },
+              "intro": {
+                "en": "Our Riyadh towers sit on the northern ring, between the business districts and the escarpment.",
+                "ar": "تقع أبراجنا في الرياض على الطريق الدائري الشمالي، بين المراكز المالية وجبال طويق."
+              },
+              "image": "media/location.jpg",
+              "imageAlt": {
+                "en": "A city tower against a warm orange evening sky",
+                "ar": "برج في المدينة أمام سماء مسائية برتقالية دافئة"
+              },
+              "pillars": [
+                {
+                  "figure": {
+                    "en": "12 min",
+                    "ar": "12 دقيقة"
+                  },
+                  "title": {
+                    "en": "To the financial district",
+                    "ar": "إلى المركز المالي"
+                  },
+                  "text": {
+                    "en": "By the northern ring road, outside the rush hour.",
+                    "ar": "عبر الطريق الدائري الشمالي خارج أوقات الذروة."
+                  }
+                },
+                {
+                  "figure": {
+                    "en": "20 min",
+                    "ar": "20 دقيقة"
+                  },
+                  "title": {
+                    "en": "To the airport",
+                    "ar": "إلى المطار"
+                  },
+                  "text": {
+                    "en": "Direct by the airport road, with no city traffic.",
+                    "ar": "مباشرة عبر طريق المطار دون زحام المدينة."
+                  }
+                },
+                {
+                  "figure": {
+                    "en": "5 min",
+                    "ar": "5 دقائق"
+                  },
+                  "title": {
+                    "en": "To schools and the hospital",
+                    "ar": "إلى المدارس والمستشفى"
+                  },
+                  "text": {
+                    "en": "Three international schools and a hospital nearby.",
+                    "ar": "ثلاث مدارس دولية ومستشفى على مقربة."
+                  }
+                }
+              ],
+              "cta": {
+                "label": {
+                  "en": "Plan a visit",
+                  "ar": "خطط لزيارتك"
+                },
+                "href": "/contact"
+              }
+            }
+          },
+          {
+            "uid": "message",
+            "type": "ef-callback",
+            "data": {
+              "eyebrow": {
+                "en": "Write to us",
+                "ar": "راسلنا"
+              },
+              "title": {
+                "en": "Send a message",
+                "ar": "أرسل رسالة"
+              },
+              "intro": {
+                "en": "Leave your number and an adviser will call you about prices, floors and payment plans.",
+                "ar": "اترك رقمك وسيتصل بك مستشار بخصوص الأسعار والطوابق وخطط السداد."
+              },
+              "form": "contact",
+              "image": "media/lobby.jpg",
+              "imageAlt": {
+                "en": "A double-height lobby with a lit screen wall and lounge chairs",
+                "ar": "ردهة بارتفاع مزدوج بجدار مضاء ومقاعد استراحة"
+              },
+              "showContact": true,
+              "note": {
+                "en": "We use your details only to call you back. We never share them.",
+                "ar": "نستخدم بياناتك لمعاودة الاتصال بك فقط، ولا نشاركها مع أحد."
+              }
+            }
+          }
+        ]
+      },
+      "enquire": {
+        "sections": [
+          {
+            "uid": "enquire-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Enquire",
+                "ar": "استفسر"
+              },
+              "title": {
+                "en": "Let us call you",
+                "ar": "دعنا نتصل بك"
+              },
+              "intro": {
+                "en": "Tell us when suits you and an adviser will call.",
+                "ar": "أخبرنا بالوقت المناسب وسيتصل بك مستشار."
+              },
+              "image": "media/hero/interior.jpg"
+            }
+          },
+          {
+            "uid": "callback",
+            "type": "ef-callback",
+            "data": {
+              "eyebrow": {
+                "en": "Speak to us",
+                "ar": "تحدّث إلينا"
+              },
+              "title": {
+                "en": "Request a Callback",
+                "ar": "اطلب معاودة الاتصال"
+              },
+              "intro": {
+                "en": "Leave your number and an adviser will call you about prices, floors and payment plans.",
+                "ar": "اترك رقمك وسيتصل بك مستشار بخصوص الأسعار والطوابق وخطط السداد."
+              },
+              "form": "callback",
+              "image": "media/lobby.jpg",
+              "imageAlt": {
+                "en": "A double-height lobby with a lit screen wall and lounge chairs",
+                "ar": "ردهة بارتفاع مزدوج بجدار مضاء ومقاعد استراحة"
+              },
+              "showContact": true,
+              "note": {
+                "en": "We use your details only to call you back. We never share them.",
+                "ar": "نستخدم بياناتك لمعاودة الاتصال بك فقط، ولا نشاركها مع أحد."
+              }
+            }
+          },
+          {
+            "uid": "faq",
+            "type": "faq",
+            "data": {
+              "eyebrow": {
+                "en": "Questions",
+                "ar": "أسئلة"
+              },
+              "title": {
+                "en": "Before you buy",
+                "ar": "قبل الشراء"
+              },
+              "items": [
+                {
+                  "question": {
+                    "en": "Are my payments protected?",
+                    "ar": "هل دفعاتي محمية؟"
+                  },
+                  "answer": {
+                    "en": "Yes. Every payment goes into an escrow account under the Wafi off-plan sales regulations.",
+                    "ar": "نعم. تذهب كل دفعة إلى حساب ضمان وفق أنظمة وافي للبيع على المخطط."
+                  }
+                },
+                {
+                  "question": {
+                    "en": "Can I choose my floor?",
+                    "ar": "هل أستطيع اختيار طابقي؟"
+                  },
+                  "answer": {
+                    "en": "Yes, from the homes still available. Higher floors cost a little more.",
+                    "ar": "نعم، من المنازل المتاحة. الطوابق الأعلى أغلى قليلاً."
+                  }
+                },
+                {
+                  "question": {
+                    "en": "Do you help with a mortgage?",
+                    "ar": "هل تساعدون في التمويل العقاري؟"
+                  },
+                  "answer": {
+                    "en": "Our advisers work with the main Saudi banks and can arrange a pre-approval.",
+                    "ar": "يعمل مستشارونا مع البنوك السعودية الرئيسية ويمكنهم ترتيب موافقة مبدئية."
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "content": {
+    "projects": [
+      {
+        "slug": "c2-residences",
+        "name": {
+          "en": "C2 Residences",
+          "ar": "مساكن C2"
+        },
+        "summary": {
+          "en": "Twenty-two floors of two- to four-bedroom homes above a garden podium in Hittin, facing the Tuwaiq escarpment.",
+          "ar": "اثنان وعشرون طابقاً من المنازل بغرفتين إلى أربع غرف فوق منصة مزروعة في حطين، مطلّة على جبال طويق."
+        },
+        "description": {
+          "en": "C2 is our tallest tower in north Riyadh. Every home has a deep balcony on the shaded side and windows from floor to ceiling, so the rooms fill with light without the heat.\n\nThe podium holds a residents’ garden, a pool deck and a prayer room. Penthouses on the top three floors have private terraces with views across the escarpment.",
+          "ar": "C2 أطول أبراجنا في شمال الرياض. لكل منزل شرفة عميقة على الجانب المظلل ونوافذ من الأرض إلى السقف، فتمتلئ الغرف بالضوء دون الحرارة.\n\nتضم المنصة حديقة للسكان وسطحاً للمسبح ومصلى. وفي الطوابق الثلاثة العليا شقق بنتهاوس بتراسات خاصة تطل على الجبال."
+        },
+        "status": "under-construction",
+        "city": {
+          "en": "Riyadh",
+          "ar": "الرياض"
+        },
+        "district": {
+          "en": "Hittin",
+          "ar": "حطين"
+        },
+        "geo": {
+          "lat": 24.7663,
+          "lng": 46.6001
+        },
+        "handover": "2027-Q4",
+        "cover": "media/projects/c2.jpg",
+        "gallery": [
+          "media/projects/gallery-lounge.jpg",
+          "media/interiors/kitchen.jpg",
+          "media/projects/gallery-family.jpg",
+          "media/interiors/bedroom.jpg",
+          "media/interiors/bath.jpg"
+        ],
+        "unitTypes": [
+          {
+            "id": "2br",
+            "label": {
+              "en": "Two-bedroom residence",
+              "ar": "وحدة بغرفتي نوم"
+            },
+            "bedrooms": 2,
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "3br",
+            "label": {
+              "en": "Three-bedroom residence",
+              "ar": "وحدة بثلاث غرف نوم"
+            },
+            "bedrooms": 3,
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "penthouse",
+            "label": {
+              "en": "Penthouse",
+              "ar": "بنتهاوس"
+            },
+            "bedrooms": 4,
+            "floorplan": "media/plans/villa.svg"
+          }
+        ],
+        "units": [
+          {
+            "id": "C2-03A",
+            "type": "2br",
+            "floor": 3,
+            "area_sqm": 148,
+            "price_sar": 1510000,
+            "status": "sold",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "C2-03B",
+            "type": "3br",
+            "floor": 3,
+            "area_sqm": 201,
+            "price_sar": 2100000,
+            "status": "sold",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "C2-04A",
+            "type": "2br",
+            "floor": 4,
+            "area_sqm": 149,
+            "price_sar": 1540000,
+            "status": "sold",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "C2-04B",
+            "type": "3br",
+            "floor": 4,
+            "area_sqm": 212,
+            "price_sar": 2245000,
+            "status": "sold",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "C2-05A",
+            "type": "2br",
+            "floor": 5,
+            "area_sqm": 148,
+            "price_sar": 1550000,
+            "status": "sold",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "C2-05B",
+            "type": "3br",
+            "floor": 5,
+            "area_sqm": 199,
+            "price_sar": 2130000,
+            "status": "sold",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "C2-06A",
+            "type": "2br",
+            "floor": 6,
+            "area_sqm": 151,
+            "price_sar": 1595000,
+            "status": "sold",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "C2-06B",
+            "type": "3br",
+            "floor": 6,
+            "area_sqm": 198,
+            "price_sar": 2145000,
+            "status": "sold",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "C2-07A",
+            "type": "2br",
+            "floor": 7,
+            "area_sqm": 145,
+            "price_sar": 1550000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "C2-07B",
+            "type": "3br",
+            "floor": 7,
+            "area_sqm": 211,
+            "price_sar": 2315000,
+            "status": "sold",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "C2-08A",
+            "type": "2br",
+            "floor": 8,
+            "area_sqm": 149,
+            "price_sar": 1615000,
+            "status": "reserved",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "C2-08B",
+            "type": "3br",
+            "floor": 8,
+            "area_sqm": 206,
+            "price_sar": 2285000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "C2-09A",
+            "type": "2br",
+            "floor": 9,
+            "area_sqm": 143,
+            "price_sar": 1565000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "C2-09B",
+            "type": "3br",
+            "floor": 9,
+            "area_sqm": 210,
+            "price_sar": 2355000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "C2-10A",
+            "type": "2br",
+            "floor": 10,
+            "area_sqm": 151,
+            "price_sar": 1670000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "C2-10B",
+            "type": "3br",
+            "floor": 10,
+            "area_sqm": 199,
+            "price_sar": 2255000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "C2-11A",
+            "type": "2br",
+            "floor": 11,
+            "area_sqm": 147,
+            "price_sar": 1645000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "C2-11B",
+            "type": "3br",
+            "floor": 11,
+            "area_sqm": 207,
+            "price_sar": 2375000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "C2-12A",
+            "type": "2br",
+            "floor": 12,
+            "area_sqm": 147,
+            "price_sar": 1665000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "C2-12B",
+            "type": "3br",
+            "floor": 12,
+            "area_sqm": 206,
+            "price_sar": 2385000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "C2-13A",
+            "type": "2br",
+            "floor": 13,
+            "area_sqm": 146,
+            "price_sar": 1670000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "C2-13B",
+            "type": "3br",
+            "floor": 13,
+            "area_sqm": 213,
+            "price_sar": 2495000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "C2-14A",
+            "type": "2br",
+            "floor": 14,
+            "area_sqm": 151,
+            "price_sar": 1745000,
+            "status": "sold",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "C2-14B",
+            "type": "3br",
+            "floor": 14,
+            "area_sqm": 204,
+            "price_sar": 2415000,
+            "status": "sold",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "C2-15A",
+            "type": "2br",
+            "floor": 15,
+            "area_sqm": 143,
+            "price_sar": 1670000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "C2-15B",
+            "type": "3br",
+            "floor": 15,
+            "area_sqm": 203,
+            "price_sar": 2430000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "C2-16A",
+            "type": "2br",
+            "floor": 16,
+            "area_sqm": 146,
+            "price_sar": 1725000,
+            "status": "reserved",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "C2-16B",
+            "type": "3br",
+            "floor": 16,
+            "area_sqm": 208,
+            "price_sar": 2515000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "C2-17A",
+            "type": "2br",
+            "floor": 17,
+            "area_sqm": 142,
+            "price_sar": 1695000,
+            "status": "sold",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "C2-17B",
+            "type": "3br",
+            "floor": 17,
+            "area_sqm": 198,
+            "price_sar": 2420000,
+            "status": "reserved",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "C2-18A",
+            "type": "2br",
+            "floor": 18,
+            "area_sqm": 150,
+            "price_sar": 1805000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "C2-18B",
+            "type": "3br",
+            "floor": 18,
+            "area_sqm": 201,
+            "price_sar": 2480000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "C2-19A",
+            "type": "2br",
+            "floor": 19,
+            "area_sqm": 145,
+            "price_sar": 1765000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "C2-19B",
+            "type": "3br",
+            "floor": 19,
+            "area_sqm": 213,
+            "price_sar": 2655000,
+            "status": "reserved",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "C2-20A",
+            "type": "penthouse",
+            "floor": 20,
+            "area_sqm": 407,
+            "price_sar": 5455000,
+            "status": "reserved",
+            "floorplan": "media/plans/villa.svg"
+          },
+          {
+            "id": "C2-21A",
+            "type": "penthouse",
+            "floor": 21,
+            "area_sqm": 395,
+            "price_sar": 5505000,
+            "status": "reserved",
+            "floorplan": "media/plans/villa.svg"
+          },
+          {
+            "id": "C2-22A",
+            "type": "penthouse",
+            "floor": 22,
+            "area_sqm": 399,
+            "price_sar": 5775000,
+            "status": "available",
+            "floorplan": "media/plans/villa.svg"
+          }
+        ],
+        "paymentPlans": [
+          {
+            "name": {
+              "en": "10 / 50 / 40",
+              "ar": "10 / 50 / 40"
+            },
+            "milestones": [
+              {
+                "label": {
+                  "en": "On booking",
+                  "ar": "عند الحجز"
+                },
+                "percent": 10
+              },
+              {
+                "label": {
+                  "en": "Structure complete",
+                  "ar": "اكتمال الهيكل"
+                },
+                "percent": 25
+              },
+              {
+                "label": {
+                  "en": "Facade complete",
+                  "ar": "اكتمال الواجهات"
+                },
+                "percent": 25
+              },
+              {
+                "label": {
+                  "en": "On handover",
+                  "ar": "عند التسليم"
+                },
+                "percent": 40
+              }
+            ]
+          },
+          {
+            "name": {
+              "en": "Post-handover 30 / 70",
+              "ar": "بعد التسليم 30 / 70"
+            },
+            "milestones": [
+              {
+                "label": {
+                  "en": "On booking",
+                  "ar": "عند الحجز"
+                },
+                "percent": 10
+              },
+              {
+                "label": {
+                  "en": "During construction",
+                  "ar": "أثناء البناء"
+                },
+                "percent": 20
+              },
+              {
+                "label": {
+                  "en": "On handover",
+                  "ar": "عند التسليم"
+                },
+                "percent": 30
+              },
+              {
+                "label": {
+                  "en": "12 months after handover",
+                  "ar": "بعد 12 شهراً من التسليم"
+                },
+                "percent": 40
+              }
+            ]
+          }
+        ],
+        "progress": [
+          {
+            "date": "2026-03",
+            "percent": 22,
+            "caption": {
+              "en": "Basement and podium slabs",
+              "ar": "أسقف القبو والمنصة"
+            },
+            "media": ["media/insights/cranes.jpg"]
+          },
+          {
+            "date": "2026-11",
+            "percent": 58,
+            "caption": {
+              "en": "Structure at floor 18",
+              "ar": "الهيكل عند الطابق 18"
+            },
+            "media": ["media/insights/structure.jpg"]
+          }
+        ],
+        "amenities": ["pool", "gym", "park", "mosque", "security", "parking"]
+      },
+      {
+        "slug": "c5-tower",
+        "name": {
+          "en": "C5 Tower",
+          "ar": "برج C5"
+        },
+        "summary": {
+          "en": "A rounded tower of one- to three-bedroom homes in Al Malqa, wrapped in continuous balconies.",
+          "ar": "برج دائري من الوحدات بغرفة إلى ثلاث غرف في الملقا، تحيط به شرفات متصلة."
+        },
+        "description": {
+          "en": "C5 turns its curved balconies to every direction, so each home gets morning light on one side and evening shade on the other.\n\nLaunching now with a 10 / 50 / 40 payment plan. The lower floors are reserved for registered buyers first.",
+          "ar": "يوجّه C5 شرفاته المنحنية إلى كل الاتجاهات، فيحصل كل منزل على ضوء الصباح من جهة وظل المساء من جهة أخرى.\n\nيُطلق الآن بخطة سداد 10 / 50 / 40. والأولوية في الطوابق السفلى للمسجلين أولاً."
+        },
+        "status": "launching",
+        "city": {
+          "en": "Riyadh",
+          "ar": "الرياض"
+        },
+        "district": {
+          "en": "Al Malqa",
+          "ar": "الملقا"
+        },
+        "geo": {
+          "lat": 24.8105,
+          "lng": 46.6109
+        },
+        "handover": "2028-Q2",
+        "cover": "media/projects/c5.jpg",
+        "gallery": ["media/interiors/living.jpg", "media/interiors/dining.jpg", "media/interiors/kitchen.jpg"],
+        "unitTypes": [
+          {
+            "id": "1br",
+            "label": {
+              "en": "One-bedroom residence",
+              "ar": "وحدة بغرفة نوم"
+            },
+            "bedrooms": 1,
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "2br",
+            "label": {
+              "en": "Two-bedroom residence",
+              "ar": "وحدة بغرفتي نوم"
+            },
+            "bedrooms": 2,
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "3br",
+            "label": {
+              "en": "Three-bedroom residence",
+              "ar": "وحدة بثلاث غرف نوم"
+            },
+            "bedrooms": 3,
+            "floorplan": "media/plans/3br.svg"
+          }
+        ],
+        "units": [
+          {
+            "id": "C5-02A",
+            "type": "1br",
+            "floor": 2,
+            "area_sqm": 85,
+            "price_sar": 900000,
+            "status": "sold",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "C5-02B",
+            "type": "2br",
+            "floor": 2,
+            "area_sqm": 133,
+            "price_sar": 1340000,
+            "status": "sold",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "C5-02C",
+            "type": "3br",
+            "floor": 2,
+            "area_sqm": 176,
+            "price_sar": 1800000,
+            "status": "reserved",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "C5-03A",
+            "type": "1br",
+            "floor": 3,
+            "area_sqm": 88,
+            "price_sar": 940000,
+            "status": "reserved",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "C5-03B",
+            "type": "2br",
+            "floor": 3,
+            "area_sqm": 139,
+            "price_sar": 1415000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "C5-03C",
+            "type": "3br",
+            "floor": 3,
+            "area_sqm": 177,
+            "price_sar": 1830000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "C5-04A",
+            "type": "1br",
+            "floor": 4,
+            "area_sqm": 89,
+            "price_sar": 960000,
+            "status": "sold",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "C5-04B",
+            "type": "2br",
+            "floor": 4,
+            "area_sqm": 129,
+            "price_sar": 1325000,
+            "status": "reserved",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "C5-04C",
+            "type": "3br",
+            "floor": 4,
+            "area_sqm": 186,
+            "price_sar": 1940000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "C5-05A",
+            "type": "1br",
+            "floor": 5,
+            "area_sqm": 85,
+            "price_sar": 930000,
+            "status": "available",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "C5-05B",
+            "type": "2br",
+            "floor": 5,
+            "area_sqm": 136,
+            "price_sar": 1410000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "C5-05C",
+            "type": "3br",
+            "floor": 5,
+            "area_sqm": 178,
+            "price_sar": 1875000,
+            "status": "sold",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "C5-06A",
+            "type": "1br",
+            "floor": 6,
+            "area_sqm": 89,
+            "price_sar": 980000,
+            "status": "available",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "C5-06B",
+            "type": "2br",
+            "floor": 6,
+            "area_sqm": 133,
+            "price_sar": 1395000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "C5-06C",
+            "type": "3br",
+            "floor": 6,
+            "area_sqm": 175,
+            "price_sar": 1860000,
+            "status": "reserved",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "C5-07A",
+            "type": "1br",
+            "floor": 7,
+            "area_sqm": 91,
+            "price_sar": 1010000,
+            "status": "available",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "C5-07B",
+            "type": "2br",
+            "floor": 7,
+            "area_sqm": 129,
+            "price_sar": 1365000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "C5-07C",
+            "type": "3br",
+            "floor": 7,
+            "area_sqm": 181,
+            "price_sar": 1945000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "C5-08A",
+            "type": "1br",
+            "floor": 8,
+            "area_sqm": 91,
+            "price_sar": 1020000,
+            "status": "sold",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "C5-08B",
+            "type": "2br",
+            "floor": 8,
+            "area_sqm": 135,
+            "price_sar": 1440000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "C5-08C",
+            "type": "3br",
+            "floor": 8,
+            "area_sqm": 177,
+            "price_sar": 1920000,
+            "status": "reserved",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "C5-09A",
+            "type": "1br",
+            "floor": 9,
+            "area_sqm": 87,
+            "price_sar": 985000,
+            "status": "available",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "C5-09B",
+            "type": "2br",
+            "floor": 9,
+            "area_sqm": 139,
+            "price_sar": 1500000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "C5-09C",
+            "type": "3br",
+            "floor": 9,
+            "area_sqm": 180,
+            "price_sar": 1970000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "C5-10A",
+            "type": "1br",
+            "floor": 10,
+            "area_sqm": 85,
+            "price_sar": 975000,
+            "status": "available",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "C5-10B",
+            "type": "2br",
+            "floor": 10,
+            "area_sqm": 133,
+            "price_sar": 1450000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "C5-10C",
+            "type": "3br",
+            "floor": 10,
+            "area_sqm": 174,
+            "price_sar": 1925000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "C5-11A",
+            "type": "1br",
+            "floor": 11,
+            "area_sqm": 85,
+            "price_sar": 980000,
+            "status": "available",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "C5-11B",
+            "type": "2br",
+            "floor": 11,
+            "area_sqm": 135,
+            "price_sar": 1485000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "C5-11C",
+            "type": "3br",
+            "floor": 11,
+            "area_sqm": 184,
+            "price_sar": 2050000,
+            "status": "sold",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "C5-12A",
+            "type": "1br",
+            "floor": 12,
+            "area_sqm": 88,
+            "price_sar": 1025000,
+            "status": "available",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "C5-12B",
+            "type": "2br",
+            "floor": 12,
+            "area_sqm": 134,
+            "price_sar": 1485000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "C5-12C",
+            "type": "3br",
+            "floor": 12,
+            "area_sqm": 178,
+            "price_sar": 2005000,
+            "status": "sold",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "C5-13A",
+            "type": "1br",
+            "floor": 13,
+            "area_sqm": 91,
+            "price_sar": 1070000,
+            "status": "sold",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "C5-13B",
+            "type": "2br",
+            "floor": 13,
+            "area_sqm": 128,
+            "price_sar": 1430000,
+            "status": "sold",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "C5-13C",
+            "type": "3br",
+            "floor": 13,
+            "area_sqm": 183,
+            "price_sar": 2080000,
+            "status": "reserved",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "C5-14A",
+            "type": "1br",
+            "floor": 14,
+            "area_sqm": 85,
+            "price_sar": 1010000,
+            "status": "reserved",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "C5-14B",
+            "type": "2br",
+            "floor": 14,
+            "area_sqm": 132,
+            "price_sar": 1490000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "C5-14C",
+            "type": "3br",
+            "floor": 14,
+            "area_sqm": 173,
+            "price_sar": 1985000,
+            "status": "sold",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "C5-15A",
+            "type": "1br",
+            "floor": 15,
+            "area_sqm": 85,
+            "price_sar": 1020000,
+            "status": "available",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "C5-15B",
+            "type": "2br",
+            "floor": 15,
+            "area_sqm": 135,
+            "price_sar": 1535000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "C5-15C",
+            "type": "3br",
+            "floor": 15,
+            "area_sqm": 179,
+            "price_sar": 2070000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "C5-16A",
+            "type": "1br",
+            "floor": 16,
+            "area_sqm": 87,
+            "price_sar": 1050000,
+            "status": "available",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "C5-16B",
+            "type": "2br",
+            "floor": 16,
+            "area_sqm": 138,
+            "price_sar": 1585000,
+            "status": "sold",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "C5-16C",
+            "type": "3br",
+            "floor": 16,
+            "area_sqm": 178,
+            "price_sar": 2075000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          }
+        ],
+        "paymentPlans": [
+          {
+            "name": {
+              "en": "10 / 50 / 40",
+              "ar": "10 / 50 / 40"
+            },
+            "milestones": [
+              {
+                "label": {
+                  "en": "On booking",
+                  "ar": "عند الحجز"
+                },
+                "percent": 10
+              },
+              {
+                "label": {
+                  "en": "Structure complete",
+                  "ar": "اكتمال الهيكل"
+                },
+                "percent": 25
+              },
+              {
+                "label": {
+                  "en": "Facade complete",
+                  "ar": "اكتمال الواجهات"
+                },
+                "percent": 25
+              },
+              {
+                "label": {
+                  "en": "On handover",
+                  "ar": "عند التسليم"
+                },
+                "percent": 40
+              }
+            ]
+          },
+          {
+            "name": {
+              "en": "Post-handover 30 / 70",
+              "ar": "بعد التسليم 30 / 70"
+            },
+            "milestones": [
+              {
+                "label": {
+                  "en": "On booking",
+                  "ar": "عند الحجز"
+                },
+                "percent": 10
+              },
+              {
+                "label": {
+                  "en": "During construction",
+                  "ar": "أثناء البناء"
+                },
+                "percent": 20
+              },
+              {
+                "label": {
+                  "en": "On handover",
+                  "ar": "عند التسليم"
+                },
+                "percent": 30
+              },
+              {
+                "label": {
+                  "en": "12 months after handover",
+                  "ar": "بعد 12 شهراً من التسليم"
+                },
+                "percent": 40
+              }
+            ]
+          }
+        ],
+        "amenities": ["gym", "pool", "concierge", "kids", "parking"]
+      },
+      {
+        "slug": "e4-lagoon-villas",
+        "name": {
+          "en": "E4 Lagoon Villas",
+          "ar": "فلل E4 على البحيرة"
+        },
+        "summary": {
+          "en": "Holiday villas on the lagoon at Umluj, a short boat ride from white sand islands.",
+          "ar": "فلل للعطلات على بحيرة أملج، على بعد رحلة قصيرة بالقارب من جزر الرمال البيضاء."
+        },
+        "description": {
+          "en": "E4 is a small community of three- and four-bedroom villas set along the water, each with a shaded terrace and a plunge pool.\n\nThe villas can be let through our holiday-home service when you are away.",
+          "ar": "E4 مجتمع صغير من الفلل بثلاث وأربع غرف نوم على امتداد الماء، لكل منها تراس مظلل ومسبح صغير.\n\nيمكن تأجير الفلل عبر خدمة بيوت العطلات لدينا في غيابك."
+        },
+        "status": "off-plan",
+        "city": {
+          "en": "Umluj",
+          "ar": "أملج"
+        },
+        "district": {
+          "en": "Lagoon front",
+          "ar": "واجهة البحيرة"
+        },
+        "geo": {
+          "lat": 25.05,
+          "lng": 37.27
+        },
+        "handover": "2029-Q1",
+        "cover": "media/projects/e4.jpg",
+        "gallery": ["media/destinations/coast.jpg", "media/destinations/coast-bay.jpg", "media/interiors/living.jpg"],
+        "unitTypes": [
+          {
+            "id": "villa-3",
+            "label": {
+              "en": "Three-bedroom villa",
+              "ar": "فيلا بثلاث غرف نوم"
+            },
+            "bedrooms": 3,
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "villa-4",
+            "label": {
+              "en": "Four-bedroom villa",
+              "ar": "فيلا بأربع غرف نوم"
+            },
+            "bedrooms": 4,
+            "floorplan": "media/plans/villa.svg"
+          }
+        ],
+        "units": [
+          {
+            "id": "E4-00A",
+            "type": "villa-3",
+            "floor": 0,
+            "area_sqm": 282,
+            "price_sar": 2820000,
+            "status": "available",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "E4-00B",
+            "type": "villa-4",
+            "floor": 0,
+            "area_sqm": 355,
+            "price_sar": 3600000,
+            "status": "available",
+            "floorplan": "media/plans/villa.svg"
+          },
+          {
+            "id": "E4-00C",
+            "type": "villa-3",
+            "floor": 0,
+            "area_sqm": 282,
+            "price_sar": 2820000,
+            "status": "available",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "E4-00D",
+            "type": "villa-4",
+            "floor": 0,
+            "area_sqm": 362,
+            "price_sar": 3675000,
+            "status": "available",
+            "floorplan": "media/plans/villa.svg"
+          },
+          {
+            "id": "E4-00E",
+            "type": "villa-3",
+            "floor": 0,
+            "area_sqm": 266,
+            "price_sar": 2660000,
+            "status": "available",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "E4-00F",
+            "type": "villa-4",
+            "floor": 0,
+            "area_sqm": 360,
+            "price_sar": 3655000,
+            "status": "available",
+            "floorplan": "media/plans/villa.svg"
+          },
+          {
+            "id": "E4-01A",
+            "type": "villa-3",
+            "floor": 1,
+            "area_sqm": 272,
+            "price_sar": 2855000,
+            "status": "available",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "E4-01B",
+            "type": "villa-4",
+            "floor": 1,
+            "area_sqm": 350,
+            "price_sar": 3730000,
+            "status": "reserved",
+            "floorplan": "media/plans/villa.svg"
+          },
+          {
+            "id": "E4-01C",
+            "type": "villa-3",
+            "floor": 1,
+            "area_sqm": 270,
+            "price_sar": 2835000,
+            "status": "available",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "E4-01D",
+            "type": "villa-4",
+            "floor": 1,
+            "area_sqm": 359,
+            "price_sar": 3825000,
+            "status": "available",
+            "floorplan": "media/plans/villa.svg"
+          },
+          {
+            "id": "E4-01E",
+            "type": "villa-3",
+            "floor": 1,
+            "area_sqm": 270,
+            "price_sar": 2835000,
+            "status": "available",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "E4-01F",
+            "type": "villa-4",
+            "floor": 1,
+            "area_sqm": 345,
+            "price_sar": 3675000,
+            "status": "available",
+            "floorplan": "media/plans/villa.svg"
+          }
+        ],
+        "paymentPlans": [
+          {
+            "name": {
+              "en": "Post-handover 30 / 70",
+              "ar": "بعد التسليم 30 / 70"
+            },
+            "milestones": [
+              {
+                "label": {
+                  "en": "On booking",
+                  "ar": "عند الحجز"
+                },
+                "percent": 10
+              },
+              {
+                "label": {
+                  "en": "During construction",
+                  "ar": "أثناء البناء"
+                },
+                "percent": 20
+              },
+              {
+                "label": {
+                  "en": "On handover",
+                  "ar": "عند التسليم"
+                },
+                "percent": 30
+              },
+              {
+                "label": {
+                  "en": "12 months after handover",
+                  "ar": "بعد 12 شهراً من التسليم"
+                },
+                "percent": 40
+              }
+            ]
+          }
+        ],
+        "amenities": ["pool", "park", "security"]
+      },
+      {
+        "slug": "ea-04-highland-chalets",
+        "name": {
+          "en": "EA 04 Highland Chalets",
+          "ar": "شاليهات EA 04 الجبلية"
+        },
+        "summary": {
+          "en": "Stone and timber chalets above the clouds at Al Soudah, among juniper trees.",
+          "ar": "شاليهات من الحجر والخشب فوق السحاب في السودة، بين أشجار العرعر."
+        },
+        "description": {
+          "en": "EA 04 sits on a terraced slope where the summer air stays cool. Two- and three-bedroom chalets look across the valley, with fireplaces for the misty evenings.\n\nRegister now for the launch: the first homes are offered to registered buyers.",
+          "ar": "يقع EA 04 على منحدر مدرّج يبقى هواؤه بارداً في الصيف. تطل الشاليهات بغرفتين وثلاث غرف على الوادي، مع مدافئ للأمسيات الضبابية.\n\nسجّل الآن للإطلاق: تُعرض المنازل الأولى على المسجلين أولاً."
+        },
+        "status": "launching",
+        "city": {
+          "en": "Al Soudah",
+          "ar": "السودة"
+        },
+        "district": {
+          "en": "Juniper ridge",
+          "ar": "حافة العرعر"
+        },
+        "geo": {
+          "lat": 18.27,
+          "lng": 42.37
+        },
+        "handover": "2028-Q4",
+        "cover": "media/projects/ea04.jpg",
+        "gallery": [
+          "media/destinations/mountain.jpg",
+          "media/destinations/mountain-valley.jpg",
+          "media/interiors/bedroom.jpg"
+        ],
+        "unitTypes": [
+          {
+            "id": "chalet-2",
+            "label": {
+              "en": "Two-bedroom chalet",
+              "ar": "شاليه بغرفتي نوم"
+            },
+            "bedrooms": 2,
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "chalet-3",
+            "label": {
+              "en": "Three-bedroom chalet",
+              "ar": "شاليه بثلاث غرف نوم"
+            },
+            "bedrooms": 3,
+            "floorplan": "media/plans/3br.svg"
+          }
+        ],
+        "units": [
+          {
+            "id": "EA04-01A",
+            "type": "chalet-2",
+            "floor": 1,
+            "area_sqm": 161,
+            "price_sar": 1265000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "EA04-01B",
+            "type": "chalet-3",
+            "floor": 1,
+            "area_sqm": 209,
+            "price_sar": 1610000,
+            "status": "sold",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "EA04-01C",
+            "type": "chalet-2",
+            "floor": 1,
+            "area_sqm": 153,
+            "price_sar": 1205000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "EA04-01D",
+            "type": "chalet-3",
+            "floor": 1,
+            "area_sqm": 206,
+            "price_sar": 1590000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "EA04-02A",
+            "type": "chalet-2",
+            "floor": 2,
+            "area_sqm": 157,
+            "price_sar": 1270000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "EA04-02B",
+            "type": "chalet-3",
+            "floor": 2,
+            "area_sqm": 217,
+            "price_sar": 1725000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "EA04-02C",
+            "type": "chalet-2",
+            "floor": 2,
+            "area_sqm": 159,
+            "price_sar": 1290000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "EA04-02D",
+            "type": "chalet-3",
+            "floor": 2,
+            "area_sqm": 213,
+            "price_sar": 1690000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "EA04-03A",
+            "type": "chalet-2",
+            "floor": 3,
+            "area_sqm": 155,
+            "price_sar": 1290000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "EA04-03B",
+            "type": "chalet-3",
+            "floor": 3,
+            "area_sqm": 217,
+            "price_sar": 1775000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "EA04-03C",
+            "type": "chalet-2",
+            "floor": 3,
+            "area_sqm": 162,
+            "price_sar": 1350000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "EA04-03D",
+            "type": "chalet-3",
+            "floor": 3,
+            "area_sqm": 211,
+            "price_sar": 1725000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          }
+        ],
+        "paymentPlans": [
+          {
+            "name": {
+              "en": "10 / 50 / 40",
+              "ar": "10 / 50 / 40"
+            },
+            "milestones": [
+              {
+                "label": {
+                  "en": "On booking",
+                  "ar": "عند الحجز"
+                },
+                "percent": 10
+              },
+              {
+                "label": {
+                  "en": "Structure complete",
+                  "ar": "اكتمال الهيكل"
+                },
+                "percent": 25
+              },
+              {
+                "label": {
+                  "en": "Facade complete",
+                  "ar": "اكتمال الواجهات"
+                },
+                "percent": 25
+              },
+              {
+                "label": {
+                  "en": "On handover",
+                  "ar": "عند التسليم"
+                },
+                "percent": 40
+              }
+            ]
+          }
+        ],
+        "amenities": ["park", "parking", "security"]
+      }
+    ],
+    "properties": [],
+    "destinations": [
+      {
+        "slug": "red-sea-coast",
+        "name": {
+          "en": "Red Sea Coast",
+          "ar": "ساحل البحر الأحمر"
+        },
+        "category": {
+          "en": "Beach & lake",
+          "ar": "شاطئ وبحيرة"
+        },
+        "tagline": {
+          "en": "Lagoons, islands and desert dunes that run into the sea",
+          "ar": "بحيرات وجزر وكثبان صحراوية تمتد إلى البحر"
+        },
+        "summary": {
+          "en": "North of Yanbu, the coast breaks into shallow lagoons and white sand islands. The water is clear all year and the winters are mild, which makes it a second home for families from Riyadh and Jeddah.\n\nOur villas at Umluj stand along the lagoon, with a jetty for the boat to the islands.",
+          "ar": "شمال ينبع، ينقسم الساحل إلى بحيرات ضحلة وجزر من الرمال البيضاء. المياه صافية طوال العام والشتاء معتدل، ما يجعله بيتاً ثانياً لعائلات من الرياض وجدة.\n\nتقع فللنا في أملج على امتداد البحيرة، مع رصيف للقارب المتجه إلى الجزر."
+        },
+        "image": "media/destinations/coast.jpg",
+        "gallery": ["media/destinations/coast-bay.jpg", "media/destinations/coast.jpg"],
+        "cities": [
+          {
+            "name": {
+              "en": "Umluj",
+              "ar": "أملج"
+            }
+          },
+          {
+            "name": {
+              "en": "Al Wajh",
+              "ar": "الوجه"
+            }
+          }
+        ],
+        "geo": {
+          "lat": 25.05,
+          "lng": 37.27
+        }
+      },
+      {
+        "slug": "asir-highlands",
+        "name": {
+          "en": "Asir Highlands",
+          "ar": "مرتفعات عسير"
+        },
+        "category": {
+          "en": "Mountain",
+          "ar": "جبلية"
+        },
+        "tagline": {
+          "en": "Cool air, juniper forests and terraces above the clouds",
+          "ar": "هواء بارد وغابات عرعر ومدرجات فوق السحاب"
+        },
+        "summary": {
+          "en": "At more than two thousand metres, the highlands around Abha stay green and cool when the rest of the country is at its hottest. Mist rolls over the terraces in the afternoon and the evenings call for a fire.\n\nOur chalets at Al Soudah are built in local stone and timber, on a slope that looks across the valley.",
+          "ar": "على ارتفاع يزيد على ألفي متر، تبقى المرتفعات حول أبها خضراء وباردة حين تشتد الحرارة في بقية المملكة. ينساب الضباب فوق المدرجات بعد الظهر وتدعو الأمسيات إلى إشعال النار.\n\nبُنيت شاليهاتنا في السودة من الحجر والخشب المحليين، على منحدر يطل على الوادي."
+        },
+        "image": "media/destinations/mountain.jpg",
+        "gallery": ["media/destinations/mountain-valley.jpg", "media/destinations/mountain.jpg"],
+        "cities": [
+          {
+            "name": {
+              "en": "Abha",
+              "ar": "أبها"
+            }
+          },
+          {
+            "name": {
+              "en": "Al Soudah",
+              "ar": "السودة"
+            }
+          }
+        ],
+        "geo": {
+          "lat": 18.22,
+          "lng": 42.5
+        }
+      }
+    ],
+    "insights": [
+      {
+        "slug": "e4-lagoon-villas-first-look",
+        "title": {
+          "en": "E4 Lagoon Villas: a first look",
+          "ar": "فلل E4 على البحيرة: نظرة أولى"
+        },
+        "category": {
+          "en": "Launches",
+          "ar": "الإطلاقات"
+        },
+        "date": "2026-12-08",
+        "excerpt": {
+          "en": "Twelve villas on the Umluj lagoon, each with a plunge pool and a shaded terrace. Registration is open.",
+          "ar": "اثنتا عشرة فيلا على بحيرة أملج، لكل منها مسبح صغير وتراس مظلل. التسجيل مفتوح."
+        },
+        "body": {
+          "en": "E4 is the first of our holiday communities on the Red Sea coast. The plan keeps every villa on the water’s edge, so no home looks into another and every terrace faces the lagoon.\n\nThe villas have three or four bedrooms, a family room that opens fully to the terrace, and a plunge pool shaded by a timber pergola. A shared jetty takes residents to the islands.\n\nRegistered buyers will be offered homes first, in the order they registered.",
+          "ar": "E4 أول مجتمعاتنا لبيوت العطلات على ساحل البحر الأحمر. يُبقي المخطط كل فيلا على حافة الماء، فلا يطل منزل على آخر ويواجه كل تراس البحيرة.\n\nللفلل ثلاث أو أربع غرف نوم، وغرفة عائلية تنفتح بالكامل على التراس، ومسبح صغير تظلله عريشة خشبية. ويأخذ رصيف مشترك السكان إلى الجزر.\n\nتُعرض المنازل أولاً على المسجلين، بحسب ترتيب تسجيلهم."
+        },
+        "image": "media/insights/cranes.jpg",
+        "author": {
+          "en": "Sales team",
+          "ar": "فريق المبيعات"
+        }
+      },
+      {
+        "slug": "c2-residences-reaches-floor-18",
+        "title": {
+          "en": "C2 Residences reaches floor 18",
+          "ar": "مساكن C2 تبلغ الطابق 18"
+        },
+        "category": {
+          "en": "Construction",
+          "ar": "الإنشاء"
+        },
+        "date": "2026-11-18",
+        "excerpt": {
+          "en": "The structure is now more than halfway up, and the facade panels are going on from the podium.",
+          "ar": "تجاوز الهيكل الآن منتصف الارتفاع، وبدأ تركيب ألواح الواجهة من المنصة."
+        },
+        "body": {
+          "en": "The concrete frame of C2 reached its eighteenth floor this month, on schedule. The crews are pouring a floor every nine days.\n\nOn the lower floors, the first facade panels and windows are in place, and the podium garden is being planted.\n\nBuyers can visit the show apartment at the sales centre in Hittin, every day except Friday.",
+          "ar": "بلغ الهيكل الخرساني لمساكن C2 طابقه الثامن عشر هذا الشهر، في موعده. تصبّ الفرق طابقاً كل تسعة أيام.\n\nفي الطوابق السفلى رُكّبت أولى ألواح الواجهة والنوافذ، وتجري زراعة حديقة المنصة.\n\nيمكن للمشترين زيارة الشقة النموذجية في مركز المبيعات في حطين، كل يوم عدا الجمعة."
+        },
+        "image": "media/insights/structure.jpg",
+        "author": {
+          "en": "Project team",
+          "ar": "فريق المشروع"
+        }
+      },
+      {
+        "slug": "planning-a-floor-around-daylight",
+        "title": {
+          "en": "How we plan a floor around daylight",
+          "ar": "كيف نخطط الطابق حول ضوء النهار"
+        },
+        "category": {
+          "en": "Design",
+          "ar": "التصميم"
+        },
+        "date": "2026-10-02",
+        "excerpt": {
+          "en": "Deep balconies, the kitchen on the shaded side, and why the living room comes first.",
+          "ar": "شرفات عميقة، والمطبخ على الجانب المظلل، ولماذا تأتي غرفة المعيشة أولاً."
+        },
+        "body": {
+          "en": "Every plan we draw starts with the sun. We place the living room where the light is softest, and give it a balcony deep enough to shade the glass at midday.\n\nKitchens and bathrooms go on the side that takes the afternoon heat, so the rooms where families spend their evenings stay cool.\n\nThe result is a home that needs its lights later and its air conditioning less.",
+          "ar": "يبدأ كل مخطط نرسمه بالشمس. نضع غرفة المعيشة حيث يكون الضوء ألطف، ونمنحها شرفة عميقة بما يكفي لتظليل الزجاج وقت الظهيرة.\n\nتذهب المطابخ ودورات المياه إلى الجانب الذي يتلقى حرارة العصر، فتبقى الغرف التي تقضي فيها العائلات أمسياتها باردة.\n\nوالنتيجة منزل يحتاج إلى إضاءته في وقت متأخر وإلى التكييف بقدر أقل."
+        },
+        "image": "media/insights/sketch.jpg",
+        "author": {
+          "en": "Design studio",
+          "ar": "استوديو التصميم"
+        }
+      },
+      {
+        "slug": "handover-day-what-to-expect",
+        "title": {
+          "en": "Handover day: what to expect",
+          "ar": "يوم التسليم: ما الذي تتوقعه"
+        },
+        "category": {
+          "en": "Guides",
+          "ar": "أدلة"
+        },
+        "date": "2026-08-21",
+        "excerpt": {
+          "en": "From the snagging walk to the keys and the warranty folder, a guide to the day you move in.",
+          "ar": "من جولة الملاحظات إلى المفاتيح وملف الضمان، دليل ليوم انتقالك."
+        },
+        "body": {
+          "en": "A week before handover we send you the date, the final statement and a checklist. On the day, an engineer walks through the home with you and notes anything to put right.\n\nYou receive the keys, the access cards and a folder with the warranties for the structure, the systems and the appliances.\n\nAnything noted on the walk is fixed within thirty days, and our after-sales team is a call away.",
+          "ar": "قبل التسليم بأسبوع نرسل إليك الموعد والكشف النهائي وقائمة مراجعة. وفي اليوم نفسه يرافقك مهندس في جولة داخل المنزل ويدوّن أي ملاحظة تحتاج إلى إصلاح.\n\nتستلم المفاتيح وبطاقات الدخول وملفاً بضمانات الهيكل والأنظمة والأجهزة.\n\nيُصلح كل ما دُوّن في الجولة خلال ثلاثين يوماً، وفريق ما بعد البيع على بُعد مكالمة."
+        },
+        "image": "media/insights/lobby.jpg"
+      }
+    ]
+  }
+}

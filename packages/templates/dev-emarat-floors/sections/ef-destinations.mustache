@@ -1,0 +1,22 @@
+<section class="section ef-dest-section" id="{{uid}}">
+  <div class="container">
+    {{#data.eyebrow}}<p class="ef-eyebrow" data-reveal>{{data.eyebrow}}</p>{{/data.eyebrow}}
+    {{#data.title}}<h2 class="ef-h2" data-reveal>{{data.title}}</h2>{{/data.title}}
+    {{#data.intro}}<p class="ef-lead" data-reveal>{{data.intro}}</p>{{/data.intro}}
+    {{#hasDestinations}}
+    <ul class="ef-dests" role="list">
+      {{#destinations}}
+      <li class="ef-dest" data-reveal>
+        <img src="{{image}}" alt="" loading="lazy" width="1600" height="1000">
+        <div class="ef-dest__body">
+          <p class="ef-badge ef-badge--light">{{category}}</p>
+          <h3><a class="card__link" href="{{url}}">{{name}}</a></h3>
+          {{#tagline}}<p>{{tagline}}</p>{{/tagline}}
+          <span class="ef-dest__more" aria-hidden="true">{{data.linkLabel}} <svg class="icon icon--flip"><use href="#i-arrow"></use></svg></span>
+        </div>
+      </li>
+      {{/destinations}}
+    </ul>
+    {{/hasDestinations}}
+  </div>
+</section>

@@ -82,6 +82,8 @@ export const semverSchema = z.string().regex(/^\d+\.\d+\.\d+$/, { error: 'dsb.se
 export const isoDateTimeSchema = z.iso.datetime({ error: 'dsb.dateTime' });
 
 /** Year and month, or year and quarter: 2026-09, 2028-Q4 */
+/** A calendar day, e.g. 2026-11-04. */
+export const isoDateSchema = z.iso.date({ error: 'dsb.date' });
 export const periodSchema = z.string().regex(/^\d{4}-(?:0[1-9]|1[0-2]|Q[1-4])$/, { error: 'dsb.period' });
 
 export const nonNegative = () => z.number().min(0);

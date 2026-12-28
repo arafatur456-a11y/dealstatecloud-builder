@@ -37,6 +37,15 @@ export const PAGE_KEYS = [
   'account',
   // One page per country, at /countries/<slug>/.
   'country',
+  // Developer pages: /corporate/, /upcoming-projects/, /careers/, /media/, /enquire/.
+  'corporate',
+  'upcoming',
+  'careers',
+  'media',
+  'enquire',
+  // One page per destination (/destinations/<slug>/) and per insight article (/insights/<slug>/).
+  'destination',
+  'insight',
 ] as const;
 export const pageKeySchema = z.enum(PAGE_KEYS);
 export type PageKey = z.infer<typeof pageKeySchema>;

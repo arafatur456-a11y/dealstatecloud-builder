@@ -17,7 +17,9 @@
     "knowledge",
     "reviews",
     "account",
-    "country"
+    "country",
+    "corporate",
+    "careers"
   ],
   "fields": {
     "eyebrow": {

@@ -22,7 +22,12 @@
     "knowledge",
     "reviews",
     "account",
-    "country"
+    "country",
+    "corporate",
+    "upcoming",
+    "careers",
+    "media",
+    "enquire"
   ],
   "repeatable": true,
   "fields": {

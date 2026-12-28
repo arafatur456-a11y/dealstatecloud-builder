@@ -26,7 +26,10 @@
     "knowledge",
     "reviews",
     "account",
-    "country"
+    "country",
+    "corporate",
+    "upcoming",
+    "enquire"
   ],
   "repeatable": false,
   "fields": {

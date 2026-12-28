@@ -148,6 +148,41 @@ final class Validate {
 	}
 
 	/**
+	 * Problems with a destination (content.destinations item): a country's checks, plus its category and pictures.
+	 *
+	 * @param array $d Destination (Store::destination shape).
+	 * @return string[]
+	 */
+	public static function destination( array $d ): array {
+		$e = self::country( $d );
+		self::text( $e, 'category', $d['category'] ?? null, 60, true );
+		self::media_list( $e, 'gallery', $d['gallery'] ?? array(), 12 );
+		return $e;
+	}
+
+	/**
+	 * Problems with an insight (content.insights item).
+	 *
+	 * @param array $i Insight (Store::insight shape).
+	 * @return string[]
+	 */
+	public static function insight( array $i ): array {
+		$e = array();
+		self::slug( $e, 'slug', $i['slug'] ?? '' );
+		self::text( $e, 'title', $i['title'] ?? null, 160, true );
+		self::text( $e, 'category', $i['category'] ?? null, 60, true );
+		self::text( $e, 'excerpt', $i['excerpt'] ?? null, 400, true );
+		self::text( $e, 'body', $i['body'] ?? null, 20000, true );
+		self::text( $e, 'author', $i['author'] ?? null, 80 );
+		self::media( $e, 'image', $i['image'] ?? '' );
+		$date = (string) ( $i['date'] ?? '' );
+		if ( ! preg_match( '/^(\d{4})-(\d{2})-(\d{2})$/', $date, $m ) || ! checkdate( (int) $m[2], (int) $m[3], (int) $m[1] ) ) {
+			$e[] = 'date: ' . __( 'Enter a date (2026-11-04).', 'dealstate' );
+		}
+		return $e;
+	}
+
+	/**
 	 * Problems with a project and its units.
 	 *
 	 * @param array $p Project (Store::project shape).

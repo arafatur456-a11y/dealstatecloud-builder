@@ -1,0 +1,18 @@
+<section class="section ef-custom" id="{{uid}}">
+  <div class="container ef-row-head">
+    <div>
+      {{#data.eyebrow}}<p class="ef-eyebrow" data-reveal>{{data.eyebrow}}</p>{{/data.eyebrow}}
+      {{#data.title}}<h2 class="ef-h2" data-reveal>{{data.title}}</h2>{{/data.title}}
+      {{#data.intro}}<p class="ef-lead" data-reveal>{{data.intro}}</p>{{/data.intro}}
+    </div>
+    {{#data.cta}}<a class="ef-pill ef-pill--line" href="{{href}}" data-reveal>{{label}} <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{{/data.cta}}
+  </div>
+  <div class="ef-drift" data-drift>
+    <ul class="ef-drift__row ef-drift__row--upper" role="list" tabindex="0" aria-label="{{t.efStrip}}">
+      {{#data.upper}}<li class="ef-drift__tile"><img src="{{image}}" alt="{{alt}}" loading="lazy" width="900" height="1200">{{#label}}<span>{{label}}</span>{{/label}}</li>{{/data.upper}}
+    </ul>
+    <ul class="ef-drift__row ef-drift__row--lower" role="list" tabindex="0" aria-label="{{t.efStrip}}">
+      {{#data.lower}}<li class="ef-drift__tile"><img src="{{image}}" alt="{{alt}}" loading="lazy" width="900" height="1200">{{#label}}<span>{{label}}</span>{{/label}}</li>{{/data.lower}}
+    </ul>
+  </div>
+</section>

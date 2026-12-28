@@ -1,0 +1,24 @@
+<section class="section ef-insights" id="{{uid}}">
+  <div class="container">
+    <div class="ef-row-head">
+      <div>
+        {{#data.eyebrow}}<p class="ef-eyebrow" data-reveal>{{data.eyebrow}}</p>{{/data.eyebrow}}
+        {{#data.title}}<h2 class="ef-h2" data-reveal>{{data.title}}</h2>{{/data.title}}
+        {{#data.intro}}<p class="ef-lead" data-reveal>{{data.intro}}</p>{{/data.intro}}
+      </div>
+      {{#data.cta}}<a class="ef-pill ef-pill--line" href="{{href}}" data-reveal>{{label}} <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{{/data.cta}}
+    </div>
+    <ul class="ef-posts ef-posts--{{data.count}}" role="list">
+      {{#insight}}
+      {{#otherInsights}}
+      {{> ef-insight-card}}
+      {{/otherInsights}}
+      {{/insight}}
+      {{^insight}}
+      {{#insights}}
+      {{> ef-insight-card}}
+      {{/insights}}
+      {{/insight}}
+    </ul>
+  </div>
+</section>

@@ -130,6 +130,48 @@ final class Model {
 	/** Country fields that are texts in both languages. */
 	const COUNTRY_TEXTS = array( 'name', 'tagline', 'summary' );
 
+	const DESTINATION = 'dsb_destination';
+
+	const INSIGHT = 'dsb_insight';
+
+	/**
+	 * Destinations (content.destinations) and insights (content.insights), one meta key per field: which fields
+	 * are texts in both languages, which field titles the post, and the defaults a read fills in.
+	 */
+	const ENTRIES = array(
+		self::DESTINATION => array(
+			'collection' => 'destinations',
+			'title'      => 'name',
+			'fields'     => array(
+				'name'     => '_dsb_destination_name',
+				'category' => '_dsb_destination_category',
+				'tagline'  => '_dsb_destination_tagline',
+				'summary'  => '_dsb_destination_summary',
+				'image'    => '_dsb_destination_image',
+				'gallery'  => '_dsb_destination_gallery',
+				'cities'   => '_dsb_destination_cities',
+				'geo'      => '_dsb_destination_geo',
+			),
+			'texts'      => array( 'name', 'category', 'tagline', 'summary' ),
+			'required'   => array( 'name', 'category', 'summary' ),
+		),
+		self::INSIGHT     => array(
+			'collection' => 'insights',
+			'title'      => 'title',
+			'fields'     => array(
+				'title'    => '_dsb_insight_title',
+				'category' => '_dsb_insight_category',
+				'date'     => '_dsb_insight_date',
+				'excerpt'  => '_dsb_insight_excerpt',
+				'body'     => '_dsb_insight_body',
+				'image'    => '_dsb_insight_image',
+				'author'   => '_dsb_insight_author',
+			),
+			'texts'      => array( 'title', 'category', 'excerpt', 'body', 'author' ),
+			'required'   => array( 'title', 'category', 'excerpt', 'body' ),
+		),
+	);
+
 	/** The property types the designs know, with their names (@dsb/schema PROPERTY_TYPES). */
 	const TYPES = array(
 		'apartment' => array( 'Apartment', 'شقة' ),
@@ -233,6 +275,36 @@ final class Model {
 				'show_in_rest'  => false,
 				'menu_icon'     => 'dashicons-admin-site-alt3',
 				'menu_position' => 23,
+				'supports'      => array( 'thumbnail' ),
+				'rewrite'       => false,
+				'has_archive'   => false,
+			)
+		);
+		register_post_type(
+			self::DESTINATION,
+			array(
+				'labels'        => $labels( __( 'Destination', 'dealstate' ), __( 'Destinations', 'dealstate' ) ),
+				// Served at /<lang>/destinations/<slug>/ by the router (the design's "destination" page).
+				'public'        => false,
+				'show_ui'       => true,
+				'show_in_rest'  => false,
+				'menu_icon'     => 'dashicons-palmtree',
+				'menu_position' => 24,
+				'supports'      => array( 'thumbnail' ),
+				'rewrite'       => false,
+				'has_archive'   => false,
+			)
+		);
+		register_post_type(
+			self::INSIGHT,
+			array(
+				'labels'        => $labels( __( 'Insight', 'dealstate' ), __( 'Insights', 'dealstate' ) ),
+				// Served at /<lang>/insights/<slug>/ by the router (the design's "insight" page).
+				'public'        => false,
+				'show_ui'       => true,
+				'show_in_rest'  => false,
+				'menu_icon'     => 'dashicons-media-document',
+				'menu_position' => 25,
 				'supports'      => array( 'thumbnail' ),
 				'rewrite'       => false,
 				'has_archive'   => false,

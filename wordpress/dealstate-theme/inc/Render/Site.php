@@ -39,6 +39,13 @@ final class Site {
 		'knowledge'      => 'knowledge-base',
 		'reviews'        => 'reviews',
 		'account'        => 'account',
+		'corporate'      => 'corporate',
+		'upcoming'       => 'upcoming-projects',
+		'careers'        => 'careers',
+		'media'          => 'media',
+		'enquire'        => 'enquire',
+		'destination'    => 'destinations',
+		'insight'        => 'insights',
 	);
 
 	/** Pages of one item and the page that lists them (the renderer's ITEM_PARENT). */
@@ -47,6 +54,8 @@ final class Site {
 		'property' => 'listings',
 		'agent'    => 'agents',
 		'country'  => 'countries',
+		'destination' => 'projects',
+		'insight'     => 'media',
 	);
 
 	const RADIUS = array(
@@ -151,6 +160,14 @@ final class Site {
 				foreach ( $this->content['countries'] ?? array() as $country ) {
 					$pages[] = array( 'key' => $key, 'path' => 'countries/' . $country['slug'], 'project' => null, 'property' => null, 'agent' => null, 'country' => $country ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing
 				}
+			} elseif ( 'destination' === $key ) {
+				foreach ( $this->content['destinations'] ?? array() as $destination ) {
+					$pages[] = array( 'key' => $key, 'path' => 'destinations/' . $destination['slug'], 'project' => null, 'property' => null, 'agent' => null, 'destination' => $destination ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing
+				}
+			} elseif ( 'insight' === $key ) {
+				foreach ( $this->content['insights'] ?? array() as $insight ) {
+					$pages[] = array( 'key' => $key, 'path' => 'insights/' . $insight['slug'], 'project' => null, 'property' => null, 'agent' => null, 'insight' => $insight ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing
+				}
 			} else {
 				$pages[] = array( 'key' => $key, 'path' => self::PAGE_PATH[ $key ] ?? $key, 'project' => null, 'property' => null, 'agent' => null ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing
 			}
@@ -236,7 +253,7 @@ final class Site {
 			'country'   => $country,
 			'countries' => $countries,
 			'facets'    => $facets,
-		);
+		) + $this->entries( $locale, $page );
 		$sections = array();
 		if ( $not_found ) {
 			$sections[] = $this->not_found_html( $locale, $site['homeUrl'] );
@@ -249,7 +266,9 @@ final class Site {
 			}
 		}
 
-		$name = $project['name'] ?? $property['title'] ?? $agent['name'] ?? $country['name'] ?? '';
+		$destination = $context['destination'];
+		$insight     = $context['insight'];
+		$name        = $project['name'] ?? $property['title'] ?? $agent['name'] ?? $country['name'] ?? $destination['name'] ?? $insight['title'] ?? '';
 		$seo  = $page_conf['seo'] ?? array();
 		if ( $not_found ) {
 			$title = $locale->t( 'notFound.title' ) . ' | ' . $site['name'];
@@ -264,8 +283,10 @@ final class Site {
 			: '';
 		$agent_sum   = $agent ? implode( ' · ', array_filter( array( $agent['role'], $agent['region'], $site['name'] ) ) ) : '';
 		$land_sum    = $country ? ( '' !== $country['tagline'] ? $country['tagline'] : $country['citiesLabel'] ) : '';
-		$description = ( $seo['description'][ $lang ] ?? '' ) ?: ( ( $project['summary'] ?? '' ) ?: ( $summary ?: ( $agent_sum ?: ( $land_sum ?: $config['seo']['description'][ $lang ] ) ) ) );
-		$og_ref      = $seo['ogImage'] ?? ( $page['project'] ? ( $page['project']['cover'] ?? null ) : ( $page['property']['gallery'][0] ?? ( ! empty( $page['agent'] ) ? $page['agent']['photo'] : ( ! empty( $page['country'] ) ? $page['country']['image'] : ( $config['seo']['ogImage'] ?? null ) ) ) ) );
+		$place_sum   = $destination ? ( '' !== $destination['tagline'] ? $destination['tagline'] : $destination['category'] ) : '';
+		$story_sum   = $insight ? $insight['excerpt'] : '';
+		$description = ( $seo['description'][ $lang ] ?? '' ) ?: ( ( $project['summary'] ?? '' ) ?: ( $summary ?: ( $agent_sum ?: ( $land_sum ?: ( $place_sum ?: ( $story_sum ?: $config['seo']['description'][ $lang ] ) ) ) ) ) );
+		$og_ref      = $seo['ogImage'] ?? ( $page['project'] ? ( $page['project']['cover'] ?? null ) : ( $page['property']['gallery'][0] ?? ( ! empty( $page['agent'] ) ? $page['agent']['photo'] : ( ! empty( $page['country'] ) ? $page['country']['image'] : ( ! empty( $page['destination'] ) ? $page['destination']['image'] : ( ! empty( $page['insight'] ) ? $page['insight']['image'] : ( $config['seo']['ogImage'] ?? null ) ) ) ) ) ) );
 		$og_image    = $media->url( $og_ref );
 		$other       = null;
 		foreach ( $languages as $l ) {
@@ -362,7 +383,7 @@ final class Site {
 				'country'   => $country,
 				'countries' => $lands,
 				'facets'    => $this->facets( $locale ),
-			),
+			) + $this->entries( $locale, $page ),
 			$page,
 			$section
 		);
@@ -414,6 +435,13 @@ final class Site {
 			'country'  => $context['country'] ?? null,
 			'countries' => $context['countries'] ?? array(),
 			'hasCountries' => ! empty( $context['countries'] ),
+			'destination'     => $context['destination'] ?? null,
+			'destinations'    => $context['destinations'] ?? array(),
+			'hasDestinations' => ! empty( $context['destinations'] ),
+			'insight'         => $context['insight'] ?? null,
+			'insights'        => $context['insights'] ?? array(),
+			'hasInsights'     => ! empty( $context['insights'] ),
+			'otherInsights'   => $context['otherInsights'] ?? array(),
 			'facets'   => $context['facets'],
 			't'        => $locale->strings,
 			'lang'     => $lang,
@@ -579,6 +607,67 @@ final class Site {
 	 */
 	private static function is_current( string $key, string $current ): bool {
 		return $key === $current || ( self::ITEM_PARENT[ $current ] ?? null ) === $key;
+	}
+
+	/**
+	 * Destinations and insights (newest first) in one language, and the ones the page is about (the renderer's
+	 * `destination(s)`, `insight(s)` and `otherInsights`).
+	 *
+	 * @param Locale $locale Locale.
+	 * @param array  $page   The page.
+	 * @return array
+	 */
+	private function entries( Locale $locale, array $page ): array {
+		$destinations = array();
+		foreach ( (array) ( $this->content['destinations'] ?? array() ) as $destination ) {
+			$view          = ContentViews::destination( $destination, $locale, $this->media, $this->content['properties'], $this->content['projects'] );
+			$view['first'] = array() === $destinations;
+			$destinations[] = $view;
+		}
+		$stories = array();
+		foreach ( array_values( (array) ( $this->content['insights'] ?? array() ) ) as $i => $story ) {
+			$stories[] = array( $i, $story );
+		}
+		// Newest first; one day keeps the saved order, as the renderer's stable sort does (usort is not stable on PHP 7.4).
+		usort(
+			$stories,
+			static function ( $a, $b ) {
+				$by_date = strcmp( (string) $b[1]['date'], (string) $a[1]['date'] );
+				return 0 !== $by_date ? $by_date : $a[0] - $b[0];
+			}
+		);
+		$insights = array();
+		foreach ( $stories as $entry ) {
+			$insights[] = ContentViews::insight( $entry[1], $locale, $this->media );
+		}
+		$destination = null;
+		foreach ( $destinations as $view ) {
+			if ( ! empty( $page['destination'] ) && $view['slug'] === $page['destination']['slug'] ) {
+				$destination = $view;
+			}
+		}
+		$insight = null;
+		foreach ( $insights as $view ) {
+			if ( ! empty( $page['insight'] ) && $view['slug'] === $page['insight']['slug'] ) {
+				$insight = $view;
+			}
+		}
+		return array(
+			'destination'   => $destination,
+			'destinations'  => $destinations,
+			'insight'       => $insight,
+			'insights'      => $insights,
+			'otherInsights' => $insight
+				? array_values(
+					array_filter(
+						$insights,
+						static function ( $view ) use ( $insight ) {
+							return $view['slug'] !== $insight['slug'];
+						}
+					)
+				)
+				: $insights,
+		);
 	}
 
 	/**

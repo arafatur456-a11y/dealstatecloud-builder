@@ -429,7 +429,14 @@
           "knowledge",
           "reviews",
           "account",
-          "country"
+          "country",
+          "corporate",
+          "upcoming",
+          "careers",
+          "media",
+          "enquire",
+          "destination",
+          "insight"
         ]
       },
       "additionalProperties": {

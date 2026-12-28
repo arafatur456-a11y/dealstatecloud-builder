@@ -1,4 +1,4 @@
-import type { Agent, Country, Language, Project, Property } from '@dsb/schema';
+import type { Agent, Country, Destination, Insight, Language, Project, Property } from '@dsb/schema';
 import type { MediaRegistry } from './media';
 import { inlineJson, richText } from './html';
 import type { Locale } from './strings';
@@ -413,3 +413,64 @@ export function countryVM(
   };
 }
 export type CountryVM = ReturnType<typeof countryVM>;
+
+/**
+ * A destination page (holiday homes): its category, pictures, summary, the cities it covers and the projects and
+ * listings there (matched by the city's English name, as for countries).
+ */
+export function destinationVM(
+  destination: Destination,
+  locale: Locale,
+  media: MediaRegistry,
+  properties: readonly Property[],
+  projects: readonly Project[],
+) {
+  const lang = locale.lang;
+  const cities = new Set(destination.cities.map((city) => city.name.en));
+  const listings = properties.filter(
+    (p) => cities.has(p.city.en) && (p.status === 'available' || p.status === 'reserved'),
+  );
+  const own = projects.filter((p) => cities.has(p.city.en));
+  const point = mapPoint(destination.geo);
+  return {
+    slug: destination.slug,
+    url: pageUrl(lang, `destinations/${destination.slug}`),
+    name: destination.name[lang],
+    category: destination.category[lang],
+    tagline: destination.tagline?.[lang] ?? '',
+    summaryHtml: richText(destination.summary[lang]),
+    image: media.url(destination.image),
+    gallery: destination.gallery.map((ref, index) => ({ src: media.url(ref), index })),
+    hasGallery: destination.gallery.length > 0,
+    citiesLabel: destination.cities.map((city) => city.name[lang]).join(' · '),
+    hasCities: destination.cities.length > 0,
+    listings: listings.map((p) => propertyVM(p, locale, media)),
+    hasListings: listings.length > 0,
+    projects: own.map((p) => projectVM(p, locale, media)),
+    hasProjects: own.length > 0,
+    mapX: point.x,
+    mapY: point.y,
+  };
+}
+export type DestinationVM = ReturnType<typeof destinationVM>;
+
+/** An insight (article): its card fields and, on its own page, the body. */
+export function insightVM(insight: Insight, locale: Locale, media: MediaRegistry) {
+  const lang = locale.lang;
+  const words = insight.body[lang].split(/\s+/).filter(Boolean).length;
+  const minutes = Math.max(1, Math.round(words / 200));
+  return {
+    slug: insight.slug,
+    url: pageUrl(lang, `insights/${insight.slug}`),
+    title: insight.title[lang],
+    category: insight.category[lang],
+    date: insight.date,
+    dateLabel: locale.date(insight.date),
+    excerpt: insight.excerpt[lang],
+    bodyHtml: richText(insight.body[lang]),
+    image: media.url(insight.image),
+    author: insight.author?.[lang] ?? '',
+    readingLabel: locale.plural('insight.minutes', minutes),
+  };
+}
+export type InsightVM = ReturnType<typeof insightVM>;

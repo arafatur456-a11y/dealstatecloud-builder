@@ -143,7 +143,8 @@ export function addableSections(manifest: TemplateManifest, page: PageKey, curre
 /** Address of a page inside the site, e.g. "projects/" or "" for home. Detail pages show their first item. */
 export function pagePath(
   page: PageKey,
-  content: Pick<SiteContent, 'projects' | 'properties'> & Partial<Pick<SiteContent, 'agents' | 'countries'>>,
+  content: Pick<SiteContent, 'projects' | 'properties'> &
+    Partial<Pick<SiteContent, 'agents' | 'countries' | 'destinations' | 'insights'>>,
 ): string | null {
   switch (page) {
     case 'home':
@@ -160,6 +161,12 @@ export function pagePath(
       return content.agents?.[0] ? `agents/${content.agents[0].slug}/` : null;
     case 'country':
       return content.countries?.[0] ? `countries/${content.countries[0].slug}/` : null;
+    case 'destination':
+      return content.destinations?.[0] ? `destinations/${content.destinations[0].slug}/` : null;
+    case 'insight':
+      return content.insights?.[0] ? `insights/${content.insights[0].slug}/` : null;
+    case 'upcoming':
+      return 'upcoming-projects/';
     case 'knowledge':
       return 'knowledge-base/';
     default:
@@ -174,6 +181,9 @@ export function pageFromPath(path: string): PageKey {
   if (parts[0] === 'properties') return parts[1] ? 'property' : 'listings';
   if (parts[0] === 'agents' && parts[1]) return 'agent';
   if (parts[0] === 'countries' && parts[1]) return 'country';
+  if (parts[0] === 'destinations' && parts[1]) return 'destination';
+  if (parts[0] === 'insights' && parts[1]) return 'insight';
+  if (parts[0] === 'upcoming-projects') return 'upcoming';
   if (parts[0] === 'knowledge-base') return 'knowledge';
   const standalone: readonly string[] = [
     'about',
@@ -187,6 +197,10 @@ export function pageFromPath(path: string): PageKey {
     'countries',
     'reviews',
     'account',
+    'corporate',
+    'careers',
+    'media',
+    'enquire',
   ];
   if (parts[0] && standalone.includes(parts[0])) return parts[0] as PageKey;
   return 'home';

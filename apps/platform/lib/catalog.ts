@@ -171,6 +171,7 @@ export interface TemplateEntry {
 export const templateCatalog: TemplateEntry[] = [
   { id: 'agent-copper', tags: ['luxury'], featured: true },
   { id: 'agent-compass-door', tags: ['luxury'], featured: true },
+  { id: 'dev-emarat-floors', tags: ['luxury'], featured: true },
   { id: 'dev-skyline', tags: ['luxury'], featured: true },
   { id: 'agent-noir', tags: ['luxury'], featured: true },
   { id: 'dev-oasis', tags: [], featured: true },

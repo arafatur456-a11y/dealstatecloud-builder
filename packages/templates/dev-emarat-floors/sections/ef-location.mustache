@@ -1,0 +1,20 @@
+<section class="ef-location" id="{{uid}}">
+  {{#data.image}}<img class="ef-location__bg" src="{{data.image}}" alt="{{data.imageAlt}}" loading="lazy" width="2000" height="1000">{{/data.image}}
+  <div class="container ef-location__inner">
+    <div class="ef-location__head">
+      {{#data.eyebrow}}<p class="ef-eyebrow" data-reveal>{{data.eyebrow}}</p>{{/data.eyebrow}}
+      {{#data.title}}<h2 class="ef-h2" data-reveal>{{data.title}}</h2>{{/data.title}}
+      {{#data.intro}}<p class="ef-lead" data-reveal>{{data.intro}}</p>{{/data.intro}}
+      {{#data.cta}}<a class="ef-pill ef-pill--gold" href="{{href}}" data-reveal>{{label}} <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{{/data.cta}}
+    </div>
+    <ul class="ef-pillars" role="list">
+      {{#data.pillars}}
+      <li class="ef-pillar" data-reveal>
+        <p class="ef-pillar__figure"><bdi class="num">{{figure}}</bdi></p>
+        <h3>{{title}}</h3>
+        {{#text}}<p>{{text}}</p>{{/text}}
+      </li>
+      {{/data.pillars}}
+    </ul>
+  </div>
+</section>

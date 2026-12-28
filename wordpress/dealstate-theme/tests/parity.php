@@ -141,6 +141,9 @@ foreach ( json_decode( (string) file_get_contents( $fixtures . '/formats.json' )
 		'period'  => static function ( $v ) use ( $locale ) {
 			return $locale->period( $v );
 		},
+		'date'    => static function ( $v ) use ( $locale ) {
+			return $locale->date( $v );
+		},
 		'plural'  => static function ( $v ) use ( $locale ) {
 			return $locale->plural( 'bedrooms', $v );
 		},

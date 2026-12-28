@@ -1,0 +1,1385 @@
+{
+  "$schema": "../../schema/json-schema/template-manifest.schema.json",
+  "id": "dev-emarat-floors",
+  "version": "1.0.0",
+  "category": "developer",
+  "name": {
+    "en": "Emarat Floors",
+    "ar": "إعمار الطوابق"
+  },
+  "description": {
+    "en": "Luxury developer design in deep forest green, ivory and champagne gold: a hero that walks from the street into a sunlit home as you scroll, sliding interiors, residences by project, holiday destinations and editorial insights. EN/AR.",
+    "ar": "تصميم مطوّر فاخر بالأخضر الغابي العميق والعاجي والذهبي الشمباني: واجهة تنقلك من الشارع إلى منزل مشمس مع التمرير، ومعارض داخلية منزلقة، ووحدات حسب المشروع، ووجهات عطلات، ومقالات تحريرية. عربي وإنجليزي."
+  },
+  "tokens": {
+    "colors": {
+      "primary": "#C8A25A",
+      "surface": "#F5F1E8",
+      "text": "#0B281F",
+      "accent": "#D4AF37",
+      "forest": "#0B281F",
+      "forest_deep": "#071D16",
+      "ivory": "#F5F1E8",
+      "ivory_deep": "#EAE3D2",
+      "gold": "#C8A25A",
+      "gold_bright": "#D4AF37",
+      "gold_deep": "#7A5A1E"
+    },
+    "fonts": {
+      "en": {
+        "heading": "Cormorant Garamond",
+        "body": "Manrope"
+      },
+      "ar": {
+        "heading": "Amiri",
+        "body": "IBM Plex Sans Arabic"
+      }
+    },
+    "radius": "sm",
+    "motion": "full"
+  },
+  "pages": [
+    "home",
+    "corporate",
+    "projects",
+    "project",
+    "upcoming",
+    "destination",
+    "careers",
+    "media",
+    "insight",
+    "contact",
+    "enquire"
+  ],
+  "use": [
+    "page-hero",
+    "about-split",
+    "stats",
+    "projects-grid",
+    "project-hero",
+    "project-overview",
+    "project-gallery",
+    "unit-types",
+    "payment-plan",
+    "construction-progress",
+    "brochures",
+    "lead-form",
+    "contact-details",
+    "faq",
+    "rich-text",
+    "cta-banner"
+  ],
+  "sections": [
+    {
+      "type": "ef-floor-entry",
+      "label": {
+        "en": "Floor entry hero",
+        "ar": "واجهة الدخول إلى الطابق"
+      },
+      "description": {
+        "en": "A scroll-driven entrance in three scenes: the building outside, a lateral pan into its facade, then a window that opens into a sunlit home. Holds still for visitors who prefer less motion.",
+        "ar": "مدخل يتحرك مع التمرير في ثلاثة مشاهد: المبنى من الخارج، ثم انتقال جانبي إلى واجهته، ثم نافذة تنفتح على منزل مشمس. يبقى ثابتاً لمن يفضّل حركة أقل."
+      },
+      "pages": ["home"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Scene 1 – title",
+            "ar": "المشهد 1 – العنوان"
+          },
+          "max": 110,
+          "required": true
+        },
+        "cue": {
+          "kind": "text",
+          "label": {
+            "en": "Scene 1 – scroll cue",
+            "ar": "المشهد 1 – دعوة التمرير"
+          },
+          "max": 40
+        },
+        "facadeTitle": {
+          "kind": "text",
+          "label": {
+            "en": "Scene 2 – first line",
+            "ar": "المشهد 2 – السطر الأول"
+          },
+          "max": 110
+        },
+        "facadeText": {
+          "kind": "text",
+          "label": {
+            "en": "Scene 2 – second line",
+            "ar": "المشهد 2 – السطر الثاني"
+          },
+          "max": 110
+        },
+        "interiorTitle": {
+          "kind": "text",
+          "label": {
+            "en": "Scene 3 – title",
+            "ar": "المشهد 3 – العنوان"
+          },
+          "max": 110
+        },
+        "interiorText": {
+          "kind": "text",
+          "label": {
+            "en": "Scene 3 – text",
+            "ar": "المشهد 3 – النص"
+          },
+          "max": 320,
+          "multiline": true
+        },
+        "cta": {
+          "kind": "link",
+          "label": {
+            "en": "Scene 3 – button",
+            "ar": "المشهد 3 – الزر"
+          }
+        },
+        "exterior": {
+          "kind": "image",
+          "label": {
+            "en": "Scene 1 – building photo",
+            "ar": "المشهد 1 – صورة المبنى"
+          },
+          "required": true
+        },
+        "exteriorAlt": {
+          "kind": "text",
+          "label": {
+            "en": "Building photo description",
+            "ar": "وصف صورة المبنى"
+          },
+          "max": 200,
+          "help": {
+            "en": "What the photo shows, for screen readers and search. Leave empty for a purely decorative photo.",
+            "ar": "ما تُظهره الصورة، لقارئات الشاشة ومحركات البحث. اتركه فارغاً إن كانت الصورة زخرفية فقط."
+          }
+        },
+        "facade": {
+          "kind": "image",
+          "label": {
+            "en": "Scene 2 – facade photo",
+            "ar": "المشهد 2 – صورة الواجهة"
+          },
+          "required": true
+        },
+        "facadeAlt": {
+          "kind": "text",
+          "label": {
+            "en": "Facade photo description",
+            "ar": "وصف صورة الواجهة"
+          },
+          "max": 200,
+          "help": {
+            "en": "What the photo shows, for screen readers and search. Leave empty for a purely decorative photo.",
+            "ar": "ما تُظهره الصورة، لقارئات الشاشة ومحركات البحث. اتركه فارغاً إن كانت الصورة زخرفية فقط."
+          }
+        },
+        "interior": {
+          "kind": "image",
+          "label": {
+            "en": "Scene 3 – interior photo",
+            "ar": "المشهد 3 – الصورة الداخلية"
+          },
+          "required": true
+        },
+        "interiorAlt": {
+          "kind": "text",
+          "label": {
+            "en": "Interior photo description",
+            "ar": "وصف الصورة الداخلية"
+          },
+          "max": 200,
+          "help": {
+            "en": "What the photo shows, for screen readers and search. Leave empty for a purely decorative photo.",
+            "ar": "ما تُظهره الصورة، لقارئات الشاشة ومحركات البحث. اتركه فارغاً إن كانت الصورة زخرفية فقط."
+          }
+        },
+        "length": {
+          "kind": "select",
+          "label": {
+            "en": "Scroll length",
+            "ar": "طول التمرير"
+          },
+          "options": [
+            {
+              "value": "short",
+              "label": {
+                "en": "Short (2.6 screens)",
+                "ar": "قصير (2.6 شاشة)"
+              }
+            },
+            {
+              "value": "medium",
+              "label": {
+                "en": "Medium (2.9 screens)",
+                "ar": "متوسط (2.9 شاشة)"
+              }
+            },
+            {
+              "value": "long",
+              "label": {
+                "en": "Long (3.2 screens)",
+                "ar": "طويل (3.2 شاشة)"
+              }
+            }
+          ]
+        },
+        "preview": {
+          "kind": "select",
+          "label": {
+            "en": "Scene shown while editing",
+            "ar": "المشهد المعروض أثناء التحرير"
+          },
+          "options": [
+            {
+              "value": "play",
+              "label": {
+                "en": "Play with scrolling",
+                "ar": "يتحرك مع التمرير"
+              }
+            },
+            {
+              "value": "exterior",
+              "label": {
+                "en": "Scene 1 – building",
+                "ar": "المشهد 1 – المبنى"
+              }
+            },
+            {
+              "value": "facade",
+              "label": {
+                "en": "Scene 2 – facade",
+                "ar": "المشهد 2 – الواجهة"
+              }
+            },
+            {
+              "value": "interior",
+              "label": {
+                "en": "Scene 3 – interior",
+                "ar": "المشهد 3 – الداخل"
+              }
+            }
+          ]
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "Building Spaces That Feel Like Home",
+          "ar": "نبني مساحات تشعر فيها بأنك في بيتك"
+        },
+        "cue": {
+          "en": "Scroll to step inside",
+          "ar": "مرّر للدخول"
+        },
+        "facadeTitle": {
+          "en": "Designed With Quality That Lasts",
+          "ar": "مصممة بجودة تدوم"
+        },
+        "facadeText": {
+          "en": "Creating Value For Years To Come",
+          "ar": "نصنع قيمة للسنوات القادمة"
+        },
+        "interiorTitle": {
+          "en": "Light on every floor",
+          "ar": "ضوء في كل طابق"
+        },
+        "length": "medium",
+        "preview": "play"
+      }
+    },
+    {
+      "type": "ef-luxury",
+      "label": {
+        "en": "Side-shift interiors",
+        "ar": "معرض داخلي جانبي"
+      },
+      "description": {
+        "en": "A strip of interiors that slides sideways as the page scrolls (the other way in Arabic), with a link to the homes.",
+        "ar": "شريط من الصور الداخلية ينزلق جانبياً مع التمرير (في الاتجاه المعاكس بالعربية)، مع رابط إلى المنازل."
+      },
+      "pages": ["home", "projects", "corporate", "project"],
+      "repeatable": true,
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 120
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "max": 320,
+          "multiline": true
+        },
+        "cta": {
+          "kind": "link",
+          "label": {
+            "en": "Link",
+            "ar": "الرابط"
+          }
+        },
+        "items": {
+          "kind": "list",
+          "label": {
+            "en": "Rooms",
+            "ar": "الغرف"
+          },
+          "item": {
+            "image": {
+              "kind": "image",
+              "label": {
+                "en": "Photo",
+                "ar": "الصورة"
+              },
+              "required": true
+            },
+            "alt": {
+              "kind": "text",
+              "label": {
+                "en": "Image description",
+                "ar": "وصف الصورة"
+              },
+              "max": 200,
+              "help": {
+                "en": "What the photo shows, for screen readers and search. Leave empty for a purely decorative photo.",
+                "ar": "ما تُظهره الصورة، لقارئات الشاشة ومحركات البحث. اتركه فارغاً إن كانت الصورة زخرفية فقط."
+              }
+            },
+            "title": {
+              "kind": "text",
+              "label": {
+                "en": "Room",
+                "ar": "الغرفة"
+              },
+              "max": 60,
+              "required": true
+            },
+            "caption": {
+              "kind": "text",
+              "label": {
+                "en": "Caption",
+                "ar": "التعليق"
+              },
+              "max": 140
+            }
+          },
+          "itemLabel": {
+            "en": "Room",
+            "ar": "غرفة"
+          },
+          "max": 10,
+          "min": 1
+        }
+      },
+      "defaults": {
+        "eyebrow": {
+          "en": "Interiors",
+          "ar": "التصميم الداخلي"
+        },
+        "title": {
+          "en": "Luxury Redefined",
+          "ar": "الفخامة بمفهوم جديد"
+        }
+      }
+    },
+    {
+      "type": "ef-customize",
+      "label": {
+        "en": "Counter-drifting finishes",
+        "ar": "تشطيبات في اتجاهين"
+      },
+      "description": {
+        "en": "Two rows of finishes and materials that drift in opposite directions as the page scrolls.",
+        "ar": "صفّان من التشطيبات والمواد ينجرفان في اتجاهين متعاكسين مع التمرير."
+      },
+      "pages": ["home", "project", "corporate"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 120
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "max": 320,
+          "multiline": true
+        },
+        "cta": {
+          "kind": "link",
+          "label": {
+            "en": "Link",
+            "ar": "الرابط"
+          }
+        },
+        "upper": {
+          "kind": "list",
+          "label": {
+            "en": "Upper row",
+            "ar": "الصف العلوي"
+          },
+          "item": {
+            "image": {
+              "kind": "image",
+              "label": {
+                "en": "Photo",
+                "ar": "الصورة"
+              },
+              "required": true
+            },
+            "alt": {
+              "kind": "text",
+              "label": {
+                "en": "Image description",
+                "ar": "وصف الصورة"
+              },
+              "max": 200,
+              "help": {
+                "en": "What the photo shows, for screen readers and search. Leave empty for a purely decorative photo.",
+                "ar": "ما تُظهره الصورة، لقارئات الشاشة ومحركات البحث. اتركه فارغاً إن كانت الصورة زخرفية فقط."
+              }
+            },
+            "label": {
+              "kind": "text",
+              "label": {
+                "en": "Label",
+                "ar": "التسمية"
+              },
+              "max": 60
+            }
+          },
+          "itemLabel": {
+            "en": "Tile",
+            "ar": "بطاقة"
+          },
+          "max": 8,
+          "min": 1
+        },
+        "lower": {
+          "kind": "list",
+          "label": {
+            "en": "Lower row",
+            "ar": "الصف السفلي"
+          },
+          "item": {
+            "image": {
+              "kind": "image",
+              "label": {
+                "en": "Photo",
+                "ar": "الصورة"
+              },
+              "required": true
+            },
+            "alt": {
+              "kind": "text",
+              "label": {
+                "en": "Image description",
+                "ar": "وصف الصورة"
+              },
+              "max": 200,
+              "help": {
+                "en": "What the photo shows, for screen readers and search. Leave empty for a purely decorative photo.",
+                "ar": "ما تُظهره الصورة، لقارئات الشاشة ومحركات البحث. اتركه فارغاً إن كانت الصورة زخرفية فقط."
+              }
+            },
+            "label": {
+              "kind": "text",
+              "label": {
+                "en": "Label",
+                "ar": "التسمية"
+              },
+              "max": 60
+            }
+          },
+          "itemLabel": {
+            "en": "Tile",
+            "ar": "بطاقة"
+          },
+          "max": 8
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "Customize Your Interior To Perfection",
+          "ar": "خصّص منزلك من الداخل حتى الكمال"
+        }
+      }
+    },
+    {
+      "type": "ef-residences",
+      "label": {
+        "en": "Residences and floor selector",
+        "ar": "الوحدات واختيار الطابق"
+      },
+      "description": {
+        "en": "Tabs for each project with its homes in a table: type, bedrooms, area, starting price and availability, and a link to the project.",
+        "ar": "تبويب لكل مشروع مع منازله في جدول: النوع وغرف النوم والمساحة والسعر الابتدائي والتوفر، ورابط إلى المشروع."
+      },
+      "pages": ["home", "projects", "upcoming", "destination"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 120
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "max": 320,
+          "multiline": true
+        },
+        "items": {
+          "kind": "ref",
+          "label": {
+            "en": "Projects",
+            "ar": "المشاريع"
+          },
+          "collection": "projects",
+          "maxItems": 8
+        },
+        "viewLabel": {
+          "kind": "text",
+          "label": {
+            "en": "Project button",
+            "ar": "زر المشروع"
+          },
+          "max": 40
+        },
+        "enquire": {
+          "kind": "link",
+          "label": {
+            "en": "Enquiry link",
+            "ar": "رابط الاستفسار"
+          }
+        }
+      },
+      "defaults": {
+        "eyebrow": {
+          "en": "Residences",
+          "ar": "الوحدات السكنية"
+        },
+        "title": {
+          "en": "Choose your floor",
+          "ar": "اختر طابقك"
+        },
+        "items": {
+          "limit": 4
+        },
+        "viewLabel": {
+          "en": "View residence",
+          "ar": "عرض الوحدة"
+        }
+      }
+    },
+    {
+      "type": "ef-destinations",
+      "label": {
+        "en": "Holiday destinations",
+        "ar": "وجهات العطلات"
+      },
+      "description": {
+        "en": "Cards for the holiday-home destinations, each opening its own page.",
+        "ar": "بطاقات لوجهات بيوت العطلات، تفتح كل منها صفحتها الخاصة."
+      },
+      "pages": ["home", "projects", "upcoming", "destination", "corporate"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 120
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "max": 320,
+          "multiline": true
+        },
+        "linkLabel": {
+          "kind": "text",
+          "label": {
+            "en": "Card link",
+            "ar": "رابط البطاقة"
+          },
+          "max": 40
+        }
+      },
+      "defaults": {
+        "eyebrow": {
+          "en": "Holiday homes",
+          "ar": "بيوت العطلات"
+        },
+        "title": {
+          "en": "Escape to Nature",
+          "ar": "اهرب إلى الطبيعة"
+        },
+        "linkLabel": {
+          "en": "Explore",
+          "ar": "استكشف"
+        }
+      }
+    },
+    {
+      "type": "ef-destination",
+      "label": {
+        "en": "Destination page",
+        "ar": "صفحة الوجهة"
+      },
+      "description": {
+        "en": "The destination shown on its page: photo, name, story, places, gallery and the projects there.",
+        "ar": "الوجهة المعروضة في صفحتها: الصورة والاسم والقصة والأماكن والمعرض والمشاريع هناك."
+      },
+      "pages": ["destination"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "galleryTitle": {
+          "kind": "text",
+          "label": {
+            "en": "Gallery title",
+            "ar": "عنوان المعرض"
+          },
+          "max": 80
+        },
+        "projectsTitle": {
+          "kind": "text",
+          "label": {
+            "en": "Projects title",
+            "ar": "عنوان المشاريع"
+          },
+          "max": 80
+        },
+        "cta": {
+          "kind": "link",
+          "label": {
+            "en": "Button",
+            "ar": "الزر"
+          }
+        }
+      },
+      "defaults": {
+        "eyebrow": {
+          "en": "Holiday homes",
+          "ar": "بيوت العطلات"
+        },
+        "galleryTitle": {
+          "en": "A closer look",
+          "ar": "نظرة أقرب"
+        },
+        "projectsTitle": {
+          "en": "Homes here",
+          "ar": "المنازل هنا"
+        }
+      }
+    },
+    {
+      "type": "ef-location",
+      "label": {
+        "en": "Location and connectivity",
+        "ar": "الموقع وسهولة الوصول"
+      },
+      "description": {
+        "en": "A wide photo banner with three pillars: a figure, a title and a line each.",
+        "ar": "شريط صورة عريض مع ثلاث ركائز: رقم وعنوان وسطر لكل منها."
+      },
+      "pages": ["home", "projects", "corporate", "contact", "project", "upcoming"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 120
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "max": 320,
+          "multiline": true
+        },
+        "image": {
+          "kind": "image",
+          "label": {
+            "en": "Background photo",
+            "ar": "صورة الخلفية"
+          }
+        },
+        "imageAlt": {
+          "kind": "text",
+          "label": {
+            "en": "Image description",
+            "ar": "وصف الصورة"
+          },
+          "max": 200,
+          "help": {
+            "en": "What the photo shows, for screen readers and search. Leave empty for a purely decorative photo.",
+            "ar": "ما تُظهره الصورة، لقارئات الشاشة ومحركات البحث. اتركه فارغاً إن كانت الصورة زخرفية فقط."
+          }
+        },
+        "pillars": {
+          "kind": "list",
+          "label": {
+            "en": "Pillars",
+            "ar": "الركائز"
+          },
+          "item": {
+            "figure": {
+              "kind": "text",
+              "label": {
+                "en": "Figure",
+                "ar": "الرقم"
+              },
+              "max": 24,
+              "required": true
+            },
+            "title": {
+              "kind": "text",
+              "label": {
+                "en": "Title",
+                "ar": "العنوان"
+              },
+              "max": 60,
+              "required": true
+            },
+            "text": {
+              "kind": "text",
+              "label": {
+                "en": "Text",
+                "ar": "النص"
+              },
+              "max": 200,
+              "multiline": true
+            }
+          },
+          "itemLabel": {
+            "en": "Pillar",
+            "ar": "ركيزة"
+          },
+          "max": 3,
+          "min": 1
+        },
+        "cta": {
+          "kind": "link",
+          "label": {
+            "en": "Link",
+            "ar": "الرابط"
+          }
+        }
+      },
+      "defaults": {
+        "eyebrow": {
+          "en": "Location",
+          "ar": "الموقع"
+        },
+        "title": {
+          "en": "Connected to everything that matters",
+          "ar": "قريب من كل ما يهم"
+        },
+        "pillars": [
+          {
+            "figure": {
+              "en": "10 min",
+              "ar": "10 دقائق"
+            },
+            "title": {
+              "en": "To the business district",
+              "ar": "إلى المركز المالي"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "ef-insights",
+      "label": {
+        "en": "Insights and updates",
+        "ar": "المقالات والأخبار"
+      },
+      "description": {
+        "en": "Editorial cards for the latest articles, newest first; the first is shown large.",
+        "ar": "بطاقات تحريرية لأحدث المقالات، الأحدث أولاً؛ تظهر الأولى بحجم كبير."
+      },
+      "pages": ["home", "media", "insight", "corporate"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 120
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "max": 320,
+          "multiline": true
+        },
+        "cta": {
+          "kind": "link",
+          "label": {
+            "en": "Link",
+            "ar": "الرابط"
+          }
+        },
+        "count": {
+          "kind": "select",
+          "label": {
+            "en": "Articles shown",
+            "ar": "عدد المقالات المعروضة"
+          },
+          "options": [
+            {
+              "value": "three",
+              "label": {
+                "en": "Three",
+                "ar": "ثلاثة"
+              }
+            },
+            {
+              "value": "six",
+              "label": {
+                "en": "Six",
+                "ar": "ستة"
+              }
+            },
+            {
+              "value": "all",
+              "label": {
+                "en": "All",
+                "ar": "الكل"
+              }
+            }
+          ]
+        }
+      },
+      "defaults": {
+        "eyebrow": {
+          "en": "Insights",
+          "ar": "المقالات"
+        },
+        "title": {
+          "en": "Insights & Updates",
+          "ar": "مقالات وأخبار"
+        },
+        "count": "three"
+      }
+    },
+    {
+      "type": "ef-insight",
+      "label": {
+        "en": "Article",
+        "ar": "المقال"
+      },
+      "description": {
+        "en": "The article shown on its page: category, date, reading time, photo, text and author.",
+        "ar": "المقال المعروض في صفحته: التصنيف والتاريخ ومدة القراءة والصورة والنص والكاتب."
+      },
+      "pages": ["insight"],
+      "fields": {
+        "backLabel": {
+          "kind": "text",
+          "label": {
+            "en": "Back link",
+            "ar": "رابط العودة"
+          },
+          "max": 40
+        },
+        "ctaTitle": {
+          "kind": "text",
+          "label": {
+            "en": "Closing note",
+            "ar": "الخاتمة"
+          },
+          "max": 120
+        },
+        "cta": {
+          "kind": "link",
+          "label": {
+            "en": "Button",
+            "ar": "الزر"
+          }
+        }
+      },
+      "defaults": {
+        "backLabel": {
+          "en": "All insights",
+          "ar": "كل المقالات"
+        }
+      }
+    },
+    {
+      "type": "ef-callback",
+      "label": {
+        "en": "Request a callback",
+        "ar": "طلب معاودة الاتصال"
+      },
+      "description": {
+        "en": "A form beside a photo: the visitor leaves a number and an adviser calls back. Shows its own errors and a thank-you message.",
+        "ar": "نموذج بجانب صورة: يترك الزائر رقمه ويعاود المستشار الاتصال. يعرض أخطاءه ورسالة شكر."
+      },
+      "pages": [
+        "home",
+        "contact",
+        "enquire",
+        "upcoming",
+        "corporate",
+        "destination",
+        "project",
+        "projects",
+        "careers",
+        "media",
+        "insight"
+      ],
+      "repeatable": true,
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 120
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "max": 320,
+          "multiline": true
+        },
+        "form": {
+          "kind": "form",
+          "label": {
+            "en": "Form",
+            "ar": "النموذج"
+          },
+          "required": true
+        },
+        "image": {
+          "kind": "image",
+          "label": {
+            "en": "Photo",
+            "ar": "الصورة"
+          }
+        },
+        "imageAlt": {
+          "kind": "text",
+          "label": {
+            "en": "Image description",
+            "ar": "وصف الصورة"
+          },
+          "max": 200,
+          "help": {
+            "en": "What the photo shows, for screen readers and search. Leave empty for a purely decorative photo.",
+            "ar": "ما تُظهره الصورة، لقارئات الشاشة ومحركات البحث. اتركه فارغاً إن كانت الصورة زخرفية فقط."
+          }
+        },
+        "showContact": {
+          "kind": "toggle",
+          "label": {
+            "en": "Show phone and WhatsApp",
+            "ar": "إظهار الهاتف وواتساب"
+          }
+        },
+        "note": {
+          "kind": "text",
+          "label": {
+            "en": "Note under the form",
+            "ar": "ملاحظة أسفل النموذج"
+          },
+          "max": 200,
+          "multiline": true
+        }
+      },
+      "defaults": {
+        "eyebrow": {
+          "en": "Speak to us",
+          "ar": "تحدّث إلينا"
+        },
+        "title": {
+          "en": "Request a Callback",
+          "ar": "اطلب معاودة الاتصال"
+        },
+        "showContact": true
+      }
+    },
+    {
+      "type": "ef-careers",
+      "label": {
+        "en": "Open positions",
+        "ar": "الوظائف المتاحة"
+      },
+      "description": {
+        "en": "Open roles with department, city and type, each with a link to the application form below.",
+        "ar": "الوظائف المتاحة بالقسم والمدينة ونوع الدوام، ولكل منها رابط إلى نموذج التقديم أدناه."
+      },
+      "pages": ["careers"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 120
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "max": 320,
+          "multiline": true
+        },
+        "openings": {
+          "kind": "list",
+          "label": {
+            "en": "Openings",
+            "ar": "الوظائف"
+          },
+          "item": {
+            "title": {
+              "kind": "text",
+              "label": {
+                "en": "Role",
+                "ar": "المسمى"
+              },
+              "max": 80,
+              "required": true
+            },
+            "department": {
+              "kind": "text",
+              "label": {
+                "en": "Department",
+                "ar": "القسم"
+              },
+              "max": 60
+            },
+            "location": {
+              "kind": "text",
+              "label": {
+                "en": "City",
+                "ar": "المدينة"
+              },
+              "max": 60
+            },
+            "type": {
+              "kind": "select",
+              "label": {
+                "en": "Type",
+                "ar": "نوع الدوام"
+              },
+              "options": [
+                {
+                  "value": "full_time",
+                  "label": {
+                    "en": "Full time",
+                    "ar": "دوام كامل"
+                  }
+                },
+                {
+                  "value": "part_time",
+                  "label": {
+                    "en": "Part time",
+                    "ar": "دوام جزئي"
+                  }
+                },
+                {
+                  "value": "contract",
+                  "label": {
+                    "en": "Contract",
+                    "ar": "عقد"
+                  }
+                },
+                {
+                  "value": "internship",
+                  "label": {
+                    "en": "Internship",
+                    "ar": "تدريب"
+                  }
+                }
+              ]
+            },
+            "summary": {
+              "kind": "text",
+              "label": {
+                "en": "Summary",
+                "ar": "الملخص"
+              },
+              "max": 400,
+              "multiline": true
+            }
+          },
+          "itemLabel": {
+            "en": "Opening",
+            "ar": "وظيفة"
+          },
+          "max": 30
+        },
+        "note": {
+          "kind": "text",
+          "label": {
+            "en": "Note under the openings (shown when the list is empty too)",
+            "ar": "ملاحظة أسفل الوظائف (تظهر أيضاً إن لم توجد وظائف)"
+          },
+          "max": 200
+        },
+        "applyLabel": {
+          "kind": "text",
+          "label": {
+            "en": "Apply link",
+            "ar": "رابط التقديم"
+          },
+          "max": 40
+        },
+        "formTitle": {
+          "kind": "text",
+          "label": {
+            "en": "Form title",
+            "ar": "عنوان النموذج"
+          },
+          "max": 80
+        },
+        "form": {
+          "kind": "form",
+          "label": {
+            "en": "Application form",
+            "ar": "نموذج التقديم"
+          }
+        }
+      },
+      "defaults": {
+        "eyebrow": {
+          "en": "Careers",
+          "ar": "الوظائف"
+        },
+        "title": {
+          "en": "Build with us",
+          "ar": "ابنِ معنا"
+        },
+        "applyLabel": {
+          "en": "Apply",
+          "ar": "قدّم الآن"
+        }
+      }
+    },
+    {
+      "type": "ef-milestones",
+      "label": {
+        "en": "Milestones",
+        "ar": "المحطات"
+      },
+      "description": {
+        "en": "A timeline of years and what happened in each.",
+        "ar": "خط زمني بالسنوات وما حدث في كل منها."
+      },
+      "pages": ["corporate", "home"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 120
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "max": 320,
+          "multiline": true
+        },
+        "items": {
+          "kind": "list",
+          "label": {
+            "en": "Milestones",
+            "ar": "المحطات"
+          },
+          "item": {
+            "year": {
+              "kind": "text",
+              "label": {
+                "en": "Year",
+                "ar": "السنة"
+              },
+              "max": 12,
+              "required": true,
+              "localized": false
+            },
+            "title": {
+              "kind": "text",
+              "label": {
+                "en": "Title",
+                "ar": "العنوان"
+              },
+              "max": 80,
+              "required": true
+            },
+            "text": {
+              "kind": "text",
+              "label": {
+                "en": "Text",
+                "ar": "النص"
+              },
+              "max": 240,
+              "multiline": true
+            }
+          },
+          "itemLabel": {
+            "en": "Milestone",
+            "ar": "محطة"
+          },
+          "max": 12,
+          "min": 1
+        }
+      },
+      "defaults": {
+        "eyebrow": {
+          "en": "Our story",
+          "ar": "قصتنا"
+        },
+        "title": {
+          "en": "Floor by floor",
+          "ar": "طابقاً بعد طابق"
+        },
+        "items": [
+          {
+            "year": "2008",
+            "title": {
+              "en": "Founded in Riyadh",
+              "ar": "التأسيس في الرياض"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

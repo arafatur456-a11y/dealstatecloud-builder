@@ -1,0 +1,55 @@
+<header class="site-header ef-header" data-header>
+  <div class="ef-header__inner">
+    <a class="brand ef-brand" href="{{site.homeUrl}}">
+      <img src="{{site.logo.dark}}" alt="{{site.name}}" height="44" width="210">
+    </a>
+    <nav class="site-nav ef-nav" id="site-nav" aria-label="{{t.mainNav}}">
+      <ul class="site-nav__list">
+        {{#site.links.home}}<li><a href="{{url}}"{{#current}} aria-current="page"{{/current}}>{{t.efHome}}</a></li>{{/site.links.home}}
+        {{#site.links.corporate}}<li><a href="{{url}}"{{#current}} aria-current="page"{{/current}}>{{t.efCorporate}}</a></li>{{/site.links.corporate}}
+        {{#site.links.projects}}<li><a href="{{url}}"{{#current}} aria-current="page"{{/current}}>{{t.efProjects}}</a></li>{{/site.links.projects}}
+        {{#site.links.upcoming}}<li><a href="{{url}}"{{#current}} aria-current="page"{{/current}}>{{t.efUpcoming}}</a></li>{{/site.links.upcoming}}
+        {{#site.links.careers}}<li><a href="{{url}}"{{#current}} aria-current="page"{{/current}}>{{t.efCareers}}</a></li>{{/site.links.careers}}
+        {{#site.links.media}}<li><a href="{{url}}"{{#current}} aria-current="page"{{/current}}>{{t.efMedia}}</a></li>{{/site.links.media}}
+        {{#site.links.contact}}<li><a href="{{url}}"{{#current}} aria-current="page"{{/current}}>{{t.efContact}}</a></li>{{/site.links.contact}}
+      </ul>
+      <div class="ef-nav__extra">
+        <div class="ef-currency ef-currency--inline" data-currency data-rates='{"USD":0.2666,"AED":0.9793,"EUR":0.2460}' role="group" aria-label="{{t.efCurrency}}">
+          <button type="button" data-currency-set="SAR" aria-pressed="true" title="{{t.efSar}}">SAR</button>
+          <button type="button" data-currency-set="USD" aria-pressed="false" title="{{t.efUsd}}">USD</button>
+          <button type="button" data-currency-set="AED" aria-pressed="false" title="{{t.efAed}}">AED</button>
+          <button type="button" data-currency-set="EUR" aria-pressed="false" title="{{t.efEur}}">EUR</button>
+        </div>
+      </div>
+    </nav>
+    <div class="ef-header__tools">
+      <div class="ef-menu ef-currency-menu" data-menu>
+        <button class="ef-menu__trigger" type="button" data-menu-trigger aria-expanded="false" aria-controls="ef-currency-list">
+          <span class="ef-code" data-code="SAR">SAR</span><span class="ef-code" data-code="USD">USD</span><span class="ef-code" data-code="AED">AED</span><span class="ef-code" data-code="EUR">EUR</span><span class="visually-hidden"> – {{t.efCurrency}}</span>
+          <svg class="ef-chevron" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+        </button>
+        <div class="ef-menu__list ef-currency" id="ef-currency-list" data-currency data-rates='{"USD":0.2666,"AED":0.9793,"EUR":0.2460}' role="group" aria-label="{{t.efCurrency}}" hidden>
+          <button type="button" data-currency-set="SAR" aria-pressed="true"><span>SAR</span><small>{{t.efSar}}</small></button>
+          <button type="button" data-currency-set="USD" aria-pressed="false"><span>USD</span><small>{{t.efUsd}}</small></button>
+          <button type="button" data-currency-set="AED" aria-pressed="false"><span>AED</span><small>{{t.efAed}}</small></button>
+          <button type="button" data-currency-set="EUR" aria-pressed="false"><span>EUR</span><small>{{t.efEur}}</small></button>
+        </div>
+      </div>
+      {{#page.switch}}
+      <div class="ef-menu ef-lang" data-menu>
+        <button class="ef-menu__trigger" type="button" data-menu-trigger aria-expanded="false" aria-controls="ef-lang-list">
+          {{> ef-flags}}
+          <span class="ef-lang__code">{{t.efLangCode}}</span><span class="visually-hidden"> – {{t.efLangMenu}}</span>
+          <svg class="ef-chevron" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+        </button>
+        <ul class="ef-menu__list" id="ef-lang-list" hidden>
+          <li><span class="ef-lang__item" aria-current="true">{{> ef-flags}}<span>{{t.langName}}</span></span></li>
+          <li><a class="ef-lang__item" data-lang-switch hreflang="{{lang}}" lang="{{lang}}" href="{{href}}">{{> ef-flags}}<span>{{title}}</span></a></li>
+        </ul>
+      </div>
+      {{/page.switch}}
+      {{#site.links.enquire}}<a class="ef-pill" href="{{url}}"{{#current}} aria-current="page"{{/current}}>{{t.efEnquire}}</a>{{/site.links.enquire}}
+      <button class="nav-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="{{t.menu}}"><span></span></button>
+    </div>
+  </div>
+</header>

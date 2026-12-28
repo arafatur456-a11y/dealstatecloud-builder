@@ -1,0 +1,28 @@
+<section class="section ef-callback" id="{{uid}}">
+  <div class="container ef-callback__grid">
+    <div class="ef-callback__media">
+      {{#data.image}}<img src="{{data.image}}" alt="{{data.imageAlt}}" loading="lazy" width="1600" height="1000">{{/data.image}}
+      <div class="ef-callback__text">
+        {{#data.eyebrow}}<p class="ef-eyebrow" data-reveal>{{data.eyebrow}}</p>{{/data.eyebrow}}
+        {{#data.title}}<h2 class="ef-h2" data-reveal>{{data.title}}</h2>{{/data.title}}
+        {{#data.intro}}<p class="ef-lead" data-reveal>{{data.intro}}</p>{{/data.intro}}
+        {{#data.showContact}}
+        <ul class="ef-callback__contact">
+          {{#site.contact}}
+          <li><a href="{{phoneHref}}"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg><span><small>{{t.callUs}}</small><bdi class="num">{{phoneDisplay}}</bdi></span></a></li>
+          {{#whatsappHref}}<li><a href="{{whatsappHref}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg><span><small>{{t.whatsappUs}}</small><bdi class="num">{{whatsappDisplay}}</bdi></span></a></li>{{/whatsappHref}}
+          {{/site.contact}}
+        </ul>
+        {{/data.showContact}}
+      </div>
+    </div>
+    <div class="ef-callback__card" data-reveal>
+      {{#data.form}}
+      <h3 class="ef-callback__form-title">{{title}}</h3>
+      {{#intro}}<p class="ef-callback__form-intro">{{intro}}</p>{{/intro}}
+      {{> lead-form}}
+      {{/data.form}}
+      {{#data.note}}<p class="ef-callback__note">{{data.note}}</p>{{/data.note}}
+    </div>
+  </div>
+</section>

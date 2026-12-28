@@ -4,7 +4,7 @@
     "en": "Contact details",
     "ar": "بيانات التواصل"
   },
-  "pages": ["contact", "about", "off-market", "services", "country"],
+  "pages": ["contact", "about", "off-market", "services", "country", "enquire"],
   "fields": {
     "eyebrow": {
       "kind": "text",

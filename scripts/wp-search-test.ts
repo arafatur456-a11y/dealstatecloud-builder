@@ -289,10 +289,11 @@ async function profileTests(page: Page) {
   const pending = await userId('pending-agent', 'houzez_agency', 'pending@example.test');
   await meta(pending, 'dsb_profile_public', '1');
   await meta(pending, 'livix_pending_approval', '1');
+  // Listings, not a project's units (left by an earlier step's developer design): units take the project's agent.
   const listings = JSON.parse(
     await wp(
       'eval',
-      'echo wp_json_encode( array_map( static fn( $p ) => array( $p->ID, $p->post_name ), get_posts( array( "post_type" => "property", "posts_per_page" => 4, "orderby" => "ID", "order" => "ASC" ) ) ) );',
+      'echo wp_json_encode( array_map( static fn( $p ) => array( $p->ID, $p->post_name ), get_posts( array( "post_type" => "property", "posts_per_page" => 4, "orderby" => "ID", "order" => "ASC", "meta_query" => array( array( "key" => "_dsb_unit_of", "compare" => "NOT EXISTS" ) ) ) ) ) );',
     ),
   ) as [number, string][];
   const photo = await wp(

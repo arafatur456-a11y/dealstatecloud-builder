@@ -4,7 +4,8 @@ import { all } from '../core';
  * Two-way views, such as advertised vs off-market: <div data-toggle-group data-active="a"> with buttons
  * <button data-toggle="a" aria-pressed="true">. Choosing (click, or hover with a mouse) sets data-active on
  * the group, and the stylesheet shows the matching side. Panels [data-toggle-panel="a"] in the group are shown
- * only for their key; with no data-active the first button's key is chosen.
+ * only for their key; with no data-active the first button's key is chosen. data-toggle-group="tabs" changes on
+ * click only (no hover).
  *
  * Map routes: <svg data-routes viewBox="0 0 360 140"> inside an element holding pins [data-pin-x][data-pin-y]
  * (percent of the map) gets one curved path from the first pin to each other pin.
@@ -23,8 +24,9 @@ export function initToggles(root: ParentNode = document): void {
     choose(group.dataset.active || buttons[0]?.dataset.toggle || '');
     for (const button of buttons) {
       button.addEventListener('click', () => choose(button.dataset.toggle ?? ''));
+      // Tabs (data-toggle-group="tabs") change on click only.
       button.addEventListener('pointerenter', (event) => {
-        if (event.pointerType === 'mouse') choose(button.dataset.toggle ?? '');
+        if (event.pointerType === 'mouse' && group.dataset.toggleGroup !== 'tabs') choose(button.dataset.toggle ?? '');
       });
     }
   }

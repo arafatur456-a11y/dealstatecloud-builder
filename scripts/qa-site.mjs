@@ -65,7 +65,9 @@ async function checkPage(path, viewport) {
       .filter((el) => {
         if (
           !el.textContent.trim() ||
-          el.closest('[aria-hidden="true"], [data-marquee], .sk-ticker, .visually-hidden, dialog:not([open])')
+          el.closest(
+            '[aria-hidden="true"], [data-marquee], [data-drift], .sk-ticker, .visually-hidden, dialog:not([open])',
+          )
         )
           return false;
         for (let a = el.parentElement; a; a = a.parentElement) {

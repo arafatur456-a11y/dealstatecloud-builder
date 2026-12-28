@@ -444,4 +444,52 @@ final class Input {
 		);
 		return $c;
 	}
+
+	/**
+	 * A destination from the form (content.destinations shape).
+	 *
+	 * @param array $f Posted fields.
+	 * @return array
+	 */
+	public static function destination( array $f ): array {
+		$place = self::country( $f );
+		$d     = array(
+			'slug'     => $place['slug'],
+			'name'     => $place['name'],
+			'category' => self::text( $f['category'] ?? null ),
+		);
+		if ( isset( $place['tagline'] ) ) {
+			$d['tagline'] = $place['tagline'];
+		}
+		return $d + array(
+			'summary' => $place['summary'],
+			'image'   => $place['image'],
+			'gallery' => self::media_list( $f['gallery'] ?? '' ),
+			'cities'  => $place['cities'],
+			'geo'     => $place['geo'],
+		);
+	}
+
+	/**
+	 * An insight from the form (content.insights shape).
+	 *
+	 * @param array $f Posted fields.
+	 * @return array
+	 */
+	public static function insight( array $f ): array {
+		$i      = array(
+			'slug'     => self::slug( $f['slug'] ?? '' ),
+			'title'    => self::text( $f['title'] ?? null ),
+			'category' => self::text( $f['category'] ?? null ),
+			'date'     => trim( (string) ( $f['date'] ?? '' ) ),
+			'excerpt'  => self::text( $f['excerpt'] ?? null, true ),
+			'body'     => self::text( $f['body'] ?? null, true ),
+			'image'    => trim( (string) ( $f['image'] ?? '' ) ),
+		);
+		$author = self::text( $f['author'] ?? null );
+		if ( '' !== $author['en'] . $author['ar'] ) {
+			$i['author'] = $author;
+		}
+		return $i;
+	}
 }

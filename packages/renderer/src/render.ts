@@ -7,12 +7,16 @@ import { compactCss, fonts, hash, runtimeBundle, tokensCss } from './assets';
 import {
   agentVM,
   countryVM,
+  destinationVM,
+  insightVM,
   displayPhone,
   pageUrl,
   projectVM,
   propertyVM,
   type AgentVM,
   type CountryVM,
+  type DestinationVM,
+  type InsightVM,
   type ProjectVM,
   type PropertyVM,
 } from './content-vm';
@@ -84,14 +88,23 @@ const PAGE_PATH: Record<PageKey, string> = {
   knowledge: 'knowledge-base',
   reviews: 'reviews',
   account: 'account',
+  corporate: 'corporate',
+  upcoming: 'upcoming-projects',
+  careers: 'careers',
+  media: 'media',
+  enquire: 'enquire',
+  destination: 'destinations',
+  insight: 'insights',
 };
 
-/** Pages of one item (a project, listing, agent or country) and the page that lists them. */
+/** Pages of one item (a project, listing, agent, country, destination or insight) and the page that lists them. */
 const ITEM_PARENT: Partial<Record<PageKey, PageKey>> = {
   project: 'projects',
   property: 'listings',
   agent: 'agents',
   country: 'countries',
+  destination: 'projects',
+  insight: 'media',
 };
 
 /** Is the menu item `key` the page being shown (or the list a shown item belongs to)? */
@@ -208,6 +221,8 @@ interface PagePlan {
   property: SiteContent['properties'][number] | null;
   agent?: SiteContent['agents'][number] | null;
   country?: SiteContent['countries'][number] | null;
+  destination?: SiteContent['destinations'][number] | null;
+  insight?: SiteContent['insights'][number] | null;
 }
 
 /** Every page of the site for one language: fixed pages, plus one per project / property / agent. */
@@ -229,6 +244,14 @@ function plan(config: SiteConfig, content: SiteContent): PagePlan[] {
     else if (key === 'country')
       content.countries.forEach((country) =>
         pages.push({ key, path: `countries/${country.slug}`, project: null, property: null, country }),
+      );
+    else if (key === 'destination')
+      content.destinations.forEach((destination) =>
+        pages.push({ key, path: `destinations/${destination.slug}`, project: null, property: null, destination }),
+      );
+    else if (key === 'insight')
+      content.insights.forEach((insight) =>
+        pages.push({ key, path: `insights/${insight.slug}`, project: null, property: null, insight }),
       );
     else pages.push({ key, path: PAGE_PATH[key], project: null, property: null });
   }
@@ -274,11 +297,24 @@ export async function renderSite(options: RenderOptions): Promise<RenderResult> 
       first: index === 0,
     }));
 
+    // Every destination, and every insight newest first, for lists on any page.
+    const destinations: (DestinationVM & { first: boolean })[] = content.destinations.map((d, index) => ({
+      ...destinationVM(d, locale, media, content.properties, content.projects),
+      first: index === 0,
+    }));
+    const insights: InsightVM[] = [...content.insights]
+      .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))
+      .map((i) => insightVM(i, locale, media));
+
     const renderPage = (page: PagePlan, notFound = false): string => {
       const project: ProjectVM | null = page.project ? projectVM(page.project, locale, media) : null;
       const property: PropertyVM | null = page.property ? propertyVM(page.property, locale, media) : null;
       const agent: AgentVM | null = page.agent ? agentVM(page.agent, locale, media, content.properties) : null;
       const country: CountryVM | null = page.country ? countries.find((c) => c.slug === page.country!.slug)! : null;
+      const destination: DestinationVM | null = page.destination
+        ? destinations.find((d) => d.slug === page.destination!.slug)!
+        : null;
+      const insight: InsightVM | null = page.insight ? insights.find((i) => i.slug === page.insight!.slug)! : null;
       // On the 404 page no menu item is the current page.
       const site = siteVM(
         config,
@@ -319,6 +355,14 @@ export async function renderSite(options: RenderOptions): Promise<RenderResult> 
                 country,
                 countries,
                 hasCountries: countries.length > 0,
+                destination,
+                destinations,
+                hasDestinations: destinations.length > 0,
+                insight,
+                insights,
+                hasInsights: insights.length > 0,
+                // On an insight's page, the other insights (newest first) for "more to read".
+                otherInsights: insight ? insights.filter((i) => i.slug !== insight.slug) : insights,
                 facets,
                 t,
                 lang,
@@ -330,7 +374,8 @@ export async function renderSite(options: RenderOptions): Promise<RenderResult> 
             })
             .join('\n');
 
-      const name = project?.name ?? property?.title ?? agent?.name ?? country?.name ?? '';
+      const name =
+        project?.name ?? property?.title ?? agent?.name ?? country?.name ?? destination?.name ?? insight?.title ?? '';
       const seoTitle = pageConfig.seo?.title?.[lang];
       const title = notFound
         ? `${locale.t('notFound.title')} | ${site.name}`
@@ -347,13 +392,23 @@ export async function renderSite(options: RenderOptions): Promise<RenderResult> 
         propertySummary ||
         agentSummary ||
         (country ? country.tagline || country.citiesLabel : '') ||
+        (destination ? destination.tagline || destination.category : '') ||
+        (insight ? insight.excerpt : '') ||
         config.seo.description[lang];
       const ogImage = media.url(
         pageConfig.seo?.ogImage ??
           (project
             ? page.project!.cover
             : (page.property?.gallery[0] ??
-              (page.agent ? page.agent.photo : page.country ? page.country.image : config.seo.ogImage))),
+              (page.agent
+                ? page.agent.photo
+                : page.country
+                  ? page.country.image
+                  : page.destination
+                    ? page.destination.image
+                    : page.insight
+                      ? page.insight.image
+                      : config.seo.ogImage))),
       );
       const view = {
         page: {

@@ -71,13 +71,13 @@ check(
   `the ERP page opens the ERP (${erpHref})`,
 );
 await page.goto(`${base}/products/themes`);
-check((await page.locator('[data-theme-pack]').count()) === 12, 'the themes page shows a theme pack per design');
+check((await page.locator('[data-theme-pack]').count()) === 13, 'the themes page shows a theme pack per design');
 await page.goto(`${base}/products/templates`);
 check(page.url().endsWith('/templates'), 'the templates product leads to the gallery');
 
 // Gallery
 const cards = page.locator('[data-template-id]');
-check((await cards.count()) === 12, `the gallery shows all 12 templates (${await cards.count()})`);
+check((await cards.count()) === 13, `the gallery shows all 13 templates (${await cards.count()})`);
 const broken = await page.evaluate(async () => {
   const imgs = [...document.querySelectorAll('main img')];
   for (const img of imgs) img.loading = 'eager';

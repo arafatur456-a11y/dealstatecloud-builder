@@ -12,7 +12,7 @@ export {
   type RenderedView,
 } from './render';
 export { createLocale, type Locale } from './strings';
-export { agentVM, countryVM, mapPoint, projectVM, propertyVM, pageUrl } from './content-vm';
+export { agentVM, countryVM, destinationVM, insightVM, mapPoint, projectVM, propertyVM, pageUrl } from './content-vm';
 export { formVM, LEAD_ENDPOINT } from './forms-vm';
 export { sectionVM } from './section-vm';
 export { escapeHtml, richText, inlineJson } from './html';

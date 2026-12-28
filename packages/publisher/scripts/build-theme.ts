@@ -191,6 +191,14 @@ const formats = (
       '2028-Q1',
       '2029-Q4',
     ].map((p) => [p, locale.period(p)]),
+    date: [
+      ...Array.from(
+        { length: 12 },
+        (_, m) => `2026-${String(m + 1).padStart(2, '0')}-${String(((m * 7) % 28) + 1).padStart(2, '0')}`,
+      ),
+      '2027-02-28',
+      '2028-12-31',
+    ].map((d) => [d, locale.date(d)]),
     plural: Array.from({ length: 121 }, (_, n) => [n, locale.plural('bedrooms', n)]),
   };
 });

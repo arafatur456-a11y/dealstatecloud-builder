@@ -11,6 +11,8 @@ import { and, eq } from 'drizzle-orm';
 import {
   agentSchema,
   countrySchema,
+  destinationSchema,
+  insightSchema,
   describeIssue,
   projectSchema,
   propertySchema,
@@ -18,6 +20,8 @@ import {
   validateSite,
   type Agent,
   type Country,
+  type Destination,
+  type Insight,
   type FieldDef,
   type Problem,
   type Project,
@@ -46,7 +50,7 @@ export type ContentResult =
       key: string;
       etag: string | null;
       /** The item as stored (with the ids the platform gave), null after a delete. */
-      item: Project | Property | Agent | Country | null;
+      item: Project | Property | Agent | Country | Destination | Insight | null;
       revision: number;
       updatedAt: string;
       erpChanges: number;
@@ -183,7 +187,11 @@ async function apply(
             ? content.data.agents.find((a) => a.slug === result.key)
             : result.prefix.startsWith('countries.')
               ? content.data.countries.find((c) => c.slug === result.key)
-              : content.data.properties.find((p) => String(p.property_id) === result.key);
+              : result.prefix.startsWith('destinations.')
+                ? content.data.destinations.find((d) => d.slug === result.key)
+                : result.prefix.startsWith('insights.')
+                  ? content.data.insights.find((i) => i.slug === result.key)
+                  : content.data.properties.find((p) => String(p.property_id) === result.key);
     return {
       ok: true,
       key: result.key,
@@ -430,6 +438,54 @@ export function deleteCountry(db: Db, site: SiteRow, slug: string): Promise<Cont
     if (!content.countries.some((c) => c.slug === slug)) return { ok: false, reason: 'not-found' };
     return {
       content: { ...content, countries: content.countries.filter((c) => c.slug !== slug) },
+      config: null,
+      key: slug,
+      prefix: null,
+    };
+  });
+}
+
+/** Collections edited by slug with nothing else pointing at them: destinations and insights. */
+export type EntryCollection = 'destinations' | 'insights';
+const ENTRY_SCHEMA = { destinations: destinationSchema, insights: insightSchema } as const;
+
+/** Creates (slug null) or replaces a destination or an insight. */
+export function saveEntry(
+  db: Db,
+  site: SiteRow,
+  collection: EntryCollection,
+  slug: string | null,
+  etag: string | null,
+  input: unknown,
+): Promise<ContentResult> {
+  return apply(db, site, (content) => {
+    const parsed = parseItem<Destination | Insight>(ENTRY_SCHEMA[collection], input);
+    if (!parsed.ok) return { ok: false, reason: 'invalid', problems: parsed.problems };
+    const entry = parsed.value;
+    const current = content[collection] as (Destination | Insight)[];
+    const index = slug === null ? -1 : current.findIndex((e) => e.slug === slug);
+    if (slug !== null && index < 0) return { ok: false, reason: 'not-found' };
+    const old = index >= 0 ? current[index]! : null;
+    if (old && etagOf(old) !== etag) return { ok: false, reason: 'conflict', etag: etagOf(old) };
+    const list = [...current];
+    if (old) list[index] = entry;
+    else list.push(entry);
+    return {
+      content: { ...content, [collection]: list },
+      config: null,
+      key: entry.slug,
+      prefix: `${collection}.${old ? index : list.length - 1}`,
+    };
+  });
+}
+
+/** Removes a destination or an insight, and its page. */
+export function deleteEntry(db: Db, site: SiteRow, collection: EntryCollection, slug: string): Promise<ContentResult> {
+  return apply(db, site, (content) => {
+    const current = content[collection] as (Destination | Insight)[];
+    if (!current.some((e) => e.slug === slug)) return { ok: false, reason: 'not-found' };
+    return {
+      content: { ...content, [collection]: current.filter((e) => e.slug !== slug) },
       config: null,
       key: slug,
       prefix: null,

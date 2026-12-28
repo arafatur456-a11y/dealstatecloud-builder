@@ -1,0 +1,22 @@
+<section class="section ef-luxury" id="{{uid}}">
+  <div class="container ef-row-head">
+    <div>
+      {{#data.eyebrow}}<p class="ef-eyebrow" data-reveal>{{data.eyebrow}}</p>{{/data.eyebrow}}
+      {{#data.title}}<h2 class="ef-h2" data-reveal>{{data.title}}</h2>{{/data.title}}
+      {{#data.intro}}<p class="ef-lead" data-reveal>{{data.intro}}</p>{{/data.intro}}
+    </div>
+    {{#data.cta}}<a class="ef-pill ef-pill--line" href="{{href}}" data-reveal>{{label}} <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{{/data.cta}}
+  </div>
+  <div class="ef-shift" data-drift tabindex="0" role="region" aria-label="{{t.efStrip}}">
+    <ul class="ef-shift__track" role="list">
+      {{#data.items}}
+      <li class="ef-shift__item">
+        <figure>
+          <div class="ef-shift__media"><img src="{{image}}" alt="{{alt}}" loading="lazy" width="1000" height="1250"></div>
+          <figcaption><span class="ef-shift__title">{{title}}</span>{{#caption}}<span class="ef-shift__caption">{{caption}}</span>{{/caption}}</figcaption>
+        </figure>
+      </li>
+      {{/data.items}}
+    </ul>
+  </div>
+</section>

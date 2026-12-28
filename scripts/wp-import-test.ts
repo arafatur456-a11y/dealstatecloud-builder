@@ -46,6 +46,7 @@ const designs = args.length
       'agent-heritage',
       'agent-copper',
       'agent-compass-door',
+      'dev-emarat-floors',
     ];
 const fixtures = join(root, 'out/theme-fixtures');
 const STATIC = 'https://www.example.com';
@@ -255,7 +256,7 @@ try {
   await page.click('#wp-submit');
   await page.waitForURL(/wp-admin/);
   await page.goto(`${BASE}/wp-admin/themes.php?page=dealstate-import`);
-  check((await page.locator('[data-import]').count()) === 12, 'the twelve designs are offered');
+  check((await page.locator('[data-import]').count()) === 13, 'the thirteen designs are offered');
   for (const design of ['agent-noir', 'dev-oasis']) {
     page.once('dialog', (d) => d.accept());
     await page.click(`[data-import="${design}"]`);

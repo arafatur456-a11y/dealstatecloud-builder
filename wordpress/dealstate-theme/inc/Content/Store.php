@@ -195,6 +195,144 @@ final class Store {
 	}
 
 	/**
+	 * Saves a destination or an insight (Model::ENTRIES).
+	 *
+	 * @param string $type    Post type.
+	 * @param array  $item    Destination or insight.
+	 * @param int    $post_id Post to update, or 0 for a new one.
+	 * @param string $status  Post status.
+	 * @return int Post id.
+	 */
+	public static function save_entry( string $type, array $item, int $post_id = 0, string $status = 'publish' ): int {
+		$spec = Model::ENTRIES[ $type ];
+		$id   = self::save_post(
+			array(
+				'ID'          => $post_id,
+				'post_type'   => $type,
+				'post_status' => $status,
+				'post_title'  => self::main_text( $item[ $spec['title'] ] ?? array() ),
+				'post_name'   => (string) ( $item['slug'] ?? '' ),
+				'menu_order'  => (int) ( $item['_order'] ?? 0 ),
+			)
+		);
+		self::entry_meta( $type, $id, $item );
+		return $id;
+	}
+
+	/**
+	 * Writes a destination's or an insight's fields (the post itself is saved already).
+	 *
+	 * @param string $type Post type.
+	 * @param int    $id   Post.
+	 * @param array  $item Destination or insight.
+	 */
+	public static function entry_meta( string $type, int $id, array $item ): void {
+		$spec = Model::ENTRIES[ $type ];
+		foreach ( $spec['fields'] as $key => $meta ) {
+			$value = $item[ $key ] ?? null;
+			if ( in_array( $key, $spec['texts'], true ) && null !== $value ) {
+				$value = self::texts( $value );
+				$value = '' === implode( '', $value ) ? null : $value;
+			} elseif ( 'cities' === $key ) {
+				$value = array_values(
+					array_map(
+						static function ( $city ) {
+							return array( 'name' => self::texts( $city['name'] ?? array() ) );
+						},
+						(array) $value
+					)
+				);
+			} elseif ( 'gallery' === $key ) {
+				$value = array_values( array_map( 'strval', (array) $value ) );
+			} elseif ( 'geo' === $key && is_array( $value ) ) {
+				$value = array(
+					'lat' => (float) ( $value['lat'] ?? 0 ),
+					'lng' => (float) ( $value['lng'] ?? 0 ),
+				);
+			}
+			self::set_meta( $id, $meta, $value );
+		}
+		self::set_thumbnail( $id, (string) ( $item['image'] ?? '' ) );
+	}
+
+	/**
+	 * A destination or an insight as content.destinations / content.insights has it.
+	 *
+	 * @param string       $type Post type.
+	 * @param \WP_Post|int $post Post.
+	 * @return array
+	 */
+	public static function entry( string $type, $post ): array {
+		$spec = Model::ENTRIES[ $type ];
+		$post = get_post( $post );
+		$id   = (int) $post->ID;
+		$out  = array( 'slug' => $post->post_name );
+		foreach ( $spec['fields'] as $key => $meta ) {
+			if ( ! metadata_exists( 'post', $id, $meta ) ) {
+				continue;
+			}
+			$value = get_post_meta( $id, $meta, true );
+			if ( in_array( $key, $spec['texts'], true ) ) {
+				$value = self::texts( $value );
+			} elseif ( 'cities' === $key ) {
+				$value = array_values(
+					array_map(
+						static function ( $city ) {
+							return array( 'name' => self::texts( $city['name'] ?? array() ) );
+						},
+						(array) $value
+					)
+				);
+			} elseif ( 'gallery' === $key ) {
+				$value = array_values( array_map( 'strval', (array) $value ) );
+			} elseif ( 'geo' === $key ) {
+				$value = array(
+					'lat' => self::number( $value['lat'] ?? 0 ),
+					'lng' => self::number( $value['lng'] ?? 0 ),
+				);
+			} else {
+				$value = (string) $value;
+			}
+			$out[ $key ] = $value;
+		}
+		foreach ( $spec['required'] as $key ) {
+			$out[ $key ] = $out[ $key ] ?? self::texts( array() );
+		}
+		$out['image'] = $out['image'] ?? '';
+		if ( Model::DESTINATION === $type ) {
+			$out['gallery'] = $out['gallery'] ?? array();
+			$out['cities']  = $out['cities'] ?? array();
+			$out['geo']     = $out['geo'] ?? array(
+				'lat' => 0,
+				'lng' => 0,
+			);
+		} else {
+			$out['date'] = $out['date'] ?? '';
+		}
+		return $out;
+	}
+
+	/**
+	 * A destination as content.destinations has it.
+	 *
+	 * @param \WP_Post|int $post Post.
+	 * @return array
+	 */
+	public static function destination( $post ): array {
+		return self::entry( Model::DESTINATION, $post );
+	}
+
+	/**
+	 * An insight as content.insights has it.
+	 *
+	 * @param \WP_Post|int $post Post.
+	 * @return array
+	 */
+	public static function insight( $post ): array {
+		return self::entry( Model::INSIGHT, $post );
+	}
+
+	/**
 	 * A country as content.countries has it.
 	 *
 	 * @param \WP_Post|int $post Country post.
@@ -666,7 +804,7 @@ final class Store {
 	/**
 	 * The site's published listings (units excluded), projects and agents, as the renderer's SiteContent.
 	 *
-	 * @return array{properties: array, projects: array, agents: array, countries: array}
+	 * @return array{properties: array, projects: array, agents: array, countries: array, destinations: array, insights: array}
 	 */
 	public static function site_content(): array {
 		$query = static function ( string $type, array $extra = array() ): array {
@@ -702,6 +840,8 @@ final class Store {
 			'projects'   => array_map( array( self::class, 'project' ), $query( Model::PROJECT ) ),
 			'agents'     => array_map( array( self::class, 'agent' ), $query( Model::AGENT ) ),
 			'countries'  => array_map( array( self::class, 'country' ), $query( Model::COUNTRY ) ),
+			'destinations' => array_map( array( self::class, 'destination' ), $query( Model::DESTINATION ) ),
+			'insights'     => array_map( array( self::class, 'insight' ), $query( Model::INSIGHT ) ),
 		);
 	}
 }

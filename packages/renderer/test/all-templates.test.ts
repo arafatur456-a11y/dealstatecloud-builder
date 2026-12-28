@@ -13,8 +13,8 @@ const designs = readdirSync(templatesRoot(), { withFileTypes: true })
   .sort();
 
 describe('every design demo', () => {
-  it('finds the twelve designs', () => {
-    expect(designs.filter((d) => d.startsWith('dev-'))).toHaveLength(5);
+  it('finds the thirteen designs', () => {
+    expect(designs.filter((d) => d.startsWith('dev-'))).toHaveLength(6);
     expect(designs.filter((d) => d.startsWith('agent-'))).toHaveLength(7);
   });
 

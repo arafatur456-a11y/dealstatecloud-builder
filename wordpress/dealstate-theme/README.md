@@ -1,6 +1,6 @@
 # DealState WordPress theme (Format B)
 
-The WordPress form of a DealState site: the same twelve designs as the static sites, in English and Arabic,
+The WordPress form of a DealState site: the same thirteen designs as the static sites, in English and Arabic,
 rendered from **the same Mustache templates** (with [mustache.php](https://github.com/bobthecow/mustache.php))
 and styled by the same CSS. It needs the **livix-saas** plugin, which connects the site to the ERP: properties,
 projects and leads reach the ERP through it. The plan is in [docs/ARCHITECTURE.md §7](../../docs/ARCHITECTURE.md).
@@ -158,7 +158,7 @@ read.
 
 ## Importing a demo
 
-**Appearance → Import a demo** shows the twelve designs. **Import** (after a confirmation) makes the site that
+**Appearance → Import a demo** shows the thirteen designs. **Import** (after a confirmation) makes the site that
 design's demo, the same site as its static demo (Format A), in English and Arabic:
 
 - **media**: every image and brochure the demo uses is copied from the theme into the media library (SVG
@@ -378,7 +378,7 @@ node scripts/lighthouse-theme.mjs --design dev-skyline --out lighthouse
 PHP's built-in server does not hand `.xml` addresses to WordPress, so `/wp-sitemap.xml` answers 404 there (it works
 on Apache, LiteSpeed and nginx).
 
-CI runs all of this on PHP 8.0, 8.1, 8.2 and 8.3 for the twelve designs (job `wordpress`), with Elementor 4.4.3
+CI runs all of this on PHP 8.0, 8.1, 8.2 and 8.3 for the thirteen designs (job `wordpress`), with Elementor 4.4.3
 active; the Elementor editor test runs for `dev-skyline` and `agent-noir`, and Lighthouse on PHP 8.3 for the same
 two.
 

@@ -1,0 +1,45 @@
+{{#destination}}
+<section class="ef-place" id="{{uid}}">
+  <div class="ef-place__hero">
+    <img src="{{image}}" alt="" width="1600" height="1000" fetchpriority="high">
+    <div class="container ef-place__head">
+      {{#data.eyebrow}}<p class="ef-eyebrow">{{data.eyebrow}} · {{category}}</p>{{/data.eyebrow}}
+      <h1 class="ef-display">{{name}}</h1>
+      {{#tagline}}<p class="ef-lead">{{tagline}}</p>{{/tagline}}
+    </div>
+  </div>
+  <div class="section container ef-place__grid">
+    <div class="ef-prose">{{{summaryHtml}}}</div>
+    <aside class="ef-place__aside">
+      {{#hasCities}}<p class="ef-place__cities"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg>{{citiesLabel}}</p>{{/hasCities}}
+      {{#data.cta}}<a class="btn ef-btn" href="{{href}}">{{label}} <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{{/data.cta}}
+    </aside>
+  </div>
+  {{#hasGallery}}
+  <div class="container ef-place__gallery">
+    {{#data.galleryTitle}}<h2 class="ef-h3">{{data.galleryTitle}}</h2>{{/data.galleryTitle}}
+    <ul class="ef-gallery" role="list">
+      {{#gallery}}<li><img src="{{src}}" alt="" loading="lazy" width="1600" height="1000"></li>{{/gallery}}
+    </ul>
+  </div>
+  {{/hasGallery}}
+  {{#hasProjects}}
+  <div class="section container">
+    {{#data.projectsTitle}}<h2 class="ef-h3">{{data.projectsTitle}}</h2>{{/data.projectsTitle}}
+    <ul class="ef-cards" role="list">
+      {{#projects}}
+      <li class="ef-card">
+        <img src="{{cover}}" alt="" loading="lazy" width="1600" height="1000">
+        <div class="ef-card__body">
+          <span class="ef-badge ef-badge--{{status}}">{{statusLabel}}</span>
+          <h3><a class="card__link" href="{{url}}">{{name}}</a></h3>
+          <p>{{location}}</p>
+          {{#startingPriceLabel}}<p class="ef-card__price"><bdi class="num" data-price-sar="{{startingPriceValue}}">{{startingPriceLabel}}</bdi></p>{{/startingPriceLabel}}
+        </div>
+      </li>
+      {{/projects}}
+    </ul>
+  </div>
+  {{/hasProjects}}
+</section>
+{{/destination}}

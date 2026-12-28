@@ -185,7 +185,14 @@
         "knowledge",
         "reviews",
         "account",
-        "country"
+        "country",
+        "corporate",
+        "upcoming",
+        "careers",
+        "media",
+        "enquire",
+        "destination",
+        "insight"
       ]
     },
     "__schema12": {

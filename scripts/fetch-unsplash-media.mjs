@@ -103,6 +103,7 @@ figcaption{font:11px monospace;padding:2px 0}</style>${sheet}`,
 
 if (mode === 'fetch') {
   const mediaDir = join(demoDir, 'media');
+  mkdirSync(mediaDir, { recursive: true }); // a new design has no media folder yet
   const creditsFile = join(mediaDir, 'unsplash-credits.json');
   const credits = existsSync(creditsFile) ? JSON.parse(readFileSync(creditsFile, 'utf8')) : { photos: {}, files: {} };
   for (const [file, slot] of Object.entries(plan.slots)) {

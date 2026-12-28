@@ -6,6 +6,8 @@ import {
   PROPERTY_TYPES,
   type Agent,
   type Country,
+  type Destination,
+  type Insight,
   type FieldDef,
   type LocalizedText,
   type PageKey,
@@ -126,6 +128,39 @@ export function blankCountry(content: SiteContent, image = ''): Country {
     image,
     cities: [],
     geo: { lat: 24.71, lng: 46.68 },
+  };
+}
+
+/** A new destination (holiday homes): a name, category, summary and picture to set, and the map pin. */
+export function blankDestination(content: SiteContent, image = ''): Destination {
+  return {
+    slug: uniqueSlug(
+      'new-destination',
+      content.destinations.map((d) => d.slug),
+    ),
+    name: t('New destination', 'وجهة جديدة'),
+    category: t('Beach & lake', 'شاطئ وبحيرة'),
+    summary: empty(),
+    image,
+    gallery: [],
+    cities: [],
+    geo: { lat: 24.71, lng: 46.68 },
+  };
+}
+
+/** A new insight (article), dated today. */
+export function blankInsight(content: SiteContent, image = '', today = new Date().toISOString().slice(0, 10)): Insight {
+  return {
+    slug: uniqueSlug(
+      'new-insight',
+      content.insights.map((i) => i.slug),
+    ),
+    title: t('New article', 'مقال جديد'),
+    category: t('News', 'أخبار'),
+    date: today,
+    excerpt: empty(),
+    body: empty(),
+    image,
   };
 }
 
@@ -276,8 +311,13 @@ export function itemPagePath(
     | { kind: 'project'; slug: string }
     | { kind: 'property'; slug: string; project?: string }
     | { kind: 'agent'; slug: string }
-    | { kind: 'country'; slug: string },
+    | { kind: 'country'; slug: string }
+    | { kind: 'destination'; slug: string }
+    | { kind: 'insight'; slug: string },
 ): string {
+  if (item.kind === 'destination') return pages.includes('destination') ? `destinations/${item.slug}/` : '';
+  if (item.kind === 'insight')
+    return pages.includes('insight') ? `insights/${item.slug}/` : pages.includes('media') ? 'media/' : '';
   if (item.kind === 'country')
     return pages.includes('country') ? `countries/${item.slug}/` : pages.includes('countries') ? 'countries/' : '';
   if (item.kind === 'project') return pages.includes('project') ? `projects/${item.slug}/` : '';
@@ -526,6 +566,70 @@ export const countryFields: ItemField[] = [
   { key: 'image', def: imageDef(t('Picture', 'الصورة'), true) },
   { key: 'summary', def: richDef(t('Summary', 'نبذة'), 3000) },
   { key: 'cities', def: countryCityListDef },
+];
+
+/** A destination's page (/destinations/<slug>/): what is built in its cities, its pictures and its map pin. */
+export const destinationFields: ItemField[] = [
+  { key: 'name', def: textDef(t('Name', 'الاسم'), { max: 80, required: true }) },
+  {
+    key: 'slug',
+    def: textDef(t('Address on the site', 'العنوان في الموقع'), {
+      localized: false,
+      max: 80,
+      required: true,
+      help: t(
+        'Its page is /destinations/<address>/. Lowercase English letters, digits and dashes.',
+        'صفحتها ‎/destinations/<العنوان>/‎. حروف إنجليزية صغيرة وأرقام وشرطات.',
+      ),
+    }),
+  },
+  {
+    key: 'category',
+    def: textDef(t('Category', 'الفئة'), {
+      max: 60,
+      required: true,
+      help: t(
+        'Groups destinations, e.g. "Beach & lake" or "Mountain".',
+        'تُجمع بها الوجهات، مثل «شاطئ وبحيرة» أو «جبال».',
+      ),
+    }),
+  },
+  { key: 'tagline', def: textDef(t('Tagline', 'سطر تعريفي'), { max: 160 }), optional: true },
+  { key: 'image', def: imageDef(t('Picture', 'الصورة'), true) },
+  { key: 'gallery', def: imagesDef(t('More pictures', 'صور إضافية'), 12) },
+  { key: 'summary', def: richDef(t('Summary', 'نبذة'), 3000) },
+  { key: 'cities', def: countryCityListDef },
+];
+
+/** An insight's page (/insights/<slug>/) and its card in lists (newest first). */
+export const insightFields: ItemField[] = [
+  { key: 'title', def: textDef(t('Title', 'العنوان'), { max: 160, required: true }) },
+  {
+    key: 'slug',
+    def: textDef(t('Address on the site', 'العنوان في الموقع'), {
+      localized: false,
+      max: 80,
+      required: true,
+      help: t(
+        'Its page is /insights/<address>/. Lowercase English letters, digits and dashes.',
+        'صفحته ‎/insights/<العنوان>/‎. حروف إنجليزية صغيرة وأرقام وشرطات.',
+      ),
+    }),
+  },
+  { key: 'category', def: textDef(t('Category', 'الفئة'), { max: 60, required: true }) },
+  {
+    key: 'date',
+    def: textDef(t('Date', 'التاريخ'), {
+      localized: false,
+      max: 10,
+      required: true,
+      help: t('As 2026-11-04. Lists show the newest first.', 'بصيغة 2026-11-04. تُعرض الأحدث أولاً.'),
+    }),
+  },
+  { key: 'image', def: imageDef(t('Picture', 'الصورة'), true) },
+  { key: 'excerpt', def: richDef(t('Excerpt', 'مقتطف'), 400) },
+  { key: 'body', def: richDef(t('Article', 'المقال'), 20000) },
+  { key: 'author', def: textDef(t('Author', 'الكاتب'), { max: 80 }), optional: true },
 ];
 
 export const propertyFields = (projects: readonly Project[], agents: readonly Agent[] = []): ItemField[] => [

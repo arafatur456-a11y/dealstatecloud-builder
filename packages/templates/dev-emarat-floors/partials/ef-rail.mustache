@@ -1,0 +1,23 @@
+<aside class="ef-rail" aria-label="{{t.efRail}}">
+  {{#site.contact}}
+  {{#whatsappHref}}<a class="ef-rail__btn ef-rail__btn--wa" href="{{whatsappHref}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg><span class="ef-rail__label">{{t.efWhatsapp}}</span></a>{{/whatsappHref}}
+  <button class="ef-rail__btn" type="button" data-dialog-open="ef-call"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg><span class="ef-rail__label">{{t.efCall}}</span></button>
+  {{/site.contact}}
+  {{#site.social}}<a class="ef-rail__btn ef-rail__btn--social" href="{{url}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-{{network}}"></use></svg><span class="ef-rail__label">{{label}}</span></a>{{/site.social}}
+</aside>
+{{#site.contact}}
+<dialog class="ef-drawer" id="ef-call" aria-labelledby="ef-call-title">
+  <div class="ef-drawer__inner">
+    <button class="ef-drawer__close" type="button" data-dialog-close aria-label="{{t.efClose}}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3 3 15" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    <p class="ef-eyebrow">{{t.efCallEyebrow}}</p>
+    <h2 id="ef-call-title">{{t.efCallTitle}}</h2>
+    <p>{{t.efCallText}}</p>
+    <ul class="ef-drawer__list">
+      <li><a class="ef-drawer__row" href="{{phoneHref}}"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg><span><small>{{t.efCallNow}}</small><bdi class="num">{{phoneDisplay}}</bdi></span></a></li>
+      {{#whatsappHref}}<li><a class="ef-drawer__row" href="{{whatsappHref}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg><span><small>{{t.efWhatsapp}}</small><bdi class="num">{{whatsappDisplay}}</bdi></span></a></li>{{/whatsappHref}}
+      {{#hours}}<li class="ef-drawer__row"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg><span><small>{{t.efHours}}</small>{{hours}}</span></li>{{/hours}}
+    </ul>
+    {{#site.links.enquire}}<a class="btn ef-btn" href="{{url}}#callback">{{t.efCallForm}} <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{{/site.links.enquire}}
+  </div>
+</dialog>
+{{/site.contact}}

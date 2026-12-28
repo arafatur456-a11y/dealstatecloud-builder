@@ -8,6 +8,7 @@ import {
   mediaRefSchema,
   nonNegative,
   periodSchema,
+  isoDateSchema,
   emailSchema,
   phoneSchema,
   slugSchema,
@@ -285,12 +286,52 @@ export const countrySchema = z.strictObject({
 });
 export type Country = z.infer<typeof countrySchema>;
 
+/**
+ * Holiday-home destinations a developer builds in, each with a page at /<lang>/destinations/<slug>/: a category
+ * (e.g. "Beach & lake"), pictures, a summary and the cities it covers. Like a country, its page lists the
+ * projects and listings in those cities (matched by the city's English name).
+ */
+export const destinationSchema = z.strictObject({
+  slug: slugSchema,
+  name: localizedText(80),
+  /** The kind of place, used to group destinations, e.g. "Beach & lake" or "Mountain". */
+  category: localizedText(60),
+  tagline: localizedText(160).optional(),
+  summary: localizedText(3000),
+  image: mediaRefSchema,
+  gallery: z.array(mediaRefSchema).max(12).default([]),
+  cities: z
+    .array(z.strictObject({ name: localizedText(80) }))
+    .max(20)
+    .default([]),
+  geo: geoSchema,
+});
+export type Destination = z.infer<typeof destinationSchema>;
+
+/**
+ * Articles (news, guides, market notes), each with a page at /<lang>/insights/<slug>/. Lists show the newest
+ * first. The body is plain text: a blank line starts a paragraph.
+ */
+export const insightSchema = z.strictObject({
+  slug: slugSchema,
+  title: localizedText(160),
+  category: localizedText(60),
+  date: isoDateSchema,
+  excerpt: localizedText(400),
+  body: localizedText(20000),
+  image: mediaRefSchema,
+  author: localizedText(80).optional(),
+});
+export type Insight = z.infer<typeof insightSchema>;
+
 export const siteContentSchema = z
   .strictObject({
     properties: z.array(propertySchema).max(5000).default([]),
     projects: z.array(projectSchema).max(200).default([]),
     agents: z.array(agentSchema).max(200).default([]),
     countries: z.array(countrySchema).max(60).default([]),
+    destinations: z.array(destinationSchema).max(60).default([]),
+    insights: z.array(insightSchema).max(500).default([]),
   })
   .superRefine((content, ctx) => {
     const unique = <T>(items: T[], key: (item: T) => string | number, path: string, field: string) => {
@@ -307,6 +348,8 @@ export const siteContentSchema = z
     unique(content.projects, (p) => p.slug, 'projects', 'slug');
     unique(content.agents, (a) => a.slug, 'agents', 'slug');
     unique(content.countries, (c) => c.slug, 'countries', 'slug');
+    unique(content.destinations, (d) => d.slug, 'destinations', 'slug');
+    unique(content.insights, (i) => i.slug, 'insights', 'slug');
     const agents = new Set(content.agents.map((agent) => agent.slug));
     content.properties.forEach((property, index) => {
       if (property.agent && !agents.has(property.agent))

@@ -1,0 +1,22 @@
+<section class="ef-entry ef-entry--{{data.length}}" id="{{uid}}" data-stage data-stage-preview="{{data.preview}}" aria-labelledby="{{uid}}-title">
+  <div class="ef-entry__stage">
+    <div class="ef-entry__layer ef-entry__ext"><img src="{{data.exterior}}" alt="{{data.exteriorAlt}}" width="2000" height="1250" fetchpriority="high"></div>
+    <div class="ef-entry__copy ef-entry__copy--1">
+      {{#data.eyebrow}}<p class="ef-eyebrow">{{data.eyebrow}}</p>{{/data.eyebrow}}
+      <h1 class="ef-entry__title" id="{{uid}}-title">{{data.title}}</h1>
+      {{#data.cue}}<p class="ef-entry__cue"><span class="ef-entry__mouse" aria-hidden="true"></span>{{data.cue}}</p>{{/data.cue}}
+    </div>
+    <div class="ef-entry__layer ef-entry__fac"><img src="{{data.facade}}" alt="{{data.facadeAlt}}" width="2000" height="1250" decoding="async"></div>
+    <div class="ef-entry__copy ef-entry__copy--2">
+      {{#data.facadeTitle}}<p class="ef-entry__line ef-entry__line--a">{{data.facadeTitle}}</p>{{/data.facadeTitle}}
+      {{#data.facadeText}}<p class="ef-entry__line ef-entry__line--b">{{data.facadeText}}</p>{{/data.facadeText}}
+    </div>
+    <div class="ef-entry__layer ef-entry__int"><img src="{{data.interior}}" alt="{{data.interiorAlt}}" width="2000" height="1250" decoding="async"></div>
+    <div class="ef-entry__copy ef-entry__copy--3">
+      {{#data.interiorTitle}}<h2 class="ef-entry__title ef-entry__title--in">{{data.interiorTitle}}</h2>{{/data.interiorTitle}}
+      {{#data.interiorText}}<p class="ef-entry__text">{{data.interiorText}}</p>{{/data.interiorText}}
+      {{#data.cta}}<a class="btn ef-btn" href="{{href}}">{{label}} <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{{/data.cta}}
+    </div>
+    <ol class="ef-entry__steps" aria-hidden="true"><li></li><li></li><li></li></ol>
+  </div>
+</section>

@@ -1,0 +1,50 @@
+<section class="section ef-res-section" id="{{uid}}">
+  <div class="container">
+    <div class="ef-row-head">
+      <div>
+        {{#data.eyebrow}}<p class="ef-eyebrow" data-reveal>{{data.eyebrow}}</p>{{/data.eyebrow}}
+        {{#data.title}}<h2 class="ef-h2" data-reveal>{{data.title}}</h2>{{/data.title}}
+        {{#data.intro}}<p class="ef-lead" data-reveal>{{data.intro}}</p>{{/data.intro}}
+      </div>
+      {{#data.enquire}}<a class="ef-pill ef-pill--line" href="{{href}}" data-reveal>{{label}} <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{{/data.enquire}}
+    </div>
+    <div class="ef-res" data-toggle-group="tabs">
+      <div class="ef-res__tabs" role="group" aria-label="{{t.efChooseProject}}">
+        {{#data.items}}<button class="ef-res__tab" type="button" data-toggle="{{slug}}" aria-pressed="false" aria-controls="{{uid}}-{{slug}}"><span>{{name}}</span><small>{{statusLabel}}</small></button>{{/data.items}}
+      </div>
+      {{#data.items}}
+      <article class="ef-res__panel" id="{{uid}}-{{slug}}" data-toggle-panel="{{slug}}" aria-labelledby="{{uid}}-{{slug}}-name">
+        <div class="ef-res__media">
+          <img src="{{cover}}" alt="" loading="lazy" width="1600" height="1000">
+          <span class="ef-badge ef-badge--{{status}}">{{statusLabel}}</span>
+        </div>
+        <div class="ef-res__body">
+          <p class="ef-res__loc"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg>{{location}}</p>
+          <h3 class="ef-res__name" id="{{uid}}-{{slug}}-name">{{name}}</h3>
+          <p class="ef-res__summary">{{summary}}</p>
+          <dl class="ef-res__facts">
+            {{#handover}}<div><dt>{{t.efHandover}}</dt><dd><bdi class="num">{{handover}}</bdi></dd></div>{{/handover}}
+            {{#bedroomsRange}}<div><dt>{{t.efBedrooms}}</dt><dd><bdi class="num">{{bedroomsRange}}</bdi></dd></div>{{/bedroomsRange}}
+            {{#startingPrice}}<div><dt>{{t.efStartingPrice}}</dt><dd><bdi class="num" data-price-sar="{{startingPriceValue}}">{{startingPrice}}</bdi></dd></div>{{/startingPrice}}
+            {{#hasUnits}}<div><dt>{{t.efAvailability}}</dt><dd><bdi class="num">{{availability.availableLabel}}</bdi> / <bdi class="num">{{availability.totalLabel}}</bdi></dd></div>{{/hasUnits}}
+          </dl>
+          {{#hasUnitTypes}}
+          <div class="ef-matrix-wrap" tabindex="0" role="region" aria-label="{{t.efMatrixCaption}} {{name}}">
+            <table class="ef-matrix">
+              <caption class="visually-hidden">{{t.efMatrixCaption}} {{name}}</caption>
+              <thead><tr><th scope="col">{{t.efResidence}}</th><th scope="col">{{t.efBedrooms}}</th><th scope="col">{{t.efArea}}</th><th scope="col">{{t.efStartingPrice}}</th><th scope="col">{{t.efAvailability}}</th></tr></thead>
+              <tbody>
+                {{#unitTypes}}
+                <tr{{#soldOut}} class="is-sold"{{/soldOut}}><th scope="row">{{label}}</th><td><bdi class="num">{{bedroomsLabel}}</bdi></td><td><bdi class="num">{{areaLabel}}</bdi></td><td>{{#fromPrice}}<bdi class="num" data-price-sar="{{fromPrice}}">{{fromPriceLabel}}</bdi>{{/fromPrice}}{{^fromPrice}}<span aria-label="{{t.efOnRequest}}">—</span>{{/fromPrice}}</td><td><bdi class="num">{{availableLabel}}</bdi></td></tr>
+                {{/unitTypes}}
+              </tbody>
+            </table>
+          </div>
+          {{/hasUnitTypes}}
+          <a class="btn ef-btn" href="{{url}}">{{data.viewLabel}}<span class="visually-hidden"> – {{name}}</span> <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        </div>
+      </article>
+      {{/data.items}}
+    </div>
+  </div>
+</section>

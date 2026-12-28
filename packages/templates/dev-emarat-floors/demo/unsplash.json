@@ -1,0 +1,345 @@
+{
+  "queries": {
+    "tower": {
+      "query": "modern luxury residential tower exterior",
+      "orientation": "landscape"
+    },
+    "facade": {
+      "query": "apartment building facade windows balconies",
+      "orientation": "landscape"
+    },
+    "living": {
+      "query": "sunlit luxury living room large windows",
+      "orientation": "landscape"
+    },
+    "bedroom": {
+      "query": "luxury bedroom interior minimal",
+      "orientation": "landscape"
+    },
+    "kitchen": {
+      "query": "luxury kitchen marble interior",
+      "orientation": "landscape"
+    },
+    "bath": {
+      "query": "luxury bathroom marble interior",
+      "orientation": "portrait"
+    },
+    "dining": {
+      "query": "modern dining room interior luxury",
+      "orientation": "landscape"
+    },
+    "materials": {
+      "query": "interior design material samples wood marble",
+      "orientation": "portrait"
+    },
+    "mountain": {
+      "query": "green mountains mist terraces village",
+      "orientation": "landscape"
+    },
+    "beach": {
+      "query": "turquoise lagoon beach coast desert",
+      "orientation": "landscape"
+    },
+    "skyline": {
+      "query": "riyadh skyline",
+      "orientation": "landscape"
+    },
+    "construction": {
+      "query": "construction site tower crane building",
+      "orientation": "landscape"
+    },
+    "architect": {
+      "query": "architect drawing plans desk",
+      "orientation": "landscape"
+    },
+    "office": {
+      "query": "modern office workspace",
+      "orientation": "landscape"
+    },
+    "lobby": {
+      "query": "luxury residential lobby interior",
+      "orientation": "landscape"
+    }
+  },
+  "slots": {
+    "hero/exterior.jpg": {
+      "id": "wRduPx2dMck",
+      "width": 2000,
+      "height": 1250,
+      "alt": {
+        "en": "A slender residential tower with curved white balconies against a pale sky",
+        "ar": "برج سكني نحيل بشرفات بيضاء منحنية أمام سماء صافية"
+      }
+    },
+    "hero/facade.jpg": {
+      "id": "Z0NqAvbCI2Y",
+      "width": 2000,
+      "height": 1250,
+      "alt": {
+        "en": "Rows of tall windows and white balconies on a residential facade",
+        "ar": "صفوف من النوافذ الطويلة والشرفات البيضاء على واجهة سكنية"
+      }
+    },
+    "hero/interior.jpg": {
+      "id": "M_Xd4ddcyNk",
+      "width": 2000,
+      "height": 1250,
+      "alt": {
+        "en": "A sunlit living room with pale sofas and tall black-framed windows",
+        "ar": "غرفة معيشة مشمسة بأرائك فاتحة ونوافذ طويلة بإطارات سوداء"
+      }
+    },
+    "interiors/living.jpg": {
+      "id": "95UK5aVgx54",
+      "width": 1000,
+      "height": 1250,
+      "alt": {
+        "en": "A double-height living room with a fireplace wall and garden windows",
+        "ar": "غرفة معيشة بارتفاع مزدوج بجدار مدفأة ونوافذ على الحديقة"
+      }
+    },
+    "interiors/bedroom.jpg": {
+      "id": "0tVimluL_ls",
+      "width": 1000,
+      "height": 1250,
+      "alt": {
+        "en": "A calm bedroom with an arched oak headboard and soft cove lighting",
+        "ar": "غرفة نوم هادئة بلوح سرير مقوّس من خشب البلوط وإضاءة ناعمة"
+      }
+    },
+    "interiors/kitchen.jpg": {
+      "id": "aoMmn5tDLLA",
+      "width": 1000,
+      "height": 1250,
+      "alt": {
+        "en": "A marble kitchen with a waterfall island and brass bar stools",
+        "ar": "مطبخ رخامي بجزيرة متدفقة ومقاعد نحاسية"
+      }
+    },
+    "interiors/dining.jpg": {
+      "id": "0Sap6T1DVjo",
+      "width": 1000,
+      "height": 1250,
+      "alt": {
+        "en": "A white dining room under a chandelier, open to the hallway",
+        "ar": "غرفة طعام بيضاء تحت ثريا مفتوحة على الممر"
+      }
+    },
+    "interiors/bath.jpg": {
+      "id": "Ns3T2jCfQFk",
+      "width": 1000,
+      "height": 1250,
+      "alt": {
+        "en": "A freestanding bathtub on marble floors beside a tall window",
+        "ar": "حوض استحمام قائم على أرضية رخامية بجانب نافذة طويلة"
+      }
+    },
+    "customize/marble-oak.jpg": {
+      "id": "TaZkfxaNFv0",
+      "width": 900,
+      "height": 1200,
+      "alt": {
+        "en": "Samples of veined marble, oak and stone laid side by side",
+        "ar": "عينات من الرخام المعرّق وخشب البلوط والحجر جنباً إلى جنب"
+      }
+    },
+    "customize/samples.jpg": {
+      "id": "658TyhDubS4",
+      "width": 900,
+      "height": 1200,
+      "alt": {
+        "en": "Finish samples of dark metal, white marble and speckled stone",
+        "ar": "عينات تشطيب من المعدن الداكن والرخام الأبيض والحجر المنقّط"
+      }
+    },
+    "customize/swatches.jpg": {
+      "id": "pdCTX1harH4",
+      "width": 900,
+      "height": 1200,
+      "alt": {
+        "en": "A hand fanning out paint swatches in warm neutral tones",
+        "ar": "يد تفرد عينات ألوان بدرجات محايدة دافئة"
+      }
+    },
+    "customize/panelling.jpg": {
+      "id": "efi-aJ-0qVs",
+      "width": 900,
+      "height": 1200,
+      "alt": {
+        "en": "A bedroom wall clad in dark walnut panels",
+        "ar": "جدار غرفة نوم مكسو بألواح الجوز الداكن"
+      }
+    },
+    "projects/c2.jpg": {
+      "id": "GXiOp0SMz0A",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A dark-glass residential tower rising above trees",
+        "ar": "برج سكني بزجاج داكن يرتفع فوق الأشجار"
+      }
+    },
+    "projects/c5.jpg": {
+      "id": "AHNlf29SmLU",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A round white tower wrapped in continuous balconies",
+        "ar": "برج أبيض دائري تحيط به شرفات متصلة"
+      }
+    },
+    "projects/e4.jpg": {
+      "id": "1nm8Xy__QwI",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A tower of stacked, shifted white floors with deep terraces",
+        "ar": "برج من طوابق بيضاء متراكبة ومزاحة بشرفات عميقة"
+      }
+    },
+    "projects/ea04.jpg": {
+      "id": "q-uUxBEoqeo",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A warm stone residential building framed by palm trees at golden hour",
+        "ar": "مبنى سكني بحجر دافئ تحيط به أشجار النخيل وقت الغروب"
+      }
+    },
+    "projects/gallery-lounge.jpg": {
+      "id": "CD82Vz6uEiI",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A lounge with rounded caramel armchairs facing a garden window",
+        "ar": "صالة بمقاعد دائرية بلون الكراميل تطل على نافذة الحديقة"
+      }
+    },
+    "projects/gallery-family.jpg": {
+      "id": "yQvGZRrnk30",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A wide family room with white sofas and a fireplace",
+        "ar": "غرفة عائلية واسعة بأرائك بيضاء ومدفأة"
+      }
+    },
+    "destinations/mountain.jpg": {
+      "id": "hbdAROET19k",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "Houses on a green mountainside wrapped in low cloud",
+        "ar": "منازل على سفح جبل أخضر يلفّه سحاب منخفض"
+      }
+    },
+    "destinations/mountain-valley.jpg": {
+      "id": "WN6AvYizwa8",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "Mist drifting over steep green terraces",
+        "ar": "ضباب ينساب فوق مدرجات خضراء شديدة الانحدار"
+      }
+    },
+    "destinations/coast.jpg": {
+      "id": "aAle6-MeGQY",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A desert dune meeting a calm turquoise sea",
+        "ar": "كثيب صحراوي يلتقي ببحر فيروزي هادئ"
+      }
+    },
+    "destinations/coast-bay.jpg": {
+      "id": "XsBIRkXQbA4",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A white sand spit curving into clear turquoise water below rocky hills",
+        "ar": "لسان رملي أبيض ينحني في مياه فيروزية صافية أسفل تلال صخرية"
+      }
+    },
+    "location.jpg": {
+      "id": "_UxsPARhtOg",
+      "width": 2000,
+      "height": 1000,
+      "alt": {
+        "en": "A city tower silhouetted against a warm orange evening sky",
+        "ar": "برج في المدينة يظهر ظله أمام سماء مسائية برتقالية دافئة"
+      }
+    },
+    "insights/cranes.jpg": {
+      "id": "5AmT_FPF5Jo",
+      "width": 1200,
+      "height": 800,
+      "alt": {
+        "en": "Tower cranes over a building site at sunset",
+        "ar": "رافعات برجية فوق موقع بناء عند الغروب"
+      }
+    },
+    "insights/structure.jpg": {
+      "id": "7Nury9JUjFE",
+      "width": 1200,
+      "height": 800,
+      "alt": {
+        "en": "A concrete frame rising floor by floor beside a crane",
+        "ar": "هيكل خرساني يرتفع طابقاً بعد طابق بجانب رافعة"
+      }
+    },
+    "insights/sketch.jpg": {
+      "id": "5BQFKcQrciI",
+      "width": 1200,
+      "height": 800,
+      "alt": {
+        "en": "A pencil sketch of a floor plan with yellow markers",
+        "ar": "رسم بالقلم الرصاص لمخطط طابق مع أقلام تحديد صفراء"
+      }
+    },
+    "insights/lobby.jpg": {
+      "id": "pt0nGH-NvoA",
+      "width": 1200,
+      "height": 800,
+      "alt": {
+        "en": "A marble reception desk in front of a walnut wall",
+        "ar": "مكتب استقبال رخامي أمام جدار من خشب الجوز"
+      }
+    },
+    "corporate/facade.jpg": {
+      "id": "MvufXbK0PC0",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A facade of staggered glass balconies seen from below",
+        "ar": "واجهة من شرفات زجاجية متدرجة من زاوية منخفضة"
+      }
+    },
+    "corporate/drafting.jpg": {
+      "id": "HtBlQdxfG9k",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "An architect drafting a plan with a pencil and ruler",
+        "ar": "مهندس معماري يرسم مخططاً بالقلم والمسطرة"
+      }
+    },
+    "careers.jpg": {
+      "id": "Ugnm0F4e00U",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "An open-plan office with rows of desks under linear lights",
+        "ar": "مكتب مفتوح بصفوف من المكاتب تحت إضاءة خطية"
+      }
+    },
+    "lobby.jpg": {
+      "id": "Ey3xBOzagPY",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A double-height lobby with a lit screen wall and lounge chairs",
+        "ar": "ردهة بارتفاع مزدوج بجدار مضاء ومقاعد استراحة"
+      }
+    }
+  }
+}

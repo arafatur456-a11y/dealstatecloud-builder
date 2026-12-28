@@ -35,11 +35,15 @@ final class Admin {
 		add_action( 'add_meta_boxes_' . Model::PROJECT, array( self::class, 'project_boxes' ) );
 		add_action( 'add_meta_boxes_' . Model::AGENT, array( self::class, 'agent_boxes' ) );
 		add_action( 'add_meta_boxes_' . Model::COUNTRY, array( self::class, 'country_boxes' ) );
+		add_action( 'add_meta_boxes_' . Model::DESTINATION, array( self::class, 'destination_boxes' ) );
+		add_action( 'add_meta_boxes_' . Model::INSIGHT, array( self::class, 'insight_boxes' ) );
 		add_filter( 'wp_insert_post_data', array( self::class, 'before_save' ), 10, 2 );
 		add_action( 'save_post_' . Model::PROPERTY, array( self::class, 'after_save' ), 10, 2 );
 		add_action( 'save_post_' . Model::PROJECT, array( self::class, 'after_save' ), 10, 2 );
 		add_action( 'save_post_' . Model::AGENT, array( self::class, 'after_save' ), 10, 2 );
 		add_action( 'save_post_' . Model::COUNTRY, array( self::class, 'after_save' ), 10, 2 );
+		add_action( 'save_post_' . Model::DESTINATION, array( self::class, 'after_save' ), 10, 2 );
+		add_action( 'save_post_' . Model::INSIGHT, array( self::class, 'after_save' ), 10, 2 );
 		add_action( 'admin_notices', array( self::class, 'notices' ) );
 		add_filter( 'redirect_post_location', array( self::class, 'redirect' ), 10, 2 );
 		add_action( 'pre_get_posts', array( self::class, 'hide_units' ) );
@@ -53,7 +57,7 @@ final class Admin {
 	 */
 	public static function assets( $hook ): void {
 		$screen = get_current_screen();
-		if ( ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) || ! $screen || ! in_array( $screen->post_type, array( Model::PROPERTY, Model::PROJECT, Model::AGENT, Model::COUNTRY ), true ) ) {
+		if ( ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) || ! $screen || ! in_array( $screen->post_type, array( Model::PROPERTY, Model::PROJECT, Model::AGENT, Model::COUNTRY, Model::DESTINATION, Model::INSIGHT ), true ) ) {
 			return;
 		}
 		wp_enqueue_media();
@@ -633,6 +637,131 @@ final class Admin {
 	}
 
 	/**
+	 * The destination editor's boxes.
+	 */
+	public static function destination_boxes(): void {
+		add_meta_box( 'dsb-destination', __( 'Destination page', 'dealstate' ), array( self::class, 'destination_box' ), null, 'normal', 'high' );
+		add_meta_box( 'dsb-destination-cities', __( 'Cities covered', 'dealstate' ), array( self::class, 'destination_cities_box' ), null, 'normal', 'default' );
+	}
+
+	/**
+	 * The insight editor's box.
+	 */
+	public static function insight_boxes(): void {
+		add_meta_box( 'dsb-insight', __( 'Article', 'dealstate' ), array( self::class, 'insight_box' ), null, 'normal', 'high' );
+	}
+
+	/**
+	 * The destination or insight being edited, or an empty one.
+	 *
+	 * @param string   $type Post type.
+	 * @param \WP_Post $post Post.
+	 * @return array
+	 */
+	private static function entry( string $type, $post ): array {
+		$spec = Model::ENTRIES[ $type ];
+		if ( 'auto-draft' === $post->post_status || ! metadata_exists( 'post', $post->ID, $spec['fields'][ $spec['title'] ] ) ) {
+			$empty = array(
+				'en' => '',
+				'ar' => '',
+			);
+			$item  = array(
+				'slug'  => '',
+				'image' => '',
+			);
+			foreach ( $spec['texts'] as $key ) {
+				$item[ $key ] = $empty;
+			}
+			return Model::DESTINATION === $type
+				? $item + array(
+					'gallery' => array(),
+					'cities'  => array(),
+					'geo'     => array(
+						'lat' => '',
+						'lng' => '',
+					),
+				)
+				: $item + array( 'date' => gmdate( 'Y-m-d' ) );
+		}
+		$item = Store::entry( $type, $post );
+		foreach ( $spec['texts'] as $key ) {
+			$item[ $key ] = $item[ $key ] ?? array(
+				'en' => '',
+				'ar' => '',
+			);
+		}
+		return $item;
+	}
+
+	/**
+	 * A destination's details: its page at /<lang>/destinations/<slug>/, its card and its map pin.
+	 *
+	 * @param \WP_Post $post Post.
+	 */
+	public static function destination_box( $post ): void {
+		$d = self::entry( Model::DESTINATION, $post );
+		wp_nonce_field( 'dsb_save_' . $post->ID, self::NONCE );
+		echo '<input type="hidden" name="dsb_form" value="' . esc_attr( Model::DESTINATION ) . '">';
+		echo '<div class="dsb-form">';
+		self::text_pair( 'dsb[name]', __( 'Name', 'dealstate' ), $d['name'], false, 80, true );
+		self::text_pair( 'dsb[category]', __( 'Category (e.g. Beach & lake)', 'dealstate' ), $d['category'], false, 60, true );
+		self::text_pair( 'dsb[tagline]', __( 'Tagline', 'dealstate' ), $d['tagline'], false, 160 );
+		self::text_pair( 'dsb[summary]', __( 'Summary', 'dealstate' ), $d['summary'], true, 3000, true );
+		self::media_single( 'dsb[image]', __( 'Picture', 'dealstate' ), $d['image'] );
+		self::media_list( 'dsb[gallery]', __( 'More pictures', 'dealstate' ), $d['gallery'] );
+		echo '<div class="dsb-grid">';
+		self::input( 'dsb[lat]', __( 'Map pin latitude', 'dealstate' ), $d['geo']['lat'], array( 'inputmode' => 'decimal', 'dir' => 'ltr', 'placeholder' => '18.22' ) );
+		self::input( 'dsb[lng]', __( 'Map pin longitude', 'dealstate' ), $d['geo']['lng'], array( 'inputmode' => 'decimal', 'dir' => 'ltr', 'placeholder' => '42.50' ) );
+		self::input( 'dsb[slug]', __( 'Address (slug)', 'dealstate' ), $d['slug'], array( 'placeholder' => __( 'From the English name', 'dealstate' ) ) );
+		echo '</div>';
+		echo '</div>';
+	}
+
+	/**
+	 * The cities a destination covers: its page lists the projects and listings in them.
+	 *
+	 * @param \WP_Post $post Post.
+	 */
+	public static function destination_cities_box( $post ): void {
+		$d = self::entry( Model::DESTINATION, $post );
+		echo '<div class="dsb-form">';
+		self::repeater(
+			'cities',
+			array( __( 'City (English)', 'dealstate' ), __( 'المدينة (عربي)', 'dealstate' ) ),
+			$d['cities'],
+			static function ( string $n, array $row ): void {
+				self::cell_input( $n . '[name][en]', $row['name']['en'] ?? '' );
+				self::cell_input( $n . '[name][ar]', $row['name']['ar'] ?? '', array( 'dir' => 'rtl', 'lang' => 'ar' ) );
+			}
+		);
+		echo '<p class="description">' . esc_html__( 'Use the city names of your projects and listings: the page shows the ones in these cities.', 'dealstate' ) . '</p>';
+		echo '</div>';
+	}
+
+	/**
+	 * An insight (article): its card and its page at /<lang>/insights/<slug>/.
+	 *
+	 * @param \WP_Post $post Post.
+	 */
+	public static function insight_box( $post ): void {
+		$i = self::entry( Model::INSIGHT, $post );
+		wp_nonce_field( 'dsb_save_' . $post->ID, self::NONCE );
+		echo '<input type="hidden" name="dsb_form" value="' . esc_attr( Model::INSIGHT ) . '">';
+		echo '<div class="dsb-form">';
+		self::text_pair( 'dsb[title]', __( 'Title', 'dealstate' ), $i['title'], false, 160, true );
+		self::text_pair( 'dsb[category]', __( 'Category (e.g. Market update)', 'dealstate' ), $i['category'], false, 60, true );
+		self::text_pair( 'dsb[excerpt]', __( 'Excerpt', 'dealstate' ), $i['excerpt'], true, 400, true );
+		self::text_pair( 'dsb[body]', __( 'Article (a blank line starts a paragraph)', 'dealstate' ), $i['body'], true, 20000, true );
+		self::text_pair( 'dsb[author]', __( 'Author', 'dealstate' ), $i['author'], false, 80 );
+		self::media_single( 'dsb[image]', __( 'Picture', 'dealstate' ), $i['image'] );
+		echo '<div class="dsb-grid">';
+		self::input( 'dsb[date]', __( 'Date', 'dealstate' ), $i['date'], array( 'type' => 'date', 'dir' => 'ltr' ) );
+		self::input( 'dsb[slug]', __( 'Address (slug)', 'dealstate' ), $i['slug'], array( 'placeholder' => __( 'From the English title', 'dealstate' ) ) );
+		echo '</div>';
+		echo '</div>';
+	}
+
+	/**
 	 * Before WordPress writes the post: parse and check the form, and set the title, slug and status from it.
 	 *
 	 * @param array $data    Slashed post fields.
@@ -659,20 +788,31 @@ final class Admin {
 		$project = Model::PROJECT === $type;
 		$agent   = Model::AGENT === $type;
 		$country = Model::COUNTRY === $type;
-		$item    = $project ? Input::project( $form ) : ( $agent ? Input::agent( $form ) : ( $country ? Input::country( $form ) : Input::property( $form ) ) );
-		$text    = $project || $agent || $country ? $item['name'] : $item['title'];
+		$place   = Model::DESTINATION === $type;
+		$story   = Model::INSIGHT === $type;
+		$entry   = $place || $story;
+		if ( $entry ) {
+			$item = $place ? Input::destination( $form ) : Input::insight( $form );
+		} else {
+			$item = $project ? Input::project( $form ) : ( $agent ? Input::agent( $form ) : ( $country ? Input::country( $form ) : Input::property( $form ) ) );
+		}
+		$text    = $project || $agent || $country || $place ? $item['name'] : $item['title'];
 		$main    = Store::main_text( $text );
 		if ( '' === $item['slug'] ) {
 			$item['slug'] = sanitize_title( '' !== $text['en'] ? $text['en'] : $main );
 			if ( '' === $item['slug'] || ! preg_match( Validate::SLUG, $item['slug'] ) ) {
-				$item['slug'] = ( $project ? 'project-' : ( $agent ? 'agent-' : ( $country ? 'country-' : 'property-' ) ) ) . $id;
+				$item['slug'] = ( $entry ? ( $place ? 'destination-' : 'insight-' ) : ( $project ? 'project-' : ( $agent ? 'agent-' : ( $country ? 'country-' : 'property-' ) ) ) ) . $id;
 			}
 		}
-		$errors = $project ? Validate::project( $item ) : ( $agent ? Validate::agent( $item ) : ( $country ? Validate::country( $item ) : Validate::property( $item ) ) );
-		if ( ! $project && ! $agent && ! $country && isset( $item['project'] ) && ! get_page_by_path( $item['project'], OBJECT, Model::PROJECT ) ) {
+		if ( $entry ) {
+			$errors = $place ? Validate::destination( $item ) : Validate::insight( $item );
+		} else {
+			$errors = $project ? Validate::project( $item ) : ( $agent ? Validate::agent( $item ) : ( $country ? Validate::country( $item ) : Validate::property( $item ) ) );
+		}
+		if ( ! $project && ! $agent && ! $country && ! $entry && isset( $item['project'] ) && ! get_page_by_path( $item['project'], OBJECT, Model::PROJECT ) ) {
 			$errors[] = 'project: ' . __( 'No project has this address.', 'dealstate' );
 		}
-		if ( ! $project && ! $agent && ! $country && isset( $item['agent'] ) && ! get_page_by_path( $item['agent'], OBJECT, Model::AGENT ) ) {
+		if ( ! $project && ! $agent && ! $country && ! $entry && isset( $item['agent'] ) && ! get_page_by_path( $item['agent'], OBJECT, Model::AGENT ) ) {
 			$errors[] = 'agent: ' . __( 'No agent has this address.', 'dealstate' );
 		}
 		if ( $errors && in_array( $data['post_status'], array( 'publish', 'future', 'private' ), true ) ) {
@@ -707,6 +847,8 @@ final class Admin {
 			Store::agent_meta( $post_id, $pending['item'] );
 		} elseif ( Model::COUNTRY === $post->post_type ) {
 			Store::country_meta( $post_id, $pending['item'] );
+		} elseif ( isset( Model::ENTRIES[ $post->post_type ] ) ) {
+			Store::entry_meta( $post->post_type, $post_id, $pending['item'] );
 		} else {
 			Store::property_meta( $post_id, $pending['item'] );
 		}
@@ -723,7 +865,7 @@ final class Admin {
 	public static function notices(): void {
 		$screen = get_current_screen();
 		$post   = get_post();
-		if ( ! $screen || 'post' !== $screen->base || ! $post || ! in_array( $post->post_type, array( Model::PROPERTY, Model::PROJECT, Model::AGENT, Model::COUNTRY ), true ) ) {
+		if ( ! $screen || 'post' !== $screen->base || ! $post || ! in_array( $post->post_type, array( Model::PROPERTY, Model::PROJECT, Model::AGENT, Model::COUNTRY, Model::DESTINATION, Model::INSIGHT ), true ) ) {
 			return;
 		}
 		$errors = (array) get_post_meta( $post->ID, self::ERRORS, true );

@@ -350,6 +350,34 @@ final class Pages {
 				'en' => 'My account',
 				'ar' => 'حسابي',
 			),
+			'corporate'      => array(
+				'en' => 'Corporate',
+				'ar' => 'الشركة',
+			),
+			'upcoming'       => array(
+				'en' => 'Upcoming projects',
+				'ar' => 'المشاريع القادمة',
+			),
+			'careers'        => array(
+				'en' => 'Careers',
+				'ar' => 'الوظائف',
+			),
+			'media'          => array(
+				'en' => 'Media',
+				'ar' => 'المركز الإعلامي',
+			),
+			'enquire'        => array(
+				'en' => 'Enquire',
+				'ar' => 'استفسر',
+			),
+			'destination'    => array(
+				'en' => 'Destination page',
+				'ar' => 'صفحة الوجهة',
+			),
+			'insight'        => array(
+				'en' => 'Insight page',
+				'ar' => 'صفحة المقال',
+			),
 		);
 	}
 

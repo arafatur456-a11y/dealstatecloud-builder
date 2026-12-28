@@ -1,0 +1,16 @@
+<section class="section ef-miles" id="{{uid}}">
+  <div class="container">
+    {{#data.eyebrow}}<p class="ef-eyebrow" data-reveal>{{data.eyebrow}}</p>{{/data.eyebrow}}
+    {{#data.title}}<h2 class="ef-h2" data-reveal>{{data.title}}</h2>{{/data.title}}
+    {{#data.intro}}<p class="ef-lead" data-reveal>{{data.intro}}</p>{{/data.intro}}
+    <ol class="ef-miles__list" tabindex="0" aria-label="{{t.efTimeline}}">
+      {{#data.items}}
+      <li data-reveal>
+        <p class="ef-miles__year"><bdi class="num">{{year}}</bdi></p>
+        <h3>{{title}}</h3>
+        {{#text}}<p>{{text}}</p>{{/text}}
+      </li>
+      {{/data.items}}
+    </ol>
+  </div>
+</section>

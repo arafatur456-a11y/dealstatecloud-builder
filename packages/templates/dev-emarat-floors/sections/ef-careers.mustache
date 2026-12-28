@@ -1,0 +1,27 @@
+<section class="section ef-careers" id="{{uid}}">
+  <div class="container">
+    {{#data.eyebrow}}<p class="ef-eyebrow" data-reveal>{{data.eyebrow}}</p>{{/data.eyebrow}}
+    {{#data.title}}<h2 class="ef-h2" data-reveal>{{data.title}}</h2>{{/data.title}}
+    {{#data.intro}}<p class="ef-lead" data-reveal>{{data.intro}}</p>{{/data.intro}}
+    <ul class="ef-jobs" role="list">
+      {{#data.openings}}
+      <li class="ef-job" data-reveal>
+        <div>
+          <h3>{{title}}</h3>
+          <p class="ef-job__meta">{{#department}}<span>{{department}}</span>{{/department}}{{#location}}<span>{{location}}</span>{{/location}}{{#typeIs.full_time}}<span>{{t.efFullTime}}</span>{{/typeIs.full_time}}{{#typeIs.part_time}}<span>{{t.efPartTime}}</span>{{/typeIs.part_time}}{{#typeIs.contract}}<span>{{t.efContract}}</span>{{/typeIs.contract}}{{#typeIs.internship}}<span>{{t.efInternship}}</span>{{/typeIs.internship}}</p>
+          {{#summary}}<p>{{summary}}</p>{{/summary}}
+        </div>
+        {{#data.applyLabel}}<a class="ef-pill ef-pill--line" href="#{{uid}}-apply">{{data.applyLabel}}<span class="visually-hidden"> – {{title}}</span></a>{{/data.applyLabel}}
+      </li>
+      {{/data.openings}}
+    </ul>
+    {{#data.note}}<p class="ef-jobs__note">{{data.note}}</p>{{/data.note}}
+    {{#data.form}}
+    <div class="ef-careers__form" id="{{uid}}-apply">
+      <h3 class="ef-h3">{{#data.formTitle}}{{data.formTitle}}{{/data.formTitle}}{{^data.formTitle}}{{title}}{{/data.formTitle}}</h3>
+      {{#intro}}<p class="ef-callback__form-intro">{{intro}}</p>{{/intro}}
+      {{> lead-form}}
+    </div>
+    {{/data.form}}
+  </div>
+</section>

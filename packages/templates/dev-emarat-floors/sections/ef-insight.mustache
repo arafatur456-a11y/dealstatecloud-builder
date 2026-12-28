@@ -1,0 +1,21 @@
+{{#insight}}
+<article class="ef-article" id="{{uid}}">
+  <header class="ef-article__head container">
+    {{#site.links.media}}<a class="ef-link ef-link--back" href="{{url}}"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg> {{data.backLabel}}</a>{{/site.links.media}}
+    <p class="ef-post__meta"><span class="ef-post__cat">{{category}}</span><time datetime="{{date}}"><bdi class="num">{{dateLabel}}</bdi></time><bdi class="num">{{readingLabel}}</bdi></p>
+    <h1 class="ef-display">{{title}}</h1>
+    <p class="ef-lead">{{excerpt}}</p>
+    {{#author}}<p class="ef-article__author">{{t.efBy}} {{author}}</p>{{/author}}
+  </header>
+  <figure class="ef-article__figure"><img src="{{image}}" alt="" width="1200" height="800" fetchpriority="high"></figure>
+  <div class="container ef-article__body">
+    <div class="ef-prose">{{{bodyHtml}}}</div>
+    {{#data.ctaTitle}}
+    <aside class="ef-article__cta">
+      <p>{{data.ctaTitle}}</p>
+      {{#data.cta}}<a class="btn ef-btn" href="{{href}}">{{label}} <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{{/data.cta}}
+    </aside>
+    {{/data.ctaTitle}}
+  </div>
+</article>
+{{/insight}}

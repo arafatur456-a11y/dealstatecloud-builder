@@ -160,6 +160,18 @@ final class Locale {
 	}
 
 	/**
+	 * "2026-11-04" → "4 Nov 2026" / "4 نوفمبر 2026": the day, then the month and year as period() writes them
+	 * (Intl's day-month-year order in both languages).
+	 *
+	 * @param string $value Date.
+	 * @return string
+	 */
+	public function date( string $value ): string {
+		$parts = explode( '-', $value );
+		return $this->digits_of( (string) (int) ( $parts[2] ?? 1 ) ) . ' ' . $this->period( $parts[0] . '-' . ( $parts[1] ?? '01' ) );
+	}
+
+	/**
 	 * Fills {name} placeholders; unknown ones stay as they are.
 	 *
 	 * @param string               $template Template.

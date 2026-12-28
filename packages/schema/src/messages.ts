@@ -57,6 +57,7 @@ const catalog: Record<string, (p: Params) => LocalizedText> = {
     ),
   'dsb.semver': () => t('Use a version such as 1.0.0.', 'استخدم رقم إصدار مثل 1.0.0.'),
   'dsb.dateTime': () => t('Enter a date and time.', 'أدخل تاريخاً ووقتاً.'),
+  'dsb.date': () => t('Enter a date (2026-11-04).', 'أدخل تاريخاً (2026-11-04).'),
   'dsb.period': () => t('Use a month (2026-09) or a quarter (2028-Q4).', 'استخدم شهراً (2026-09) أو ربعاً (2028-Q4).'),
   'dsb.polygon': () =>
     t('Draw the area again (it needs at least 3 points).', 'ارسم المنطقة مرة أخرى (تحتاج 3 نقاط على الأقل).'),

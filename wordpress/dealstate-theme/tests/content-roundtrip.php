@@ -30,8 +30,10 @@ $content = $demo['content'];
 // The schema's default: a demo without agents has none.
 $content['agents']    = $content['agents'] ?? array();
 $content['countries'] = $content['countries'] ?? array();
+$content['destinations'] = $content['destinations'] ?? array();
+$content['insights']     = $content['insights'] ?? array();
 
-foreach ( get_posts( array( 'post_type' => array( Model::PROPERTY, Model::PROJECT, Model::AGENT, Model::COUNTRY ), 'post_status' => 'any', 'posts_per_page' => -1, 'fields' => 'ids' ) ) as $id ) {
+foreach ( get_posts( array( 'post_type' => array( Model::PROPERTY, Model::PROJECT, Model::AGENT, Model::COUNTRY, Model::DESTINATION, Model::INSIGHT ), 'post_status' => 'any', 'posts_per_page' => -1, 'fields' => 'ids' ) ) as $id ) {
 	wp_delete_post( $id, true );
 }
 
@@ -67,6 +69,20 @@ foreach ( $content['countries'] as $i => $country ) {
 		$fail( "country {$country['slug']}: " . implode( '; ', $errors ) );
 	}
 	Store::save_country( $country + array( '_order' => $i ) );
+}
+foreach ( $content['destinations'] as $i => $destination ) {
+	$errors = Validate::destination( $destination );
+	if ( $errors ) {
+		$fail( "destination {$destination['slug']}: " . implode( '; ', $errors ) );
+	}
+	Store::save_entry( Model::DESTINATION, $destination + array( '_order' => $i ) );
+}
+foreach ( $content['insights'] as $i => $insight ) {
+	$errors = Validate::insight( $insight );
+	if ( $errors ) {
+		$fail( "insight {$insight['slug']}: " . implode( '; ', $errors ) );
+	}
+	Store::save_entry( Model::INSIGHT, $insight + array( '_order' => $i ) );
 }
 
 $back = Store::site_content();
@@ -145,4 +161,4 @@ if ( $out ) {
 if ( $failures ) {
 	WP_CLI::error( "$design: " . count( $failures ) . " failure(s)\n" . implode( "\n", $failures ) );
 }
-WP_CLI::success( sprintf( '%s: %d listings, %d projects, %d units, %d agents, %d countries round-trip; %d ERP records', $design, count( $content['properties'] ), count( $content['projects'] ), $units, count( $content['agents'] ), count( $content['countries'] ), $records ) );
+WP_CLI::success( sprintf( '%s: %d listings, %d projects, %d units, %d agents, %d countries, %d destinations, %d insights round-trip; %d ERP records', $design, count( $content['properties'] ), count( $content['projects'] ), $units, count( $content['agents'] ), count( $content['countries'] ), count( $content['destinations'] ), count( $content['insights'] ), $records ) );

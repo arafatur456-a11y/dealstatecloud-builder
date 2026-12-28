@@ -2,6 +2,7 @@ import { pageContext } from './core';
 import { initCarousels } from './modules/carousel';
 import { initCounters } from './modules/counter';
 import { initCurrency } from './modules/currency';
+import { initDialogs } from './modules/dialog';
 import { initDoors } from './modules/door';
 import { initFavourites } from './modules/favourites';
 import { initForms } from './modules/forms';
@@ -15,6 +16,7 @@ import { initMenus } from './modules/menu';
 import { initFinance, initMortgage, initPaymentPlans, initValuator } from './modules/calculators';
 import { initParallax } from './modules/parallax';
 import { initReveal } from './modules/reveal';
+import { initStages } from './modules/stage';
 import { initTilt } from './modules/tilt';
 import { initRoutes, initToggles } from './modules/toggle';
 
@@ -47,6 +49,8 @@ function start(): void {
     ['lightbox', () => initLightbox(ctx)],
     ['forms', () => initForms(ctx)],
     ['doors', () => initDoors()],
+    ['stages', () => initStages()],
+    ['dialogs', () => initDialogs()],
     ['currency', () => initCurrency(ctx)],
     ['favourites', () => initFavourites()],
     ['toggles', () => initToggles()],
@@ -80,6 +84,8 @@ function refresh(root: ParentNode): void {
     ['magnetic', () => initMagnetic(root)],
     ['menus', () => initMenus(root)],
     ['doors', () => initDoors(root)],
+    ['stages', () => initStages(root)],
+    ['dialogs', () => initDialogs(root)],
     ['currency', () => initCurrency(ctx, root)],
     ['favourites', () => initFavourites(root)],
     ['toggles', () => initToggles(root)],

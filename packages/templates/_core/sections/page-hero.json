@@ -19,7 +19,12 @@
     "knowledge",
     "reviews",
     "account",
-    "country"
+    "country",
+    "corporate",
+    "upcoming",
+    "careers",
+    "media",
+    "enquire"
   ],
   "fields": {
     "eyebrow": {

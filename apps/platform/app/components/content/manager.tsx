@@ -9,10 +9,14 @@ import {
   agentSchema,
   countrySchema,
   describeIssue,
+  destinationSchema,
+  insightSchema,
   projectSchema,
   propertySchema,
   type Agent,
   type Country,
+  type Destination,
+  type Insight,
   type PageKey,
   type Problem,
   type Project,
@@ -25,6 +29,8 @@ import { contentT, type CT } from '../../../lib/content-i18n';
 import {
   blankAgent,
   blankCountry,
+  blankDestination,
+  blankInsight,
   blankProject,
   blankProperty,
   itemPagePath,
@@ -36,6 +42,7 @@ import { MediaLibrary } from '../builder/media-library';
 import { PreviewFrame } from '../builder/preview-frame';
 import { AgentEditor } from './agent-editor';
 import { CountryEditor } from './country-editor';
+import { DestinationEditor, InsightEditor } from './entry-editor';
 import { ProjectEditor } from './project-editor';
 import { PropertyEditor, type EditableProperty } from './property-editor';
 
@@ -58,29 +65,37 @@ interface Props {
   suggestions: { amenities: { key: string; label: string }[]; features: { key: string; label: string }[] };
 }
 
-type Kind = 'project' | 'property' | 'agent' | 'country';
-type Tab = 'projects' | 'properties' | 'agents' | 'countries';
+type Kind = 'project' | 'property' | 'agent' | 'country' | 'destination' | 'insight';
+type Tab = 'projects' | 'properties' | 'agents' | 'countries' | 'destinations' | 'insights';
 const TAB_KIND: Record<Tab, Kind> = {
   projects: 'project',
   properties: 'property',
   agents: 'agent',
   countries: 'country',
+  destinations: 'destination',
+  insights: 'insight',
 };
 const KIND_API: Record<Kind, string> = {
   project: 'projects',
   property: 'properties',
   agent: 'agents',
   country: 'countries',
+  destination: 'destinations',
+  insight: 'insights',
 };
-/** Items edited by slug and shown by name (all but listings). */
-type Named = Project | Agent | Country;
+/** Destinations and insights: edited by slug, with nothing else pointing at them. */
+type EntryKind = 'destination' | 'insight';
+const isEntry = (kind: Kind): kind is EntryKind => kind === 'destination' || kind === 'insight';
+/** Items edited by slug (all but listings); all but insights are shown by name. */
+type Named = Project | Agent | Country | Destination | Insight;
+const nameOf = (item: Named, lang: 'en' | 'ar') => ('title' in item ? item.title[lang] : item.name[lang]) || item.slug;
 interface Open {
   kind: Kind;
   /** Slug or property_id as stored; null for an item not saved yet. */
   key: string | null;
   etag: string | null;
   original: string;
-  draft: Project | EditableProperty | Agent | Country;
+  draft: Project | EditableProperty | Agent | Country | Destination | Insight;
 }
 type SaveState = 'idle' | 'saving' | 'saved' | 'invalid' | 'conflict' | 'error';
 
@@ -101,7 +116,14 @@ function localProblems(open: Open): Problem[] {
         ? agentSchema.safeParse(open.draft)
         : open.kind === 'country'
           ? countrySchema.safeParse(open.draft)
-          : propertySchema.safeParse({ ...open.draft, property_id: (open.draft as EditableProperty).property_id ?? 1 });
+          : open.kind === 'destination'
+            ? destinationSchema.safeParse(open.draft)
+            : open.kind === 'insight'
+              ? insightSchema.safeParse(open.draft)
+              : propertySchema.safeParse({
+                  ...open.draft,
+                  property_id: (open.draft as EditableProperty).property_id ?? 1,
+                });
   return parsed.success ? [] : parsed.error.issues.map((issue) => describeIssue(issue));
 }
 
@@ -118,6 +140,8 @@ export function ContentManager({ site, pages, config, content: initial, sync: in
     'properties',
     ...(pages.includes('agent') || initial.agents.length ? ['agents' as const] : []),
     ...(pages.includes('country') || initial.countries.length ? ['countries' as const] : []),
+    ...(pages.includes('destination') || initial.destinations.length ? ['destinations' as const] : []),
+    ...(pages.includes('insight') || initial.insights.length ? ['insights' as const] : []),
   ];
   const [search, setSearch] = useState('');
   const [open, setOpen] = useState<Open | null>(null);
@@ -166,7 +190,11 @@ export function ContentManager({ site, pages, config, content: initial, sync: in
           ? blankAgent(content)
           : kind === 'country'
             ? blankCountry(content, content.countries[0]?.image ?? '')
-            : (blankProperty(content) as EditableProperty);
+            : kind === 'destination'
+              ? blankDestination(content, content.destinations[0]?.image ?? '')
+              : kind === 'insight'
+                ? blankInsight(content, content.insights[0]?.image ?? '')
+                : (blankProperty(content) as EditableProperty);
     setOpen({ kind, key: null, etag: null, original: JSON.stringify(draft), draft });
     setSave('idle');
     setServerProblems([]);
@@ -240,6 +268,14 @@ export function ContentManager({ site, pages, config, content: initial, sync: in
               : c.properties;
           return { ...c, agents: list, properties };
         }
+        if (isEntry(open.kind)) {
+          const field = KIND_API[open.kind] as 'destinations' | 'insights';
+          const current = c[field] as Named[];
+          const list = current.filter((x) => x.slug !== open.key);
+          const at = open.key === null ? list.length : current.findIndex((x) => x.slug === open.key);
+          list.splice(at, 0, item as Named);
+          return { ...c, [field]: list };
+        }
         if (open.kind === 'country') {
           const list = c.countries.filter((x) => x.slug !== open.key);
           const at = open.key === null ? list.length : c.countries.findIndex((x) => x.slug === open.key);
@@ -286,7 +322,11 @@ export function ContentManager({ site, pages, config, content: initial, sync: in
           ? 'edit.deleteAgent'
           : open.kind === 'country'
             ? 'edit.deleteCountry'
-            : 'edit.deleteProperty';
+            : open.kind === 'destination'
+              ? 'edit.deleteDestination'
+              : open.kind === 'insight'
+                ? 'edit.deleteInsight'
+                : 'edit.deleteProperty';
     if (!confirm(ct(question))) return;
     if (open.key !== null) {
       const base = `/api/sites/${site.id}/${KIND_API[open.kind]}`;
@@ -315,7 +355,11 @@ export function ContentManager({ site, pages, config, content: initial, sync: in
               }
             : open.kind === 'country'
               ? { ...c, countries: c.countries.filter((x) => x.slug !== open.key) }
-              : { ...c, properties: c.properties.filter((p) => String(p.property_id) !== open.key) },
+              : open.kind === 'destination'
+                ? { ...c, destinations: c.destinations.filter((x) => x.slug !== open.key) }
+                : open.kind === 'insight'
+                  ? { ...c, insights: c.insights.filter((x) => x.slug !== open.key) }
+                  : { ...c, properties: c.properties.filter((p) => String(p.property_id) !== open.key) },
       );
       setVersion((v) => v + 1);
       setTimeout(() => void refreshSync(), 1500);
@@ -359,11 +403,19 @@ export function ContentManager({ site, pages, config, content: initial, sync: in
   const countries = content.countries.filter(
     (c) => !needle || `${c.name.en} ${c.name.ar} ${c.slug}`.toLowerCase().includes(needle),
   );
+  const destinations = content.destinations.filter(
+    (d) => !needle || `${d.name.en} ${d.name.ar} ${d.slug}`.toLowerCase().includes(needle),
+  );
+  const insights = content.insights.filter(
+    (i) => !needle || `${i.title.en} ${i.title.ar} ${i.slug}`.toLowerCase().includes(needle),
+  );
   const counts: Record<Tab, number> = {
     projects: content.projects.length,
     properties: content.properties.length,
     agents: content.agents.length,
     countries: content.countries.length,
+    destinations: content.destinations.length,
+    insights: content.insights.length,
   };
 
   /* --- preview --- */
@@ -371,8 +423,8 @@ export function ContentManager({ site, pages, config, content: initial, sync: in
     open && open.key !== null
       ? open.kind === 'project'
         ? itemPagePath(pages, { kind: 'project', slug: open.key })
-        : open.kind === 'agent' || open.kind === 'country'
-          ? itemPagePath(pages, { kind: open.kind, slug: open.key })
+        : open.kind === 'agent' || open.kind === 'country' || isEntry(open.kind)
+          ? itemPagePath(pages, { kind: open.kind as 'agent' | 'country' | EntryKind, slug: open.key })
           : itemPagePath(pages, {
               kind: 'property',
               slug: (JSON.parse(open.original) as Property).slug,
@@ -399,7 +451,7 @@ export function ContentManager({ site, pages, config, content: initial, sync: in
 
         <div className="grid flex-1 lg:min-h-0 lg:grid-cols-[17rem_minmax(0,1fr)] xl:grid-cols-[16rem_minmax(0,1fr)_minmax(0,32rem)] 2xl:grid-cols-[17rem_minmax(0,1fr)_minmax(0,40%)]">
           <aside className="grid content-start gap-3 border-b border-line p-4 lg:overflow-y-auto lg:border-e lg:border-b-0">
-            <div className="flex rounded-lg border border-line p-0.5 text-sm" role="tablist">
+            <div className="flex flex-wrap rounded-lg border border-line p-0.5 text-sm" role="tablist">
               {tabs.map((id) => (
                 <button
                   key={id}
@@ -424,49 +476,71 @@ export function ContentManager({ site, pages, config, content: initial, sync: in
               onChange={(e) => setSearch(e.target.value)}
             />
             <ul className="grid gap-1" data-items={tab}>
-              {tab === 'countries'
-                ? countries.map((c) => (
+              {tab === 'destinations'
+                ? destinations.map((d) => (
                     <ListItem
-                      key={c.slug}
-                      active={open?.kind === 'country' && open.key === c.slug}
-                      title={c.name[lang] || c.slug}
-                      sub={ct('list.countryCities', { n: c.cities.length })}
-                      data={c.slug}
-                      onClick={() => void choose('country', c)}
+                      key={d.slug}
+                      active={open?.kind === 'destination' && open.key === d.slug}
+                      title={d.name[lang] || d.slug}
+                      sub={d.category[lang]}
+                      data={d.slug}
+                      onClick={() => void choose('destination', d)}
                     />
                   ))
-                : tab === 'agents'
-                  ? agents.map((a) => (
+                : tab === 'insights'
+                  ? insights.map((i) => (
                       <ListItem
-                        key={a.slug}
-                        active={open?.kind === 'agent' && open.key === a.slug}
-                        title={a.name[lang] || a.slug}
-                        sub={`${a.role[lang]} · ${ct('list.agentListings', { n: content.properties.filter((p) => p.agent === a.slug).length })}`}
-                        data={a.slug}
-                        onClick={() => void choose('agent', a)}
+                        key={i.slug}
+                        active={open?.kind === 'insight' && open.key === i.slug}
+                        title={i.title[lang] || i.slug}
+                        sub={`${i.category[lang]} · ${i.date}`}
+                        data={i.slug}
+                        onClick={() => void choose('insight', i)}
                       />
                     ))
-                  : tab === 'projects'
-                    ? projects.map((p) => (
+                  : tab === 'countries'
+                    ? countries.map((c) => (
                         <ListItem
-                          key={p.slug}
-                          active={open?.kind === 'project' && open.key === p.slug}
-                          title={p.name[lang] || p.slug}
-                          sub={`${ct('list.units', { n: p.units.length })} · ${p.district[lang] || p.city[lang]}`}
-                          data={p.slug}
-                          onClick={() => void choose('project', p)}
+                          key={c.slug}
+                          active={open?.kind === 'country' && open.key === c.slug}
+                          title={c.name[lang] || c.slug}
+                          sub={ct('list.countryCities', { n: c.cities.length })}
+                          data={c.slug}
+                          onClick={() => void choose('country', c)}
                         />
                       ))
-                    : properties.map((p) => (
-                        <ListItem
-                          key={p.property_id}
-                          active={open?.kind === 'property' && open.key === String(p.property_id)}
-                          title={p.title[lang] || p.slug}
-                          sub={`${propertyTypeLabel(p.type)[lang]} · ${new Intl.NumberFormat(lang === 'ar' ? 'ar-SA' : 'en-US').format(p.price_sar)}`}
-                          data={String(p.property_id)}
-                          onClick={() => void choose('property', p)}
-                        />
-                      ))}
+                    : tab === 'agents'
+                      ? agents.map((a) => (
+                          <ListItem
+                            key={a.slug}
+                            active={open?.kind === 'agent' && open.key === a.slug}
+                            title={a.name[lang] || a.slug}
+                            sub={`${a.role[lang]} · ${ct('list.agentListings', { n: content.properties.filter((p) => p.agent === a.slug).length })}`}
+                            data={a.slug}
+                            onClick={() => void choose('agent', a)}
+                          />
+                        ))
+                      : tab === 'projects'
+                        ? projects.map((p) => (
+                            <ListItem
+                              key={p.slug}
+                              active={open?.kind === 'project' && open.key === p.slug}
+                              title={p.name[lang] || p.slug}
+                              sub={`${ct('list.units', { n: p.units.length })} · ${p.district[lang] || p.city[lang]}`}
+                              data={p.slug}
+                              onClick={() => void choose('project', p)}
+                            />
+                          ))
+                        : properties.map((p) => (
+                            <ListItem
+                              key={p.property_id}
+                              active={open?.kind === 'property' && open.key === String(p.property_id)}
+                              title={p.title[lang] || p.slug}
+                              sub={`${propertyTypeLabel(p.type)[lang]} · ${new Intl.NumberFormat(lang === 'ar' ? 'ar-SA' : 'en-US').format(p.price_sar)}`}
+                              data={String(p.property_id)}
+                              onClick={() => void choose('property', p)}
+                            />
+                          ))}
               {open?.key === null && open.kind === TAB_KIND[tab] ? (
                 <ListItem active title={ct('list.unsaved')} sub="" data="new" onClick={() => undefined} />
               ) : null}
@@ -480,7 +554,11 @@ export function ContentManager({ site, pages, config, content: initial, sync: in
                       ? 'list.noAgents'
                       : tab === 'countries'
                         ? 'list.noCountries'
-                        : 'list.noProperties',
+                        : tab === 'destinations'
+                          ? 'list.noDestinations'
+                          : tab === 'insights'
+                            ? 'list.noInsights'
+                            : 'list.noProperties',
                 )}
               </p>
             )}
@@ -498,7 +576,11 @@ export function ContentManager({ site, pages, config, content: initial, sync: in
                     ? 'list.addAgent'
                     : tab === 'countries'
                       ? 'list.addCountry'
-                      : 'list.addProperty',
+                      : tab === 'destinations'
+                        ? 'list.addDestination'
+                        : tab === 'insights'
+                          ? 'list.addInsight'
+                          : 'list.addProperty',
               )}
             </button>
           </aside>
@@ -510,7 +592,7 @@ export function ContentManager({ site, pages, config, content: initial, sync: in
                   <h2 className="me-auto min-w-0 truncate text-lg font-semibold">
                     {open.kind === 'property'
                       ? (open.draft as EditableProperty).title[lang] || (open.draft as EditableProperty).slug
-                      : (open.draft as Named).name[lang] || (open.draft as Named).slug}
+                      : nameOf(open.draft as Named, lang)}
                   </h2>
                   <SaveNote state={save} dirty={dirty} count={problems.length} ct={ct} />
                   <button type="button" className="text-sm text-danger hover:underline" onClick={doDelete} data-delete>
@@ -542,6 +624,17 @@ export function ContentManager({ site, pages, config, content: initial, sync: in
                     ct={ct}
                     amenities={suggestions.amenities}
                   />
+                ) : open.kind === 'destination' ? (
+                  <DestinationEditor
+                    key={open.key ?? 'new'}
+                    destination={open.draft as Destination}
+                    projects={content.projects}
+                    onChange={edit}
+                    ct={ct}
+                    lang={lang}
+                  />
+                ) : open.kind === 'insight' ? (
+                  <InsightEditor key={open.key ?? 'new'} insight={open.draft as Insight} onChange={edit} />
                 ) : open.kind === 'country' ? (
                   <CountryEditor
                     key={open.key ?? 'new'}

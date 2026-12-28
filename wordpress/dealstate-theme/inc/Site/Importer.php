@@ -314,6 +314,11 @@ final class Importer {
 		foreach ( $content['countries'] ?? array() as $i => $country ) {
 			update_post_meta( Store::save_country( $country + array( '_order' => $i ) ), self::META_DEMO, $design );
 		}
+		foreach ( Model::ENTRIES as $type => $spec ) {
+			foreach ( $content[ $spec['collection'] ] ?? array() as $i => $entry ) {
+				update_post_meta( Store::save_entry( $type, $entry + array( '_order' => $i ) ), self::META_DEMO, $design );
+			}
+		}
 	}
 
 	/**
@@ -381,7 +386,7 @@ final class Importer {
 	}
 
 	/**
-	 * Removes the listings, projects, units and agents of earlier imports (the site's own are kept). The demo's media
+	 * Removes the listings, projects, units, agents, countries, destinations and insights of earlier imports (the site's own are kept). The demo's media
 	 * stay in the library, so a later import reuses them.
 	 *
 	 * @return int Posts removed.
@@ -389,7 +394,7 @@ final class Importer {
 	public static function remove_demo_content(): int {
 		$ids = get_posts(
 			array(
-				'post_type'        => array( Model::PROJECT, Model::PROPERTY, Model::AGENT, Model::COUNTRY ),
+				'post_type'        => array( Model::PROJECT, Model::PROPERTY, Model::AGENT, Model::COUNTRY, Model::DESTINATION, Model::INSIGHT ),
 				'post_status'      => 'any',
 				'posts_per_page'   => -1,
 				'fields'           => 'ids',
@@ -413,7 +418,7 @@ final class Importer {
 		return count(
 			get_posts(
 				array(
-					'post_type'        => array( Model::PROJECT, Model::PROPERTY, Model::AGENT, Model::COUNTRY ),
+					'post_type'        => array( Model::PROJECT, Model::PROPERTY, Model::AGENT, Model::COUNTRY, Model::DESTINATION, Model::INSIGHT ),
 					'post_status'      => 'any',
 					'posts_per_page'   => -1,
 					'fields'           => 'ids',

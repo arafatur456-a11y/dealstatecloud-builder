@@ -715,4 +715,74 @@ final class ContentViews {
 			'mapY'          => $point['y'],
 		);
 	}
+
+	/**
+	 * A destination page view (the renderer's destinationVM): like a country, plus a category and pictures.
+	 *
+	 * @param array  $destination Destination.
+	 * @param Locale $locale      Locale.
+	 * @param Media  $media       Media.
+	 * @param array  $properties  The site's listings.
+	 * @param array  $projects    The site's projects.
+	 * @return array
+	 */
+	public static function destination( array $destination, Locale $locale, Media $media, array $properties, array $projects ): array {
+		$lang    = $locale->lang;
+		$place   = self::country( $destination, $locale, $media, $properties, $projects );
+		$gallery = array_values( (array) ( $destination['gallery'] ?? array() ) );
+		$shots   = array();
+		foreach ( $gallery as $index => $ref ) {
+			$shots[] = array(
+				'src'   => $media->url( $ref ),
+				'index' => $index,
+			);
+		}
+		return array(
+			'slug'        => $destination['slug'],
+			'url'         => self::page_url( $lang, 'destinations/' . $destination['slug'] ),
+			'name'        => $place['name'],
+			'category'    => $destination['category'][ $lang ],
+			'tagline'     => $place['tagline'],
+			'summaryHtml' => $place['summaryHtml'],
+			'image'       => $place['image'],
+			'gallery'     => $shots,
+			'hasGallery'  => count( $gallery ) > 0,
+			'citiesLabel' => $place['citiesLabel'],
+			'hasCities'   => $place['hasCities'],
+			'listings'    => $place['listings'],
+			'hasListings' => $place['hasListings'],
+			'projects'    => $place['projects'],
+			'hasProjects' => $place['hasProjects'],
+			'mapX'        => $place['mapX'],
+			'mapY'        => $place['mapY'],
+		);
+	}
+
+	/**
+	 * An insight (article) view (the renderer's insightVM). Reading time counts words as JavaScript's \s splits them.
+	 *
+	 * @param array  $insight Insight.
+	 * @param Locale $locale  Locale.
+	 * @param Media  $media   Media.
+	 * @return array
+	 */
+	public static function insight( array $insight, Locale $locale, Media $media ): array {
+		$lang    = $locale->lang;
+		$body    = (string) $insight['body'][ $lang ];
+		$words   = count( array_filter( (array) preg_split( '/[\s\x{00A0}\x{1680}\x{2000}-\x{200A}\x{2028}\x{2029}\x{202F}\x{205F}\x{3000}\x{FEFF}]+/u', $body ), 'strlen' ) );
+		$minutes = max( 1, (int) round( $words / 200 ) );
+		return array(
+			'slug'         => $insight['slug'],
+			'url'          => self::page_url( $lang, 'insights/' . $insight['slug'] ),
+			'title'        => $insight['title'][ $lang ],
+			'category'     => $insight['category'][ $lang ],
+			'date'         => $insight['date'],
+			'dateLabel'    => $locale->date( (string) $insight['date'] ),
+			'excerpt'      => $insight['excerpt'][ $lang ],
+			'bodyHtml'     => Html::rich_text( $body ),
+			'image'        => $media->url( $insight['image'] ),
+			'author'       => $insight['author'][ $lang ] ?? '',
+			'readingLabel' => $locale->plural( 'insight.minutes', $minutes ),
+		);
+	}
 }
