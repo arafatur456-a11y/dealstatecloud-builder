@@ -1,0 +1,17 @@
+<section class="section cd-featured" id="{{uid}}">
+  <div class="container">
+    <div class="cd-carousel" data-carousel>
+      <div class="c-head-row">
+        {{> section-head}}
+        <div class="cd-carousel__controls" data-reveal>
+          <button class="cd-round" type="button" data-carousel-prev aria-label="{{t.carouselPrevHome}}"><svg class="icon cd-back" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+          <button class="cd-round" type="button" data-carousel-next aria-label="{{t.carouselNextHome}}"><svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+          {{#data.cta}}<a class="cd-link" href="{{href}}">{{label}} <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{{/data.cta}}
+        </div>
+      </div>
+      <ul class="cd-carousel__track" data-carousel-track tabindex="0" role="list" aria-label="{{data.title}}">
+        {{#data.items}}{{> property-card}}{{/data.items}}
+      </ul>
+    </div>
+  </div>
+</section>

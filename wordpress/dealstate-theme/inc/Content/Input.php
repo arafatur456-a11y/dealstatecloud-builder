@@ -413,4 +413,35 @@ final class Input {
 		}
 		return $out;
 	}
+
+	/**
+	 * A country from the form (content.countries shape).
+	 *
+	 * @param array $f Posted fields.
+	 * @return array
+	 */
+	public static function country( array $f ): array {
+		$c       = array(
+			'slug'    => self::slug( $f['slug'] ?? '' ),
+			'name'    => self::text( $f['name'] ?? null ),
+			'summary' => self::text( $f['summary'] ?? null, true ),
+			'image'   => trim( (string) ( $f['image'] ?? '' ) ),
+		);
+		$tagline = self::text( $f['tagline'] ?? null );
+		if ( '' !== $tagline['en'] . $tagline['ar'] ) {
+			$c['tagline'] = $tagline;
+		}
+		$c['cities'] = array();
+		foreach ( self::rows( $f['cities'] ?? array() ) as $row ) {
+			$city = self::text( $row['name'] ?? null );
+			if ( '' !== $city['en'] . $city['ar'] ) {
+				$c['cities'][] = array( 'name' => $city );
+			}
+		}
+		$c['geo'] = array(
+			'lat' => self::number( $f['lat'] ?? 0 ),
+			'lng' => self::number( $f['lng'] ?? 0 ),
+		);
+		return $c;
+	}
 }

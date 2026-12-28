@@ -1,0 +1,1132 @@
+{
+  "$schema": "../../schema/json-schema/template-manifest.schema.json",
+  "id": "agent-compass-door",
+  "version": "1.0.0",
+  "category": "agent",
+  "name": {
+    "en": "Compass Door",
+    "ar": "باب البوصلة"
+  },
+  "description": {
+    "en": "International agency design: charcoal, warm sand and copper-gold, a floating search, a world map of markets and a door that opens as you scroll. Multi-country, EN/AR.",
+    "ar": "تصميم وكالة دولية: فحمي ورملي دافئ وذهبي نحاسي، بحث عائم وخريطة عالم للأسواق وباب ينفتح مع التمرير. متعدد الدول، عربي وإنجليزي."
+  },
+  "tokens": {
+    "colors": {
+      "primary": "#D4955E",
+      "surface": "#F6F2EB",
+      "text": "#0E0F10",
+      "accent": "#E2AC78",
+      "ink": "#0E0F10",
+      "ink_soft": "#17181A",
+      "sand": "#F6F2EB",
+      "sand_deep": "#EBE3D6",
+      "copper_deep": "#8A5226"
+    },
+    "fonts": {
+      "en": {
+        "heading": "Fraunces",
+        "body": "DM Sans"
+      },
+      "ar": {
+        "heading": "Cairo",
+        "body": "IBM Plex Sans Arabic"
+      }
+    },
+    "radius": "lg",
+    "motion": "full"
+  },
+  "pages": [
+    "home",
+    "listings",
+    "property",
+    "projects",
+    "project",
+    "off-market",
+    "services",
+    "countries",
+    "country",
+    "about",
+    "knowledge",
+    "reviews",
+    "contact",
+    "account"
+  ],
+  "use": [
+    "listings-grid",
+    "page-hero",
+    "property-hero",
+    "property-details",
+    "lead-form",
+    "contact-details",
+    "faq",
+    "rich-text",
+    "cta-banner",
+    "about-split",
+    "stats",
+    "projects-grid",
+    "project-hero",
+    "project-overview",
+    "project-gallery",
+    "unit-types",
+    "payment-plan",
+    "mortgage"
+  ],
+  "sections": [
+    {
+      "type": "cd-hero",
+      "label": {
+        "en": "Search hero",
+        "ar": "واجهة البحث"
+      },
+      "description": {
+        "en": "Full-bleed photo with a dark scrim, the headline and a floating property search with a waterfront switch.",
+        "ar": "صورة بعرض الشاشة بطبقة داكنة والعنوان وشريط بحث عائم مع مفتاح الواجهة البحرية."
+      },
+      "pages": ["home"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 110,
+          "required": true
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "max": 320,
+          "multiline": true
+        },
+        "image": {
+          "kind": "image",
+          "label": {
+            "en": "Background photo",
+            "ar": "صورة الخلفية"
+          }
+        },
+        "imageAlt": {
+          "kind": "text",
+          "label": {
+            "en": "Image description",
+            "ar": "وصف الصورة"
+          },
+          "max": 200,
+          "help": {
+            "en": "What the photo shows, for screen readers and search. Leave empty for a purely decorative photo.",
+            "ar": "ما تُظهره الصورة، لقارئات الشاشة ومحركات البحث. اتركه فارغاً إن كانت الصورة زخرفية فقط."
+          }
+        },
+        "waterfrontLabel": {
+          "kind": "text",
+          "label": {
+            "en": "Waterfront switch label",
+            "ar": "نص مفتاح الواجهة البحرية"
+          },
+          "max": 40,
+          "help": {
+            "en": "Leave empty to hide the switch.",
+            "ar": "اتركه فارغاً لإخفاء المفتاح."
+          }
+        },
+        "waterfrontFeature": {
+          "kind": "select",
+          "label": {
+            "en": "Feature the switch searches for",
+            "ar": "الميزة التي يبحث عنها المفتاح"
+          },
+          "options": [
+            {
+              "value": "sea_view",
+              "label": {
+                "en": "Sea view",
+                "ar": "إطلالة بحرية"
+              }
+            },
+            {
+              "value": "pool",
+              "label": {
+                "en": "Private pool",
+                "ar": "مسبح خاص"
+              }
+            },
+            {
+              "value": "garden",
+              "label": {
+                "en": "Garden",
+                "ar": "حديقة"
+              }
+            },
+            {
+              "value": "city_view",
+              "label": {
+                "en": "City view",
+                "ar": "إطلالة على المدينة"
+              }
+            }
+          ]
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "Your compass in the property market",
+          "ar": "بوصلتك في سوق العقار"
+        },
+        "waterfrontLabel": {
+          "en": "Waterfront",
+          "ar": "على الواجهة البحرية"
+        },
+        "waterfrontFeature": "sea_view"
+      }
+    },
+    {
+      "type": "cd-offmarket",
+      "label": {
+        "en": "Off-market split",
+        "ar": "عرض خارج السوق"
+      },
+      "description": {
+        "en": "Copy and a button beside a card that switches between advertised and off-market homes.",
+        "ar": "نص وزر بجانب بطاقة تبدّل بين المنازل المعلنة والمنازل خارج السوق."
+      },
+      "pages": ["home", "off-market", "services", "about"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 120,
+          "required": true
+        },
+        "text": {
+          "kind": "text",
+          "label": {
+            "en": "Text",
+            "ar": "النص"
+          },
+          "max": 400,
+          "multiline": true
+        },
+        "cta": {
+          "kind": "link",
+          "label": {
+            "en": "Button",
+            "ar": "الزر"
+          }
+        },
+        "image": {
+          "kind": "image",
+          "label": {
+            "en": "Photo",
+            "ar": "الصورة"
+          }
+        },
+        "imageAlt": {
+          "kind": "text",
+          "label": {
+            "en": "Image description",
+            "ar": "وصف الصورة"
+          },
+          "max": 200,
+          "help": {
+            "en": "What the photo shows, for screen readers and search. Leave empty for a purely decorative photo.",
+            "ar": "ما تُظهره الصورة، لقارئات الشاشة ومحركات البحث. اتركه فارغاً إن كانت الصورة زخرفية فقط."
+          }
+        },
+        "listedLabel": {
+          "kind": "text",
+          "label": {
+            "en": "Advertised: tab",
+            "ar": "المعلنة: التبويب"
+          },
+          "max": 30
+        },
+        "listedShare": {
+          "kind": "text",
+          "label": {
+            "en": "Advertised: figure",
+            "ar": "المعلنة: الرقم"
+          },
+          "max": 12
+        },
+        "listedText": {
+          "kind": "text",
+          "label": {
+            "en": "Advertised: text",
+            "ar": "المعلنة: النص"
+          },
+          "max": 160
+        },
+        "offLabel": {
+          "kind": "text",
+          "label": {
+            "en": "Off-market: tab",
+            "ar": "خارج السوق: التبويب"
+          },
+          "max": 30
+        },
+        "offShare": {
+          "kind": "text",
+          "label": {
+            "en": "Off-market: figure",
+            "ar": "خارج السوق: الرقم"
+          },
+          "max": 12
+        },
+        "offText": {
+          "kind": "text",
+          "label": {
+            "en": "Off-market: text",
+            "ar": "خارج السوق: النص"
+          },
+          "max": 160
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "Not every home is advertised",
+          "ar": "ليس كل منزل معروضاً للعلن"
+        },
+        "text": {
+          "en": "In addition to those advertised on public websites, there are other properties available for sale.",
+          "ar": "إلى جانب العقارات المعلنة على المواقع العامة، هناك عقارات أخرى متاحة للبيع."
+        },
+        "listedLabel": {
+          "en": "Listings",
+          "ar": "المعلنة"
+        },
+        "listedShare": {
+          "en": "60%",
+          "ar": "٦٠٪"
+        },
+        "listedText": {
+          "en": "Homes you can find on public portals.",
+          "ar": "منازل تجدها على البوابات العامة."
+        },
+        "offLabel": {
+          "en": "Off-market",
+          "ar": "خارج السوق"
+        },
+        "offShare": {
+          "en": "40%",
+          "ar": "٤٠٪"
+        },
+        "offText": {
+          "en": "Homes sold quietly, shown only to registered buyers.",
+          "ar": "منازل تُباع بهدوء وتُعرض للمشترين المسجلين فقط."
+        }
+      }
+    },
+    {
+      "type": "cd-markets",
+      "label": {
+        "en": "Countries and map",
+        "ar": "الدول والخريطة"
+      },
+      "description": {
+        "en": "A spotlight card for one country beside a dotted world map with a glowing pin for each country; choosing a pin changes the card. The countries come from Content → Countries.",
+        "ar": "بطاقة لدولة واحدة بجانب خريطة عالم منقطة بدبوس مضيء لكل دولة؛ اختيار الدبوس يغيّر البطاقة. الدول من المحتوى ← الدول."
+      },
+      "pages": ["home", "countries", "about", "services"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 120
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "max": 320,
+          "multiline": true
+        },
+        "cta": {
+          "kind": "link",
+          "label": {
+            "en": "Button",
+            "ar": "الزر"
+          }
+        },
+        "map": {
+          "kind": "image",
+          "label": {
+            "en": "Map picture",
+            "ar": "صورة الخريطة"
+          }
+        },
+        "spotlightLabel": {
+          "kind": "text",
+          "label": {
+            "en": "Card label",
+            "ar": "عنوان البطاقة"
+          },
+          "max": 40
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "Six markets, one door",
+          "ar": "ستة أسواق، باب واحد"
+        },
+        "spotlightLabel": {
+          "en": "Market spotlight",
+          "ar": "سوق تحت الضوء"
+        }
+      }
+    },
+    {
+      "type": "cd-featured",
+      "label": {
+        "en": "Featured homes carousel",
+        "ar": "شريط المنازل المميزة"
+      },
+      "description": {
+        "en": "A carousel of property cards with type, save heart, location, size, rooms, price per m² and price.",
+        "ar": "شريط بطاقات عقارات بالنوع وزر الحفظ والموقع والمساحة والغرف وسعر المتر والسعر."
+      },
+      "pages": ["home", "off-market", "countries", "about", "reviews", "services"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 120
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "max": 320,
+          "multiline": true
+        },
+        "cta": {
+          "kind": "link",
+          "label": {
+            "en": "Link",
+            "ar": "الرابط"
+          }
+        },
+        "items": {
+          "kind": "ref",
+          "label": {
+            "en": "Homes",
+            "ar": "المنازل"
+          },
+          "collection": "properties",
+          "maxItems": 12
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "Featured properties",
+          "ar": "عقارات مميزة"
+        },
+        "items": {
+          "filter": {
+            "status": "available"
+          },
+          "sort": "featured",
+          "limit": 8
+        }
+      }
+    },
+    {
+      "type": "cd-services",
+      "label": {
+        "en": "Services board",
+        "ar": "لوحة الخدمات"
+      },
+      "description": {
+        "en": "Round icons on sand; each opens a small card with a description and a link.",
+        "ar": "أيقونات دائرية على خلفية رملية؛ كل منها يفتح بطاقة صغيرة بوصف ورابط."
+      },
+      "pages": ["home", "services", "about", "off-market"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 120
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "max": 320,
+          "multiline": true
+        },
+        "items": {
+          "kind": "list",
+          "label": {
+            "en": "Services",
+            "ar": "الخدمات"
+          },
+          "itemLabel": {
+            "en": "Service",
+            "ar": "خدمة"
+          },
+          "max": 12,
+          "item": {
+            "key": {
+              "kind": "text",
+              "label": {
+                "en": "Anchor",
+                "ar": "المرساة"
+              },
+              "max": 40,
+              "localized": false,
+              "help": {
+                "en": "The menu links to #anchor on the services page: lowercase letters only.",
+                "ar": "تربط القائمة بـ #المرساة في صفحة الخدمات: حروف إنجليزية صغيرة فقط."
+              }
+            },
+            "icon": {
+              "kind": "select",
+              "label": {
+                "en": "Icon",
+                "ar": "الأيقونة"
+              },
+              "options": [
+                {
+                  "value": "brokerage",
+                  "label": {
+                    "en": "Brokerage",
+                    "ar": "الوساطة"
+                  }
+                },
+                {
+                  "value": "valuation",
+                  "label": {
+                    "en": "Valuation",
+                    "ar": "التقييم"
+                  }
+                },
+                {
+                  "value": "energy",
+                  "label": {
+                    "en": "Energy",
+                    "ar": "الطاقة"
+                  }
+                },
+                {
+                  "value": "mortgage",
+                  "label": {
+                    "en": "Mortgage",
+                    "ar": "التمويل"
+                  }
+                },
+                {
+                  "value": "legal",
+                  "label": {
+                    "en": "Legal",
+                    "ar": "قانوني"
+                  }
+                },
+                {
+                  "value": "contracting",
+                  "label": {
+                    "en": "Contracting",
+                    "ar": "المقاولات"
+                  }
+                },
+                {
+                  "value": "interior",
+                  "label": {
+                    "en": "Interior",
+                    "ar": "التصميم الداخلي"
+                  }
+                },
+                {
+                  "value": "international",
+                  "label": {
+                    "en": "International",
+                    "ar": "دولي"
+                  }
+                }
+              ]
+            },
+            "title": {
+              "kind": "text",
+              "label": {
+                "en": "Name",
+                "ar": "الاسم"
+              },
+              "max": 60,
+              "required": true
+            },
+            "text": {
+              "kind": "text",
+              "label": {
+                "en": "Description",
+                "ar": "الوصف"
+              },
+              "max": 300,
+              "multiline": true
+            },
+            "link": {
+              "kind": "link",
+              "label": {
+                "en": "Link",
+                "ar": "الرابط"
+              }
+            }
+          }
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "Everything around the home",
+          "ar": "كل ما يحيط بالمنزل"
+        }
+      }
+    },
+    {
+      "type": "cd-developments",
+      "label": {
+        "en": "New developments",
+        "ar": "المشاريع الجديدة"
+      },
+      "description": {
+        "en": "Wide cards for new projects with location, name, completion, bedrooms and starting price over the photo.",
+        "ar": "بطاقات عريضة للمشاريع الجديدة بالموقع والاسم والإنجاز وغرف النوم والسعر الابتدائي فوق الصورة."
+      },
+      "pages": ["home", "projects", "countries", "about"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 120
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "max": 320,
+          "multiline": true
+        },
+        "cta": {
+          "kind": "link",
+          "label": {
+            "en": "Link",
+            "ar": "الرابط"
+          }
+        },
+        "items": {
+          "kind": "ref",
+          "label": {
+            "en": "Projects",
+            "ar": "المشاريع"
+          },
+          "collection": "projects",
+          "maxItems": 6
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "Tomorrow's homes",
+          "ar": "منازل الغد"
+        },
+        "items": {
+          "limit": 2
+        }
+      }
+    },
+    {
+      "type": "cd-reviews",
+      "label": {
+        "en": "Reviews strip",
+        "ar": "شريط التقييمات"
+      },
+      "description": {
+        "en": "The overall score with stars and its source, a link to all reviews, and review cards.",
+        "ar": "التقييم العام بالنجوم ومصدره ورابط لكل التقييمات وبطاقات المراجعات."
+      },
+      "pages": ["home", "reviews", "about", "services", "off-market"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Eyebrow",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 120
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "max": 320,
+          "multiline": true
+        },
+        "score": {
+          "kind": "text",
+          "label": {
+            "en": "Score shown",
+            "ar": "التقييم المعروض"
+          },
+          "max": 8
+        },
+        "rating": {
+          "kind": "number",
+          "label": {
+            "en": "Overall score",
+            "ar": "التقييم العام"
+          },
+          "min": 0,
+          "max": 5,
+          "step": 0.1
+        },
+        "source": {
+          "kind": "text",
+          "label": {
+            "en": "Score source",
+            "ar": "مصدر التقييم"
+          },
+          "max": 80
+        },
+        "cta": {
+          "kind": "link",
+          "label": {
+            "en": "Link",
+            "ar": "الرابط"
+          }
+        },
+        "items": {
+          "kind": "list",
+          "label": {
+            "en": "Reviews",
+            "ar": "التقييمات"
+          },
+          "itemLabel": {
+            "en": "Review",
+            "ar": "تقييم"
+          },
+          "max": 24,
+          "item": {
+            "quote": {
+              "kind": "text",
+              "label": {
+                "en": "Review",
+                "ar": "التقييم"
+              },
+              "max": 600,
+              "multiline": true,
+              "required": true
+            },
+            "name": {
+              "kind": "text",
+              "label": {
+                "en": "Name",
+                "ar": "الاسم"
+              },
+              "max": 60,
+              "required": true
+            },
+            "role": {
+              "kind": "text",
+              "label": {
+                "en": "Detail",
+                "ar": "التفاصيل"
+              },
+              "max": 80
+            },
+            "rating": {
+              "kind": "number",
+              "label": {
+                "en": "Stars",
+                "ar": "النجوم"
+              },
+              "min": 1,
+              "max": 5,
+              "step": 1
+            }
+          }
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "What our clients say",
+          "ar": "ماذا يقول عملاؤنا"
+        },
+        "rating": 5,
+        "score": {
+          "en": "5.0",
+          "ar": "5.0"
+        }
+      }
+    },
+    {
+      "type": "cd-door",
+      "label": {
+        "en": "Door reveal",
+        "ar": "الباب المنفتح"
+      },
+      "description": {
+        "en": "Two closed door panels with the monogram split at the seam slide apart as the page scrolls, revealing a view and the closing words. Respects reduced motion.",
+        "ar": "لوحا باب مغلقان يتوسطهما الشعار ينفتحان مع التمرير فيكشفان إطلالة والكلمات الختامية. يراعي تقليل الحركة."
+      },
+      "pages": ["home", "about", "services", "off-market", "countries", "reviews"],
+      "fields": {
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 80,
+          "required": true
+        },
+        "text": {
+          "kind": "text",
+          "label": {
+            "en": "Text",
+            "ar": "النص"
+          },
+          "max": 200
+        },
+        "cta": {
+          "kind": "link",
+          "label": {
+            "en": "Button",
+            "ar": "الزر"
+          }
+        },
+        "image": {
+          "kind": "image",
+          "label": {
+            "en": "View behind the door",
+            "ar": "الإطلالة خلف الباب"
+          }
+        },
+        "imageAlt": {
+          "kind": "text",
+          "label": {
+            "en": "Image description",
+            "ar": "وصف الصورة"
+          },
+          "max": 200,
+          "help": {
+            "en": "What the photo shows, for screen readers and search. Leave empty for a purely decorative photo.",
+            "ar": "ما تُظهره الصورة، لقارئات الشاشة ومحركات البحث. اتركه فارغاً إن كانت الصورة زخرفية فقط."
+          }
+        },
+        "logo": {
+          "kind": "image",
+          "label": {
+            "en": "Monogram on the door",
+            "ar": "الشعار على الباب"
+          },
+          "help": {
+            "en": "A square picture. Empty: the compass monogram.",
+            "ar": "صورة مربعة. فارغ: شعار البوصلة."
+          }
+        },
+        "speed": {
+          "kind": "number",
+          "label": {
+            "en": "Opening speed",
+            "ar": "سرعة الانفتاح"
+          },
+          "min": 0.6,
+          "max": 2,
+          "step": 0.1,
+          "help": {
+            "en": "1 opens over the whole scroll; 2 twice as fast.",
+            "ar": "1 ينفتح على طول التمرير؛ 2 بضعف السرعة."
+          }
+        },
+        "height": {
+          "kind": "number",
+          "label": {
+            "en": "Scroll length",
+            "ar": "طول التمرير"
+          },
+          "min": 200,
+          "max": 240,
+          "step": 10,
+          "unit": {
+            "en": "% of screen",
+            "ar": "٪ من الشاشة"
+          }
+        },
+        "editorOpen": {
+          "kind": "toggle",
+          "label": {
+            "en": "Open while editing",
+            "ar": "مفتوح أثناء التحرير"
+          },
+          "help": {
+            "en": "Shows the door open in the editor so the words can be edited. Visitors always see it open as they scroll.",
+            "ar": "يعرض الباب مفتوحاً في المحرر لتحرير الكلمات. يراه الزوار ينفتح مع التمرير دائماً."
+          }
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "Our door is open.",
+          "ar": "بابنا مفتوح."
+        },
+        "text": {
+          "en": "Selling, buying or investing, in six countries.",
+          "ar": "بيعاً أو شراءً أو استثماراً، في ست دول."
+        },
+        "speed": 1,
+        "height": 220,
+        "editorOpen": true
+      }
+    },
+    {
+      "type": "cd-country",
+      "label": {
+        "en": "Country page",
+        "ar": "صفحة الدولة"
+      },
+      "description": {
+        "en": "The country's photo, name, cities, summary, its projects and the homes on sale in its cities (Content → Countries).",
+        "ar": "صورة الدولة واسمها ومدنها ونبذتها ومشاريعها والمنازل المعروضة في مدنها (المحتوى ← الدول)."
+      },
+      "pages": ["country"],
+      "fields": {
+        "back": {
+          "kind": "text",
+          "label": {
+            "en": "Back link",
+            "ar": "رابط العودة"
+          },
+          "max": 40
+        },
+        "citiesTitle": {
+          "kind": "text",
+          "label": {
+            "en": "Cities label",
+            "ar": "عنوان المدن"
+          },
+          "max": 40
+        },
+        "projectsTitle": {
+          "kind": "text",
+          "label": {
+            "en": "Projects heading",
+            "ar": "عنوان المشاريع"
+          },
+          "max": 80
+        },
+        "listingsTitle": {
+          "kind": "text",
+          "label": {
+            "en": "Homes heading",
+            "ar": "عنوان المنازل"
+          },
+          "max": 80
+        },
+        "empty": {
+          "kind": "text",
+          "label": {
+            "en": "No homes yet",
+            "ar": "لا توجد منازل بعد"
+          },
+          "max": 200
+        }
+      },
+      "defaults": {
+        "back": {
+          "en": "All countries",
+          "ar": "جميع الدول"
+        },
+        "citiesTitle": {
+          "en": "Cities",
+          "ar": "المدن"
+        },
+        "projectsTitle": {
+          "en": "New developments",
+          "ar": "مشاريع جديدة"
+        },
+        "listingsTitle": {
+          "en": "Homes on the market",
+          "ar": "منازل معروضة"
+        },
+        "empty": {
+          "en": "Nothing listed here right now. Ask us: much of what we sell is off-market.",
+          "ar": "لا شيء معروض هنا الآن. اسألنا: كثير مما نبيعه خارج السوق."
+        }
+      }
+    },
+    {
+      "type": "cd-account",
+      "label": {
+        "en": "Saved homes",
+        "ar": "المنازل المحفوظة"
+      },
+      "description": {
+        "en": "The homes a visitor saved with the heart, kept in their browser only: no sign-in, nothing sent.",
+        "ar": "المنازل التي حفظها الزائر بالقلب، محفوظة في متصفحه فقط: دون تسجيل دخول ولا إرسال."
+      },
+      "pages": ["account"],
+      "fields": {
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 80,
+          "required": true
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "max": 320,
+          "multiline": true
+        },
+        "cta": {
+          "kind": "link",
+          "label": {
+            "en": "Button",
+            "ar": "الزر"
+          }
+        },
+        "note": {
+          "kind": "text",
+          "label": {
+            "en": "Privacy note",
+            "ar": "ملاحظة الخصوصية"
+          },
+          "max": 200
+        },
+        "savedTitle": {
+          "kind": "text",
+          "label": {
+            "en": "Saved homes heading",
+            "ar": "عنوان المنازل المحفوظة"
+          },
+          "max": 80
+        },
+        "empty": {
+          "kind": "text",
+          "label": {
+            "en": "Nothing saved yet",
+            "ar": "لا شيء محفوظ بعد"
+          },
+          "max": 200
+        },
+        "source": {
+          "kind": "ref",
+          "label": {
+            "en": "Homes that can be saved",
+            "ar": "المنازل القابلة للحفظ"
+          },
+          "collection": "properties",
+          "maxItems": 48
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "My account",
+          "ar": "حسابي"
+        },
+        "savedTitle": {
+          "en": "Saved homes",
+          "ar": "المنازل المحفوظة"
+        },
+        "empty": {
+          "en": "Tap the heart on any home to keep it here.",
+          "ar": "اضغط القلب على أي منزل لتحفظه هنا."
+        },
+        "note": {
+          "en": "Saved on this device only. Nothing is sent to us until you write.",
+          "ar": "محفوظة على هذا الجهاز فقط. لا يُرسل إلينا شيء حتى تراسلنا."
+        },
+        "source": {
+          "limit": 48
+        }
+      }
+    }
+  ]
+}

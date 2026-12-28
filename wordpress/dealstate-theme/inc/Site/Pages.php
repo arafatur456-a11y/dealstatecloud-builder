@@ -322,6 +322,34 @@ final class Pages {
 				'en' => 'Journal',
 				'ar' => 'المجلة',
 			),
+			'off-market'     => array(
+				'en' => 'Off-market',
+				'ar' => 'خارج السوق',
+			),
+			'services'       => array(
+				'en' => 'Services',
+				'ar' => 'الخدمات',
+			),
+			'countries'      => array(
+				'en' => 'Countries',
+				'ar' => 'الدول',
+			),
+			'country'        => array(
+				'en' => 'Country page',
+				'ar' => 'صفحة الدولة',
+			),
+			'knowledge'      => array(
+				'en' => 'Knowledge base',
+				'ar' => 'قاعدة المعرفة',
+			),
+			'reviews'        => array(
+				'en' => 'Reviews',
+				'ar' => 'التقييمات',
+			),
+			'account'        => array(
+				'en' => 'My account',
+				'ar' => 'حسابي',
+			),
 		);
 	}
 

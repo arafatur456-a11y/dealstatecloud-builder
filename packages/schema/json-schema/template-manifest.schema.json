@@ -178,7 +178,14 @@
         "neighbourhoods",
         "agents",
         "journal",
-        "agent"
+        "agent",
+        "off-market",
+        "services",
+        "countries",
+        "knowledge",
+        "reviews",
+        "account",
+        "country"
       ]
     },
     "__schema12": {

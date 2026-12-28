@@ -1,0 +1,327 @@
+{
+  "creditsNote": "The dotted world map (`media/world-dots.svg`) is drawn by `demo/make-map.mjs` from the [Natural Earth](https://www.naturalearthdata.com/) 1:110m land polygons, which are in the public domain.",
+  "queries": {
+    "estate": {
+      "query": "luxury villa estate pool dusk",
+      "orientation": "landscape"
+    },
+    "private": {
+      "query": "private luxury villa entrance gate",
+      "orientation": "landscape"
+    },
+    "penthouse": {
+      "query": "penthouse terrace city skyline dusk",
+      "orientation": "landscape"
+    },
+    "riyadh": {
+      "query": "riyadh skyline night",
+      "orientation": "portrait"
+    },
+    "dubai": {
+      "query": "dubai marina skyline",
+      "orientation": "portrait"
+    },
+    "spain": {
+      "query": "marbella spain coast villa",
+      "orientation": "portrait"
+    },
+    "italy": {
+      "query": "lake como villa italy",
+      "orientation": "portrait"
+    },
+    "hungary": {
+      "query": "budapest danube parliament",
+      "orientation": "portrait"
+    },
+    "bali": {
+      "query": "bali villa infinity pool",
+      "orientation": "portrait"
+    },
+    "villa": {
+      "query": "modern luxury villa exterior",
+      "orientation": "landscape"
+    },
+    "apartment": {
+      "query": "luxury apartment interior city view",
+      "orientation": "landscape"
+    },
+    "waterfront": {
+      "query": "waterfront villa sea view",
+      "orientation": "landscape"
+    },
+    "development": {
+      "query": "modern residential tower development",
+      "orientation": "landscape"
+    },
+    "interior": {
+      "query": "luxury living room interior",
+      "orientation": "landscape"
+    }
+  },
+  "slots": {
+    "hero.jpg": {
+      "id": "Sz70Y1kzvO0",
+      "width": 2000,
+      "height": 1250,
+      "alt": {
+        "en": "A low modern villa at dusk, its pool and terrace lit warm under a deep blue sky",
+        "ar": "فيلا حديثة منخفضة عند الغسق، يضيء مسبحها وشرفتها بدفء تحت سماء زرقاء داكنة"
+      },
+      "quality": 70
+    },
+    "og.jpg": {
+      "id": "Sz70Y1kzvO0",
+      "width": 1200,
+      "height": 630,
+      "alt": {
+        "en": "A modern villa with a lit pool at dusk",
+        "ar": "فيلا حديثة بمسبح مضاء عند الغسق"
+      },
+      "quality": 70
+    },
+    "off-market.jpg": {
+      "id": "GcYjWF4yWAs",
+      "width": 1400,
+      "height": 1000,
+      "alt": {
+        "en": "A private entrance between dark stone walls, opening onto a tropical garden path",
+        "ar": "مدخل خاص بين جدران حجرية داكنة يفتح على ممر في حديقة استوائية"
+      }
+    },
+    "skyline.jpg": {
+      "id": "M0x8Fg_JxXk",
+      "width": 2000,
+      "height": 1250,
+      "alt": {
+        "en": "A city skyline at dusk seen from the edge of a penthouse terrace",
+        "ar": "أفق مدينة عند الغسق من طرف شرفة بنتهاوس"
+      },
+      "quality": 70
+    },
+    "about.jpg": {
+      "id": "E1NWTbYYofk",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A bright, generous living room with pale sofas and tall windows",
+        "ar": "غرفة معيشة واسعة مضيئة بأرائك فاتحة ونوافذ طويلة"
+      }
+    },
+    "countries/saudi-arabia.jpg": {
+      "id": "un57AeVQP1k",
+      "width": 900,
+      "height": 1200,
+      "alt": {
+        "en": "Riyadh towers against an orange sunset",
+        "ar": "أبراج الرياض أمام غروب برتقالي"
+      }
+    },
+    "countries/uae.jpg": {
+      "id": "CwJb7ly-iqc",
+      "width": 900,
+      "height": 1200,
+      "alt": {
+        "en": "Dubai Marina towers around the water at dusk",
+        "ar": "أبراج دبي مارينا حول الماء عند الغسق"
+      }
+    },
+    "countries/spain.jpg": {
+      "id": "zGl2I0S9HhI",
+      "width": 900,
+      "height": 1200,
+      "alt": {
+        "en": "Palm trees and low white villas below the mountains of Marbella",
+        "ar": "نخيل وفلل بيضاء منخفضة تحت جبال ماربيا"
+      }
+    },
+    "countries/italy.jpg": {
+      "id": "Racqz_gECu4",
+      "width": 900,
+      "height": 1200,
+      "alt": {
+        "en": "A lakeside village of ochre houses on Lake Como",
+        "ar": "قرية بيوت مغرة على ضفاف بحيرة كومو"
+      }
+    },
+    "countries/hungary.jpg": {
+      "id": "6QKZHOZeryk",
+      "width": 900,
+      "height": 1200,
+      "alt": {
+        "en": "The Hungarian Parliament lit gold above the Danube at night",
+        "ar": "مبنى البرلمان المجري مضاءً بالذهبي فوق الدانوب ليلاً"
+      }
+    },
+    "countries/thailand-indonesia.jpg": {
+      "id": "S5vNFHAHdtI",
+      "width": 900,
+      "height": 1200,
+      "alt": {
+        "en": "An infinity pool edge above tropical hills and white villas",
+        "ar": "حافة مسبح لا متناهٍ فوق تلال استوائية وفلل بيضاء"
+      }
+    },
+    "listings/villa-riyadh.jpg": {
+      "id": "lOGD6SRsBnw",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A modern single-storey villa with a glowing pool and fire pit at dusk",
+        "ar": "فيلا حديثة من طابق واحد بمسبح متوهج وموقد نار عند الغسق"
+      }
+    },
+    "listings/apartment-riyadh.jpg": {
+      "id": "Qe8eMrwTW5g",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A bright white open-plan apartment with oak floors",
+        "ar": "شقة مفتوحة بيضاء مضيئة بأرضيات من خشب البلوط"
+      }
+    },
+    "listings/villa-jeddah.jpg": {
+      "id": "_o7mUH009ns",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A beachfront terrace and pool facing the sea at dusk",
+        "ar": "شرفة ومسبح على الشاطئ يطلان على البحر عند الغسق"
+      }
+    },
+    "listings/apartment-dubai.jpg": {
+      "id": "gl5a7zrkE-I",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A high-floor bedroom looking out over lit towers at night",
+        "ar": "غرفة نوم في طابق مرتفع تطل على أبراج مضاءة ليلاً"
+      }
+    },
+    "listings/villa-dubai.jpg": {
+      "id": "XtnNrQYC7ts",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "An infinity pool and white pergola above a blue bay",
+        "ar": "مسبح لا متناهٍ وعريشة بيضاء فوق خليج أزرق"
+      }
+    },
+    "listings/villa-marbella.jpg": {
+      "id": "KtOid0FLjqU",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "An Andalusian villa with arches around a lit pool at night",
+        "ar": "فيلا أندلسية بأقواس حول مسبح مضاء ليلاً"
+      }
+    },
+    "listings/villa-estepona.jpg": {
+      "id": "tVzyDSV84w8",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A white modern villa with a terrace pool and lawn",
+        "ar": "فيلا بيضاء حديثة بمسبح على الشرفة وحديقة"
+      }
+    },
+    "listings/villa-como.jpg": {
+      "id": "puGBv2fsl-c",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A stone villa and pool beneath green mountains",
+        "ar": "فيلا حجرية ومسبح تحت جبال خضراء"
+      }
+    },
+    "listings/house-amalfi.jpg": {
+      "id": "rsstnapQVv8",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A red house on the cliffs above a calm sea",
+        "ar": "منزل أحمر على المنحدرات فوق بحر هادئ"
+      }
+    },
+    "listings/apartment-budapest.jpg": {
+      "id": "NT0l8US0ERE",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A glass-railed terrace overlooking domes and rooftops",
+        "ar": "شرفة بدرابزين زجاجي تطل على قباب وأسطح"
+      }
+    },
+    "listings/villa-bali.jpg": {
+      "id": "G-yzDWHe2ic",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A tropical villa lit at night behind a long blue pool",
+        "ar": "فيلا استوائية مضاءة ليلاً خلف مسبح أزرق طويل"
+      }
+    },
+    "listings/villa-phuket.jpg": {
+      "id": "6XrrnadQu2s",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A seaside terrace and pool lit at sunset over rocks",
+        "ar": "شرفة ومسبح على البحر مضاءان عند الغروب فوق الصخور"
+      }
+    },
+    "developments/tower-riyadh.jpg": {
+      "id": "QbhTJ3bvpa8",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A curved residential tower with wraparound balconies",
+        "ar": "برج سكني منحني بشرفات ممتدة حوله"
+      }
+    },
+    "developments/tower-dubai.jpg": {
+      "id": "McAUsp58jME",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "Two white towers with a woven façade against the sky",
+        "ar": "برجان أبيضان بواجهة منسوجة أمام السماء"
+      }
+    },
+    "developments/interior-1.jpg": {
+      "id": "SZ-DsEZxzlg",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A soft cream living room with rounded furniture",
+        "ar": "غرفة معيشة كريمية بأثاث دائري ناعم"
+      }
+    },
+    "developments/interior-2.jpg": {
+      "id": "LqGf5UvHCZ8",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A living room with a fireplace wall and garden view",
+        "ar": "غرفة معيشة بجدار مدفأة وإطلالة على الحديقة"
+      }
+    },
+    "developments/interior-3.jpg": {
+      "id": "ugIfsN9l_q4",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A concrete-walled lounge with a live-edge table",
+        "ar": "صالة بجدار خرساني وطاولة خشبية طبيعية الحواف"
+      }
+    },
+    "developments/interior-4.jpg": {
+      "id": "2tPGRFL5NZM",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A high-floor living room with floor-to-ceiling windows",
+        "ar": "غرفة معيشة في طابق مرتفع بنوافذ من الأرض إلى السقف"
+      }
+    }
+  }
+}

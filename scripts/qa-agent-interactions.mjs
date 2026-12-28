@@ -30,18 +30,21 @@ const visible = () => page.locator('[data-listings] [data-item]:visible').count(
 
 await step('home search sends its filters to the listings page', async () => {
   await page.goto(`${base}/en/`, { waitUntil: 'networkidle' });
-  const search = page.locator('form.c-search').first();
-  await search.locator('[name="purpose"]').selectOption('rent');
+  // A design's home search may offer Buy/Rent (purpose) or start at the property type.
+  const core = page.locator('form.c-search');
+  const search = (await core.count()) ? core.first() : page.locator('main form[role="search"]').first();
+  const [key, value] = (await search.locator('[name="purpose"]').count()) ? ['purpose', 'rent'] : ['type', 'villa'];
+  await search.locator(`[name="${key}"]`).selectOption(value);
   await search.locator('button[type="submit"]').click();
-  await page.waitForURL(/\/en\/properties\/\?.*purpose=rent/);
+  await page.waitForURL(new RegExp(`/en/properties/\\?.*${key}=${value}`));
   await page.locator('[data-listings]').waitFor();
-  const purposes = await page
+  const found = await page
     .locator('[data-listings] [data-item]:visible')
-    .evaluateAll((els) => els.map((el) => el.dataset.purpose));
-  assert.ok(purposes.length > 0, 'some rentals are listed');
+    .evaluateAll((els, k) => els.map((el) => el.dataset[k]), key);
+  assert.ok(found.length > 0, `some homes match ${key}=${value}`);
   assert.ok(
-    purposes.every((p) => p === 'rent'),
-    `only rentals are shown, got ${purposes}`,
+    found.every((v) => v === value),
+    `only ${key}=${value} is shown, got ${found}`,
   );
 });
 

@@ -1,6 +1,9 @@
 import { pageContext } from './core';
 import { initCarousels } from './modules/carousel';
 import { initCounters } from './modules/counter';
+import { initCurrency } from './modules/currency';
+import { initDoors } from './modules/door';
+import { initFavourites } from './modules/favourites';
 import { initForms } from './modules/forms';
 import { initHeader } from './modules/header';
 import { initLanguage } from './modules/language';
@@ -13,6 +16,7 @@ import { initFinance, initMortgage, initPaymentPlans, initValuator } from './mod
 import { initParallax } from './modules/parallax';
 import { initReveal } from './modules/reveal';
 import { initTilt } from './modules/tilt';
+import { initRoutes, initToggles } from './modules/toggle';
 
 /**
  * Entry point of dsb.js, loaded with `defer` on every page. Each module only acts when its elements
@@ -42,6 +46,11 @@ function start(): void {
     ['maps', () => initMaps()],
     ['lightbox', () => initLightbox(ctx)],
     ['forms', () => initForms(ctx)],
+    ['doors', () => initDoors()],
+    ['currency', () => initCurrency(ctx)],
+    ['favourites', () => initFavourites()],
+    ['toggles', () => initToggles()],
+    ['routes', () => initRoutes()],
   ];
   for (const [name, init] of modules) {
     try {
@@ -69,6 +78,12 @@ function refresh(root: ParentNode): void {
     ['maps', () => initMaps(root)],
     ['carousels', () => initCarousels(root)],
     ['magnetic', () => initMagnetic(root)],
+    ['menus', () => initMenus(root)],
+    ['doors', () => initDoors(root)],
+    ['currency', () => initCurrency(ctx, root)],
+    ['favourites', () => initFavourites(root)],
+    ['toggles', () => initToggles(root)],
+    ['routes', () => initRoutes(root)],
   ];
   for (const [name, init] of modules) {
     try {

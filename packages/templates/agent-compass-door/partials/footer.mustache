@@ -1,0 +1,63 @@
+<footer class="site-footer cd-footer">
+  <div class="container">
+    <div class="cd-footer__grid">
+      <div class="cd-footer__brand">
+        <img src="{{site.logo.dark}}" alt="{{site.name}}" height="40" width="190" loading="lazy">
+        {{#site.tagline}}<p>{{site.tagline}}</p>{{/site.tagline}}
+        {{#site.hasSocial}}
+        <ul class="social" aria-label="{{t.followUs}}">
+          {{#site.social}}<li><a href="{{url}}" target="_blank" rel="noopener" aria-label="{{label}}"><svg class="icon" aria-hidden="true"><use href="#i-{{network}}"></use></svg></a></li>{{/site.social}}
+        </ul>
+        {{/site.hasSocial}}
+      </div>
+      <div>
+        <h2>{{t.footerProperties}}</h2>
+        <ul>
+          {{#site.listingsUrl}}
+          <li><a href="{{site.listingsUrl}}?purpose=sale">{{t.forSale}}</a></li>
+          <li><a href="{{site.listingsUrl}}?purpose=rent">{{t.forRent}}</a></li>
+          <li><a href="{{site.listingsUrl}}?feature=sea_view">{{t.waterfront}}</a></li>
+          {{/site.listingsUrl}}
+          {{#site.links.projects}}<li><a href="{{url}}">{{t.navProjects}}</a></li>{{/site.links.projects}}
+          {{#site.links.off-market}}<li><a href="{{url}}">{{t.navOffMarket}}</a></li>{{/site.links.off-market}}
+        </ul>
+      </div>
+      {{#site.hasCountries}}
+      <div>
+        <h2>{{t.footerCountries}}</h2>
+        <ul>
+          {{#site.countries}}<li><a href="{{url}}"{{#current}} aria-current="page"{{/current}}>{{name}}</a></li>{{/site.countries}}
+        </ul>
+      </div>
+      {{/site.hasCountries}}
+      <div>
+        <h2>{{t.footerCompany}}</h2>
+        <ul>
+          {{#site.links.about}}<li><a href="{{url}}">{{t.navAbout}}</a></li>{{/site.links.about}}
+          {{#site.links.services}}<li><a href="{{url}}">{{t.navServices}}</a></li>{{/site.links.services}}
+          {{#site.links.reviews}}<li><a href="{{url}}">{{t.navReviews}}</a></li>{{/site.links.reviews}}
+          {{#site.links.knowledge}}<li><a href="{{url}}">{{t.navKnowledge}}</a></li>{{/site.links.knowledge}}
+          {{#site.links.account}}<li><a href="{{url}}">{{t.navAccount}}</a></li>{{/site.links.account}}
+        </ul>
+      </div>
+      <div>
+        <h2>{{t.footerOffice}}</h2>
+        <ul class="contact-list">
+          {{#site.contact}}
+          {{#address}}<li><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg><span>{{address}}</span></li>{{/address}}
+          <li><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg><a href="{{phoneHref}}"><bdi class="num">{{phoneDisplay}}</bdi></a></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg><a href="mailto:{{email}}"><bdi class="num">{{email}}</bdi></a></li>
+          {{#hours}}<li><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg><span>{{hours}}</span></li>{{/hours}}
+          {{/site.contact}}
+        </ul>
+      </div>
+    </div>
+    <div class="site-footer__bottom cd-footer__bottom">
+      <p>© {{site.year}} {{site.name}}. {{t.rights}}</p>
+      {{#site.licenses}}
+      <p class="site-footer__licenses">{{#fal}}<span>{{t.falLicense}} <bdi class="num">{{fal}}</bdi></span>{{/fal}}{{#cr}}<span>{{t.crNumber}} <bdi class="num">{{cr}}</bdi></span>{{/cr}}</p>
+      {{/site.licenses}}
+      <p class="cd-footer__legal">{{t.currencyNote}}</p>
+    </div>
+  </div>
+</footer>

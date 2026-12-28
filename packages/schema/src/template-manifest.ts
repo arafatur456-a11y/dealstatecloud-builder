@@ -28,6 +28,15 @@ export const PAGE_KEYS = [
   'journal',
   // One page per agent, at /agents/<slug>/.
   'agent',
+  // More optional pages: /off-market/, /services/, /countries/, /knowledge-base/, /reviews/, /account/.
+  'off-market',
+  'services',
+  'countries',
+  'knowledge',
+  'reviews',
+  'account',
+  // One page per country, at /countries/<slug>/.
+  'country',
 ] as const;
 export const pageKeySchema = z.enum(PAGE_KEYS);
 export type PageKey = z.infer<typeof pageKeySchema>;

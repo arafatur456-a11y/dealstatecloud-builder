@@ -6,11 +6,13 @@ import { directionOf, type Language, type PageKey, type SiteConfig, type SiteCon
 import { compactCss, fonts, hash, runtimeBundle, tokensCss } from './assets';
 import {
   agentVM,
+  countryVM,
   displayPhone,
   pageUrl,
   projectVM,
   propertyVM,
   type AgentVM,
+  type CountryVM,
   type ProjectVM,
   type PropertyVM,
 } from './content-vm';
@@ -75,21 +77,32 @@ const PAGE_PATH: Record<PageKey, string> = {
   neighbourhoods: 'neighbourhoods',
   agents: 'agents',
   journal: 'journal',
+  'off-market': 'off-market',
+  services: 'services',
+  countries: 'countries',
+  country: 'countries',
+  knowledge: 'knowledge-base',
+  reviews: 'reviews',
+  account: 'account',
 };
+
+/** Pages of one item (a project, listing, agent or country) and the page that lists them. */
+const ITEM_PARENT: Partial<Record<PageKey, PageKey>> = {
+  project: 'projects',
+  property: 'listings',
+  agent: 'agents',
+  country: 'countries',
+};
+
+/** Is the menu item `key` the page being shown (or the list a shown item belongs to)? */
+const isCurrent = (key: PageKey, currentKey: PageKey) => key === currentKey || ITEM_PARENT[currentKey] === key;
 
 /** Every page the site has, by key: its address and whether it is the one shown (for a design's own menu). */
 function pageLinks(config: SiteConfig, lang: Parameters<typeof pageUrl>[0], currentKey: PageKey) {
   const links: Partial<Record<PageKey, { url: string; current: boolean }>> = {};
   for (const key of Object.keys(config.pages) as PageKey[]) {
-    if (key === 'project' || key === 'property' || key === 'agent') continue;
-    links[key] = {
-      url: pageUrl(lang, PAGE_PATH[key]),
-      current:
-        key === currentKey ||
-        (currentKey === 'project' && key === 'projects') ||
-        (currentKey === 'property' && key === 'listings') ||
-        (currentKey === 'agent' && key === 'agents'),
-    };
+    if (ITEM_PARENT[key]) continue;
+    links[key] = { url: pageUrl(lang, PAGE_PATH[key]), current: isCurrent(key, currentKey) };
   }
   return links;
 }
@@ -100,7 +113,14 @@ function absolute(config: SiteConfig, path: string): string {
 
 export { displayPhone };
 
-function siteVM(config: SiteConfig, locale: Locale, media: MediaRegistry, currentKey: PageKey, year: number) {
+function siteVM(
+  config: SiteConfig,
+  locale: Locale,
+  media: MediaRegistry,
+  currentKey: PageKey,
+  year: number,
+  countries: { name: string; url: string; current: boolean }[] = [],
+) {
   const lang = locale.lang;
   const { brand } = config;
   const digitsOnly = (phone: string) => phone.replace(/[^\d]/g, '');
@@ -108,11 +128,7 @@ function siteVM(config: SiteConfig, locale: Locale, media: MediaRegistry, curren
     key,
     label: locale.t(`nav.${key}`),
     url: pageUrl(lang, PAGE_PATH[key]),
-    current:
-      key === currentKey ||
-      (currentKey === 'project' && key === 'projects') ||
-      (currentKey === 'property' && key === 'listings') ||
-      (currentKey === 'agent' && key === 'agents'),
+    current: isCurrent(key, currentKey),
   }));
   const social = Object.entries(brand.contact.social).map(([network, url]) => ({ network, url, label: network }));
   return {
@@ -124,6 +140,9 @@ function siteVM(config: SiteConfig, locale: Locale, media: MediaRegistry, curren
     listingsUrl: config.pages.listings ? pageUrl(lang, 'properties') : '',
     nav,
     links: pageLinks(config, lang, currentKey),
+    /** The site's countries (markets) for menus and footers: name, page address and whether it is shown. */
+    countries,
+    hasCountries: countries.length > 0,
     headerCta: config.pages.contact ? { label: locale.t('cta.header'), href: pageUrl(lang, 'contact') } : null,
     contact: {
       phone: brand.contact.phone,
@@ -155,6 +174,9 @@ function listingFacets(content: SiteContent, locale: Locale) {
   const purposes = [...new Set(properties.map((p) => p.purpose))];
   const prices = properties.filter((p) => p.purpose === 'sale').map((p) => p.price_sar);
   const top = Math.max(0, ...prices);
+  const largest = Math.max(0, ...properties.map((p) => p.area_sqm));
+  const areaSteps = [50, 100, 150, 200, 300, 500, 1000].filter((step) => step < largest);
+  const features = [...new Set(properties.flatMap((p) => p.features))];
   const steps = [500_000, 1_000_000, 2_000_000, 3_000_000, 5_000_000, 10_000_000, 20_000_000].filter(
     (step) => step < top,
   );
@@ -166,6 +188,11 @@ function listingFacets(content: SiteContent, locale: Locale) {
     hasPurposes: purposes.length > 1,
     beds: [1, 2, 3, 4, 5].map((value) => ({ value, label: locale.t('beds.min', { count: locale.number(value) }) })),
     prices: steps.map((value) => ({ value, label: locale.t('price.max', { price: locale.price(value) }) })),
+    areas: areaSteps.map((value) => ({ value, label: locale.t('area.min', { area: locale.number(value) }) })),
+    features: features.map((value) => ({
+      value,
+      label: locale.strings[`feature.${value}`] ?? value.replace(/[_-]+/g, ' ').replace(/^\w/, (c) => c.toUpperCase()),
+    })),
     count: properties.length,
     countLabel:
       properties.length === 1
@@ -180,6 +207,7 @@ interface PagePlan {
   project: SiteContent['projects'][number] | null;
   property: SiteContent['properties'][number] | null;
   agent?: SiteContent['agents'][number] | null;
+  country?: SiteContent['countries'][number] | null;
 }
 
 /** Every page of the site for one language: fixed pages, plus one per project / property / agent. */
@@ -197,6 +225,10 @@ function plan(config: SiteConfig, content: SiteContent): PagePlan[] {
     else if (key === 'agent')
       content.agents.forEach((agent) =>
         pages.push({ key, path: `agents/${agent.slug}`, project: null, property: null, agent }),
+      );
+    else if (key === 'country')
+      content.countries.forEach((country) =>
+        pages.push({ key, path: `countries/${country.slug}`, project: null, property: null, country }),
       );
     else pages.push({ key, path: PAGE_PATH[key], project: null, property: null });
   }
@@ -236,13 +268,26 @@ export async function renderSite(options: RenderOptions): Promise<RenderResult> 
     };
 
     const facets = listingFacets(content, locale);
+    // Every country, for maps, lists and menus on any page.
+    const countries: (CountryVM & { first: boolean })[] = content.countries.map((c, index) => ({
+      ...countryVM(c, locale, media, content.properties, content.projects),
+      first: index === 0,
+    }));
 
     const renderPage = (page: PagePlan, notFound = false): string => {
       const project: ProjectVM | null = page.project ? projectVM(page.project, locale, media) : null;
       const property: PropertyVM | null = page.property ? propertyVM(page.property, locale, media) : null;
       const agent: AgentVM | null = page.agent ? agentVM(page.agent, locale, media, content.properties) : null;
+      const country: CountryVM | null = page.country ? countries.find((c) => c.slug === page.country!.slug)! : null;
       // On the 404 page no menu item is the current page.
-      const site = siteVM(config, locale, media, notFound ? ('not-found' as PageKey) : page.key, year);
+      const site = siteVM(
+        config,
+        locale,
+        media,
+        notFound ? ('not-found' as PageKey) : page.key,
+        year,
+        countries.map((c) => ({ name: c.name, url: c.url, current: !notFound && c.slug === page.country?.slug })),
+      );
       const url = pageUrl(lang, page.path);
       const pageConfig = config.pages[page.key]!;
       const t = locale.strings;
@@ -271,6 +316,9 @@ export async function renderSite(options: RenderOptions): Promise<RenderResult> 
                 project,
                 property,
                 agent,
+                country,
+                countries,
+                hasCountries: countries.length > 0,
                 facets,
                 t,
                 lang,
@@ -282,7 +330,7 @@ export async function renderSite(options: RenderOptions): Promise<RenderResult> 
             })
             .join('\n');
 
-      const name = project?.name ?? property?.title ?? agent?.name ?? '';
+      const name = project?.name ?? property?.title ?? agent?.name ?? country?.name ?? '';
       const seoTitle = pageConfig.seo?.title?.[lang];
       const title = notFound
         ? `${locale.t('notFound.title')} | ${site.name}`
@@ -298,12 +346,14 @@ export async function renderSite(options: RenderOptions): Promise<RenderResult> 
         project?.summary ||
         propertySummary ||
         agentSummary ||
+        (country ? country.tagline || country.citiesLabel : '') ||
         config.seo.description[lang];
       const ogImage = media.url(
         pageConfig.seo?.ogImage ??
           (project
             ? page.project!.cover
-            : (page.property?.gallery[0] ?? (page.agent ? page.agent.photo : config.seo.ogImage))),
+            : (page.property?.gallery[0] ??
+              (page.agent ? page.agent.photo : page.country ? page.country.image : config.seo.ogImage))),
       );
       const view = {
         page: {

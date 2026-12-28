@@ -1,0 +1,37 @@
+<section class="section cd-markets" id="{{uid}}">
+  <div class="container">
+    <div class="c-head-row">
+      {{> section-head}}
+      {{#data.cta}}<a class="btn btn--ghost" href="{{href}}" data-reveal>{{label}} <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{{/data.cta}}
+    </div>
+    {{#hasCountries}}
+    <div class="cd-markets__grid" data-toggle-group data-active="">
+      <div class="cd-spot" aria-live="polite">
+        {{#countries}}
+        <article class="cd-spot__card" data-toggle-panel="{{slug}}"{{^first}} hidden{{/first}}>
+          <img src="{{image}}" alt="" loading="lazy" width="900" height="1200">
+          <div class="cd-spot__body">
+            {{#data.spotlightLabel}}<p class="eyebrow">{{data.spotlightLabel}}</p>{{/data.spotlightLabel}}
+            <h3><a class="card__link" href="{{url}}">{{name}}</a></h3>
+            {{#tagline}}<p>{{tagline}}</p>{{/tagline}}
+            {{#hasCities}}<p class="cd-spot__cities">{{citiesLabel}}</p>{{/hasCities}}
+            <p class="cd-spot__count"><bdi class="num">{{listingsLabel}}</bdi> <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></p>
+          </div>
+        </article>
+        {{/countries}}
+      </div>
+      <div class="cd-map">
+        <img class="cd-map__dots" src="{{data.map}}" alt="" loading="lazy" width="1440" height="560">
+        <svg class="cd-map__routes" data-routes viewBox="0 0 360 140" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
+        <ul class="cd-map__pins" role="list">
+          {{#countries}}
+          <li class="cd-pin" style="--x: {{mapX}}%; --y: {{mapY}}%" data-pin-x="{{mapX}}" data-pin-y="{{mapY}}">
+            <button type="button" data-toggle="{{slug}}" aria-pressed="{{#first}}true{{/first}}{{^first}}false{{/first}}"><span class="cd-pin__dot" aria-hidden="true"></span><span class="cd-pin__label">{{name}}</span></button>
+          </li>
+          {{/countries}}
+        </ul>
+      </div>
+    </div>
+    {{/hasCountries}}
+  </div>
+</section>

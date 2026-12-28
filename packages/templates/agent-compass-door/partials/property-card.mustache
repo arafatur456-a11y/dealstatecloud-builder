@@ -1,0 +1,20 @@
+<li class="c-listing cd-listing"{{#hidden}} hidden{{/hidden}} data-item data-fav-item="{{slug}}" data-purpose="{{purpose}}" data-type="{{type}}" data-city="{{cityKey}}" data-beds="{{bedrooms}}" data-price="{{priceValue}}" data-area="{{areaValue}}" data-features="{{featureKeys}}" data-reveal>
+  <article class="card c-prop cd-prop{{#closed}} is-closed{{/closed}}">
+    <div class="card__media cd-prop__media">
+      <img src="{{cover}}" alt="" loading="lazy" width="1600" height="1000">
+      <span class="cd-badge">{{#closed}}{{statusLabel}}{{/closed}}{{^closed}}{{typeLabel}}{{/closed}}</span>
+      <button class="cd-heart" type="button" data-fav="{{slug}}" aria-pressed="false" aria-label="{{t.saveHome}}: {{title}}"><svg aria-hidden="true"><use href="#cd-i-heart"></use></svg></button>
+    </div>
+    <div class="cd-prop__body">
+      <p class="cd-prop__loc"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg>{{location}}</p>
+      <h3 class="card__title"><a class="card__link" href="{{url}}">{{title}}</a></h3>
+      <dl class="cd-specs">
+        <div><dt>{{t.specArea}}</dt><dd><bdi class="num">{{area}}</bdi></dd></div>
+        {{#hasRooms}}<div><dt>{{t.specRooms}}</dt><dd><bdi class="num">{{bedrooms}}</bdi></dd></div>{{/hasRooms}}
+        {{#perArea}}<div><dt>{{t.specPerArea}}</dt><dd><bdi class="num" data-price-sar="{{perAreaValue}}">{{perArea}}</bdi></dd></div>{{/perArea}}
+      </dl>
+      <p class="cd-prop__foot"><span class="cd-prop__price"><bdi class="num" data-price-sar="{{priceValue}}">{{price}}</bdi>{{#priceSuffix}} <small>{{priceSuffix}}</small>{{/priceSuffix}}</span><span class="cd-prop__go" aria-hidden="true"><svg class="icon icon--flip"><use href="#i-arrow"></use></svg></span></p>
+    </div>
+    <span class="cd-prop__keys" hidden>{{slug}} {{purposeLabel}}{{#features}} {{label}}{{/features}}</span>
+  </article>
+</li>

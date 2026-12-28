@@ -11,6 +11,9 @@
     },
     "agents": {
       "$ref": "#/$defs/__schema63"
+    },
+    "countries": {
+      "$ref": "#/$defs/__schema67"
     }
   },
   "additionalProperties": false,
@@ -997,6 +1000,105 @@
         },
         "image": {
           "$ref": "#/$defs/__schema27"
+        }
+      },
+      "required": ["name"],
+      "additionalProperties": false
+    },
+    "__schema67": {
+      "default": [],
+      "maxItems": 60,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema68"
+      }
+    },
+    "__schema68": {
+      "type": "object",
+      "properties": {
+        "slug": {
+          "$ref": "#/$defs/__schema3"
+        },
+        "name": {
+          "type": "object",
+          "properties": {
+            "en": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "ar": {
+              "type": "string",
+              "maxLength": 80
+            }
+          },
+          "required": ["en", "ar"],
+          "additionalProperties": false
+        },
+        "tagline": {
+          "type": "object",
+          "properties": {
+            "en": {
+              "type": "string",
+              "maxLength": 160
+            },
+            "ar": {
+              "type": "string",
+              "maxLength": 160
+            }
+          },
+          "required": ["en", "ar"],
+          "additionalProperties": false
+        },
+        "summary": {
+          "type": "object",
+          "properties": {
+            "en": {
+              "type": "string",
+              "maxLength": 3000
+            },
+            "ar": {
+              "type": "string",
+              "maxLength": 3000
+            }
+          },
+          "required": ["en", "ar"],
+          "additionalProperties": false
+        },
+        "image": {
+          "$ref": "#/$defs/__schema27"
+        },
+        "cities": {
+          "default": [],
+          "maxItems": 20,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema69"
+          }
+        },
+        "geo": {
+          "$ref": "#/$defs/__schema25"
+        }
+      },
+      "required": ["slug", "name", "summary", "image", "geo"],
+      "additionalProperties": false
+    },
+    "__schema69": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "object",
+          "properties": {
+            "en": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "ar": {
+              "type": "string",
+              "maxLength": 80
+            }
+          },
+          "required": ["en", "ar"],
+          "additionalProperties": false
         }
       },
       "required": ["name"],

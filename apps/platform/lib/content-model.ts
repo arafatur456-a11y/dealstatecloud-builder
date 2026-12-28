@@ -5,6 +5,7 @@
 import {
   PROPERTY_TYPES,
   type Agent,
+  type Country,
   type FieldDef,
   type LocalizedText,
   type PageKey,
@@ -110,6 +111,21 @@ export function blankAgent(content: SiteContent, photo = ''): Agent {
     bio: empty(),
     photo,
     areas: [],
+  };
+}
+
+/** A new country: a name, summary and picture to set, and the map pin (Riyadh until moved). */
+export function blankCountry(content: SiteContent, image = ''): Country {
+  return {
+    slug: uniqueSlug(
+      'new-country',
+      content.countries.map((c) => c.slug),
+    ),
+    name: t('New country', 'دولة جديدة'),
+    summary: empty(),
+    image,
+    cities: [],
+    geo: { lat: 24.71, lng: 46.68 },
   };
 }
 
@@ -259,8 +275,11 @@ export function itemPagePath(
   item:
     | { kind: 'project'; slug: string }
     | { kind: 'property'; slug: string; project?: string }
-    | { kind: 'agent'; slug: string },
+    | { kind: 'agent'; slug: string }
+    | { kind: 'country'; slug: string },
 ): string {
+  if (item.kind === 'country')
+    return pages.includes('country') ? `countries/${item.slug}/` : pages.includes('countries') ? 'countries/' : '';
   if (item.kind === 'project') return pages.includes('project') ? `projects/${item.slug}/` : '';
   if (item.kind === 'agent')
     return pages.includes('agent') ? `agents/${item.slug}/` : pages.includes('agents') ? 'agents/' : '';
@@ -467,6 +486,46 @@ export const agentFields: ItemField[] = [
     optional: true,
   },
   { key: 'areas', def: agentAreaListDef },
+];
+
+export const countryCityListDef = {
+  ...base,
+  kind: 'list',
+  label: t('Cities covered', 'المدن'),
+  itemLabel: t('City', 'مدينة'),
+  min: 0,
+  max: 20,
+  item: {
+    name: textDef(t('City', 'المدينة'), {
+      max: 80,
+      required: true,
+      help: t(
+        'As listings and projects name it: the page shows the ones in this city.',
+        'كما تسميها العقارات والمشاريع: تعرض الصفحة ما يقع فيها.',
+      ),
+    }),
+  },
+} as unknown as Extract<FieldDef, { kind: 'list' }>;
+
+/** A country's page (/countries/<slug>/): what is on sale in its cities, and its pin on the map. */
+export const countryFields: ItemField[] = [
+  { key: 'name', def: textDef(t('Name', 'الاسم'), { max: 80, required: true }) },
+  {
+    key: 'slug',
+    def: textDef(t('Address on the site', 'العنوان في الموقع'), {
+      localized: false,
+      max: 80,
+      required: true,
+      help: t(
+        'Its page is /countries/<address>/. Lowercase English letters, digits and dashes.',
+        'صفحتها ‎/countries/<العنوان>/‎. حروف إنجليزية صغيرة وأرقام وشرطات.',
+      ),
+    }),
+  },
+  { key: 'tagline', def: textDef(t('Tagline', 'سطر تعريفي'), { max: 160 }), optional: true },
+  { key: 'image', def: imageDef(t('Picture', 'الصورة'), true) },
+  { key: 'summary', def: richDef(t('Summary', 'نبذة'), 3000) },
+  { key: 'cities', def: countryCityListDef },
 ];
 
 export const propertyFields = (projects: readonly Project[], agents: readonly Agent[] = []): ItemField[] => [

@@ -4,7 +4,21 @@
     "en": "Story with image",
     "ar": "قصة مع صورة"
   },
-  "pages": ["home", "about", "sell", "neighbourhoods", "agents", "journal"],
+  "pages": [
+    "home",
+    "about",
+    "sell",
+    "neighbourhoods",
+    "agents",
+    "journal",
+    "off-market",
+    "services",
+    "countries",
+    "knowledge",
+    "reviews",
+    "account",
+    "country"
+  ],
   "fields": {
     "eyebrow": {
       "kind": "text",

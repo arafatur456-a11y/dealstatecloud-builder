@@ -213,7 +213,8 @@ final class Theme {
 	public static function title( $title ) {
 		$page = self::page();
 		$kind = Site\Router::request()['kind'] ?? '';
-		return $page && 'wp' !== $kind ? (string) $page['page']['title'] : $title;
+		// WordPress prints a short-circuited title as it is, so it is escaped here (as the static layout does).
+		return $page && 'wp' !== $kind ? esc_html( (string) $page['page']['title'] ) : $title;
 	}
 
 	/**

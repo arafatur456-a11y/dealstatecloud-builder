@@ -9,6 +9,10 @@ export interface ListingFilter {
   beds: number;
   /** Maximum price in SAR (0 = any) */
   price: number;
+  /** Minimum floor area in m² (0 = any) */
+  area?: number;
+  /** A feature key the listing must have, e.g. "sea_view" (waterfront) */
+  feature?: string;
   q: string;
 }
 
@@ -19,6 +23,8 @@ export interface ListingItem {
   beds: number;
   price: number;
   area: number;
+  /** Feature keys from data-features. */
+  features?: string[];
   order: number;
   text: string;
 }
@@ -29,6 +35,8 @@ export function matches(item: ListingItem, filter: ListingFilter): boolean {
   if (filter.city && item.city !== filter.city) return false;
   if (filter.beds && item.beds < filter.beds) return false;
   if (filter.price && item.price > filter.price) return false;
+  if (filter.area && item.area < filter.area) return false;
+  if (filter.feature && !(item.features ?? []).includes(filter.feature)) return false;
   if (filter.q && !item.text.includes(filter.q.trim().toLowerCase())) return false;
   return true;
 }
@@ -46,11 +54,11 @@ export function compare(sort: string): (a: ListingItem, b: ListingItem) => numbe
   }
 }
 
-const FILTER_KEYS = ['purpose', 'type', 'city', 'beds', 'price', 'q', 'sort'] as const;
+const FILTER_KEYS = ['purpose', 'type', 'city', 'beds', 'price', 'area', 'feature', 'q', 'sort'] as const;
 
 /**
  * Listings search: [data-listings] holding a form [data-filters] (selects/inputs named purpose, type, city,
- * beds, price, q, sort), a list [data-results] of [data-item] elements carrying the same values as data
+ * beds, price, area, feature, q, sort; a checkbox counts only when ticked), a list [data-results] of [data-item] elements carrying the same values as data
  * attributes, a count [data-results-count] and an empty state [data-empty]. Filters start from the address
  * (?purpose=rent&city=…), so a search form on another page can link here, and are written back to it.
  */
@@ -70,6 +78,7 @@ export function initListings(ctx: PageContext, root: ParentNode = document, win:
         beds: Number(d.beds ?? 0),
         price: Number(d.price ?? 0),
         area: Number(d.area ?? 0),
+        features: (d.features ?? '').split(' ').filter(Boolean),
         order: index,
         text: (el.textContent ?? '').toLowerCase(),
       };
@@ -80,7 +89,9 @@ export function initListings(ctx: PageContext, root: ParentNode = document, win:
     for (const key of FILTER_KEYS) {
       const value = params.get(key);
       const field = form.elements.namedItem(key) as HTMLInputElement | HTMLSelectElement | null;
-      if (value && field) field.value = value;
+      if (!value || !field) continue;
+      if (field instanceof HTMLInputElement && field.type === 'checkbox') field.checked = field.value === value;
+      else field.value = value;
     }
 
     const read = () => {
@@ -93,6 +104,8 @@ export function initListings(ctx: PageContext, root: ParentNode = document, win:
           city: text('city'),
           beds: Number(text('beds')) || 0,
           price: Number(text('price')) || 0,
+          area: Number(text('area')) || 0,
+          feature: text('feature'),
           q: text('q'),
         } satisfies ListingFilter,
         sort: text('sort'),
@@ -118,7 +131,7 @@ export function initListings(ctx: PageContext, root: ParentNode = document, win:
         const next = new URLSearchParams();
         for (const key of FILTER_KEYS) {
           const field = form.elements.namedItem(key) as HTMLInputElement | null;
-          if (field?.value) next.set(key, field.value);
+          if (field?.value && !(field.type === 'checkbox' && !field.checked)) next.set(key, field.value);
         }
         const query = next.toString();
         win.history.replaceState(null, '', `${win.location.pathname}${query ? `?${query}` : ''}${win.location.hash}`);

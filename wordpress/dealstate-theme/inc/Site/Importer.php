@@ -311,6 +311,9 @@ final class Importer {
 		foreach ( $content['agents'] ?? array() as $i => $agent ) {
 			update_post_meta( Store::save_agent( $agent + array( '_order' => $i ) ), self::META_DEMO, $design );
 		}
+		foreach ( $content['countries'] ?? array() as $i => $country ) {
+			update_post_meta( Store::save_country( $country + array( '_order' => $i ) ), self::META_DEMO, $design );
+		}
 	}
 
 	/**
@@ -386,7 +389,7 @@ final class Importer {
 	public static function remove_demo_content(): int {
 		$ids = get_posts(
 			array(
-				'post_type'        => array( Model::PROJECT, Model::PROPERTY, Model::AGENT ),
+				'post_type'        => array( Model::PROJECT, Model::PROPERTY, Model::AGENT, Model::COUNTRY ),
 				'post_status'      => 'any',
 				'posts_per_page'   => -1,
 				'fields'           => 'ids',
@@ -410,7 +413,7 @@ final class Importer {
 		return count(
 			get_posts(
 				array(
-					'post_type'        => array( Model::PROJECT, Model::PROPERTY, Model::AGENT ),
+					'post_type'        => array( Model::PROJECT, Model::PROPERTY, Model::AGENT, Model::COUNTRY ),
 					'post_status'      => 'any',
 					'posts_per_page'   => -1,
 					'fields'           => 'ids',

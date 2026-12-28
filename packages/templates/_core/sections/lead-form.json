@@ -4,7 +4,22 @@
     "en": "Lead form",
     "ar": "نموذج التواصل"
   },
-  "pages": ["home", "projects", "listings", "about", "contact", "project", "property"],
+  "pages": [
+    "home",
+    "projects",
+    "listings",
+    "about",
+    "contact",
+    "project",
+    "property",
+    "off-market",
+    "services",
+    "countries",
+    "knowledge",
+    "reviews",
+    "account",
+    "country"
+  ],
   "fields": {
     "eyebrow": {
       "kind": "text",

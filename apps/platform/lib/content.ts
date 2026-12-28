@@ -10,12 +10,14 @@ import { createHash } from 'node:crypto';
 import { and, eq } from 'drizzle-orm';
 import {
   agentSchema,
+  countrySchema,
   describeIssue,
   projectSchema,
   propertySchema,
   siteContentSchema,
   validateSite,
   type Agent,
+  type Country,
   type FieldDef,
   type Problem,
   type Project,
@@ -44,7 +46,7 @@ export type ContentResult =
       key: string;
       etag: string | null;
       /** The item as stored (with the ids the platform gave), null after a delete. */
-      item: Project | Property | Agent | null;
+      item: Project | Property | Agent | Country | null;
       revision: number;
       updatedAt: string;
       erpChanges: number;
@@ -179,7 +181,9 @@ async function apply(
           ? content.data.projects.find((p) => p.slug === result.key)
           : result.prefix.startsWith('agents.')
             ? content.data.agents.find((a) => a.slug === result.key)
-            : content.data.properties.find((p) => String(p.property_id) === result.key);
+            : result.prefix.startsWith('countries.')
+              ? content.data.countries.find((c) => c.slug === result.key)
+              : content.data.properties.find((p) => String(p.property_id) === result.key);
     return {
       ok: true,
       key: result.key,
@@ -386,6 +390,47 @@ export function deleteAgent(db: Db, site: SiteRow, slug: string): Promise<Conten
         }),
       },
       config: renameAgentLinks(config, manifest, slug, null),
+      key: slug,
+      prefix: null,
+    };
+  });
+}
+
+/** Creates (slug null) or replaces a country (market). Its page lists what is on sale in its cities. */
+export function saveCountry(
+  db: Db,
+  site: SiteRow,
+  slug: string | null,
+  etag: string | null,
+  input: unknown,
+): Promise<ContentResult> {
+  return apply(db, site, (content) => {
+    const parsed = parseItem<Country>(countrySchema, input);
+    if (!parsed.ok) return { ok: false, reason: 'invalid', problems: parsed.problems };
+    const country = parsed.value;
+    const index = slug === null ? -1 : content.countries.findIndex((c) => c.slug === slug);
+    if (slug !== null && index < 0) return { ok: false, reason: 'not-found' };
+    const old = index >= 0 ? content.countries[index]! : null;
+    if (old && etagOf(old) !== etag) return { ok: false, reason: 'conflict', etag: etagOf(old) };
+    const countries = [...content.countries];
+    if (old) countries[index] = country;
+    else countries.push(country);
+    return {
+      content: { ...content, countries },
+      config: null,
+      key: country.slug,
+      prefix: `countries.${old ? index : countries.length - 1}`,
+    };
+  });
+}
+
+/** Removes a country: its page goes; listings and projects in its cities stay. */
+export function deleteCountry(db: Db, site: SiteRow, slug: string): Promise<ContentResult> {
+  return apply(db, site, (content) => {
+    if (!content.countries.some((c) => c.slug === slug)) return { ok: false, reason: 'not-found' };
+    return {
+      content: { ...content, countries: content.countries.filter((c) => c.slug !== slug) },
+      config: null,
       key: slug,
       prefix: null,
     };

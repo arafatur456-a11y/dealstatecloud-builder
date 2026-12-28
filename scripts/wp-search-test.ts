@@ -44,7 +44,7 @@ const check = (ok: boolean, label: string, detail = '') => {
 };
 const note = (label: string) => console.log(`  ✓ ${label}`);
 
-const KEYS = ['purpose', 'type', 'city', 'beds', 'price', 'q', 'sort'] as const;
+const KEYS = ['purpose', 'type', 'city', 'beds', 'price', 'area', 'feature', 'q', 'sort'] as const;
 type Filter = Partial<Record<(typeof KEYS)[number], string>>;
 
 interface ServerGrid {
@@ -73,7 +73,7 @@ function serverGrid(html: string): ServerGrid {
   const order: string[] = [];
   const visible: string[] = [];
   for (const m of box.matchAll(
-    /<li class="c-listing"( hidden)? data-item[\s\S]*?href="[^"]*\/properties\/([^/"]+)\/"/g,
+    /<li class="c-listing(?: [^"]*)?"( hidden)? data-item[\s\S]*?href="[^"]*\/properties\/([^/"]+)\/"/g,
   )) {
     order.push(m[2]!);
     if (!m[1]) visible.push(m[2]!);
@@ -138,6 +138,7 @@ async function searchTests(page: Page, design: string) {
         beds: Number(el.dataset.beds ?? 0),
         price: Number(el.dataset.price ?? 0),
         area: Number(el.dataset.area ?? 0),
+        features: (el.dataset.features ?? '').split(' ').filter(Boolean),
         order,
         text: (el.textContent ?? '').toLowerCase(),
         title: el.querySelector('.card__title')?.textContent?.trim() ?? '',
@@ -159,6 +160,8 @@ async function searchTests(page: Page, design: string) {
       { purpose: 'lease' },
       { beds: '9' },
       { price: '123' },
+      { area: '77' },
+      { feature: 'moat' },
       { sort: 'random' },
       { city: '<script>alert(1)</script>' },
       { q: '"><img src=x onerror=alert(1)>' },
@@ -209,6 +212,8 @@ async function searchTests(page: Page, design: string) {
         city: client.selected.city ?? '',
         beds: Number(client.selected.beds) || 0,
         price: Number(client.selected.price) || 0,
+        area: Number(client.selected.area) || 0,
+        feature: client.selected.feature ?? '',
         q: client.q,
       };
       const expected = [...(base.items as (ListingItem & { slug: string })[])]
@@ -355,7 +360,7 @@ async function profileTests(page: Page) {
       `${lang}: call and WhatsApp reach the agent`,
     );
     check(!/c-bio__license[^<]*<bdi class="num">1100000001/.test(html), `${lang}: not the site owner's licence`);
-    const cards = [...html.matchAll(/<li class="c-listing" data-item[\s\S]*?\/properties\/([^/"]+)\//g)].map(
+    const cards = [...html.matchAll(/<li class="c-listing(?: [^"]*)?" data-item[\s\S]*?\/properties\/([^/"]+)\//g)].map(
       (m) => m[1],
     );
     check(

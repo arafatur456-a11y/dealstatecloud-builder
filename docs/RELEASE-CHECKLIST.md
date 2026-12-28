@@ -9,7 +9,7 @@ release is signed off at the end.
 | | Check | Where |
 | --- | --- | --- |
 | ✅ | Format, lint, types, unit and integration tests (schema, runtime, renderer, bridge on PHP 7.4 and 8.3, publisher, platform on MariaDB 10.11), `php -l` | `check`, `bridge-php-current` |
-| ✅ | All 11 designs: EN/AR pages at 390 and 1440 px, widgets driven in Chromium | `site-qa` (one run per design) |
+| ✅ | All 12 designs: EN/AR pages at 390 and 1440 px, widgets driven in Chromium | `site-qa` (one run per design) |
 | ✅ | Platform journey: sign-up → wizard → builder (every field) → content (every part) → publish by FTP → Connected ✓ with the mock ERP | `platform-e2e` |
 | ✅ | Platform accessibility: 28 screens (EN and AR), WCAG 2.1 A/AA with axe-core, no violations | `platform-e2e` → `qa-a11y.mjs` |
 | ✅ | Exported site on Apache + PHP 7.4 (cPanel), nginx + PHP-FPM 7.4, OpenLiteSpeed: pages, headers, CSP without violations, nothing private served, lead reaches the ERP | `cross-host` |
@@ -75,8 +75,8 @@ W8's "done when". The same marks: ✅ verified (where), ⏳ needs the live setup
 | | Item | Where |
 | --- | --- | --- |
 | ✅ | Same HTML as the static sites: 1,186 template views, 264 pages and 528 formatted values byte for byte | `wordpress` → `tests/parity.php` |
-| ✅ | Every page type of all 11 designs in EN/AR at phone and desktop width: design applied, runtime started, SEO tags, no PHP warnings, console errors or broken images | `wordpress` → `qa-theme.mjs` |
-| ✅ | Accessibility: axe WCAG 2.1 A/AA, no violations, on every page type of all 11 designs (EN/AR) and the theme's admin screens (EN/AR admin) | `qa-theme.mjs`, `qa-wp-admin.mjs` |
+| ✅ | Every page type of all 12 designs in EN/AR at phone and desktop width: design applied, runtime started, SEO tags, no PHP warnings, console errors or broken images | `wordpress` → `qa-theme.mjs` |
+| ✅ | Accessibility: axe WCAG 2.1 A/AA, no violations, on every page type of all 12 designs (EN/AR) and the theme's admin screens (EN/AR admin) | `qa-theme.mjs`, `qa-wp-admin.mjs` |
 | ✅ | Lighthouse mobile ≥ 90 in all four categories (dev-skyline, agent-noir; EN/AR) | `wordpress` (PHP 8.3) |
 | ✅ | PHP 8.0, 8.1, 8.2 and 8.3: `php -l`, parity, lead checks and every browser test | `wordpress` matrix |
 | ✅ | Content round trip of every demo; ERP records equal to the platform's; units and leads reach the mock ERP through the plugin contract | `wordpress` |

@@ -34,10 +34,12 @@ final class Admin {
 		add_action( 'add_meta_boxes_' . Model::PROPERTY, array( self::class, 'property_boxes' ) );
 		add_action( 'add_meta_boxes_' . Model::PROJECT, array( self::class, 'project_boxes' ) );
 		add_action( 'add_meta_boxes_' . Model::AGENT, array( self::class, 'agent_boxes' ) );
+		add_action( 'add_meta_boxes_' . Model::COUNTRY, array( self::class, 'country_boxes' ) );
 		add_filter( 'wp_insert_post_data', array( self::class, 'before_save' ), 10, 2 );
 		add_action( 'save_post_' . Model::PROPERTY, array( self::class, 'after_save' ), 10, 2 );
 		add_action( 'save_post_' . Model::PROJECT, array( self::class, 'after_save' ), 10, 2 );
 		add_action( 'save_post_' . Model::AGENT, array( self::class, 'after_save' ), 10, 2 );
+		add_action( 'save_post_' . Model::COUNTRY, array( self::class, 'after_save' ), 10, 2 );
 		add_action( 'admin_notices', array( self::class, 'notices' ) );
 		add_filter( 'redirect_post_location', array( self::class, 'redirect' ), 10, 2 );
 		add_action( 'pre_get_posts', array( self::class, 'hide_units' ) );
@@ -51,7 +53,7 @@ final class Admin {
 	 */
 	public static function assets( $hook ): void {
 		$screen = get_current_screen();
-		if ( ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) || ! $screen || ! in_array( $screen->post_type, array( Model::PROPERTY, Model::PROJECT, Model::AGENT ), true ) ) {
+		if ( ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) || ! $screen || ! in_array( $screen->post_type, array( Model::PROPERTY, Model::PROJECT, Model::AGENT, Model::COUNTRY ), true ) ) {
 			return;
 		}
 		wp_enqueue_media();
@@ -549,6 +551,88 @@ final class Admin {
 	}
 
 	/**
+	 * The country editor's boxes.
+	 */
+	public static function country_boxes(): void {
+		add_meta_box( 'dsb-country', __( 'Country page', 'dealstate' ), array( self::class, 'country_box' ), null, 'normal', 'high' );
+		add_meta_box( 'dsb-country-cities', __( 'Cities covered', 'dealstate' ), array( self::class, 'country_cities_box' ), null, 'normal', 'default' );
+	}
+
+	/**
+	 * The country being edited, or an empty one.
+	 *
+	 * @param \WP_Post $post Post.
+	 * @return array
+	 */
+	private static function country( $post ): array {
+		if ( 'auto-draft' === $post->post_status || ! metadata_exists( 'post', $post->ID, Model::COUNTRY_FIELDS['name'] ) ) {
+			$empty = array(
+				'en' => '',
+				'ar' => '',
+			);
+			return array(
+				'slug'    => '',
+				'name'    => $empty,
+				'summary' => $empty,
+				'image'   => '',
+				'cities'  => array(),
+				'geo'     => array(
+					'lat' => '',
+					'lng' => '',
+				),
+			);
+		}
+		return Store::country( $post );
+	}
+
+	/**
+	 * The country's details: shown on its page at /<lang>/countries/<slug>/ and as a pin on the design's map.
+	 *
+	 * @param \WP_Post $post Post.
+	 */
+	public static function country_box( $post ): void {
+		$c     = self::country( $post );
+		$empty = array(
+			'en' => '',
+			'ar' => '',
+		);
+		wp_nonce_field( 'dsb_save_' . $post->ID, self::NONCE );
+		echo '<input type="hidden" name="dsb_form" value="' . esc_attr( Model::COUNTRY ) . '">';
+		echo '<div class="dsb-form">';
+		self::text_pair( 'dsb[name]', __( 'Name', 'dealstate' ), $c['name'], false, 80, true );
+		self::text_pair( 'dsb[tagline]', __( 'Tagline', 'dealstate' ), $c['tagline'] ?? $empty, false, 160 );
+		self::text_pair( 'dsb[summary]', __( 'Summary', 'dealstate' ), $c['summary'], true, 3000, true );
+		self::media_single( 'dsb[image]', __( 'Picture', 'dealstate' ), $c['image'] );
+		echo '<div class="dsb-grid">';
+		self::input( 'dsb[lat]', __( 'Map pin latitude', 'dealstate' ), $c['geo']['lat'], array( 'inputmode' => 'decimal', 'dir' => 'ltr', 'placeholder' => '24.71' ) );
+		self::input( 'dsb[lng]', __( 'Map pin longitude', 'dealstate' ), $c['geo']['lng'], array( 'inputmode' => 'decimal', 'dir' => 'ltr', 'placeholder' => '46.68' ) );
+		self::input( 'dsb[slug]', __( 'Address (slug)', 'dealstate' ), $c['slug'], array( 'placeholder' => __( 'From the English name', 'dealstate' ) ) );
+		echo '</div>';
+		echo '</div>';
+	}
+
+	/**
+	 * The cities the country covers: its page lists the listings and projects in them.
+	 *
+	 * @param \WP_Post $post Post.
+	 */
+	public static function country_cities_box( $post ): void {
+		$c = self::country( $post );
+		echo '<div class="dsb-form">';
+		self::repeater(
+			'cities',
+			array( __( 'City (English)', 'dealstate' ), __( 'المدينة (عربي)', 'dealstate' ) ),
+			$c['cities'],
+			static function ( string $n, array $row ): void {
+				self::cell_input( $n . '[name][en]', $row['name']['en'] ?? '' );
+				self::cell_input( $n . '[name][ar]', $row['name']['ar'] ?? '', array( 'dir' => 'rtl', 'lang' => 'ar' ) );
+			}
+		);
+		echo '<p class="description">' . esc_html__( 'Use the city names of your listings and projects: the page shows the ones in these cities.', 'dealstate' ) . '</p>';
+		echo '</div>';
+	}
+
+	/**
 	 * Before WordPress writes the post: parse and check the form, and set the title, slug and status from it.
 	 *
 	 * @param array $data    Slashed post fields.
@@ -574,20 +658,21 @@ final class Admin {
 		// phpcs:enable
 		$project = Model::PROJECT === $type;
 		$agent   = Model::AGENT === $type;
-		$item    = $project ? Input::project( $form ) : ( $agent ? Input::agent( $form ) : Input::property( $form ) );
-		$text    = $project || $agent ? $item['name'] : $item['title'];
+		$country = Model::COUNTRY === $type;
+		$item    = $project ? Input::project( $form ) : ( $agent ? Input::agent( $form ) : ( $country ? Input::country( $form ) : Input::property( $form ) ) );
+		$text    = $project || $agent || $country ? $item['name'] : $item['title'];
 		$main    = Store::main_text( $text );
 		if ( '' === $item['slug'] ) {
 			$item['slug'] = sanitize_title( '' !== $text['en'] ? $text['en'] : $main );
 			if ( '' === $item['slug'] || ! preg_match( Validate::SLUG, $item['slug'] ) ) {
-				$item['slug'] = ( $project ? 'project-' : ( $agent ? 'agent-' : 'property-' ) ) . $id;
+				$item['slug'] = ( $project ? 'project-' : ( $agent ? 'agent-' : ( $country ? 'country-' : 'property-' ) ) ) . $id;
 			}
 		}
-		$errors = $project ? Validate::project( $item ) : ( $agent ? Validate::agent( $item ) : Validate::property( $item ) );
-		if ( ! $project && ! $agent && isset( $item['project'] ) && ! get_page_by_path( $item['project'], OBJECT, Model::PROJECT ) ) {
+		$errors = $project ? Validate::project( $item ) : ( $agent ? Validate::agent( $item ) : ( $country ? Validate::country( $item ) : Validate::property( $item ) ) );
+		if ( ! $project && ! $agent && ! $country && isset( $item['project'] ) && ! get_page_by_path( $item['project'], OBJECT, Model::PROJECT ) ) {
 			$errors[] = 'project: ' . __( 'No project has this address.', 'dealstate' );
 		}
-		if ( ! $project && ! $agent && isset( $item['agent'] ) && ! get_page_by_path( $item['agent'], OBJECT, Model::AGENT ) ) {
+		if ( ! $project && ! $agent && ! $country && isset( $item['agent'] ) && ! get_page_by_path( $item['agent'], OBJECT, Model::AGENT ) ) {
 			$errors[] = 'agent: ' . __( 'No agent has this address.', 'dealstate' );
 		}
 		if ( $errors && in_array( $data['post_status'], array( 'publish', 'future', 'private' ), true ) ) {
@@ -620,6 +705,8 @@ final class Admin {
 			Store::project_meta( $post_id, $pending['item'], $post->post_status );
 		} elseif ( Model::AGENT === $post->post_type ) {
 			Store::agent_meta( $post_id, $pending['item'] );
+		} elseif ( Model::COUNTRY === $post->post_type ) {
+			Store::country_meta( $post_id, $pending['item'] );
 		} else {
 			Store::property_meta( $post_id, $pending['item'] );
 		}
@@ -636,7 +723,7 @@ final class Admin {
 	public static function notices(): void {
 		$screen = get_current_screen();
 		$post   = get_post();
-		if ( ! $screen || 'post' !== $screen->base || ! $post || ! in_array( $post->post_type, array( Model::PROPERTY, Model::PROJECT, Model::AGENT ), true ) ) {
+		if ( ! $screen || 'post' !== $screen->base || ! $post || ! in_array( $post->post_type, array( Model::PROPERTY, Model::PROJECT, Model::AGENT, Model::COUNTRY ), true ) ) {
 			return;
 		}
 		$errors = (array) get_post_meta( $post->ID, self::ERRORS, true );

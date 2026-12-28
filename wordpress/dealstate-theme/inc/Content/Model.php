@@ -112,6 +112,24 @@ final class Model {
 	/** Agent fields that are numbers. */
 	const AGENT_NUMBERS = array( 'years', 'closed_sar', 'response_minutes' );
 
+	const COUNTRY = 'dsb_country';
+
+	/**
+	 * Country fields (content.countries): texts in both languages, cities as a list of texts and geo as
+	 * {lat, lng}. One meta key each, so ACF or another plugin can map them.
+	 */
+	const COUNTRY_FIELDS = array(
+		'name'    => '_dsb_country_name',
+		'tagline' => '_dsb_country_tagline',
+		'summary' => '_dsb_country_summary',
+		'image'   => '_dsb_country_image',
+		'cities'  => '_dsb_country_cities',
+		'geo'     => '_dsb_country_geo',
+	);
+
+	/** Country fields that are texts in both languages. */
+	const COUNTRY_TEXTS = array( 'name', 'tagline', 'summary' );
+
 	/** The property types the designs know, with their names (@dsb/schema PROPERTY_TYPES). */
 	const TYPES = array(
 		'apartment' => array( 'Apartment', 'شقة' ),
@@ -200,6 +218,21 @@ final class Model {
 				'show_in_rest'  => false,
 				'menu_icon'     => 'dashicons-id',
 				'menu_position' => 22,
+				'supports'      => array( 'thumbnail' ),
+				'rewrite'       => false,
+				'has_archive'   => false,
+			)
+		);
+		register_post_type(
+			self::COUNTRY,
+			array(
+				'labels'        => $labels( __( 'Country', 'dealstate' ), __( 'Countries', 'dealstate' ) ),
+				// Served at /<lang>/countries/<slug>/ by the router (the design's "country" page), not by WordPress.
+				'public'        => false,
+				'show_ui'       => true,
+				'show_in_rest'  => false,
+				'menu_icon'     => 'dashicons-admin-site-alt3',
+				'menu_position' => 23,
 				'supports'      => array( 'thumbnail' ),
 				'rewrite'       => false,
 				'has_archive'   => false,

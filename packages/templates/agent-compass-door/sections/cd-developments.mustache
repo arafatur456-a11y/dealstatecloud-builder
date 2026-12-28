@@ -1,0 +1,24 @@
+<section class="section cd-developments" id="{{uid}}">
+  <div class="container">
+    <div class="c-head-row">
+      {{> section-head}}
+      {{#data.cta}}<a class="cd-link" href="{{href}}" data-reveal>{{label}} <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{{/data.cta}}
+    </div>
+    <ul class="cd-devs" role="list">
+      {{#data.items}}
+      <li class="cd-dev" data-reveal>
+        <img src="{{cover}}" alt="" loading="lazy" width="1600" height="1000">
+        <div class="cd-dev__overlay">
+          <p class="cd-dev__loc"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg>{{location}}</p>
+          <h3><a class="card__link" href="{{url}}">{{name}}</a></h3>
+          <dl class="cd-dev__facts">
+            {{#handover}}<div><dt>{{t.devCompletion}}</dt><dd><bdi class="num">{{handover}}</bdi></dd></div>{{/handover}}
+            {{#bedroomsRange}}<div><dt>{{t.devBedrooms}}</dt><dd><bdi class="num">{{bedroomsRange}}</bdi></dd></div>{{/bedroomsRange}}
+            {{#startingPrice}}<div><dt>{{t.devFrom}}</dt><dd><bdi class="num" data-price-sar="{{startingPriceValue}}">{{startingPrice}}</bdi></dd></div>{{/startingPrice}}
+          </dl>
+        </div>
+      </li>
+      {{/data.items}}
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,45 @@
+{{#country}}
+<section class="cd-country" id="{{uid}}">
+  <div class="cd-country__hero">
+    <img src="{{image}}" alt="" width="900" height="1200" fetchpriority="high">
+    <div class="container cd-country__head">
+      {{#data.back}}<a class="cd-link cd-link--light" href="{{site.links.countries.url}}"><svg class="icon cd-back" aria-hidden="true"><use href="#i-arrow"></use></svg> {{data.back}}</a>{{/data.back}}
+      <h1>{{name}}</h1>
+      {{#tagline}}<p class="lead">{{tagline}}</p>{{/tagline}}
+      {{#hasCities}}
+      <ul class="cd-chips" role="list" aria-label="{{data.citiesTitle}}">
+        {{#cities}}<li><a href="{{url}}">{{name}}</a></li>{{/cities}}
+      </ul>
+      {{/hasCities}}
+    </div>
+  </div>
+  <div class="container cd-country__body">
+    <div class="prose">{{{summaryHtml}}}</div>
+    {{#hasProjects}}
+    <h2>{{data.projectsTitle}}</h2>
+    <ul class="cd-devs" role="list">
+      {{#projects}}
+      <li class="cd-dev">
+        <img src="{{cover}}" alt="" loading="lazy" width="1600" height="1000">
+        <div class="cd-dev__overlay">
+          <p class="cd-dev__loc"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg>{{location}}</p>
+          <h3><a class="card__link" href="{{url}}">{{name}}</a></h3>
+          <dl class="cd-dev__facts">
+            {{#handover}}<div><dt>{{t.devCompletion}}</dt><dd><bdi class="num">{{handover}}</bdi></dd></div>{{/handover}}
+            {{#startingPrice}}<div><dt>{{t.devFrom}}</dt><dd><bdi class="num" data-price-sar="{{startingPriceValue}}">{{startingPrice}}</bdi></dd></div>{{/startingPrice}}
+          </dl>
+        </div>
+      </li>
+      {{/projects}}
+    </ul>
+    {{/hasProjects}}
+    <h2>{{data.listingsTitle}} <small class="num"><bdi>{{listingsLabel}}</bdi></small></h2>
+    {{#hasListings}}
+    <ul class="c-listings__grid cd-grid" role="list">
+      {{#listings}}{{> property-card}}{{/listings}}
+    </ul>
+    {{/hasListings}}
+    {{^hasListings}}<p class="cd-empty">{{data.empty}}</p>{{/hasListings}}
+  </div>
+</section>
+{{/country}}

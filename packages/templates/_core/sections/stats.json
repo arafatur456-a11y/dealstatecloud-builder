@@ -4,7 +4,23 @@
     "en": "Track record figures",
     "ar": "أرقام الإنجازات"
   },
-  "pages": ["home", "about", "projects", "listings", "sell", "neighbourhoods", "agents", "journal"],
+  "pages": [
+    "home",
+    "about",
+    "projects",
+    "listings",
+    "sell",
+    "neighbourhoods",
+    "agents",
+    "journal",
+    "off-market",
+    "services",
+    "countries",
+    "knowledge",
+    "reviews",
+    "account",
+    "country"
+  ],
   "fields": {
     "eyebrow": {
       "kind": "text",

@@ -1,0 +1,73 @@
+{{> cd-icons}}
+<header class="site-header cd-header" data-header>
+<div class="cd-topbar">
+  <div class="container cd-topbar__inner">
+    {{#site.contact}}
+    <p class="cd-topbar__contact">
+      <a href="{{phoneHref}}"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg><bdi class="num">{{phoneDisplay}}</bdi></a>
+      <a href="mailto:{{email}}"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg><bdi class="num">{{email}}</bdi></a>
+    </p>
+    {{/site.contact}}
+    <nav class="cd-topbar__links" aria-label="{{t.quickLinks}}">
+      {{#site.links.about}}<a href="{{url}}"{{#current}} aria-current="page"{{/current}}>{{t.navAbout}}</a>{{/site.links.about}}
+      {{#site.links.knowledge}}<a href="{{url}}"{{#current}} aria-current="page"{{/current}}>{{t.navKnowledge}}</a>{{/site.links.knowledge}}
+    </nav>
+    <div class="cd-currency" data-currency data-rates='{"USD":0.2666,"EUR":0.2460}' role="group" aria-label="{{t.currency}}">
+      <button type="button" data-currency-set="SAR" aria-pressed="true" title="{{t.currencySar}}">SAR</button>
+      <button type="button" data-currency-set="USD" aria-pressed="false" title="{{t.currencyUsd}}">USD</button>
+      <button type="button" data-currency-set="EUR" aria-pressed="false" title="{{t.currencyEur}}">EUR</button>
+    </div>
+    {{#page.switch}}
+    <div class="cd-lang" data-menu>
+      <button class="cd-lang__trigger" type="button" data-menu-trigger aria-expanded="false" aria-controls="cd-lang-list">
+        {{> cd-flags}}
+        <span class="cd-lang__code">{{t.langCode}}</span><span class="visually-hidden"> – {{t.langMenu}}</span>
+        <svg class="cd-chevron" width="12" height="12" aria-hidden="true"><use href="#cd-i-chevron"></use></svg>
+      </button>
+      <ul class="cd-lang__list" id="cd-lang-list" hidden>
+        <li><span class="cd-lang__item" aria-current="true">{{> cd-flags}}<span>{{t.langName}}</span></span></li>
+        <li><a class="cd-lang__item" data-lang-switch hreflang="{{lang}}" lang="{{lang}}" href="{{href}}">{{> cd-flags}}<span>{{title}}</span></a></li>
+      </ul>
+    </div>
+    {{/page.switch}}
+  </div>
+</div>
+  <div class="container site-header__inner">
+    <a class="brand" href="{{site.homeUrl}}">
+      <img src="{{site.logo.dark}}" alt="{{site.name}}" height="40" width="190">
+    </a>
+    <nav class="site-nav cd-nav" id="site-nav" aria-label="{{t.mainNav}}">
+      <ul class="site-nav__list">
+        {{#site.links.listings}}<li><a href="{{url}}"{{#current}} aria-current="page"{{/current}}>{{t.navProperties}}</a></li>{{/site.links.listings}}
+        {{#site.links.projects}}<li><a href="{{url}}"{{#current}} aria-current="page"{{/current}}>{{t.navProjects}}</a></li>{{/site.links.projects}}
+        {{#site.links.off-market}}<li><a href="{{url}}"{{#current}} aria-current="page"{{/current}}>{{t.navOffMarket}}</a></li>{{/site.links.off-market}}
+        {{#site.links.services}}
+        <li class="cd-mega" data-menu>
+          <button class="cd-mega__trigger" type="button" data-menu-trigger aria-expanded="false" aria-controls="cd-mega-services"{{#current}} aria-current="page"{{/current}}>{{t.navServices}}<svg class="cd-chevron" width="12" height="12" aria-hidden="true"><use href="#cd-i-chevron"></use></svg></button>
+          <div class="cd-mega__panel" id="cd-mega-services" hidden>
+            <ul class="cd-mega__grid">
+              <li><a href="{{url}}#brokerage"><svg class="cd-mega__icon" aria-hidden="true"><use href="#cd-i-brokerage"></use></svg><span>{{t.svcBrokerage}}</span></a></li>
+              <li><a href="{{url}}#valuation"><svg class="cd-mega__icon" aria-hidden="true"><use href="#cd-i-valuation"></use></svg><span>{{t.svcValuation}}</span></a></li>
+              <li><a href="{{url}}#energy"><svg class="cd-mega__icon" aria-hidden="true"><use href="#cd-i-energy"></use></svg><span>{{t.svcEnergy}}</span></a></li>
+              <li><a href="{{url}}#mortgage"><svg class="cd-mega__icon" aria-hidden="true"><use href="#cd-i-mortgage"></use></svg><span>{{t.svcMortgage}}</span></a></li>
+              <li><a href="{{url}}#legal"><svg class="cd-mega__icon" aria-hidden="true"><use href="#cd-i-legal"></use></svg><span>{{t.svcLegal}}</span></a></li>
+              <li><a href="{{url}}#contracting"><svg class="cd-mega__icon" aria-hidden="true"><use href="#cd-i-contracting"></use></svg><span>{{t.svcContracting}}</span></a></li>
+              <li><a href="{{url}}#interior"><svg class="cd-mega__icon" aria-hidden="true"><use href="#cd-i-interior"></use></svg><span>{{t.svcInterior}}</span></a></li>
+              <li><a href="{{url}}#international"><svg class="cd-mega__icon" aria-hidden="true"><use href="#cd-i-international"></use></svg><span>{{t.svcInternational}}</span></a></li>
+            </ul>
+            <a class="cd-mega__all" href="{{url}}">{{t.allServices}} <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+          </div>
+        </li>
+        {{/site.links.services}}
+        {{#site.links.contact}}<li><a href="{{url}}"{{#current}} aria-current="page"{{/current}}>{{t.navContact}}</a></li>{{/site.links.contact}}
+      </ul>
+    </nav>
+    <div class="cd-header__tools">
+      {{#site.links.account}}
+      <a class="cd-tool" href="{{url}}#saved" aria-label="{{t.favourites}}"><svg aria-hidden="true"><use href="#cd-i-heart"></use></svg><span class="cd-tool__count num" data-fav-count hidden>0</span></a>
+      <a class="cd-tool" href="{{url}}"{{#current}} aria-current="page"{{/current}} aria-label="{{t.navAccount}}"><svg aria-hidden="true"><use href="#cd-i-user"></use></svg></a>
+      {{/site.links.account}}
+    </div>
+    <button class="nav-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="{{t.menu}}"><span></span></button>
+  </div>
+</header>

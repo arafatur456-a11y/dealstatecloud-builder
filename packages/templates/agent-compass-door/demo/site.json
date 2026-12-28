@@ -1,0 +1,4373 @@
+{
+  "config": {
+    "$schema": "../../../schema/json-schema/site-config.schema.json",
+    "schemaVersion": 1,
+    "site": {
+      "id": "dar-albusla-demo",
+      "category": "agent",
+      "template": {
+        "id": "agent-compass-door",
+        "version": "1.0.0"
+      },
+      "languages": {
+        "default": "ar",
+        "enabled": ["ar", "en"],
+        "digits": "latn"
+      },
+      "domain": null
+    },
+    "brand": {
+      "name": {
+        "en": "Dar Albusla",
+        "ar": "دار البوصلة"
+      },
+      "tagline": {
+        "en": "Your compass in the property market.",
+        "ar": "بوصلتك في سوق العقار."
+      },
+      "logo": {
+        "light": "media/logo-light.svg",
+        "dark": "media/logo-dark.svg"
+      },
+      "favicon": "media/favicon.svg",
+      "contact": {
+        "phone": "+966500000000",
+        "whatsapp": "+966500000000",
+        "email": "hello@agency.example",
+        "address": {
+          "en": "Olaya Street, Al Olaya, Riyadh",
+          "ar": "شارع العليا، حي العليا، الرياض"
+        },
+        "hours": {
+          "en": "Sat–Thu, 10am–10pm",
+          "ar": "السبت–الخميس، 10 ص – 10 م"
+        },
+        "social": {
+          "instagram": "https://instagram.com/dar-albusla-demo.example",
+          "x": "https://x.com/dar_albusla_demo_example"
+        }
+      },
+      "licenses": {
+        "fal": "1100000021",
+        "cr": "1010000021"
+      }
+    },
+    "seo": {
+      "title": {
+        "en": "Dar Albusla | Homes in six countries",
+        "ar": "دار البوصلة | منازل في ست دول"
+      },
+      "description": {
+        "en": "Villas and apartments to buy and rent in Saudi Arabia, the UAE, Spain, Italy, Hungary, Thailand and Indonesia.",
+        "ar": "فلل وشقق للشراء والإيجار في السعودية والإمارات وإسبانيا وإيطاليا والمجر وتايلاند وإندونيسيا."
+      },
+      "ogImage": "media/og.jpg"
+    },
+    "forms": {
+      "viewing": {
+        "purpose": "viewing",
+        "title": {
+          "en": "Book a viewing",
+          "ar": "احجز معاينة"
+        },
+        "intro": {
+          "en": "Pick a day and we will confirm a time with you.",
+          "ar": "اختر اليوم المناسب وسنؤكد معك الموعد."
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Full name",
+              "ar": "الاسم الكامل"
+            }
+          },
+          {
+            "name": "phone",
+            "kind": "phone",
+            "required": true,
+            "label": {
+              "en": "Mobile",
+              "ar": "الجوال"
+            },
+            "placeholder": {
+              "en": "+966 5x xxx xxxx",
+              "ar": "‎+966 5x xxx xxxx"
+            }
+          },
+          {
+            "name": "date",
+            "kind": "date",
+            "label": {
+              "en": "Preferred day",
+              "ar": "اليوم المفضل"
+            }
+          }
+        ],
+        "submitLabel": {
+          "en": "Request viewing",
+          "ar": "اطلب المعاينة"
+        },
+        "success": {
+          "en": "Thank you. We will call you to confirm the viewing.",
+          "ar": "شكراً لك. سنتصل بك لتأكيد موعد المعاينة."
+        },
+        "erp": {
+          "category": "buyer",
+          "opportunity_stage": "hot",
+          "tag": "viewing"
+        }
+      },
+      "valuation": {
+        "purpose": "valuation",
+        "title": {
+          "en": "Free valuation",
+          "ar": "تقييم مجاني"
+        },
+        "intro": {
+          "en": "Thinking of selling or letting? Get a market valuation within 48 hours.",
+          "ar": "تفكر في البيع أو التأجير؟ احصل على تقييم للسوق خلال 48 ساعة."
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Full name",
+              "ar": "الاسم الكامل"
+            }
+          },
+          {
+            "name": "phone",
+            "kind": "phone",
+            "required": true,
+            "label": {
+              "en": "Mobile",
+              "ar": "الجوال"
+            },
+            "placeholder": {
+              "en": "+966 5x xxx xxxx",
+              "ar": "‎+966 5x xxx xxxx"
+            }
+          },
+          {
+            "name": "type",
+            "kind": "select",
+            "optionsFrom": "properties.types",
+            "label": {
+              "en": "Property type",
+              "ar": "نوع العقار"
+            }
+          },
+          {
+            "name": "city",
+            "kind": "select",
+            "optionsFrom": "properties.cities",
+            "label": {
+              "en": "City",
+              "ar": "المدينة"
+            }
+          },
+          {
+            "name": "message",
+            "kind": "textarea",
+            "label": {
+              "en": "Message",
+              "ar": "الرسالة"
+            }
+          }
+        ],
+        "submitLabel": {
+          "en": "Request valuation",
+          "ar": "اطلب التقييم"
+        },
+        "success": {
+          "en": "Thank you. Your valuation request has been received.",
+          "ar": "شكراً لك. تم استلام طلب التقييم."
+        },
+        "erp": {
+          "category": "owner",
+          "opportunity_stage": "new",
+          "tag": "valuation"
+        }
+      },
+      "contact": {
+        "purpose": "contact",
+        "title": {
+          "en": "Send a message",
+          "ar": "أرسل رسالة"
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Full name",
+              "ar": "الاسم الكامل"
+            }
+          },
+          {
+            "name": "phone",
+            "kind": "phone",
+            "required": true,
+            "label": {
+              "en": "Mobile",
+              "ar": "الجوال"
+            },
+            "placeholder": {
+              "en": "+966 5x xxx xxxx",
+              "ar": "‎+966 5x xxx xxxx"
+            }
+          },
+          {
+            "name": "email",
+            "kind": "email",
+            "label": {
+              "en": "Email",
+              "ar": "البريد الإلكتروني"
+            }
+          },
+          {
+            "name": "message",
+            "kind": "textarea",
+            "label": {
+              "en": "Message",
+              "ar": "الرسالة"
+            }
+          }
+        ],
+        "submitLabel": {
+          "en": "Send",
+          "ar": "إرسال"
+        },
+        "success": {
+          "en": "Thanks, your message has been sent.",
+          "ar": "شكراً، تم إرسال رسالتك."
+        },
+        "erp": {
+          "category": "buyer",
+          "opportunity_stage": "new",
+          "tag": "contact"
+        }
+      },
+      "register-interest": {
+        "purpose": "register-interest",
+        "title": {
+          "en": "Register your interest",
+          "ar": "سجّل اهتمامك"
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Full name",
+              "ar": "الاسم الكامل"
+            }
+          },
+          {
+            "name": "phone",
+            "kind": "phone",
+            "required": true,
+            "label": {
+              "en": "Mobile",
+              "ar": "الجوال"
+            },
+            "placeholder": {
+              "en": "+966 5x xxx xxxx",
+              "ar": "‎+966 5x xxx xxxx"
+            }
+          },
+          {
+            "name": "email",
+            "kind": "email",
+            "label": {
+              "en": "Email",
+              "ar": "البريد الإلكتروني"
+            }
+          },
+          {
+            "name": "unit_type",
+            "kind": "select",
+            "optionsFrom": "units.types",
+            "label": {
+              "en": "Home type",
+              "ar": "نوع الوحدة"
+            }
+          }
+        ],
+        "submitLabel": {
+          "en": "Register",
+          "ar": "سجّل"
+        },
+        "success": {
+          "en": "Thank you. A sales advisor will call you shortly.",
+          "ar": "شكراً لك. سيتواصل معك أحد مستشاري المبيعات قريباً."
+        },
+        "consent": {
+          "en": "I agree to be contacted about Dar Albusla projects.",
+          "ar": "أوافق على التواصل معي بخصوص مشاريع دار البوصلة."
+        },
+        "erp": {
+          "category": "buyer",
+          "opportunity_stage": "interested",
+          "tag": "website"
+        }
+      },
+      "callback": {
+        "purpose": "contact",
+        "title": {
+          "en": "Request a callback",
+          "ar": "اطلب اتصالاً"
+        },
+        "intro": {
+          "en": "Tell us what you are looking for and where. An adviser for that country will call you back the same day.",
+          "ar": "أخبرنا بما تبحث عنه وأين. سيتصل بك مستشار لتلك الدولة في اليوم نفسه."
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Full name",
+              "ar": "الاسم الكامل"
+            }
+          },
+          {
+            "name": "phone",
+            "kind": "phone",
+            "required": true,
+            "label": {
+              "en": "Mobile",
+              "ar": "الجوال"
+            },
+            "placeholder": {
+              "en": "+966 5x xxx xxxx",
+              "ar": "‎+966 5x xxx xxxx"
+            }
+          },
+          {
+            "name": "city",
+            "kind": "select",
+            "optionsFrom": "properties.cities",
+            "label": {
+              "en": "Where",
+              "ar": "أين"
+            }
+          },
+          {
+            "name": "message",
+            "kind": "textarea",
+            "label": {
+              "en": "What are you looking for?",
+              "ar": "ما الذي تبحث عنه؟"
+            }
+          }
+        ],
+        "submitLabel": {
+          "en": "Call me back",
+          "ar": "اتصلوا بي"
+        },
+        "success": {
+          "en": "Thank you. An adviser will call you back today.",
+          "ar": "شكراً لك. سيتصل بك أحد المستشارين اليوم."
+        },
+        "erp": {
+          "category": "buyer",
+          "opportunity_stage": "hot",
+          "tag": "callback"
+        }
+      }
+    },
+    "pages": {
+      "home": {
+        "seo": {
+          "title": {
+            "en": "Dar Albusla | Homes in six countries",
+            "ar": "دار البوصلة | منازل في ست دول"
+          },
+          "description": {
+            "en": "Buy, sell or invest in Saudi Arabia, the UAE, Spain, Italy, Hungary, Thailand and Indonesia with one adviser.",
+            "ar": "اشترِ أو بِع أو استثمر في السعودية والإمارات وإسبانيا وإيطاليا والمجر وتايلاند وإندونيسيا مع مستشار واحد."
+          }
+        },
+        "sections": [
+          {
+            "uid": "hero",
+            "type": "cd-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Dar Albusla · Since 2009",
+                "ar": "دار البوصلة · منذ 2009"
+              },
+              "title": {
+                "en": "Your compass in the property market",
+                "ar": "بوصلتك في سوق العقار"
+              },
+              "intro": {
+                "en": "Homes to buy and rent in six countries, with one adviser from the first call to the keys.",
+                "ar": "منازل للشراء والإيجار في ست دول، مع مستشار واحد من أول اتصال حتى المفاتيح."
+              },
+              "image": "media/hero.jpg",
+              "imageAlt": {
+                "en": "A white villa with a pool at sunset",
+                "ar": "فيلا بيضاء بمسبح عند الغروب"
+              },
+              "waterfrontLabel": {
+                "en": "Waterfront",
+                "ar": "على الواجهة المائية"
+              },
+              "waterfrontFeature": "sea_view"
+            }
+          },
+          {
+            "uid": "off-market",
+            "type": "cd-offmarket",
+            "data": {
+              "eyebrow": {
+                "en": "Off-market",
+                "ar": "خارج السوق"
+              },
+              "title": {
+                "en": "Not every home is advertised",
+                "ar": "ليس كل منزل معروضاً"
+              },
+              "text": {
+                "en": "In addition to those advertised on public websites, there are other properties available for sale.",
+                "ar": "إلى جانب العقارات المعلن عنها في المواقع العامة، هناك عقارات أخرى متاحة للبيع."
+              },
+              "cta": {
+                "label": {
+                  "en": "Request a callback",
+                  "ar": "اطلب اتصالاً"
+                },
+                "href": "#callback"
+              },
+              "image": "media/off-market.jpg",
+              "imageAlt": {
+                "en": "A villa terrace at dusk with its lights on",
+                "ar": "شرفة فيلا عند الغسق وأضواؤها مضاءة"
+              },
+              "listedLabel": {
+                "en": "On the portals",
+                "ar": "في المواقع العقارية"
+              },
+              "listedShare": {
+                "en": "60%",
+                "ar": "60%"
+              },
+              "listedText": {
+                "en": "of the homes we sell are advertised.",
+                "ar": "من المنازل التي نبيعها معلن عنها."
+              },
+              "offLabel": {
+                "en": "Off-market",
+                "ar": "خارج السوق"
+              },
+              "offShare": {
+                "en": "40%",
+                "ar": "40%"
+              },
+              "offText": {
+                "en": "are sold quietly, to buyers on our list.",
+                "ar": "تُباع بهدوء لمشترين على قائمتنا."
+              }
+            }
+          },
+          {
+            "uid": "countries",
+            "type": "cd-markets",
+            "data": {
+              "eyebrow": {
+                "en": "Six countries",
+                "ar": "ست دول"
+              },
+              "title": {
+                "en": "Where we sell",
+                "ar": "أين نبيع"
+              },
+              "intro": {
+                "en": "Choose a pin to see the market. Each country has its own adviser who lives there.",
+                "ar": "اختر دبوساً لترى السوق. لكل دولة مستشار خاص يعيش فيها."
+              },
+              "cta": {
+                "label": {
+                  "en": "All countries",
+                  "ar": "كل الدول"
+                },
+                "href": "/countries"
+              },
+              "map": "media/world-dots.svg",
+              "spotlightLabel": {
+                "en": "Market spotlight",
+                "ar": "تحت الضوء"
+              }
+            }
+          },
+          {
+            "uid": "featured",
+            "type": "cd-featured",
+            "data": {
+              "eyebrow": {
+                "en": "Featured",
+                "ar": "مختارة"
+              },
+              "title": {
+                "en": "Homes we would buy ourselves",
+                "ar": "منازل كنا سنشتريها لأنفسنا"
+              },
+              "cta": {
+                "label": {
+                  "en": "All properties",
+                  "ar": "كل العقارات"
+                },
+                "href": "/properties"
+              },
+              "items": {
+                "filter": {
+                  "status": "available"
+                },
+                "sort": "featured",
+                "limit": 8
+              }
+            }
+          },
+          {
+            "uid": "services",
+            "type": "cd-services",
+            "data": {
+              "eyebrow": {
+                "en": "Services",
+                "ar": "الخدمات"
+              },
+              "title": {
+                "en": "Everything around the purchase",
+                "ar": "كل ما يحيط بعملية الشراء"
+              },
+              "intro": {
+                "en": "Choose a service to see what it includes. One call covers all of them.",
+                "ar": "اختر خدمة لترى ما تشمله. مكالمة واحدة تغطيها كلها."
+              },
+              "items": [
+                {
+                  "key": "brokerage",
+                  "icon": "brokerage",
+                  "title": {
+                    "en": "Buying and selling",
+                    "ar": "البيع والشراء"
+                  },
+                  "text": {
+                    "en": "One adviser from the first viewing to the keys, in any of our six countries.",
+                    "ar": "مستشار واحد من أول معاينة حتى استلام المفاتيح، في أي من دولنا الست."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Ask about this",
+                      "ar": "اسأل عن هذه الخدمة"
+                    },
+                    "href": "/contact#callback"
+                  }
+                },
+                {
+                  "key": "valuation",
+                  "icon": "valuation",
+                  "title": {
+                    "en": "Valuation",
+                    "ar": "التقييم"
+                  },
+                  "text": {
+                    "en": "A written market valuation within 48 hours, free of charge.",
+                    "ar": "تقييم سوقي مكتوب خلال 48 ساعة، مجاناً."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Ask about this",
+                      "ar": "اسأل عن هذه الخدمة"
+                    },
+                    "href": "/contact#callback"
+                  }
+                },
+                {
+                  "key": "energy",
+                  "icon": "energy",
+                  "title": {
+                    "en": "Energy certificates",
+                    "ar": "شهادات الطاقة"
+                  },
+                  "text": {
+                    "en": "The energy rating European buyers and banks ask for, arranged with certified assessors.",
+                    "ar": "تصنيف الطاقة الذي يطلبه المشترون والبنوك في أوروبا، مع مقيّمين معتمدين."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Ask about this",
+                      "ar": "اسأل عن هذه الخدمة"
+                    },
+                    "href": "/contact#callback"
+                  }
+                },
+                {
+                  "key": "mortgage",
+                  "icon": "mortgage",
+                  "title": {
+                    "en": "Mortgage advice",
+                    "ar": "استشارات التمويل"
+                  },
+                  "text": {
+                    "en": "Offers from banks that lend to non-residents, compared side by side.",
+                    "ar": "عروض من بنوك تموّل غير المقيمين، تُقارن جنباً إلى جنب."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Ask about this",
+                      "ar": "اسأل عن هذه الخدمة"
+                    },
+                    "href": "/contact#callback"
+                  }
+                },
+                {
+                  "key": "legal",
+                  "icon": "legal",
+                  "title": {
+                    "en": "Legal and notary",
+                    "ar": "الشؤون القانونية والتوثيق"
+                  },
+                  "text": {
+                    "en": "Independent lawyers check titles, contracts and permits before you sign.",
+                    "ar": "محامون مستقلون يراجعون الصكوك والعقود والتراخيص قبل التوقيع."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Ask about this",
+                      "ar": "اسأل عن هذه الخدمة"
+                    },
+                    "href": "/contact#callback"
+                  }
+                },
+                {
+                  "key": "contracting",
+                  "icon": "contracting",
+                  "title": {
+                    "en": "Renovation",
+                    "ar": "الترميم"
+                  },
+                  "text": {
+                    "en": "Trusted contractors, fixed quotes and a site report every week.",
+                    "ar": "مقاولون موثوقون وعروض ثابتة وتقرير أسبوعي من الموقع."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Ask about this",
+                      "ar": "اسأل عن هذه الخدمة"
+                    },
+                    "href": "/contact#callback"
+                  }
+                },
+                {
+                  "key": "interior",
+                  "icon": "interior",
+                  "title": {
+                    "en": "Interior design",
+                    "ar": "التصميم الداخلي"
+                  },
+                  "text": {
+                    "en": "Furnish a holiday home or stage a home for sale, ready in weeks.",
+                    "ar": "تأثيث منزل للعطلات أو تجهيز منزل للبيع، جاهز خلال أسابيع."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Ask about this",
+                      "ar": "اسأل عن هذه الخدمة"
+                    },
+                    "href": "/contact#callback"
+                  }
+                },
+                {
+                  "key": "international",
+                  "icon": "international",
+                  "title": {
+                    "en": "Residency and relocation",
+                    "ar": "الإقامة والانتقال"
+                  },
+                  "text": {
+                    "en": "Golden visas, residence by investment and school searches for your family.",
+                    "ar": "التأشيرات الذهبية والإقامة عبر الاستثمار والبحث عن مدارس لعائلتك."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Ask about this",
+                      "ar": "اسأل عن هذه الخدمة"
+                    },
+                    "href": "/contact#callback"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "developments",
+            "type": "cd-developments",
+            "data": {
+              "eyebrow": {
+                "en": "New developments",
+                "ar": "مشاريع جديدة"
+              },
+              "title": {
+                "en": "Tomorrow’s homes",
+                "ar": "منازل الغد"
+              },
+              "intro": {
+                "en": "Off-plan homes from developers we have worked with, with payment plans.",
+                "ar": "منازل على الخريطة من مطورين عملنا معهم، بخطط سداد."
+              },
+              "cta": {
+                "label": {
+                  "en": "All projects",
+                  "ar": "كل المشاريع"
+                },
+                "href": "/projects"
+              },
+              "items": {
+                "limit": 2
+              }
+            }
+          },
+          {
+            "uid": "reviews",
+            "type": "cd-reviews",
+            "data": {
+              "eyebrow": {
+                "en": "Reviews",
+                "ar": "التقييمات"
+              },
+              "title": {
+                "en": "What our clients say",
+                "ar": "ماذا يقول عملاؤنا"
+              },
+              "rating": 5,
+              "source": {
+                "en": "Google · 214 reviews",
+                "ar": "جوجل · 214 تقييماً"
+              },
+              "cta": {
+                "label": {
+                  "en": "All reviews",
+                  "ar": "كل التقييمات"
+                },
+                "href": "/reviews"
+              },
+              "items": [
+                {
+                  "quote": {
+                    "en": "They found us a villa in Marbella that was never listed, and handled everything with the lawyer in Arabic.",
+                    "ar": "وجدوا لنا فيلا في ماربيا لم تُعرض أبداً، وتولوا كل شيء مع المحامي بالعربية."
+                  },
+                  "name": {
+                    "en": "Faisal A.",
+                    "ar": "فيصل ع."
+                  },
+                  "role": {
+                    "en": "Bought in Spain",
+                    "ar": "اشترى في إسبانيا"
+                  },
+                  "rating": 5
+                },
+                {
+                  "quote": {
+                    "en": "Clear advice, honest prices and a callback the same afternoon. We sold our Jeddah home in five weeks.",
+                    "ar": "نصيحة واضحة وأسعار صادقة واتصال في المساء نفسه. بعنا منزلنا في جدة خلال خمسة أسابيع."
+                  },
+                  "name": {
+                    "en": "Huda K.",
+                    "ar": "هدى ك."
+                  },
+                  "role": {
+                    "en": "Sold in Jeddah",
+                    "ar": "باعت في جدة"
+                  },
+                  "rating": 5
+                },
+                {
+                  "quote": {
+                    "en": "Our adviser in Dubai compared three launches for us and was right about the one to choose.",
+                    "ar": "قارن مستشارنا في دبي ثلاثة مشاريع لنا وكان محقاً في اختياره."
+                  },
+                  "name": {
+                    "en": "Omar S.",
+                    "ar": "عمر س."
+                  },
+                  "role": {
+                    "en": "Invested in Dubai",
+                    "ar": "استثمر في دبي"
+                  },
+                  "rating": 5
+                }
+              ]
+            }
+          },
+          {
+            "uid": "door",
+            "type": "cd-door",
+            "data": {
+              "title": {
+                "en": "Our door is open.",
+                "ar": "بابنا مفتوح."
+              },
+              "text": {
+                "en": "Selling, buying or investing, in six countries.",
+                "ar": "بيعاً أو شراءً أو استثماراً، في ست دول."
+              },
+              "cta": {
+                "label": {
+                  "en": "Request a callback",
+                  "ar": "اطلب اتصالاً"
+                },
+                "href": "#callback"
+              },
+              "image": "media/skyline.jpg",
+              "imageAlt": {
+                "en": "A penthouse terrace over the city skyline at dusk",
+                "ar": "شرفة بنتهاوس تطل على أفق المدينة عند الغسق"
+              },
+              "logo": "media/monogram.svg",
+              "speed": 1,
+              "height": 220,
+              "editorOpen": true
+            }
+          },
+          {
+            "uid": "callback",
+            "type": "lead-form",
+            "data": {
+              "eyebrow": {
+                "en": "Talk to us",
+                "ar": "تحدث إلينا"
+              },
+              "title": {
+                "en": "Request a callback",
+                "ar": "اطلب اتصالاً"
+              },
+              "form": "callback",
+              "image": "media/about.jpg",
+              "showContact": true
+            }
+          }
+        ]
+      },
+      "listings": {
+        "sections": [
+          {
+            "uid": "listings-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Properties",
+                "ar": "العقارات"
+              },
+              "title": {
+                "en": "Homes in six countries",
+                "ar": "منازل في ست دول"
+              },
+              "image": "media/about.jpg"
+            }
+          },
+          {
+            "uid": "results",
+            "type": "listings-grid",
+            "data": {
+              "title": {
+                "en": "Search the listings",
+                "ar": "ابحث في العقارات"
+              },
+              "source": {},
+              "filters": true,
+              "layout": "grid"
+            }
+          },
+          {
+            "uid": "mortgage",
+            "type": "mortgage",
+            "data": {
+              "title": {
+                "en": "Estimate your payment",
+                "ar": "احسب قسطك"
+              },
+              "price": 4000000,
+              "down": 30,
+              "rate": 5.25,
+              "years": 20
+            }
+          }
+        ]
+      },
+      "property": {
+        "sections": [
+          {
+            "uid": "property-hero",
+            "type": "property-hero",
+            "data": {}
+          },
+          {
+            "uid": "details",
+            "type": "property-details",
+            "data": {
+              "form": "viewing",
+              "showMap": true
+            }
+          },
+          {
+            "uid": "mortgage",
+            "type": "mortgage",
+            "data": {
+              "title": {
+                "en": "Finance this home",
+                "ar": "موّل هذا المنزل"
+              },
+              "price": 4000000,
+              "down": 30,
+              "rate": 5.25,
+              "years": 20
+            }
+          },
+          {
+            "uid": "similar",
+            "type": "listings-grid",
+            "data": {
+              "eyebrow": {
+                "en": "More homes",
+                "ar": "منازل أخرى"
+              },
+              "title": {
+                "en": "You may also like",
+                "ar": "قد يعجبك أيضاً"
+              },
+              "source": {
+                "filter": {
+                  "status": "available"
+                },
+                "sort": "featured",
+                "limit": 3
+              },
+              "layout": "grid"
+            }
+          }
+        ]
+      },
+      "contact": {
+        "sections": [
+          {
+            "uid": "contact-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Contact",
+                "ar": "تواصل"
+              },
+              "title": {
+                "en": "Talk to an adviser",
+                "ar": "تحدث إلى مستشار"
+              },
+              "intro": {
+                "en": "One number for all six countries. We answer in Arabic and English.",
+                "ar": "رقم واحد للدول الست. نجيب بالعربية والإنجليزية."
+              },
+              "image": "media/about.jpg"
+            }
+          },
+          {
+            "uid": "contact-details",
+            "type": "contact-details",
+            "data": {
+              "eyebrow": {
+                "en": "Visit us",
+                "ar": "زورونا"
+              },
+              "title": {
+                "en": "Our Riyadh office",
+                "ar": "مكتبنا في الرياض"
+              }
+            }
+          },
+          {
+            "uid": "callback",
+            "type": "lead-form",
+            "data": {
+              "eyebrow": {
+                "en": "Talk to us",
+                "ar": "تحدث إلينا"
+              },
+              "title": {
+                "en": "Request a callback",
+                "ar": "اطلب اتصالاً"
+              },
+              "form": "callback",
+              "image": "media/about.jpg",
+              "showContact": true
+            }
+          }
+        ]
+      },
+      "projects": {
+        "sections": [
+          {
+            "uid": "projects-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Projects",
+                "ar": "المشاريع"
+              },
+              "title": {
+                "en": "New developments",
+                "ar": "مشاريع جديدة"
+              },
+              "intro": {
+                "en": "Off-plan homes in Riyadh and Dubai, with payment plans.",
+                "ar": "منازل على الخريطة في الرياض ودبي، بخطط سداد."
+              },
+              "image": "media/developments/tower-dubai.jpg"
+            }
+          },
+          {
+            "uid": "developments",
+            "type": "cd-developments",
+            "data": {
+              "eyebrow": {
+                "en": "Launching now",
+                "ar": "تُطلق الآن"
+              },
+              "title": {
+                "en": "Tomorrow’s homes",
+                "ar": "منازل الغد"
+              },
+              "intro": {
+                "en": "Off-plan homes from developers we have worked with, with payment plans.",
+                "ar": "منازل على الخريطة من مطورين عملنا معهم، بخطط سداد."
+              },
+              "items": {
+                "limit": 4
+              }
+            }
+          },
+          {
+            "uid": "all-projects",
+            "type": "projects-grid",
+            "data": {
+              "title": {
+                "en": "Every project",
+                "ar": "كل المشاريع"
+              },
+              "source": {},
+              "layout": "grid"
+            }
+          },
+          {
+            "uid": "callback",
+            "type": "lead-form",
+            "data": {
+              "eyebrow": {
+                "en": "Talk to us",
+                "ar": "تحدث إلينا"
+              },
+              "title": {
+                "en": "Request a callback",
+                "ar": "اطلب اتصالاً"
+              },
+              "form": "callback",
+              "image": "media/about.jpg",
+              "showContact": true
+            }
+          }
+        ]
+      },
+      "project": {
+        "sections": [
+          {
+            "uid": "project-hero",
+            "type": "project-hero",
+            "data": {
+              "cta": {
+                "label": {
+                  "en": "Register interest",
+                  "ar": "سجّل اهتمامك"
+                },
+                "href": "#register"
+              },
+              "showBrochure": false
+            }
+          },
+          {
+            "uid": "overview",
+            "type": "project-overview",
+            "data": {
+              "eyebrow": {
+                "en": "Overview",
+                "ar": "نظرة عامة"
+              },
+              "title": {
+                "en": "About the project",
+                "ar": "عن المشروع"
+              },
+              "showAmenities": true
+            }
+          },
+          {
+            "uid": "gallery",
+            "type": "project-gallery",
+            "data": {
+              "eyebrow": {
+                "en": "Gallery",
+                "ar": "المعرض"
+              },
+              "title": {
+                "en": "Inside the homes",
+                "ar": "من داخل المنازل"
+              }
+            }
+          },
+          {
+            "uid": "residences",
+            "type": "unit-types",
+            "data": {
+              "eyebrow": {
+                "en": "Homes",
+                "ar": "المنازل"
+              },
+              "title": {
+                "en": "Choose your home",
+                "ar": "اختر منزلك"
+              },
+              "showUnitsTable": true
+            }
+          },
+          {
+            "uid": "payment",
+            "type": "payment-plan",
+            "data": {
+              "eyebrow": {
+                "en": "Payment plans",
+                "ar": "خطط الدفع"
+              },
+              "title": {
+                "en": "Pay as it rises",
+                "ar": "ادفع مع تقدم البناء"
+              },
+              "note": {
+                "en": "Payments are held in an escrow account.",
+                "ar": "تُحفظ الدفعات في حساب ضمان."
+              }
+            }
+          },
+          {
+            "uid": "register",
+            "type": "lead-form",
+            "data": {
+              "title": {
+                "en": "Register your interest",
+                "ar": "سجّل اهتمامك"
+              },
+              "form": "register-interest",
+              "showContact": true
+            }
+          }
+        ]
+      },
+      "off-market": {
+        "sections": [
+          {
+            "uid": "off-market-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Off-market",
+                "ar": "خارج السوق"
+              },
+              "title": {
+                "en": "Homes that are never advertised",
+                "ar": "منازل لا يُعلن عنها أبداً"
+              },
+              "intro": {
+                "en": "Owners who want privacy sell through us quietly. Tell us what you are looking for and we will call you.",
+                "ar": "الملاك الذين يفضّلون الخصوصية يبيعون عبرنا بهدوء. أخبرنا بما تبحث عنه وسنتصل بك."
+              },
+              "image": "media/off-market.jpg"
+            }
+          },
+          {
+            "uid": "how-it-works",
+            "type": "cd-offmarket",
+            "data": {
+              "eyebrow": {
+                "en": "Off-market",
+                "ar": "خارج السوق"
+              },
+              "title": {
+                "en": "Not every home is advertised",
+                "ar": "ليس كل منزل معروضاً"
+              },
+              "text": {
+                "en": "In addition to those advertised on public websites, there are other properties available for sale.",
+                "ar": "إلى جانب العقارات المعلن عنها في المواقع العامة، هناك عقارات أخرى متاحة للبيع."
+              },
+              "cta": {
+                "label": {
+                  "en": "Request a callback",
+                  "ar": "اطلب اتصالاً"
+                },
+                "href": "#callback"
+              },
+              "image": "media/off-market.jpg",
+              "imageAlt": {
+                "en": "A villa terrace at dusk with its lights on",
+                "ar": "شرفة فيلا عند الغسق وأضواؤها مضاءة"
+              },
+              "listedLabel": {
+                "en": "On the portals",
+                "ar": "في المواقع العقارية"
+              },
+              "listedShare": {
+                "en": "60%",
+                "ar": "60%"
+              },
+              "listedText": {
+                "en": "of the homes we sell are advertised.",
+                "ar": "من المنازل التي نبيعها معلن عنها."
+              },
+              "offLabel": {
+                "en": "Off-market",
+                "ar": "خارج السوق"
+              },
+              "offShare": {
+                "en": "40%",
+                "ar": "40%"
+              },
+              "offText": {
+                "en": "are sold quietly, to buyers on our list.",
+                "ar": "تُباع بهدوء لمشترين على قائمتنا."
+              }
+            }
+          },
+          {
+            "uid": "listed",
+            "type": "cd-featured",
+            "data": {
+              "eyebrow": {
+                "en": "On the market",
+                "ar": "في السوق"
+              },
+              "title": {
+                "en": "Advertised this month",
+                "ar": "معروضة هذا الشهر"
+              },
+              "cta": {
+                "label": {
+                  "en": "All properties",
+                  "ar": "كل العقارات"
+                },
+                "href": "/properties"
+              },
+              "items": {
+                "filter": {
+                  "status": "available"
+                },
+                "sort": "featured",
+                "limit": 8
+              }
+            }
+          },
+          {
+            "uid": "services",
+            "type": "cd-services",
+            "data": {
+              "eyebrow": {
+                "en": "Services",
+                "ar": "الخدمات"
+              },
+              "title": {
+                "en": "What we arrange for you",
+                "ar": "ما نرتبه لك"
+              },
+              "intro": {
+                "en": "Choose a service to see what it includes. One call covers all of them.",
+                "ar": "اختر خدمة لترى ما تشمله. مكالمة واحدة تغطيها كلها."
+              },
+              "items": [
+                {
+                  "key": "brokerage",
+                  "icon": "brokerage",
+                  "title": {
+                    "en": "Buying and selling",
+                    "ar": "البيع والشراء"
+                  },
+                  "text": {
+                    "en": "One adviser from the first viewing to the keys, in any of our six countries.",
+                    "ar": "مستشار واحد من أول معاينة حتى استلام المفاتيح، في أي من دولنا الست."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Ask about this",
+                      "ar": "اسأل عن هذه الخدمة"
+                    },
+                    "href": "/contact#callback"
+                  }
+                },
+                {
+                  "key": "valuation",
+                  "icon": "valuation",
+                  "title": {
+                    "en": "Valuation",
+                    "ar": "التقييم"
+                  },
+                  "text": {
+                    "en": "A written market valuation within 48 hours, free of charge.",
+                    "ar": "تقييم سوقي مكتوب خلال 48 ساعة، مجاناً."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Ask about this",
+                      "ar": "اسأل عن هذه الخدمة"
+                    },
+                    "href": "/contact#callback"
+                  }
+                },
+                {
+                  "key": "energy",
+                  "icon": "energy",
+                  "title": {
+                    "en": "Energy certificates",
+                    "ar": "شهادات الطاقة"
+                  },
+                  "text": {
+                    "en": "The energy rating European buyers and banks ask for, arranged with certified assessors.",
+                    "ar": "تصنيف الطاقة الذي يطلبه المشترون والبنوك في أوروبا، مع مقيّمين معتمدين."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Ask about this",
+                      "ar": "اسأل عن هذه الخدمة"
+                    },
+                    "href": "/contact#callback"
+                  }
+                },
+                {
+                  "key": "mortgage",
+                  "icon": "mortgage",
+                  "title": {
+                    "en": "Mortgage advice",
+                    "ar": "استشارات التمويل"
+                  },
+                  "text": {
+                    "en": "Offers from banks that lend to non-residents, compared side by side.",
+                    "ar": "عروض من بنوك تموّل غير المقيمين، تُقارن جنباً إلى جنب."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Ask about this",
+                      "ar": "اسأل عن هذه الخدمة"
+                    },
+                    "href": "/contact#callback"
+                  }
+                },
+                {
+                  "key": "legal",
+                  "icon": "legal",
+                  "title": {
+                    "en": "Legal and notary",
+                    "ar": "الشؤون القانونية والتوثيق"
+                  },
+                  "text": {
+                    "en": "Independent lawyers check titles, contracts and permits before you sign.",
+                    "ar": "محامون مستقلون يراجعون الصكوك والعقود والتراخيص قبل التوقيع."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Ask about this",
+                      "ar": "اسأل عن هذه الخدمة"
+                    },
+                    "href": "/contact#callback"
+                  }
+                },
+                {
+                  "key": "contracting",
+                  "icon": "contracting",
+                  "title": {
+                    "en": "Renovation",
+                    "ar": "الترميم"
+                  },
+                  "text": {
+                    "en": "Trusted contractors, fixed quotes and a site report every week.",
+                    "ar": "مقاولون موثوقون وعروض ثابتة وتقرير أسبوعي من الموقع."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Ask about this",
+                      "ar": "اسأل عن هذه الخدمة"
+                    },
+                    "href": "/contact#callback"
+                  }
+                },
+                {
+                  "key": "interior",
+                  "icon": "interior",
+                  "title": {
+                    "en": "Interior design",
+                    "ar": "التصميم الداخلي"
+                  },
+                  "text": {
+                    "en": "Furnish a holiday home or stage a home for sale, ready in weeks.",
+                    "ar": "تأثيث منزل للعطلات أو تجهيز منزل للبيع، جاهز خلال أسابيع."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Ask about this",
+                      "ar": "اسأل عن هذه الخدمة"
+                    },
+                    "href": "/contact#callback"
+                  }
+                },
+                {
+                  "key": "international",
+                  "icon": "international",
+                  "title": {
+                    "en": "Residency and relocation",
+                    "ar": "الإقامة والانتقال"
+                  },
+                  "text": {
+                    "en": "Golden visas, residence by investment and school searches for your family.",
+                    "ar": "التأشيرات الذهبية والإقامة عبر الاستثمار والبحث عن مدارس لعائلتك."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Ask about this",
+                      "ar": "اسأل عن هذه الخدمة"
+                    },
+                    "href": "/contact#callback"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "reviews",
+            "type": "cd-reviews",
+            "data": {
+              "eyebrow": {
+                "en": "Reviews",
+                "ar": "التقييمات"
+              },
+              "title": {
+                "en": "What our clients say",
+                "ar": "ماذا يقول عملاؤنا"
+              },
+              "rating": 5,
+              "source": {
+                "en": "Google · 214 reviews",
+                "ar": "جوجل · 214 تقييماً"
+              },
+              "cta": {
+                "label": {
+                  "en": "All reviews",
+                  "ar": "كل التقييمات"
+                },
+                "href": "/reviews"
+              },
+              "items": [
+                {
+                  "quote": {
+                    "en": "They found us a villa in Marbella that was never listed, and handled everything with the lawyer in Arabic.",
+                    "ar": "وجدوا لنا فيلا في ماربيا لم تُعرض أبداً، وتولوا كل شيء مع المحامي بالعربية."
+                  },
+                  "name": {
+                    "en": "Faisal A.",
+                    "ar": "فيصل ع."
+                  },
+                  "role": {
+                    "en": "Bought in Spain",
+                    "ar": "اشترى في إسبانيا"
+                  },
+                  "rating": 5
+                },
+                {
+                  "quote": {
+                    "en": "Clear advice, honest prices and a callback the same afternoon. We sold our Jeddah home in five weeks.",
+                    "ar": "نصيحة واضحة وأسعار صادقة واتصال في المساء نفسه. بعنا منزلنا في جدة خلال خمسة أسابيع."
+                  },
+                  "name": {
+                    "en": "Huda K.",
+                    "ar": "هدى ك."
+                  },
+                  "role": {
+                    "en": "Sold in Jeddah",
+                    "ar": "باعت في جدة"
+                  },
+                  "rating": 5
+                },
+                {
+                  "quote": {
+                    "en": "Our adviser in Dubai compared three launches for us and was right about the one to choose.",
+                    "ar": "قارن مستشارنا في دبي ثلاثة مشاريع لنا وكان محقاً في اختياره."
+                  },
+                  "name": {
+                    "en": "Omar S.",
+                    "ar": "عمر س."
+                  },
+                  "role": {
+                    "en": "Invested in Dubai",
+                    "ar": "استثمر في دبي"
+                  },
+                  "rating": 5
+                }
+              ]
+            }
+          },
+          {
+            "uid": "door",
+            "type": "cd-door",
+            "data": {
+              "title": {
+                "en": "Our door is open.",
+                "ar": "بابنا مفتوح."
+              },
+              "text": {
+                "en": "Selling, buying or investing, in six countries.",
+                "ar": "بيعاً أو شراءً أو استثماراً، في ست دول."
+              },
+              "cta": {
+                "label": {
+                  "en": "Request a callback",
+                  "ar": "اطلب اتصالاً"
+                },
+                "href": "#callback"
+              },
+              "image": "media/skyline.jpg",
+              "imageAlt": {
+                "en": "A penthouse terrace over the city skyline at dusk",
+                "ar": "شرفة بنتهاوس تطل على أفق المدينة عند الغسق"
+              },
+              "logo": "media/monogram.svg",
+              "speed": 1,
+              "height": 220,
+              "editorOpen": true
+            }
+          },
+          {
+            "uid": "callback",
+            "type": "lead-form",
+            "data": {
+              "eyebrow": {
+                "en": "Talk to us",
+                "ar": "تحدث إلينا"
+              },
+              "title": {
+                "en": "Request a callback",
+                "ar": "اطلب اتصالاً"
+              },
+              "form": "callback",
+              "image": "media/about.jpg",
+              "showContact": true
+            }
+          }
+        ]
+      },
+      "services": {
+        "sections": [
+          {
+            "uid": "services-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Services",
+                "ar": "الخدمات"
+              },
+              "title": {
+                "en": "Everything around the purchase",
+                "ar": "كل ما يحيط بعملية الشراء"
+              },
+              "intro": {
+                "en": "Eight services, one adviser. Use as many as you need, in any of our countries.",
+                "ar": "ثماني خدمات ومستشار واحد. استخدم ما تحتاجه منها، في أي من دولنا."
+              },
+              "image": "media/about.jpg"
+            }
+          },
+          {
+            "uid": "services",
+            "type": "cd-services",
+            "data": {
+              "eyebrow": {
+                "en": "Services",
+                "ar": "الخدمات"
+              },
+              "title": {
+                "en": "Our services",
+                "ar": "خدماتنا"
+              },
+              "intro": {
+                "en": "Choose a service to see what it includes. One call covers all of them.",
+                "ar": "اختر خدمة لترى ما تشمله. مكالمة واحدة تغطيها كلها."
+              },
+              "items": [
+                {
+                  "key": "brokerage",
+                  "icon": "brokerage",
+                  "title": {
+                    "en": "Buying and selling",
+                    "ar": "البيع والشراء"
+                  },
+                  "text": {
+                    "en": "One adviser from the first viewing to the keys, in any of our six countries.",
+                    "ar": "مستشار واحد من أول معاينة حتى استلام المفاتيح، في أي من دولنا الست."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Ask about this",
+                      "ar": "اسأل عن هذه الخدمة"
+                    },
+                    "href": "/contact#callback"
+                  }
+                },
+                {
+                  "key": "valuation",
+                  "icon": "valuation",
+                  "title": {
+                    "en": "Valuation",
+                    "ar": "التقييم"
+                  },
+                  "text": {
+                    "en": "A written market valuation within 48 hours, free of charge.",
+                    "ar": "تقييم سوقي مكتوب خلال 48 ساعة، مجاناً."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Ask about this",
+                      "ar": "اسأل عن هذه الخدمة"
+                    },
+                    "href": "/contact#callback"
+                  }
+                },
+                {
+                  "key": "energy",
+                  "icon": "energy",
+                  "title": {
+                    "en": "Energy certificates",
+                    "ar": "شهادات الطاقة"
+                  },
+                  "text": {
+                    "en": "The energy rating European buyers and banks ask for, arranged with certified assessors.",
+                    "ar": "تصنيف الطاقة الذي يطلبه المشترون والبنوك في أوروبا، مع مقيّمين معتمدين."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Ask about this",
+                      "ar": "اسأل عن هذه الخدمة"
+                    },
+                    "href": "/contact#callback"
+                  }
+                },
+                {
+                  "key": "mortgage",
+                  "icon": "mortgage",
+                  "title": {
+                    "en": "Mortgage advice",
+                    "ar": "استشارات التمويل"
+                  },
+                  "text": {
+                    "en": "Offers from banks that lend to non-residents, compared side by side.",
+                    "ar": "عروض من بنوك تموّل غير المقيمين، تُقارن جنباً إلى جنب."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Ask about this",
+                      "ar": "اسأل عن هذه الخدمة"
+                    },
+                    "href": "/contact#callback"
+                  }
+                },
+                {
+                  "key": "legal",
+                  "icon": "legal",
+                  "title": {
+                    "en": "Legal and notary",
+                    "ar": "الشؤون القانونية والتوثيق"
+                  },
+                  "text": {
+                    "en": "Independent lawyers check titles, contracts and permits before you sign.",
+                    "ar": "محامون مستقلون يراجعون الصكوك والعقود والتراخيص قبل التوقيع."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Ask about this",
+                      "ar": "اسأل عن هذه الخدمة"
+                    },
+                    "href": "/contact#callback"
+                  }
+                },
+                {
+                  "key": "contracting",
+                  "icon": "contracting",
+                  "title": {
+                    "en": "Renovation",
+                    "ar": "الترميم"
+                  },
+                  "text": {
+                    "en": "Trusted contractors, fixed quotes and a site report every week.",
+                    "ar": "مقاولون موثوقون وعروض ثابتة وتقرير أسبوعي من الموقع."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Ask about this",
+                      "ar": "اسأل عن هذه الخدمة"
+                    },
+                    "href": "/contact#callback"
+                  }
+                },
+                {
+                  "key": "interior",
+                  "icon": "interior",
+                  "title": {
+                    "en": "Interior design",
+                    "ar": "التصميم الداخلي"
+                  },
+                  "text": {
+                    "en": "Furnish a holiday home or stage a home for sale, ready in weeks.",
+                    "ar": "تأثيث منزل للعطلات أو تجهيز منزل للبيع، جاهز خلال أسابيع."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Ask about this",
+                      "ar": "اسأل عن هذه الخدمة"
+                    },
+                    "href": "/contact#callback"
+                  }
+                },
+                {
+                  "key": "international",
+                  "icon": "international",
+                  "title": {
+                    "en": "Residency and relocation",
+                    "ar": "الإقامة والانتقال"
+                  },
+                  "text": {
+                    "en": "Golden visas, residence by investment and school searches for your family.",
+                    "ar": "التأشيرات الذهبية والإقامة عبر الاستثمار والبحث عن مدارس لعائلتك."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Ask about this",
+                      "ar": "اسأل عن هذه الخدمة"
+                    },
+                    "href": "/contact#callback"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "off-market",
+            "type": "cd-offmarket",
+            "data": {
+              "eyebrow": {
+                "en": "Off-market",
+                "ar": "خارج السوق"
+              },
+              "title": {
+                "en": "Not every home is advertised",
+                "ar": "ليس كل منزل معروضاً"
+              },
+              "text": {
+                "en": "In addition to those advertised on public websites, there are other properties available for sale.",
+                "ar": "إلى جانب العقارات المعلن عنها في المواقع العامة، هناك عقارات أخرى متاحة للبيع."
+              },
+              "cta": {
+                "label": {
+                  "en": "Request a callback",
+                  "ar": "اطلب اتصالاً"
+                },
+                "href": "#callback"
+              },
+              "image": "media/off-market.jpg",
+              "imageAlt": {
+                "en": "A villa terrace at dusk with its lights on",
+                "ar": "شرفة فيلا عند الغسق وأضواؤها مضاءة"
+              },
+              "listedLabel": {
+                "en": "On the portals",
+                "ar": "في المواقع العقارية"
+              },
+              "listedShare": {
+                "en": "60%",
+                "ar": "60%"
+              },
+              "listedText": {
+                "en": "of the homes we sell are advertised.",
+                "ar": "من المنازل التي نبيعها معلن عنها."
+              },
+              "offLabel": {
+                "en": "Off-market",
+                "ar": "خارج السوق"
+              },
+              "offShare": {
+                "en": "40%",
+                "ar": "40%"
+              },
+              "offText": {
+                "en": "are sold quietly, to buyers on our list.",
+                "ar": "تُباع بهدوء لمشترين على قائمتنا."
+              }
+            }
+          },
+          {
+            "uid": "countries",
+            "type": "cd-markets",
+            "data": {
+              "eyebrow": {
+                "en": "Six countries",
+                "ar": "ست دول"
+              },
+              "title": {
+                "en": "Where we sell",
+                "ar": "أين نبيع"
+              },
+              "intro": {
+                "en": "Choose a pin to see the market. Each country has its own adviser who lives there.",
+                "ar": "اختر دبوساً لترى السوق. لكل دولة مستشار خاص يعيش فيها."
+              },
+              "map": "media/world-dots.svg",
+              "spotlightLabel": {
+                "en": "Market spotlight",
+                "ar": "تحت الضوء"
+              }
+            }
+          },
+          {
+            "uid": "reviews",
+            "type": "cd-reviews",
+            "data": {
+              "eyebrow": {
+                "en": "Reviews",
+                "ar": "التقييمات"
+              },
+              "title": {
+                "en": "What our clients say",
+                "ar": "ماذا يقول عملاؤنا"
+              },
+              "rating": 5,
+              "source": {
+                "en": "Google · 214 reviews",
+                "ar": "جوجل · 214 تقييماً"
+              },
+              "cta": {
+                "label": {
+                  "en": "All reviews",
+                  "ar": "كل التقييمات"
+                },
+                "href": "/reviews"
+              },
+              "items": [
+                {
+                  "quote": {
+                    "en": "They found us a villa in Marbella that was never listed, and handled everything with the lawyer in Arabic.",
+                    "ar": "وجدوا لنا فيلا في ماربيا لم تُعرض أبداً، وتولوا كل شيء مع المحامي بالعربية."
+                  },
+                  "name": {
+                    "en": "Faisal A.",
+                    "ar": "فيصل ع."
+                  },
+                  "role": {
+                    "en": "Bought in Spain",
+                    "ar": "اشترى في إسبانيا"
+                  },
+                  "rating": 5
+                },
+                {
+                  "quote": {
+                    "en": "Clear advice, honest prices and a callback the same afternoon. We sold our Jeddah home in five weeks.",
+                    "ar": "نصيحة واضحة وأسعار صادقة واتصال في المساء نفسه. بعنا منزلنا في جدة خلال خمسة أسابيع."
+                  },
+                  "name": {
+                    "en": "Huda K.",
+                    "ar": "هدى ك."
+                  },
+                  "role": {
+                    "en": "Sold in Jeddah",
+                    "ar": "باعت في جدة"
+                  },
+                  "rating": 5
+                },
+                {
+                  "quote": {
+                    "en": "Our adviser in Dubai compared three launches for us and was right about the one to choose.",
+                    "ar": "قارن مستشارنا في دبي ثلاثة مشاريع لنا وكان محقاً في اختياره."
+                  },
+                  "name": {
+                    "en": "Omar S.",
+                    "ar": "عمر س."
+                  },
+                  "role": {
+                    "en": "Invested in Dubai",
+                    "ar": "استثمر في دبي"
+                  },
+                  "rating": 5
+                }
+              ]
+            }
+          },
+          {
+            "uid": "door",
+            "type": "cd-door",
+            "data": {
+              "title": {
+                "en": "Our door is open.",
+                "ar": "بابنا مفتوح."
+              },
+              "text": {
+                "en": "Selling, buying or investing, in six countries.",
+                "ar": "بيعاً أو شراءً أو استثماراً، في ست دول."
+              },
+              "cta": {
+                "label": {
+                  "en": "Request a callback",
+                  "ar": "اطلب اتصالاً"
+                },
+                "href": "#callback"
+              },
+              "image": "media/skyline.jpg",
+              "imageAlt": {
+                "en": "A penthouse terrace over the city skyline at dusk",
+                "ar": "شرفة بنتهاوس تطل على أفق المدينة عند الغسق"
+              },
+              "logo": "media/monogram.svg",
+              "speed": 1,
+              "height": 220,
+              "editorOpen": true
+            }
+          },
+          {
+            "uid": "callback",
+            "type": "lead-form",
+            "data": {
+              "eyebrow": {
+                "en": "Talk to us",
+                "ar": "تحدث إلينا"
+              },
+              "title": {
+                "en": "Request a callback",
+                "ar": "اطلب اتصالاً"
+              },
+              "form": "callback",
+              "image": "media/about.jpg",
+              "showContact": true
+            }
+          }
+        ]
+      },
+      "countries": {
+        "sections": [
+          {
+            "uid": "countries-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Countries",
+                "ar": "الدول"
+              },
+              "title": {
+                "en": "Six countries, one adviser",
+                "ar": "ست دول ومستشار واحد"
+              },
+              "intro": {
+                "en": "From Riyadh to Bali, each market has an adviser who lives there and speaks your language.",
+                "ar": "من الرياض إلى بالي، لكل سوق مستشار يعيش فيه ويتحدث لغتك."
+              },
+              "image": "media/countries/spain.jpg"
+            }
+          },
+          {
+            "uid": "markets",
+            "type": "cd-markets",
+            "data": {
+              "eyebrow": {
+                "en": "Six countries",
+                "ar": "ست دول"
+              },
+              "title": {
+                "en": "Where we sell",
+                "ar": "أين نبيع"
+              },
+              "intro": {
+                "en": "Choose a pin to see the market. Each country has its own adviser who lives there.",
+                "ar": "اختر دبوساً لترى السوق. لكل دولة مستشار خاص يعيش فيها."
+              },
+              "map": "media/world-dots.svg",
+              "spotlightLabel": {
+                "en": "Market spotlight",
+                "ar": "تحت الضوء"
+              }
+            }
+          },
+          {
+            "uid": "developments",
+            "type": "cd-developments",
+            "data": {
+              "eyebrow": {
+                "en": "New developments",
+                "ar": "مشاريع جديدة"
+              },
+              "title": {
+                "en": "Tomorrow’s homes",
+                "ar": "منازل الغد"
+              },
+              "intro": {
+                "en": "Off-plan homes from developers we have worked with, with payment plans.",
+                "ar": "منازل على الخريطة من مطورين عملنا معهم، بخطط سداد."
+              },
+              "cta": {
+                "label": {
+                  "en": "All projects",
+                  "ar": "كل المشاريع"
+                },
+                "href": "/projects"
+              },
+              "items": {
+                "limit": 2
+              }
+            }
+          },
+          {
+            "uid": "featured",
+            "type": "cd-featured",
+            "data": {
+              "eyebrow": {
+                "en": "Featured",
+                "ar": "مختارة"
+              },
+              "title": {
+                "en": "Homes we would buy ourselves",
+                "ar": "منازل كنا سنشتريها لأنفسنا"
+              },
+              "cta": {
+                "label": {
+                  "en": "All properties",
+                  "ar": "كل العقارات"
+                },
+                "href": "/properties"
+              },
+              "items": {
+                "filter": {
+                  "status": "available"
+                },
+                "sort": "featured",
+                "limit": 8
+              }
+            }
+          },
+          {
+            "uid": "door",
+            "type": "cd-door",
+            "data": {
+              "title": {
+                "en": "Our door is open.",
+                "ar": "بابنا مفتوح."
+              },
+              "text": {
+                "en": "Selling, buying or investing, in six countries.",
+                "ar": "بيعاً أو شراءً أو استثماراً، في ست دول."
+              },
+              "cta": {
+                "label": {
+                  "en": "Request a callback",
+                  "ar": "اطلب اتصالاً"
+                },
+                "href": "#callback"
+              },
+              "image": "media/skyline.jpg",
+              "imageAlt": {
+                "en": "A penthouse terrace over the city skyline at dusk",
+                "ar": "شرفة بنتهاوس تطل على أفق المدينة عند الغسق"
+              },
+              "logo": "media/monogram.svg",
+              "speed": 1,
+              "height": 220,
+              "editorOpen": true
+            }
+          }
+        ]
+      },
+      "country": {
+        "sections": [
+          {
+            "uid": "country",
+            "type": "cd-country",
+            "data": {}
+          },
+          {
+            "uid": "callback",
+            "type": "lead-form",
+            "data": {
+              "eyebrow": {
+                "en": "Talk to us",
+                "ar": "تحدث إلينا"
+              },
+              "title": {
+                "en": "Request a callback",
+                "ar": "اطلب اتصالاً"
+              },
+              "form": "callback",
+              "image": "media/about.jpg",
+              "showContact": true
+            }
+          }
+        ]
+      },
+      "about": {
+        "sections": [
+          {
+            "uid": "about-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "About us",
+                "ar": "من نحن"
+              },
+              "title": {
+                "en": "A compass, not a catalogue",
+                "ar": "بوصلة لا كتالوج"
+              },
+              "intro": {
+                "en": "We started in Riyadh in 2009 helping families buy homes abroad. Today we sell in six countries.",
+                "ar": "بدأنا في الرياض عام 2009 نساعد العائلات على شراء منازل في الخارج. اليوم نبيع في ست دول."
+              },
+              "image": "media/about.jpg"
+            }
+          },
+          {
+            "uid": "story",
+            "type": "about-split",
+            "data": {
+              "eyebrow": {
+                "en": "Our story",
+                "ar": "قصتنا"
+              },
+              "title": {
+                "en": "One adviser, from the first call to the keys",
+                "ar": "مستشار واحد، من أول اتصال حتى المفاتيح"
+              },
+              "body": {
+                "en": "Buying abroad means a new language, new laws and a new bank. We give you one adviser who knows all three, and who stays with you after the sale.",
+                "ar": "الشراء في الخارج يعني لغة جديدة وقوانين جديدة وبنكاً جديداً. نمنحك مستشاراً واحداً يعرفها كلها، ويبقى معك بعد البيع."
+              },
+              "image": "media/off-market.jpg",
+              "points": [
+                {
+                  "text": {
+                    "en": "Licensed in Saudi Arabia and the UAE",
+                    "ar": "مرخصون في السعودية والإمارات"
+                  }
+                },
+                {
+                  "text": {
+                    "en": "Partner lawyers in every country",
+                    "ar": "محامون شركاء في كل دولة"
+                  }
+                },
+                {
+                  "text": {
+                    "en": "Arabic and English, always",
+                    "ar": "العربية والإنجليزية دائماً"
+                  }
+                }
+              ],
+              "cta": {
+                "label": {
+                  "en": "Request a callback",
+                  "ar": "اطلب اتصالاً"
+                },
+                "href": "/contact#callback"
+              },
+              "imageSide": "end"
+            }
+          },
+          {
+            "uid": "numbers",
+            "type": "stats",
+            "data": {
+              "title": {
+                "en": "In numbers",
+                "ar": "بالأرقام"
+              },
+              "items": [
+                {
+                  "value": 6,
+                  "suffix": "",
+                  "label": {
+                    "en": "countries",
+                    "ar": "دول"
+                  }
+                },
+                {
+                  "value": 1400,
+                  "suffix": "+",
+                  "label": {
+                    "en": "homes sold",
+                    "ar": "منزل مُباع"
+                  }
+                },
+                {
+                  "value": 17,
+                  "suffix": "",
+                  "label": {
+                    "en": "years",
+                    "ar": "عاماً"
+                  }
+                },
+                {
+                  "value": 40,
+                  "suffix": "%",
+                  "label": {
+                    "en": "sold off-market",
+                    "ar": "بيعت خارج السوق"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "countries",
+            "type": "cd-markets",
+            "data": {
+              "eyebrow": {
+                "en": "Six countries",
+                "ar": "ست دول"
+              },
+              "title": {
+                "en": "Where we sell",
+                "ar": "أين نبيع"
+              },
+              "intro": {
+                "en": "Choose a pin to see the market. Each country has its own adviser who lives there.",
+                "ar": "اختر دبوساً لترى السوق. لكل دولة مستشار خاص يعيش فيها."
+              },
+              "cta": {
+                "label": {
+                  "en": "All countries",
+                  "ar": "كل الدول"
+                },
+                "href": "/countries"
+              },
+              "map": "media/world-dots.svg",
+              "spotlightLabel": {
+                "en": "Market spotlight",
+                "ar": "تحت الضوء"
+              }
+            }
+          },
+          {
+            "uid": "services",
+            "type": "cd-services",
+            "data": {
+              "eyebrow": {
+                "en": "Services",
+                "ar": "الخدمات"
+              },
+              "title": {
+                "en": "Everything around the purchase",
+                "ar": "كل ما يحيط بعملية الشراء"
+              },
+              "intro": {
+                "en": "Choose a service to see what it includes. One call covers all of them.",
+                "ar": "اختر خدمة لترى ما تشمله. مكالمة واحدة تغطيها كلها."
+              },
+              "items": [
+                {
+                  "key": "brokerage",
+                  "icon": "brokerage",
+                  "title": {
+                    "en": "Buying and selling",
+                    "ar": "البيع والشراء"
+                  },
+                  "text": {
+                    "en": "One adviser from the first viewing to the keys, in any of our six countries.",
+                    "ar": "مستشار واحد من أول معاينة حتى استلام المفاتيح، في أي من دولنا الست."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Ask about this",
+                      "ar": "اسأل عن هذه الخدمة"
+                    },
+                    "href": "/contact#callback"
+                  }
+                },
+                {
+                  "key": "valuation",
+                  "icon": "valuation",
+                  "title": {
+                    "en": "Valuation",
+                    "ar": "التقييم"
+                  },
+                  "text": {
+                    "en": "A written market valuation within 48 hours, free of charge.",
+                    "ar": "تقييم سوقي مكتوب خلال 48 ساعة، مجاناً."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Ask about this",
+                      "ar": "اسأل عن هذه الخدمة"
+                    },
+                    "href": "/contact#callback"
+                  }
+                },
+                {
+                  "key": "energy",
+                  "icon": "energy",
+                  "title": {
+                    "en": "Energy certificates",
+                    "ar": "شهادات الطاقة"
+                  },
+                  "text": {
+                    "en": "The energy rating European buyers and banks ask for, arranged with certified assessors.",
+                    "ar": "تصنيف الطاقة الذي يطلبه المشترون والبنوك في أوروبا، مع مقيّمين معتمدين."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Ask about this",
+                      "ar": "اسأل عن هذه الخدمة"
+                    },
+                    "href": "/contact#callback"
+                  }
+                },
+                {
+                  "key": "mortgage",
+                  "icon": "mortgage",
+                  "title": {
+                    "en": "Mortgage advice",
+                    "ar": "استشارات التمويل"
+                  },
+                  "text": {
+                    "en": "Offers from banks that lend to non-residents, compared side by side.",
+                    "ar": "عروض من بنوك تموّل غير المقيمين، تُقارن جنباً إلى جنب."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Ask about this",
+                      "ar": "اسأل عن هذه الخدمة"
+                    },
+                    "href": "/contact#callback"
+                  }
+                },
+                {
+                  "key": "legal",
+                  "icon": "legal",
+                  "title": {
+                    "en": "Legal and notary",
+                    "ar": "الشؤون القانونية والتوثيق"
+                  },
+                  "text": {
+                    "en": "Independent lawyers check titles, contracts and permits before you sign.",
+                    "ar": "محامون مستقلون يراجعون الصكوك والعقود والتراخيص قبل التوقيع."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Ask about this",
+                      "ar": "اسأل عن هذه الخدمة"
+                    },
+                    "href": "/contact#callback"
+                  }
+                },
+                {
+                  "key": "contracting",
+                  "icon": "contracting",
+                  "title": {
+                    "en": "Renovation",
+                    "ar": "الترميم"
+                  },
+                  "text": {
+                    "en": "Trusted contractors, fixed quotes and a site report every week.",
+                    "ar": "مقاولون موثوقون وعروض ثابتة وتقرير أسبوعي من الموقع."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Ask about this",
+                      "ar": "اسأل عن هذه الخدمة"
+                    },
+                    "href": "/contact#callback"
+                  }
+                },
+                {
+                  "key": "interior",
+                  "icon": "interior",
+                  "title": {
+                    "en": "Interior design",
+                    "ar": "التصميم الداخلي"
+                  },
+                  "text": {
+                    "en": "Furnish a holiday home or stage a home for sale, ready in weeks.",
+                    "ar": "تأثيث منزل للعطلات أو تجهيز منزل للبيع، جاهز خلال أسابيع."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Ask about this",
+                      "ar": "اسأل عن هذه الخدمة"
+                    },
+                    "href": "/contact#callback"
+                  }
+                },
+                {
+                  "key": "international",
+                  "icon": "international",
+                  "title": {
+                    "en": "Residency and relocation",
+                    "ar": "الإقامة والانتقال"
+                  },
+                  "text": {
+                    "en": "Golden visas, residence by investment and school searches for your family.",
+                    "ar": "التأشيرات الذهبية والإقامة عبر الاستثمار والبحث عن مدارس لعائلتك."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Ask about this",
+                      "ar": "اسأل عن هذه الخدمة"
+                    },
+                    "href": "/contact#callback"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "reviews",
+            "type": "cd-reviews",
+            "data": {
+              "eyebrow": {
+                "en": "Reviews",
+                "ar": "التقييمات"
+              },
+              "title": {
+                "en": "What our clients say",
+                "ar": "ماذا يقول عملاؤنا"
+              },
+              "rating": 5,
+              "source": {
+                "en": "Google · 214 reviews",
+                "ar": "جوجل · 214 تقييماً"
+              },
+              "cta": {
+                "label": {
+                  "en": "All reviews",
+                  "ar": "كل التقييمات"
+                },
+                "href": "/reviews"
+              },
+              "items": [
+                {
+                  "quote": {
+                    "en": "They found us a villa in Marbella that was never listed, and handled everything with the lawyer in Arabic.",
+                    "ar": "وجدوا لنا فيلا في ماربيا لم تُعرض أبداً، وتولوا كل شيء مع المحامي بالعربية."
+                  },
+                  "name": {
+                    "en": "Faisal A.",
+                    "ar": "فيصل ع."
+                  },
+                  "role": {
+                    "en": "Bought in Spain",
+                    "ar": "اشترى في إسبانيا"
+                  },
+                  "rating": 5
+                },
+                {
+                  "quote": {
+                    "en": "Clear advice, honest prices and a callback the same afternoon. We sold our Jeddah home in five weeks.",
+                    "ar": "نصيحة واضحة وأسعار صادقة واتصال في المساء نفسه. بعنا منزلنا في جدة خلال خمسة أسابيع."
+                  },
+                  "name": {
+                    "en": "Huda K.",
+                    "ar": "هدى ك."
+                  },
+                  "role": {
+                    "en": "Sold in Jeddah",
+                    "ar": "باعت في جدة"
+                  },
+                  "rating": 5
+                },
+                {
+                  "quote": {
+                    "en": "Our adviser in Dubai compared three launches for us and was right about the one to choose.",
+                    "ar": "قارن مستشارنا في دبي ثلاثة مشاريع لنا وكان محقاً في اختياره."
+                  },
+                  "name": {
+                    "en": "Omar S.",
+                    "ar": "عمر س."
+                  },
+                  "role": {
+                    "en": "Invested in Dubai",
+                    "ar": "استثمر في دبي"
+                  },
+                  "rating": 5
+                }
+              ]
+            }
+          },
+          {
+            "uid": "door",
+            "type": "cd-door",
+            "data": {
+              "title": {
+                "en": "Our door is open.",
+                "ar": "بابنا مفتوح."
+              },
+              "text": {
+                "en": "Selling, buying or investing, in six countries.",
+                "ar": "بيعاً أو شراءً أو استثماراً، في ست دول."
+              },
+              "cta": {
+                "label": {
+                  "en": "Request a callback",
+                  "ar": "اطلب اتصالاً"
+                },
+                "href": "/contact#callback"
+              },
+              "image": "media/skyline.jpg",
+              "imageAlt": {
+                "en": "A penthouse terrace over the city skyline at dusk",
+                "ar": "شرفة بنتهاوس تطل على أفق المدينة عند الغسق"
+              },
+              "logo": "media/monogram.svg",
+              "speed": 1,
+              "height": 220,
+              "editorOpen": true
+            }
+          }
+        ]
+      },
+      "knowledge": {
+        "sections": [
+          {
+            "uid": "knowledge-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Knowledge base",
+                "ar": "قاعدة المعرفة"
+              },
+              "title": {
+                "en": "Buying abroad, explained",
+                "ar": "الشراء في الخارج، بوضوح"
+              },
+              "intro": {
+                "en": "Short answers to the questions our clients ask most.",
+                "ar": "إجابات قصيرة عن الأسئلة التي يطرحها عملاؤنا أكثر."
+              },
+              "image": "media/about.jpg"
+            }
+          },
+          {
+            "uid": "guide",
+            "type": "rich-text",
+            "data": {
+              "eyebrow": {
+                "en": "Guide",
+                "ar": "دليل"
+              },
+              "title": {
+                "en": "The five steps of a purchase abroad",
+                "ar": "الخطوات الخمس للشراء في الخارج"
+              },
+              "body": {
+                "en": "1. Brief. Tell us the country, budget and use: home, holiday or rental.\n2. Shortlist. We send listed and off-market homes that fit.\n3. Viewings. In person or by video, with your adviser.\n4. Checks. An independent lawyer checks the title and the contract.\n5. Completion. Signing at the notary, transfer and the keys.",
+                "ar": "1. الطلب. أخبرنا بالدولة والميزانية والغرض: سكن أو عطلات أو تأجير.\n2. القائمة. نرسل لك منازل معروضة وأخرى خارج السوق تناسبك.\n3. المعاينة. حضورياً أو بالفيديو مع مستشارك.\n4. التحقق. يراجع محامٍ مستقل الصك والعقد.\n5. الإتمام. التوقيع لدى كاتب العدل والتحويل واستلام المفاتيح."
+              }
+            }
+          },
+          {
+            "uid": "faq",
+            "type": "faq",
+            "data": {
+              "eyebrow": {
+                "en": "Questions",
+                "ar": "أسئلة"
+              },
+              "title": {
+                "en": "Frequently asked",
+                "ar": "الأسئلة الشائعة"
+              },
+              "items": [
+                {
+                  "question": {
+                    "en": "Can I buy property abroad as a Saudi resident?",
+                    "ar": "هل يمكنني شراء عقار في الخارج وأنا مقيم في السعودية؟"
+                  },
+                  "answer": {
+                    "en": "Yes. All six of our countries allow foreign buyers to own homes, with some limits on land in Thailand and Indonesia that we explain before you choose.",
+                    "ar": "نعم. تسمح دولنا الست للمشترين الأجانب بتملك المنازل، مع بعض القيود على الأراضي في تايلاند وإندونيسيا نشرحها قبل أن تختار."
+                  }
+                },
+                {
+                  "question": {
+                    "en": "What does an off-market home mean?",
+                    "ar": "ما معنى منزل خارج السوق؟"
+                  },
+                  "answer": {
+                    "en": "A home the owner sells privately, without advertising. We match it to buyers on our list and arrange a discreet viewing.",
+                    "ar": "منزل يبيعه مالكه بخصوصية دون إعلان. نطابقه مع المشترين على قائمتنا ونرتب معاينة بسرية."
+                  }
+                },
+                {
+                  "question": {
+                    "en": "Which currency are prices in?",
+                    "ar": "بأي عملة تُعرض الأسعار؟"
+                  },
+                  "answer": {
+                    "en": "Prices are set in Saudi riyals. The USD and EUR switch at the top of the page shows an approximate conversion; the final price is agreed in the local currency.",
+                    "ar": "الأسعار بالريال السعودي. يعرض زر الدولار واليورو أعلى الصفحة تحويلاً تقريبياً، ويُتفق على السعر النهائي بالعملة المحلية."
+                  }
+                },
+                {
+                  "question": {
+                    "en": "Do you charge buyers a fee?",
+                    "ar": "هل تتقاضون رسوماً من المشتري؟"
+                  },
+                  "answer": {
+                    "en": "In most countries the seller pays our fee. Where a buyer’s fee applies, we tell you in writing before the first viewing.",
+                    "ar": "في معظم الدول يدفع البائع أتعابنا. وحيث تنطبق رسوم على المشتري نخبرك بها كتابياً قبل أول معاينة."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "ask",
+            "type": "cta-banner",
+            "data": {
+              "title": {
+                "en": "Still have a question?",
+                "ar": "ما زال لديك سؤال؟"
+              },
+              "text": {
+                "en": "An adviser will call you back today.",
+                "ar": "سيتصل بك مستشار اليوم."
+              },
+              "cta": {
+                "label": {
+                  "en": "Request a callback",
+                  "ar": "اطلب اتصالاً"
+                },
+                "href": "/contact#callback"
+              },
+              "image": "media/skyline.jpg"
+            }
+          }
+        ]
+      },
+      "reviews": {
+        "sections": [
+          {
+            "uid": "reviews-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Reviews",
+                "ar": "التقييمات"
+              },
+              "title": {
+                "en": "Rated 5.0 by our clients",
+                "ar": "تقييم 5.0 من عملائنا"
+              },
+              "intro": {
+                "en": "Every review is from a client who bought, sold or rented with us.",
+                "ar": "كل تقييم من عميل اشترى أو باع أو استأجر معنا."
+              },
+              "image": "media/about.jpg"
+            }
+          },
+          {
+            "uid": "reviews",
+            "type": "cd-reviews",
+            "data": {
+              "eyebrow": {
+                "en": "Reviews",
+                "ar": "التقييمات"
+              },
+              "title": {
+                "en": "What our clients say",
+                "ar": "ماذا يقول عملاؤنا"
+              },
+              "rating": 5,
+              "source": {
+                "en": "Google · 214 reviews",
+                "ar": "جوجل · 214 تقييماً"
+              },
+              "items": [
+                {
+                  "quote": {
+                    "en": "They found us a villa in Marbella that was never listed, and handled everything with the lawyer in Arabic.",
+                    "ar": "وجدوا لنا فيلا في ماربيا لم تُعرض أبداً، وتولوا كل شيء مع المحامي بالعربية."
+                  },
+                  "name": {
+                    "en": "Faisal A.",
+                    "ar": "فيصل ع."
+                  },
+                  "role": {
+                    "en": "Bought in Spain",
+                    "ar": "اشترى في إسبانيا"
+                  },
+                  "rating": 5
+                },
+                {
+                  "quote": {
+                    "en": "Clear advice, honest prices and a callback the same afternoon. We sold our Jeddah home in five weeks.",
+                    "ar": "نصيحة واضحة وأسعار صادقة واتصال في المساء نفسه. بعنا منزلنا في جدة خلال خمسة أسابيع."
+                  },
+                  "name": {
+                    "en": "Huda K.",
+                    "ar": "هدى ك."
+                  },
+                  "role": {
+                    "en": "Sold in Jeddah",
+                    "ar": "باعت في جدة"
+                  },
+                  "rating": 5
+                },
+                {
+                  "quote": {
+                    "en": "Our adviser in Dubai compared three launches for us and was right about the one to choose.",
+                    "ar": "قارن مستشارنا في دبي ثلاثة مشاريع لنا وكان محقاً في اختياره."
+                  },
+                  "name": {
+                    "en": "Omar S.",
+                    "ar": "عمر س."
+                  },
+                  "role": {
+                    "en": "Invested in Dubai",
+                    "ar": "استثمر في دبي"
+                  },
+                  "rating": 5
+                },
+                {
+                  "quote": {
+                    "en": "We rent out our Bali villa through their programme and the reports arrive every month, on time.",
+                    "ar": "نؤجر فيلتنا في بالي عبر برنامجهم وتصلنا التقارير كل شهر في موعدها."
+                  },
+                  "name": {
+                    "en": "Nasser M.",
+                    "ar": "ناصر م."
+                  },
+                  "role": {
+                    "en": "Owner in Bali",
+                    "ar": "مالك في بالي"
+                  },
+                  "rating": 5
+                },
+                {
+                  "quote": {
+                    "en": "A Budapest apartment for our daughter’s studies, found and furnished in a month.",
+                    "ar": "شقة في بودابست لدراسة ابنتنا، وُجدت وأُثثت خلال شهر."
+                  },
+                  "name": {
+                    "en": "Reem T.",
+                    "ar": "ريم ت."
+                  },
+                  "role": {
+                    "en": "Bought in Hungary",
+                    "ar": "اشترت في المجر"
+                  },
+                  "rating": 5
+                },
+                {
+                  "quote": {
+                    "en": "They were honest that our first choice on Lake Como was overpriced. The second was perfect.",
+                    "ar": "كانوا صادقين بأن خيارنا الأول في بحيرة كومو مبالغ في سعره. وكان الثاني مثالياً."
+                  },
+                  "name": {
+                    "en": "Khalid R.",
+                    "ar": "خالد ر."
+                  },
+                  "role": {
+                    "en": "Bought in Italy",
+                    "ar": "اشترى في إيطاليا"
+                  },
+                  "rating": 5
+                }
+              ]
+            }
+          },
+          {
+            "uid": "featured",
+            "type": "cd-featured",
+            "data": {
+              "eyebrow": {
+                "en": "Featured",
+                "ar": "مختارة"
+              },
+              "title": {
+                "en": "Homes we would buy ourselves",
+                "ar": "منازل كنا سنشتريها لأنفسنا"
+              },
+              "cta": {
+                "label": {
+                  "en": "All properties",
+                  "ar": "كل العقارات"
+                },
+                "href": "/properties"
+              },
+              "items": {
+                "filter": {
+                  "status": "available"
+                },
+                "sort": "featured",
+                "limit": 8
+              }
+            }
+          },
+          {
+            "uid": "door",
+            "type": "cd-door",
+            "data": {
+              "title": {
+                "en": "Our door is open.",
+                "ar": "بابنا مفتوح."
+              },
+              "text": {
+                "en": "Selling, buying or investing, in six countries.",
+                "ar": "بيعاً أو شراءً أو استثماراً، في ست دول."
+              },
+              "cta": {
+                "label": {
+                  "en": "Request a callback",
+                  "ar": "اطلب اتصالاً"
+                },
+                "href": "/contact#callback"
+              },
+              "image": "media/skyline.jpg",
+              "imageAlt": {
+                "en": "A penthouse terrace over the city skyline at dusk",
+                "ar": "شرفة بنتهاوس تطل على أفق المدينة عند الغسق"
+              },
+              "logo": "media/monogram.svg",
+              "speed": 1,
+              "height": 220,
+              "editorOpen": true
+            }
+          }
+        ]
+      },
+      "account": {
+        "sections": [
+          {
+            "uid": "account",
+            "type": "cd-account",
+            "data": {
+              "title": {
+                "en": "My account",
+                "ar": "حسابي"
+              },
+              "intro": {
+                "en": "Homes you save with the heart are kept on this device. Send us the list and an adviser will call you.",
+                "ar": "المنازل التي تحفظها بالقلب تُحفظ على هذا الجهاز. أرسل لنا القائمة وسيتصل بك أحد المستشارين."
+              },
+              "cta": {
+                "label": {
+                  "en": "Request a callback",
+                  "ar": "اطلب اتصالاً"
+                },
+                "href": "/contact#callback"
+              },
+              "source": {
+                "limit": 48
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "content": {
+    "projects": [
+      {
+        "slug": "albusla-residences-riyadh",
+        "name": {
+          "en": "Albusla Residences",
+          "ar": "مساكن البوصلة"
+        },
+        "summary": {
+          "en": "Apartments with views over the financial district, from one to three bedrooms.",
+          "ar": "شقق تطل على المركز المالي، من غرفة إلى ثلاث غرف نوم."
+        },
+        "description": {
+          "en": "A tower of 180 homes beside the King Abdullah Financial District, with a sky lounge, a pool deck and a direct walk to the metro. Payments follow the construction under an escrow account.",
+          "ar": "برج من 180 منزلاً بجوار مركز الملك عبدالله المالي، مع صالة علوية وسطح للمسبح وممر مباشر إلى المترو. تُسدد الدفعات مع تقدم البناء عبر حساب ضمان."
+        },
+        "status": "under-construction",
+        "city": {
+          "en": "Riyadh",
+          "ar": "الرياض"
+        },
+        "district": {
+          "en": "King Abdullah Financial District",
+          "ar": "مركز الملك عبدالله المالي"
+        },
+        "geo": {
+          "lat": 24.76,
+          "lng": 46.64
+        },
+        "handover": "2028-Q2",
+        "cover": "media/developments/tower-riyadh.jpg",
+        "gallery": [
+          "media/developments/interior-1.jpg",
+          "media/developments/interior-2.jpg",
+          "media/developments/interior-3.jpg",
+          "media/developments/interior-4.jpg"
+        ],
+        "starting_price_sar": 1350000,
+        "unitTypes": [
+          {
+            "id": "1br",
+            "label": {
+              "en": "One bedroom",
+              "ar": "غرفة نوم واحدة"
+            },
+            "bedrooms": 1,
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "2br",
+            "label": {
+              "en": "Two bedrooms",
+              "ar": "غرفتا نوم"
+            },
+            "bedrooms": 2,
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "3br",
+            "label": {
+              "en": "Three bedrooms",
+              "ar": "ثلاث غرف نوم"
+            },
+            "bedrooms": 3,
+            "floorplan": "media/plans/3br.svg"
+          }
+        ],
+        "units": [
+          {
+            "id": "A-401",
+            "type": "1br",
+            "floor": 4,
+            "area_sqm": 82,
+            "price_sar": 1382000,
+            "status": "available",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "A-402",
+            "type": "2br",
+            "floor": 4,
+            "area_sqm": 128,
+            "price_sar": 2099000,
+            "status": "sold",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "A-403",
+            "type": "3br",
+            "floor": 4,
+            "area_sqm": 176,
+            "price_sar": 2970000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "A-701",
+            "type": "1br",
+            "floor": 7,
+            "area_sqm": 82,
+            "price_sar": 1407000,
+            "status": "available",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "A-702",
+            "type": "2br",
+            "floor": 7,
+            "area_sqm": 128,
+            "price_sar": 2136000,
+            "status": "reserved",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "A-703",
+            "type": "3br",
+            "floor": 7,
+            "area_sqm": 176,
+            "price_sar": 3022000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "A-1001",
+            "type": "1br",
+            "floor": 10,
+            "area_sqm": 82,
+            "price_sar": 1431000,
+            "status": "sold",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "A-1002",
+            "type": "2br",
+            "floor": 10,
+            "area_sqm": 128,
+            "price_sar": 2173000,
+            "status": "reserved",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "A-1003",
+            "type": "3br",
+            "floor": 10,
+            "area_sqm": 176,
+            "price_sar": 3074000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "A-1301",
+            "type": "1br",
+            "floor": 13,
+            "area_sqm": 82,
+            "price_sar": 1455000,
+            "status": "sold",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "A-1302",
+            "type": "2br",
+            "floor": 13,
+            "area_sqm": 128,
+            "price_sar": 2210000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "A-1303",
+            "type": "3br",
+            "floor": 13,
+            "area_sqm": 176,
+            "price_sar": 3126000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "A-1601",
+            "type": "1br",
+            "floor": 16,
+            "area_sqm": 82,
+            "price_sar": 1480000,
+            "status": "reserved",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "A-1602",
+            "type": "2br",
+            "floor": 16,
+            "area_sqm": 128,
+            "price_sar": 2247000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "A-1603",
+            "type": "3br",
+            "floor": 16,
+            "area_sqm": 176,
+            "price_sar": 3178000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "A-1901",
+            "type": "1br",
+            "floor": 19,
+            "area_sqm": 82,
+            "price_sar": 1504000,
+            "status": "reserved",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "A-1902",
+            "type": "2br",
+            "floor": 19,
+            "area_sqm": 128,
+            "price_sar": 2284000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "A-1903",
+            "type": "3br",
+            "floor": 19,
+            "area_sqm": 176,
+            "price_sar": 3231000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "A-2201",
+            "type": "1br",
+            "floor": 22,
+            "area_sqm": 82,
+            "price_sar": 1528000,
+            "status": "available",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "A-2202",
+            "type": "2br",
+            "floor": 22,
+            "area_sqm": 128,
+            "price_sar": 2321000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "A-2203",
+            "type": "3br",
+            "floor": 22,
+            "area_sqm": 176,
+            "price_sar": 3283000,
+            "status": "sold",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "A-2501",
+            "type": "1br",
+            "floor": 25,
+            "area_sqm": 82,
+            "price_sar": 1552000,
+            "status": "available",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "A-2502",
+            "type": "2br",
+            "floor": 25,
+            "area_sqm": 128,
+            "price_sar": 2358000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "A-2503",
+            "type": "3br",
+            "floor": 25,
+            "area_sqm": 176,
+            "price_sar": 3335000,
+            "status": "sold",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "A-2801",
+            "type": "1br",
+            "floor": 28,
+            "area_sqm": 82,
+            "price_sar": 1577000,
+            "status": "available",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "A-2802",
+            "type": "2br",
+            "floor": 28,
+            "area_sqm": 128,
+            "price_sar": 2394000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "A-2803",
+            "type": "3br",
+            "floor": 28,
+            "area_sqm": 176,
+            "price_sar": 3387000,
+            "status": "reserved",
+            "floorplan": "media/plans/3br.svg"
+          }
+        ],
+        "paymentPlans": [
+          {
+            "name": {
+              "en": "10 / 50 / 40",
+              "ar": "10 / 50 / 40"
+            },
+            "milestones": [
+              {
+                "label": {
+                  "en": "On booking",
+                  "ar": "عند الحجز"
+                },
+                "percent": 10
+              },
+              {
+                "label": {
+                  "en": "Structure complete",
+                  "ar": "اكتمال الهيكل"
+                },
+                "percent": 25
+              },
+              {
+                "label": {
+                  "en": "Facade complete",
+                  "ar": "اكتمال الواجهات"
+                },
+                "percent": 25
+              },
+              {
+                "label": {
+                  "en": "On handover",
+                  "ar": "عند التسليم"
+                },
+                "percent": 40
+              }
+            ]
+          },
+          {
+            "name": {
+              "en": "Post-handover 30 / 70",
+              "ar": "بعد التسليم 30 / 70"
+            },
+            "milestones": [
+              {
+                "label": {
+                  "en": "On booking",
+                  "ar": "عند الحجز"
+                },
+                "percent": 10
+              },
+              {
+                "label": {
+                  "en": "During construction",
+                  "ar": "أثناء البناء"
+                },
+                "percent": 20
+              },
+              {
+                "label": {
+                  "en": "On handover",
+                  "ar": "عند التسليم"
+                },
+                "percent": 30
+              },
+              {
+                "label": {
+                  "en": "12 months after handover",
+                  "ar": "بعد 12 شهراً من التسليم"
+                },
+                "percent": 40
+              }
+            ]
+          }
+        ],
+        "amenities": ["pool", "gym", "concierge", "parking", "security", "smart"]
+      },
+      {
+        "slug": "harbour-line-dubai",
+        "name": {
+          "en": "Harbour Line",
+          "ar": "هاربر لاين"
+        },
+        "summary": {
+          "en": "Waterfront apartments at Dubai Creek Harbour with a post-handover plan.",
+          "ar": "شقق على الواجهة المائية في خور دبي بخطة سداد بعد التسليم."
+        },
+        "description": {
+          "en": "Two slim towers on the water at Dubai Creek Harbour, with a promenade, a marina and a park at the foot of the buildings. Launch prices with 70% payable after handover.",
+          "ar": "برجان على الماء في خور دبي، مع ممشى ومرسى وحديقة عند أسفل المباني. أسعار الإطلاق مع سداد 70% بعد التسليم."
+        },
+        "status": "launching",
+        "city": {
+          "en": "Dubai",
+          "ar": "دبي"
+        },
+        "district": {
+          "en": "Dubai Creek Harbour",
+          "ar": "خور دبي"
+        },
+        "geo": {
+          "lat": 25.2,
+          "lng": 55.35
+        },
+        "handover": "2029-Q1",
+        "cover": "media/developments/tower-dubai.jpg",
+        "gallery": [
+          "media/developments/interior-3.jpg",
+          "media/developments/interior-4.jpg",
+          "media/developments/interior-1.jpg"
+        ],
+        "starting_price_sar": 1680000,
+        "unitTypes": [
+          {
+            "id": "1br",
+            "label": {
+              "en": "One bedroom",
+              "ar": "غرفة نوم واحدة"
+            },
+            "bedrooms": 1,
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "2br",
+            "label": {
+              "en": "Two bedrooms",
+              "ar": "غرفتا نوم"
+            },
+            "bedrooms": 2,
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "3br",
+            "label": {
+              "en": "Three bedrooms",
+              "ar": "ثلاث غرف نوم"
+            },
+            "bedrooms": 3,
+            "floorplan": "media/plans/3br.svg"
+          }
+        ],
+        "units": [
+          {
+            "id": "H-501",
+            "type": "1br",
+            "floor": 5,
+            "area_sqm": 76,
+            "price_sar": 1730000,
+            "status": "available",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "H-502",
+            "type": "2br",
+            "floor": 5,
+            "area_sqm": 118,
+            "price_sar": 2554000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "H-503",
+            "type": "3br",
+            "floor": 5,
+            "area_sqm": 165,
+            "price_sar": 3708000,
+            "status": "sold",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "H-801",
+            "type": "1br",
+            "floor": 8,
+            "area_sqm": 76,
+            "price_sar": 1761000,
+            "status": "available",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "H-802",
+            "type": "2br",
+            "floor": 8,
+            "area_sqm": 118,
+            "price_sar": 2599000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "H-803",
+            "type": "3br",
+            "floor": 8,
+            "area_sqm": 165,
+            "price_sar": 3773000,
+            "status": "reserved",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "H-1101",
+            "type": "1br",
+            "floor": 11,
+            "area_sqm": 76,
+            "price_sar": 1791000,
+            "status": "available",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "H-1102",
+            "type": "2br",
+            "floor": 11,
+            "area_sqm": 118,
+            "price_sar": 2644000,
+            "status": "sold",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "H-1103",
+            "type": "3br",
+            "floor": 11,
+            "area_sqm": 165,
+            "price_sar": 3838000,
+            "status": "reserved",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "H-1401",
+            "type": "1br",
+            "floor": 14,
+            "area_sqm": 76,
+            "price_sar": 1821000,
+            "status": "available",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "H-1402",
+            "type": "2br",
+            "floor": 14,
+            "area_sqm": 118,
+            "price_sar": 2688000,
+            "status": "sold",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "H-1403",
+            "type": "3br",
+            "floor": 14,
+            "area_sqm": 165,
+            "price_sar": 3902000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "H-1701",
+            "type": "1br",
+            "floor": 17,
+            "area_sqm": 76,
+            "price_sar": 1851000,
+            "status": "available",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "H-1702",
+            "type": "2br",
+            "floor": 17,
+            "area_sqm": 118,
+            "price_sar": 2733000,
+            "status": "reserved",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "H-1703",
+            "type": "3br",
+            "floor": 17,
+            "area_sqm": 165,
+            "price_sar": 3967000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "H-2001",
+            "type": "1br",
+            "floor": 20,
+            "area_sqm": 76,
+            "price_sar": 1882000,
+            "status": "sold",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "H-2002",
+            "type": "2br",
+            "floor": 20,
+            "area_sqm": 118,
+            "price_sar": 2778000,
+            "status": "reserved",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "H-2003",
+            "type": "3br",
+            "floor": 20,
+            "area_sqm": 165,
+            "price_sar": 4032000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "H-2301",
+            "type": "1br",
+            "floor": 23,
+            "area_sqm": 76,
+            "price_sar": 1912000,
+            "status": "sold",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "H-2302",
+            "type": "2br",
+            "floor": 23,
+            "area_sqm": 118,
+            "price_sar": 2822000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "H-2303",
+            "type": "3br",
+            "floor": 23,
+            "area_sqm": 165,
+            "price_sar": 4097000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "H-2601",
+            "type": "1br",
+            "floor": 26,
+            "area_sqm": 76,
+            "price_sar": 1942000,
+            "status": "reserved",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "H-2602",
+            "type": "2br",
+            "floor": 26,
+            "area_sqm": 118,
+            "price_sar": 2867000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "H-2603",
+            "type": "3br",
+            "floor": 26,
+            "area_sqm": 165,
+            "price_sar": 4162000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "H-2901",
+            "type": "1br",
+            "floor": 29,
+            "area_sqm": 76,
+            "price_sar": 1972000,
+            "status": "reserved",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "H-2902",
+            "type": "2br",
+            "floor": 29,
+            "area_sqm": 118,
+            "price_sar": 2912000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "H-2903",
+            "type": "3br",
+            "floor": 29,
+            "area_sqm": 165,
+            "price_sar": 4226000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "H-3201",
+            "type": "1br",
+            "floor": 32,
+            "area_sqm": 76,
+            "price_sar": 2003000,
+            "status": "available",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "H-3202",
+            "type": "2br",
+            "floor": 32,
+            "area_sqm": 118,
+            "price_sar": 2956000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "H-3203",
+            "type": "3br",
+            "floor": 32,
+            "area_sqm": 165,
+            "price_sar": 4291000,
+            "status": "sold",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "H-3501",
+            "type": "1br",
+            "floor": 35,
+            "area_sqm": 76,
+            "price_sar": 2033000,
+            "status": "available",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "H-3502",
+            "type": "2br",
+            "floor": 35,
+            "area_sqm": 118,
+            "price_sar": 3001000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "H-3503",
+            "type": "3br",
+            "floor": 35,
+            "area_sqm": 165,
+            "price_sar": 4356000,
+            "status": "sold",
+            "floorplan": "media/plans/3br.svg"
+          }
+        ],
+        "paymentPlans": [
+          {
+            "name": {
+              "en": "Post-handover 30 / 70",
+              "ar": "بعد التسليم 30 / 70"
+            },
+            "milestones": [
+              {
+                "label": {
+                  "en": "On booking",
+                  "ar": "عند الحجز"
+                },
+                "percent": 10
+              },
+              {
+                "label": {
+                  "en": "During construction",
+                  "ar": "أثناء البناء"
+                },
+                "percent": 20
+              },
+              {
+                "label": {
+                  "en": "On handover",
+                  "ar": "عند التسليم"
+                },
+                "percent": 30
+              },
+              {
+                "label": {
+                  "en": "12 months after handover",
+                  "ar": "بعد 12 شهراً من التسليم"
+                },
+                "percent": 40
+              }
+            ]
+          }
+        ],
+        "amenities": ["pool", "gym", "park", "retail", "spa", "concierge"]
+      }
+    ],
+    "properties": [
+      {
+        "property_id": 3001,
+        "slug": "villa-riyadh",
+        "title": {
+          "en": "Courtyard villa with pool in Hittin",
+          "ar": "فيلا بفناء ومسبح في حطين"
+        },
+        "description": {
+          "en": "A family villa around a shaded courtyard, with a men’s majlis, a private pool and a garden on a quiet street in north Riyadh.",
+          "ar": "فيلا عائلية حول فناء مظلل، بمجلس رجال ومسبح خاص وحديقة في شارع هادئ شمال الرياض."
+        },
+        "purpose": "sale",
+        "price_sar": 6200000,
+        "rent_period": null,
+        "type": "villa",
+        "status": "available",
+        "city": {
+          "en": "Riyadh",
+          "ar": "الرياض"
+        },
+        "district": {
+          "en": "Hittin",
+          "ar": "حطين"
+        },
+        "bedrooms": 6,
+        "bathrooms": 7,
+        "area_sqm": 560,
+        "land_area_sqm": 896,
+        "garage": 2,
+        "features": ["pool", "majlis", "garden", "maid_room", "driver_room", "central_ac"],
+        "geo": {
+          "lat": 24.762,
+          "lng": 46.615
+        },
+        "gallery": [
+          "media/listings/villa-riyadh.jpg",
+          "media/developments/interior-1.jpg",
+          "media/developments/interior-2.jpg"
+        ],
+        "floorplans": ["media/plans/villa.svg"],
+        "featured": true
+      },
+      {
+        "property_id": 3002,
+        "slug": "apartment-riyadh",
+        "title": {
+          "en": "Three-bedroom apartment in Al Malqa",
+          "ar": "شقة بثلاث غرف نوم في الملقا"
+        },
+        "description": {
+          "en": "A bright corner apartment with city views, covered parking and a residents’ gym, ten minutes from KAFD.",
+          "ar": "شقة زاوية مشمسة بإطلالة على المدينة ومواقف مظللة ونادٍ رياضي للسكان، على بعد عشر دقائق من المركز المالي."
+        },
+        "purpose": "rent",
+        "price_sar": 185000,
+        "rent_period": "yearly",
+        "type": "apartment",
+        "status": "available",
+        "city": {
+          "en": "Riyadh",
+          "ar": "الرياض"
+        },
+        "district": {
+          "en": "Al Malqa",
+          "ar": "الملقا"
+        },
+        "bedrooms": 3,
+        "bathrooms": 3,
+        "area_sqm": 210,
+        "features": ["elevator", "parking", "central_ac", "city_view", "gym"],
+        "geo": {
+          "lat": 24.77,
+          "lng": 46.625
+        },
+        "gallery": [
+          "media/listings/apartment-riyadh.jpg",
+          "media/developments/interior-2.jpg",
+          "media/developments/interior-3.jpg"
+        ],
+        "floorplans": ["media/plans/3br.svg"],
+        "featured": false
+      },
+      {
+        "property_id": 3003,
+        "slug": "villa-jeddah",
+        "title": {
+          "en": "Sea-front villa in North Obhur",
+          "ar": "فيلا على البحر في أبحر الشمالية"
+        },
+        "description": {
+          "en": "Direct views over the Red Sea from every main room, a pool on the terrace and a private jetty on the creek.",
+          "ar": "إطلالة مباشرة على البحر الأحمر من كل الغرف الرئيسية، ومسبح على الشرفة ومرسى خاص على الشرم."
+        },
+        "purpose": "sale",
+        "price_sar": 8900000,
+        "rent_period": null,
+        "type": "villa",
+        "status": "available",
+        "city": {
+          "en": "Jeddah",
+          "ar": "جدة"
+        },
+        "district": {
+          "en": "Obhur Al Shamaliyah",
+          "ar": "أبحر الشمالية"
+        },
+        "bedrooms": 5,
+        "bathrooms": 6,
+        "area_sqm": 640,
+        "land_area_sqm": 1024,
+        "garage": 2,
+        "features": ["sea_view", "pool", "garden", "roof"],
+        "geo": {
+          "lat": 21.758,
+          "lng": 39.105000000000004
+        },
+        "gallery": [
+          "media/listings/villa-jeddah.jpg",
+          "media/developments/interior-3.jpg",
+          "media/developments/interior-4.jpg"
+        ],
+        "floorplans": ["media/plans/villa.svg"],
+        "featured": true
+      },
+      {
+        "property_id": 3004,
+        "slug": "apartment-dubai",
+        "title": {
+          "en": "Marina apartment with sea view",
+          "ar": "شقة في المارينا بإطلالة بحرية"
+        },
+        "description": {
+          "en": "A two-bedroom apartment on a high floor with a long balcony over the marina and the sea beyond.",
+          "ar": "شقة بغرفتي نوم في طابق مرتفع بشرفة طويلة تطل على المارينا والبحر."
+        },
+        "purpose": "sale",
+        "price_sar": 3400000,
+        "rent_period": null,
+        "type": "apartment",
+        "status": "available",
+        "city": {
+          "en": "Dubai",
+          "ar": "دبي"
+        },
+        "district": {
+          "en": "Dubai Marina",
+          "ar": "دبي مارينا"
+        },
+        "bedrooms": 2,
+        "bathrooms": 3,
+        "area_sqm": 140,
+        "features": ["sea_view", "balcony", "gym", "elevator", "parking"],
+        "geo": {
+          "lat": 25.072,
+          "lng": 55.155
+        },
+        "gallery": [
+          "media/listings/apartment-dubai.jpg",
+          "media/developments/interior-4.jpg",
+          "media/developments/interior-1.jpg"
+        ],
+        "floorplans": ["media/plans/2br.svg"],
+        "featured": true
+      },
+      {
+        "property_id": 3005,
+        "slug": "villa-dubai",
+        "title": {
+          "en": "Beach villa on Palm Jumeirah",
+          "ar": "فيلا شاطئية في نخلة جميرا"
+        },
+        "description": {
+          "en": "A frond villa with its own beach, an infinity pool and a garden facing the Dubai skyline.",
+          "ar": "فيلا على أحد سعف النخلة بشاطئ خاص ومسبح لا متناهي وحديقة تواجه أفق دبي."
+        },
+        "purpose": "sale",
+        "price_sar": 21000000,
+        "rent_period": null,
+        "type": "villa",
+        "status": "available",
+        "city": {
+          "en": "Dubai",
+          "ar": "دبي"
+        },
+        "district": {
+          "en": "Palm Jumeirah",
+          "ar": "نخلة جميرا"
+        },
+        "bedrooms": 5,
+        "bathrooms": 6,
+        "area_sqm": 720,
+        "land_area_sqm": 1152,
+        "garage": 2,
+        "features": ["sea_view", "pool", "garden", "smart_home"],
+        "geo": {
+          "lat": 25.08,
+          "lng": 55.125
+        },
+        "gallery": [
+          "media/listings/villa-dubai.jpg",
+          "media/developments/interior-1.jpg",
+          "media/developments/interior-2.jpg"
+        ],
+        "floorplans": ["media/plans/villa.svg"],
+        "featured": false
+      },
+      {
+        "property_id": 3006,
+        "slug": "villa-marbella",
+        "title": {
+          "en": "Contemporary villa in Nueva Andalucía",
+          "ar": "فيلا معاصرة في نويفا أندلوسيا"
+        },
+        "description": {
+          "en": "Glass, stone and a long pool in the golf valley above Marbella, five minutes from Puerto Banús.",
+          "ar": "زجاج وحجر ومسبح طويل في وادي الغولف فوق ماربيا، على بعد خمس دقائق من بويرتو بانوس."
+        },
+        "purpose": "sale",
+        "price_sar": 14500000,
+        "rent_period": null,
+        "type": "villa",
+        "status": "available",
+        "city": {
+          "en": "Marbella",
+          "ar": "ماربيا"
+        },
+        "district": {
+          "en": "Nueva Andalucía",
+          "ar": "نويفا أندلوسيا"
+        },
+        "bedrooms": 5,
+        "bathrooms": 5,
+        "area_sqm": 610,
+        "land_area_sqm": 976,
+        "garage": 2,
+        "features": ["pool", "garden", "city_view", "smart_home"],
+        "geo": {
+          "lat": 36.508,
+          "lng": -4.955
+        },
+        "gallery": [
+          "media/listings/villa-marbella.jpg",
+          "media/developments/interior-2.jpg",
+          "media/developments/interior-3.jpg"
+        ],
+        "floorplans": ["media/plans/villa.svg"],
+        "featured": true
+      },
+      {
+        "property_id": 3007,
+        "slug": "villa-estepona",
+        "title": {
+          "en": "New villa by the sea in Estepona",
+          "ar": "فيلا جديدة على البحر في إستيبونا"
+        },
+        "description": {
+          "en": "A finished new-build with a roof terrace over the Mediterranean and a short walk to the beach.",
+          "ar": "منزل جديد مكتمل بسطح يطل على البحر المتوسط، على مسافة قصيرة سيراً من الشاطئ."
+        },
+        "purpose": "sale",
+        "price_sar": 7800000,
+        "rent_period": null,
+        "type": "villa",
+        "status": "available",
+        "city": {
+          "en": "Estepona",
+          "ar": "إستيبونا"
+        },
+        "district": {
+          "en": "New Golden Mile",
+          "ar": "الميل الذهبي الجديد"
+        },
+        "bedrooms": 4,
+        "bathrooms": 4,
+        "area_sqm": 380,
+        "land_area_sqm": 608,
+        "garage": 2,
+        "features": ["sea_view", "pool", "roof"],
+        "geo": {
+          "lat": 36.412,
+          "lng": -5.1450000000000005
+        },
+        "gallery": [
+          "media/listings/villa-estepona.jpg",
+          "media/developments/interior-3.jpg",
+          "media/developments/interior-4.jpg"
+        ],
+        "floorplans": ["media/plans/villa.svg"],
+        "featured": false
+      },
+      {
+        "property_id": 3008,
+        "slug": "villa-como",
+        "title": {
+          "en": "Lakefront villa in Tremezzo",
+          "ar": "فيلا على البحيرة في تريميتسو"
+        },
+        "description": {
+          "en": "A restored nineteenth-century villa with a boathouse, terraced gardens and its own landing on Lake Como.",
+          "ar": "فيلا مرممة من القرن التاسع عشر بمرفأ قوارب وحدائق متدرجة ورصيف خاص على بحيرة كومو."
+        },
+        "purpose": "sale",
+        "price_sar": 18000000,
+        "rent_period": null,
+        "type": "villa",
+        "status": "reserved",
+        "city": {
+          "en": "Lake Como",
+          "ar": "بحيرة كومو"
+        },
+        "district": {
+          "en": "Tremezzo",
+          "ar": "تريميتسو"
+        },
+        "bedrooms": 6,
+        "bathrooms": 6,
+        "area_sqm": 690,
+        "land_area_sqm": 1104,
+        "garage": 2,
+        "features": ["sea_view", "garden", "pool"],
+        "geo": {
+          "lat": 45.98,
+          "lng": 9.245000000000001
+        },
+        "gallery": [
+          "media/listings/villa-como.jpg",
+          "media/developments/interior-4.jpg",
+          "media/developments/interior-1.jpg"
+        ],
+        "floorplans": ["media/plans/villa.svg"],
+        "featured": true
+      },
+      {
+        "property_id": 3009,
+        "slug": "house-amalfi",
+        "title": {
+          "en": "Cliffside house in Positano",
+          "ar": "منزل على المنحدر في بوزيتانو"
+        },
+        "description": {
+          "en": "Four floors of whitewashed rooms stepping down the cliff, each with a terrace over the bay.",
+          "ar": "أربعة طوابق من الغرف البيضاء تنحدر مع الجرف، لكل منها شرفة تطل على الخليج."
+        },
+        "purpose": "sale",
+        "price_sar": 9600000,
+        "rent_period": null,
+        "type": "townhouse",
+        "status": "available",
+        "city": {
+          "en": "Positano",
+          "ar": "بوزيتانو"
+        },
+        "district": {
+          "en": "Fornillo",
+          "ar": "فورنيلو"
+        },
+        "bedrooms": 4,
+        "bathrooms": 4,
+        "area_sqm": 320,
+        "features": ["sea_view", "roof", "furnished"],
+        "geo": {
+          "lat": 40.638000000000005,
+          "lng": 14.465
+        },
+        "gallery": [
+          "media/listings/house-amalfi.jpg",
+          "media/developments/interior-1.jpg",
+          "media/developments/interior-2.jpg"
+        ],
+        "floorplans": ["media/plans/townhouse.svg"],
+        "featured": false
+      },
+      {
+        "property_id": 3010,
+        "slug": "apartment-budapest",
+        "title": {
+          "en": "Classic apartment by the Danube",
+          "ar": "شقة كلاسيكية بجوار الدانوب"
+        },
+        "description": {
+          "en": "High ceilings, parquet floors and a balcony with a view of the river, in a restored building in the inner city.",
+          "ar": "أسقف عالية وأرضيات باركيه وشرفة تطل على النهر، في مبنى مرمم في وسط المدينة."
+        },
+        "purpose": "sale",
+        "price_sar": 2100000,
+        "rent_period": null,
+        "type": "apartment",
+        "status": "available",
+        "city": {
+          "en": "Budapest",
+          "ar": "بودابست"
+        },
+        "district": {
+          "en": "Belváros, District V",
+          "ar": "بيلفاروش، الحي الخامس"
+        },
+        "bedrooms": 3,
+        "bathrooms": 2,
+        "area_sqm": 165,
+        "features": ["elevator", "balcony", "city_view"],
+        "geo": {
+          "lat": 47.492,
+          "lng": 19.045
+        },
+        "gallery": [
+          "media/listings/apartment-budapest.jpg",
+          "media/developments/interior-2.jpg",
+          "media/developments/interior-3.jpg"
+        ],
+        "floorplans": ["media/plans/3br.svg"],
+        "featured": false
+      },
+      {
+        "property_id": 3011,
+        "slug": "villa-bali",
+        "title": {
+          "en": "Clifftop pool villa in Uluwatu",
+          "ar": "فيلا بمسبح على المنحدر في أولواتو"
+        },
+        "description": {
+          "en": "A furnished villa with an infinity pool facing the Indian Ocean, sold with a managed rental programme.",
+          "ar": "فيلا مفروشة بمسبح لا متناهي يواجه المحيط الهندي، تُباع مع برنامج تأجير مُدار."
+        },
+        "purpose": "sale",
+        "price_sar": 4900000,
+        "rent_period": null,
+        "type": "villa",
+        "status": "available",
+        "city": {
+          "en": "Bali",
+          "ar": "بالي"
+        },
+        "district": {
+          "en": "Uluwatu",
+          "ar": "أولواتو"
+        },
+        "bedrooms": 4,
+        "bathrooms": 4,
+        "area_sqm": 450,
+        "land_area_sqm": 720,
+        "garage": 2,
+        "features": ["pool", "garden", "sea_view", "furnished"],
+        "geo": {
+          "lat": -8.82,
+          "lng": 115.095
+        },
+        "gallery": [
+          "media/listings/villa-bali.jpg",
+          "media/developments/interior-3.jpg",
+          "media/developments/interior-4.jpg"
+        ],
+        "floorplans": ["media/plans/villa.svg"],
+        "featured": true
+      },
+      {
+        "property_id": 3012,
+        "slug": "villa-phuket",
+        "title": {
+          "en": "Pool villa above Kamala Bay",
+          "ar": "فيلا بمسبح فوق خليج كامالا"
+        },
+        "description": {
+          "en": "A hillside villa with sunset views over the Andaman Sea, sold this year to a family from Riyadh.",
+          "ar": "فيلا على التل بإطلالة على غروب الشمس فوق بحر أندامان، بيعت هذا العام لعائلة من الرياض."
+        },
+        "purpose": "sale",
+        "price_sar": 5600000,
+        "rent_period": null,
+        "type": "villa",
+        "status": "sold",
+        "city": {
+          "en": "Phuket",
+          "ar": "بوكيت"
+        },
+        "district": {
+          "en": "Kamala",
+          "ar": "كامالا"
+        },
+        "bedrooms": 4,
+        "bathrooms": 5,
+        "area_sqm": 480,
+        "land_area_sqm": 768,
+        "garage": 2,
+        "features": ["pool", "sea_view", "garden"],
+        "geo": {
+          "lat": 7.958,
+          "lng": 98.295
+        },
+        "gallery": [
+          "media/listings/villa-phuket.jpg",
+          "media/developments/interior-4.jpg",
+          "media/developments/interior-1.jpg"
+        ],
+        "floorplans": ["media/plans/villa.svg"],
+        "featured": false
+      }
+    ],
+    "countries": [
+      {
+        "slug": "saudi-arabia",
+        "name": {
+          "en": "Saudi Arabia",
+          "ar": "المملكة العربية السعودية"
+        },
+        "tagline": {
+          "en": "Riyadh and the Red Sea coast of Jeddah",
+          "ar": "الرياض وساحل جدة على البحر الأحمر"
+        },
+        "summary": {
+          "en": "Our home market. Family villas in the north of Riyadh, apartments close to the business districts and sea-front homes in Obhur. We handle the search, the negotiation and the paperwork with the notary and the bank.",
+          "ar": "سوقنا الأول. فلل عائلية في شمال الرياض، وشقق قريبة من المناطق التجارية، ومنازل على البحر في أبحر. نتولى البحث والتفاوض والإجراءات مع كتابة العدل والبنك."
+        },
+        "image": "media/countries/saudi-arabia.jpg",
+        "cities": [
+          {
+            "name": {
+              "en": "Riyadh",
+              "ar": "الرياض"
+            }
+          },
+          {
+            "name": {
+              "en": "Jeddah",
+              "ar": "جدة"
+            }
+          }
+        ],
+        "geo": {
+          "lat": 24.71,
+          "lng": 46.68
+        }
+      },
+      {
+        "slug": "uae",
+        "name": {
+          "en": "United Arab Emirates",
+          "ar": "الإمارات العربية المتحدة"
+        },
+        "tagline": {
+          "en": "Dubai Marina, Palm Jumeirah and Downtown",
+          "ar": "دبي مارينا ونخلة جميرا ووسط المدينة"
+        },
+        "summary": {
+          "en": "Freehold apartments and villas in Dubai, from ready homes to new launches with payment plans. Our Dubai desk speaks Arabic and English and works with registered developers only.",
+          "ar": "شقق وفلل بنظام التملك الحر في دبي، من المنازل الجاهزة إلى المشاريع الجديدة بخطط سداد. يتحدث فريقنا في دبي العربية والإنجليزية ويتعامل مع المطورين المسجلين فقط."
+        },
+        "image": "media/countries/uae.jpg",
+        "cities": [
+          {
+            "name": {
+              "en": "Dubai",
+              "ar": "دبي"
+            }
+          }
+        ],
+        "geo": {
+          "lat": 25.2,
+          "lng": 55.27
+        }
+      },
+      {
+        "slug": "spain",
+        "name": {
+          "en": "Spain",
+          "ar": "إسبانيا"
+        },
+        "tagline": {
+          "en": "Marbella and Estepona on the Costa del Sol",
+          "ar": "ماربيا وإستيبونا على كوستا ديل سول"
+        },
+        "summary": {
+          "en": "Villas in the hills above Marbella and new homes by the sea in Estepona. We work with a local lawyer on every purchase and can help with residence by investment.",
+          "ar": "فلل في التلال المطلة على ماربيا ومنازل جديدة على البحر في إستيبونا. نعمل مع محامٍ محلي في كل عملية شراء ونساعد في الإقامة عبر الاستثمار."
+        },
+        "image": "media/countries/spain.jpg",
+        "cities": [
+          {
+            "name": {
+              "en": "Marbella",
+              "ar": "ماربيا"
+            }
+          },
+          {
+            "name": {
+              "en": "Estepona",
+              "ar": "إستيبونا"
+            }
+          }
+        ],
+        "geo": {
+          "lat": 36.51,
+          "lng": -4.88
+        }
+      },
+      {
+        "slug": "italy",
+        "name": {
+          "en": "Italy",
+          "ar": "إيطاليا"
+        },
+        "tagline": {
+          "en": "Lake Como and the Amalfi Coast",
+          "ar": "بحيرة كومو وساحل أمالفي"
+        },
+        "summary": {
+          "en": "Historic villas on Lake Como and houses above the sea in Positano. Many of the best homes here never reach the portals; we hear about them from local partners.",
+          "ar": "فلل تاريخية على بحيرة كومو ومنازل فوق البحر في بوزيتانو. كثير من أفضل المنازل هنا لا يصل إلى المواقع العقارية، ونعرف عنها من شركائنا المحليين."
+        },
+        "image": "media/countries/italy.jpg",
+        "cities": [
+          {
+            "name": {
+              "en": "Lake Como",
+              "ar": "بحيرة كومو"
+            }
+          },
+          {
+            "name": {
+              "en": "Positano",
+              "ar": "بوزيتانو"
+            }
+          }
+        ],
+        "geo": {
+          "lat": 45.98,
+          "lng": 9.25
+        }
+      },
+      {
+        "slug": "hungary",
+        "name": {
+          "en": "Hungary",
+          "ar": "المجر"
+        },
+        "tagline": {
+          "en": "Apartments in central Budapest",
+          "ar": "شقق في وسط بودابست"
+        },
+        "summary": {
+          "en": "Classic apartments on the Pest side of the Danube, a favourite for rental yield and for families with children at university in Budapest.",
+          "ar": "شقق كلاسيكية في جانب بشت من نهر الدانوب، مفضلة للعائد الإيجاري وللعائلات التي يدرس أبناؤها في جامعات بودابست."
+        },
+        "image": "media/countries/hungary.jpg",
+        "cities": [
+          {
+            "name": {
+              "en": "Budapest",
+              "ar": "بودابست"
+            }
+          }
+        ],
+        "geo": {
+          "lat": 47.5,
+          "lng": 19.04
+        }
+      },
+      {
+        "slug": "thailand-indonesia",
+        "name": {
+          "en": "Thailand & Indonesia",
+          "ar": "تايلاند وإندونيسيا"
+        },
+        "tagline": {
+          "en": "Pool villas in Phuket and Bali",
+          "ar": "فلل بمسابح خاصة في بوكيت وبالي"
+        },
+        "summary": {
+          "en": "Holiday villas with private pools on the west coast of Phuket and the cliffs of Bali, often sold with a rental programme run by the resort.",
+          "ar": "فلل للعطلات بمسابح خاصة على الساحل الغربي لبوكيت ومنحدرات بالي، تُباع غالباً مع برنامج تأجير يديره المنتجع."
+        },
+        "image": "media/countries/thailand-indonesia.jpg",
+        "cities": [
+          {
+            "name": {
+              "en": "Phuket",
+              "ar": "بوكيت"
+            }
+          },
+          {
+            "name": {
+              "en": "Bali",
+              "ar": "بالي"
+            }
+          }
+        ],
+        "geo": {
+          "lat": 7.88,
+          "lng": 98.39
+        }
+      }
+    ]
+  }
+}

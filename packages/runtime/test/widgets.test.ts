@@ -126,3 +126,26 @@ describe('listings', () => {
     expect(document.querySelector('[data-map]')!.classList.contains('is-loaded')).toBe(true);
   });
 });
+
+describe('listings matches: area and feature', () => {
+  it('keeps listings at least the floor area and with the feature', async () => {
+    const { matches } = await import('../src/modules/listings');
+    const item = {
+      purpose: 'sale',
+      type: 'villa',
+      city: 'Jeddah',
+      beds: 4,
+      price: 3_000_000,
+      area: 420,
+      features: ['sea_view', 'pool'],
+      order: 0,
+      text: 'villa',
+    };
+    const base = { purpose: '', type: '', city: '', beds: 0, price: 0, q: '' };
+    expect(matches(item, { ...base, area: 400 })).toBe(true);
+    expect(matches(item, { ...base, area: 500 })).toBe(false);
+    expect(matches(item, { ...base, feature: 'sea_view' })).toBe(true);
+    expect(matches(item, { ...base, feature: 'garden' })).toBe(false);
+    expect(matches({ ...item, features: undefined }, { ...base, feature: 'pool' })).toBe(false);
+  });
+});

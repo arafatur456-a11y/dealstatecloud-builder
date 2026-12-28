@@ -1,0 +1,27 @@
+<section class="section cd-offmarket" id="{{uid}}">
+  <div class="container cd-offmarket__grid">
+    <div class="cd-offmarket__copy">
+      {{#data.eyebrow}}<p class="eyebrow" data-reveal>{{data.eyebrow}}</p>{{/data.eyebrow}}
+      <h2 data-reveal>{{data.title}}</h2>
+      {{#data.text}}<p class="lead" data-reveal>{{data.text}}</p>{{/data.text}}
+      {{#data.cta}}<a class="btn" href="{{href}}" data-reveal>{{label}} <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{{/data.cta}}
+    </div>
+    <div class="cd-split" data-toggle-group data-active="off" data-reveal>
+      <div class="cd-split__tabs" role="group" aria-label="{{data.title}}">
+        <button type="button" data-toggle="listed" aria-pressed="false">{{data.listedLabel}}</button>
+        <button type="button" data-toggle="off" aria-pressed="true">{{data.offLabel}}</button>
+      </div>
+      <div class="cd-split__card">
+        <img src="{{data.image}}" alt="{{data.imageAlt}}" loading="lazy" width="1400" height="1000">
+        <div class="cd-split__side cd-split__side--listed">
+          <p class="cd-split__num num"><bdi>{{data.listedShare}}</bdi></p>
+          <p>{{data.listedText}}</p>
+        </div>
+        <div class="cd-split__side cd-split__side--off">
+          <p class="cd-split__num num"><bdi>{{data.offShare}}</bdi></p>
+          <p>{{data.offText}}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

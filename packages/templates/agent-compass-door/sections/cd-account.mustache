@@ -1,0 +1,20 @@
+<section class="section cd-account" id="{{uid}}">
+  <div class="container">
+    <div class="cd-account__grid">
+      <aside class="cd-account__card" data-reveal>
+        <span class="cd-account__avatar" aria-hidden="true"><svg><use href="#cd-i-user"></use></svg></span>
+        <h1 class="cd-account__title">{{data.title}}</h1>
+        {{#data.intro}}<p>{{data.intro}}</p>{{/data.intro}}
+        {{#data.cta}}<a class="btn" href="{{href}}">{{label}}</a>{{/data.cta}}
+        {{#data.note}}<p class="cd-account__note">{{data.note}}</p>{{/data.note}}
+      </aside>
+      <div id="saved">
+        <h2 class="cd-account__h">{{data.savedTitle}} <span class="cd-tool__count num" data-fav-count hidden>0</span></h2>
+        <ul class="c-listings__grid cd-grid" role="list" data-fav-list>
+          {{#data.source}}{{> property-card}}{{/data.source}}
+        </ul>
+        <p class="cd-empty" data-fav-empty>{{data.empty}}</p>
+      </div>
+    </div>
+  </div>
+</section>

@@ -51,7 +51,7 @@ dealstatecloud-builder/
 │  │  │  ├─ styles.css          #   design-specific CSS (logical properties, no left/right)
 │  │  │  ├─ i18n.json           #   template UI strings, en + ar
 │  │  │  └─ preview/            #   thumbnails for the template picker
-│  │  └─ … (11 designs)
+│  │  └─ … (12 designs)
 │  ├─ runtime/                  # vanilla JS shipped in every site: language switch, 3D tilt, parallax,
 │  │                            #   scroll reveal, search/filters, calculators, masterplan, floor plans, lead forms
 │  ├─ renderer/                 # SiteConfig + template → static files for /en and /ar (used by preview and export)
@@ -280,7 +280,7 @@ Field `kind`s: `text`, `richtext`, `image`, `images`, `link`, `number`, `select`
 
 ---
 
-## 4. The 11 designs
+## 4. The 12 designs
 
 | # | ID | Category | Look and feel |
 |---|---|---|---|
@@ -295,6 +295,7 @@ Field `kind`s: `text`, `richtext`, `image`, `images`, `link`, `number`, `select`
 | 9 | `agent-metro` | Agent | Urban, high-contrast, data-forward listings |
 | 10 | `agent-heritage` | Agent | Classic Najdi-inspired textures, modern layout |
 | 11 | `agent-copper` | Agent | Flagship: charcoal, cream and copper, oversized wordmark, Arabic first (added after M9) |
+| 12 | `agent-compass-door` | Agent | International brokerage: top bar with flags and currency, services mega-menu, dotted world map of six markets, a door that opens on scroll (added after Copper) |
 
 **Shared feature sections:** developer designs include masterplan, units, payment plan, construction timeline, brochures, floor plans, register interest and track record. Agent designs include bio hero, search and filters, property detail with gallery and map, mortgage calculator, sold portfolio, testimonials, viewing and WhatsApp CTAs. Each section is built once in `_core` as behaviour and markup structure, and each design restyles it. Every design also gets at least two signature sections that only it has, so the 10 do not look like recolours of each other.
 

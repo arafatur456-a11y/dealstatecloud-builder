@@ -3,7 +3,7 @@ import { all, prefersReducedMotion } from '../core';
 /**
  * Carousel over a scroll-snap track:
  * <div data-carousel data-autoplay="6000">
- *   <div data-carousel-track> <article data-slide>…</article> … </div>
+ *   <div data-carousel-track> <article data-slide>…</article> … </div> (or listing cards [data-item] as slides)
  *   <button data-carousel-prev>, <button data-carousel-next>, <button data-carousel-toggle aria-pressed="false">,
  *   <div data-carousel-dots></div> (filled with one button per slide)
  * </div>
@@ -16,7 +16,8 @@ export function initCarousels(root: ParentNode = document, win: Window = window)
   for (const carousel of all('[data-carousel]', root)) {
     if (carousel.dataset.carouselReady) continue;
     const track = carousel.querySelector<HTMLElement>('[data-carousel-track]');
-    const slides = track ? all('[data-slide]', track) : [];
+    const marked = track ? all('[data-slide]', track) : [];
+    const slides = marked.length || !track ? marked : all('[data-item]', track);
     if (!track || slides.length < 2) continue;
     carousel.dataset.carouselReady = '1';
     const reduced = prefersReducedMotion(win);

@@ -1,0 +1,20 @@
+<section class="section cd-services" id="{{uid}}">
+  <div class="container">
+    {{> section-head}}
+    <ul class="cd-board" role="list">
+      {{#data.items}}
+      <li class="cd-board__item" id="{{key}}" data-menu data-reveal>
+        <button class="cd-board__trigger" type="button" data-menu-trigger aria-expanded="false" aria-controls="{{uid}}-svc-{{index}}">
+          <span class="cd-board__icon" aria-hidden="true"><svg><use href="#cd-i-{{icon}}"></use></svg></span>
+          <span class="cd-board__name">{{title}}</span>
+        </button>
+        <div class="cd-board__card" id="{{uid}}-svc-{{index}}" hidden>
+          <h3>{{title}}</h3>
+          {{#text}}<p>{{text}}</p>{{/text}}
+          {{#link}}<a class="cd-link" href="{{href}}">{{label}} <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{{/link}}
+        </div>
+      </li>
+      {{/data.items}}
+    </ul>
+  </div>
+</section>

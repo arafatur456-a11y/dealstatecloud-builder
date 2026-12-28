@@ -30,6 +30,22 @@ final class ContentViews {
 	}
 
 	/**
+	 * Bedrooms across a project's unit types: "2–4", or one number.
+	 *
+	 * @param int[]  $beds   Bedrooms of each unit type.
+	 * @param Locale $locale Locale.
+	 * @return string
+	 */
+	private static function bedrooms_range( array $beds, Locale $locale ): string {
+		if ( ! $beds ) {
+			return '';
+		}
+		$low  = min( $beds );
+		$high = max( $beds );
+		return $low === $high ? $locale->number( $low ) : $locale->number( $low ) . '–' . $locale->number( $high );
+	}
+
+	/**
 	 * "near_park" → "Near park".
 	 *
 	 * @param string $key Key.
@@ -235,6 +251,8 @@ final class ContentViews {
 			'gallery'            => $gallery,
 			'hasGallery'         => count( $project['gallery'] ) > 0,
 			'startingPrice'      => $has_price ? $locale->price( $starting ) : '',
+			'startingPriceValue' => $has_price ? $starting : 0,
+			'bedroomsRange'      => self::bedrooms_range( array_column( $unit_types, 'bedrooms' ), $locale ),
 			'startingPriceLabel' => $has_price ? $locale->t( 'from', array( 'price' => $locale->price( $starting ) ) ) : '',
 			'unitTypes'          => $unit_types,
 			'hasUnitTypes'       => count( $unit_types ) > 0,
@@ -436,6 +454,9 @@ final class ContentViews {
 			'project'         => $property['project'] ?? '',
 			'priceValue'      => $property['price_sar'],
 			'areaValue'       => $property['area_sqm'],
+			'perAreaValue'    => $property['area_sqm'] > 0 ? (int) round( $property['price_sar'] / $property['area_sqm'] ) : 0,
+			'perArea'         => $property['area_sqm'] > 0 ? $locale->price( (int) round( $property['price_sar'] / $property['area_sqm'] ) ) . '/' . $locale->t( 'sqm' ) : '',
+			'featureKeys'     => implode( ' ', (array) $property['features'] ),
 			'cityKey'         => $property['city']['en'],
 			'city'            => $property['city'][ $lang ],
 			'purposeIs'       => array( $property['purpose'] => true ),
@@ -591,6 +612,107 @@ final class ContentViews {
 				$areas
 			),
 			'hasAreas'      => count( $areas ) > 0,
+		);
+	}
+	/**
+	 * Where a point sits on a design's world map, in percent (the renderer's mapPoint): equirectangular,
+	 * longitudes -180…180 and latitudes 80…-60.
+	 *
+	 * @param array $geo {lat, lng}.
+	 * @return array{x: float|int, y: float|int}
+	 */
+	public static function map_point( array $geo ): array {
+		$lat   = min( 80, max( -60, (float) $geo['lat'] ) );
+		$round = static function ( float $n ) {
+			$r = round( $n * 100 ) / 100;
+			return floor( $r ) === $r ? (int) $r : $r;
+		};
+		return array(
+			'x' => $round( ( ( (float) $geo['lng'] + 180 ) / 360 ) * 100 ),
+			'y' => $round( ( ( 80 - $lat ) / 140 ) * 100 ),
+		);
+	}
+
+	/**
+	 * A country (market) page view (the renderer's countryVM).
+	 *
+	 * @param array  $country    Country.
+	 * @param Locale $locale     Locale.
+	 * @param Media  $media      Media.
+	 * @param array  $properties The site's listings.
+	 * @param array  $projects   The site's projects.
+	 * @return array
+	 */
+	public static function country( array $country, Locale $locale, Media $media, array $properties, array $projects ): array {
+		$lang     = $locale->lang;
+		$cities   = array_values( (array) ( $country['cities'] ?? array() ) );
+		$names    = array_map(
+			static function ( $city ) {
+				return $city['name']['en'];
+			},
+			$cities
+		);
+		$listings = array_values(
+			array_filter(
+				$properties,
+				static function ( $p ) use ( $names ) {
+					return in_array( $p['city']['en'], $names, true ) && ( 'available' === $p['status'] || 'reserved' === $p['status'] );
+				}
+			)
+		);
+		$own      = array_values(
+			array_filter(
+				$projects,
+				static function ( $p ) use ( $names ) {
+					return in_array( $p['city']['en'], $names, true );
+				}
+			)
+		);
+		$point    = self::map_point( $country['geo'] );
+		$n        = count( $listings );
+		return array(
+			'slug'          => $country['slug'],
+			'url'           => self::page_url( $lang, 'countries/' . $country['slug'] ),
+			'name'          => $country['name'][ $lang ],
+			'tagline'       => $country['tagline'][ $lang ] ?? '',
+			'summaryHtml'   => Html::rich_text( $country['summary'][ $lang ] ),
+			'image'         => $media->url( $country['image'] ),
+			'cities'        => array_map(
+				static function ( $city ) use ( $lang ) {
+					return array(
+						'name' => $city['name'][ $lang ],
+						'url'  => self::page_url( $lang, 'properties' ) . '?q=' . Html::encode_uri_component( $city['name'][ $lang ] ),
+					);
+				},
+				$cities
+			),
+			'citiesLabel'   => implode(
+				' · ',
+				array_map(
+					static function ( $city ) use ( $lang ) {
+						return $city['name'][ $lang ];
+					},
+					$cities
+				)
+			),
+			'hasCities'     => count( $cities ) > 0,
+			'listings'      => array_map(
+				static function ( $p ) use ( $locale, $media ) {
+					return self::property( $p, $locale, $media );
+				},
+				$listings
+			),
+			'hasListings'   => $n > 0,
+			'listingsLabel' => 1 === $n ? $locale->t( 'listings.one' ) : $locale->t( 'listings.count', array( 'count' => $locale->number( $n ) ) ),
+			'projects'      => array_map(
+				static function ( $p ) use ( $locale, $media ) {
+					return self::project( $p, $locale, $media );
+				},
+				$own
+			),
+			'hasProjects'   => count( $own ) > 0,
+			'mapX'          => $point['x'],
+			'mapY'          => $point['y'],
 		);
 	}
 }

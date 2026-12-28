@@ -1,6 +1,6 @@
 <?php
 /**
- * Appearance → Import a demo: the eleven designs, each imported with one click (Importer, in short steps over
+ * Appearance → Import a demo: the twelve designs, each imported with one click (Importer, in short steps over
  * admin-ajax so that no request runs long), and removing the demo's listings and projects before going live.
  * Also the WP-CLI command `wp dealstate import <design>`.
  *

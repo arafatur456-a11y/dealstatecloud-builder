@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || defined( 'DEALSTATE_CLI' ) || exit;
  */
 final class Search {
 	/** The runtime's FILTER_KEYS. */
-	const KEYS = array( 'purpose', 'type', 'city', 'beds', 'price', 'q', 'sort' );
+	const KEYS = array( 'purpose', 'type', 'city', 'beds', 'price', 'area', 'feature', 'q', 'sort' );
 
 	/** The sort select's options (besides "newest", the empty value). */
 	const SORTS = array( 'price_asc', 'price_desc', 'area_desc' );
@@ -49,7 +49,7 @@ final class Search {
 	 *
 	 * @param array $query  From query().
 	 * @param array $facets The page's facets (Site::facets()).
-	 * @return array{purpose: string, type: string, city: string, beds: string, price: string, q: string, sort: string}
+	 * @return array{purpose: string, type: string, city: string, beds: string, price: string, area: string, feature: string, q: string, sort: string}
 	 */
 	public static function form( array $query, array $facets ): array {
 		$values = static function ( array $options ): array {
@@ -65,6 +65,8 @@ final class Search {
 			'city'    => $pick( 'city', $values( $facets['cities'] ) ),
 			'beds'    => $pick( 'beds', array_map( 'strval', self::BEDS ) ),
 			'price'   => $pick( 'price', $values( $facets['prices'] ) ),
+			'area'    => $pick( 'area', $values( $facets['areas'] ?? array() ) ),
+			'feature' => $pick( 'feature', $values( $facets['features'] ?? array() ) ),
 			'q'       => str_replace( array( "\r", "\n" ), '', $query['q'] ?? '' ),
 			'sort'    => $pick( 'sort', self::SORTS ),
 		);
@@ -73,7 +75,7 @@ final class Search {
 	/**
 	 * The runtime's matches(): does a listing pass the filters?
 	 *
-	 * @param array $item {purpose, type, city, beds, price, text}.
+	 * @param array $item {purpose, type, city, beds, price, area, features, text}.
 	 * @param array $form From form().
 	 * @return bool
 	 */
@@ -93,6 +95,13 @@ final class Search {
 			return false;
 		}
 		if ( $price && $item['price'] > $price ) {
+			return false;
+		}
+		$area = (float) ( $form['area'] ?? 0 );
+		if ( $area && $item['area'] < $area ) {
+			return false;
+		}
+		if ( '' !== ( $form['feature'] ?? '' ) && ! in_array( $form['feature'], $item['features'] ?? array(), true ) ) {
 			return false;
 		}
 		if ( '' !== $form['q'] && false === mb_strpos( $item['text'], self::lower( self::trim( $form['q'] ) ) ) ) {
@@ -151,6 +160,7 @@ final class Search {
 				'beds'    => (float) $view['bedrooms'],
 				'price'   => (float) $view['priceValue'],
 				'area'    => (float) $view['areaValue'],
+				'features' => array_values( array_filter( explode( ' ', (string) ( $view['featureKeys'] ?? '' ) ) ) ),
 				'order'   => $index,
 				'text'    => self::lower( $texts[ $index ] ?? '' ),
 			);
@@ -169,8 +179,8 @@ final class Search {
 		}
 		$data['source'] = $source;
 
-		foreach ( array( 'purpose' => 'purposes', 'type' => 'types', 'city' => 'cities', 'price' => 'prices', 'beds' => 'beds' ) as $key => $list ) {
-			foreach ( $facets[ $list ] as $i => $option ) {
+		foreach ( array( 'purpose' => 'purposes', 'type' => 'types', 'city' => 'cities', 'price' => 'prices', 'beds' => 'beds', 'area' => 'areas', 'feature' => 'features' ) as $key => $list ) {
+			foreach ( $facets[ $list ] ?? array() as $i => $option ) {
 				if ( '' !== $form[ $key ] && (string) $option['value'] === $form[ $key ] ) {
 					$facets[ $list ][ $i ]['selected'] = true;
 				}
@@ -195,7 +205,7 @@ final class Search {
 	 * @return string[]
 	 */
 	public static function card_texts( string $html ): array {
-		preg_match_all( '~<li class="c-listing"[^>]*>(.*?)</li>~s', $html, $m );
+		preg_match_all( '~<li class="c-listing(?: [^"]*)?"[^>]*>(.*?)</li>~s', $html, $m );
 		return array_map(
 			static function ( $inner ) {
 				return html_entity_decode( strip_tags( $inner ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.strip_tags_strip_tags -- text of the theme's own rendered card markup, for matching only; never output.

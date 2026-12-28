@@ -8,7 +8,24 @@
     "en": "Client reviews with name and rating.",
     "ar": "آراء العملاء مع الاسم والتقييم."
   },
-  "pages": ["home", "about", "listings", "contact", "projects", "sell", "neighbourhoods", "agents", "journal"],
+  "pages": [
+    "home",
+    "about",
+    "listings",
+    "contact",
+    "projects",
+    "sell",
+    "neighbourhoods",
+    "agents",
+    "journal",
+    "off-market",
+    "services",
+    "countries",
+    "knowledge",
+    "reviews",
+    "account",
+    "country"
+  ],
   "repeatable": false,
   "fields": {
     "eyebrow": {

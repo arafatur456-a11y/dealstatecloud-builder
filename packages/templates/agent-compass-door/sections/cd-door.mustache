@@ -1,0 +1,19 @@
+<section class="cd-door" id="{{uid}}" data-door data-door-speed="{{data.speed}}"{{#data.editorOpen}} data-door-preview{{/data.editorOpen}} style="--door-height: {{data.height}}vh" aria-labelledby="{{uid}}-title">
+  <div class="cd-door__stage">
+    <img class="cd-door__view" src="{{data.image}}" alt="{{data.imageAlt}}" loading="lazy" width="2000" height="1250">
+    <div class="cd-door__shade" aria-hidden="true"></div>
+    <div class="cd-door__panel cd-door__panel--start" aria-hidden="true">
+      <span class="cd-door__mark">{{#data.logo}}<img src="{{data.logo}}" alt="" width="240" height="240">{{/data.logo}}{{^data.logo}}<svg viewBox="0 0 120 120"><use href="#cd-monogram"></use></svg>{{/data.logo}}</span>
+      <span class="cd-door__handle"></span>
+    </div>
+    <div class="cd-door__panel cd-door__panel--end" aria-hidden="true">
+      <span class="cd-door__mark">{{#data.logo}}<img src="{{data.logo}}" alt="" width="240" height="240">{{/data.logo}}{{^data.logo}}<svg viewBox="0 0 120 120"><use href="#cd-monogram"></use></svg>{{/data.logo}}</span>
+      <span class="cd-door__handle"></span>
+    </div>
+    <div class="cd-door__copy">
+      <h2 id="{{uid}}-title">{{data.title}}</h2>
+      {{#data.text}}<p>{{data.text}}</p>{{/data.text}}
+      {{#data.cta}}<a class="btn" href="{{href}}">{{label}} <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{{/data.cta}}
+    </div>
+  </div>
+</section>

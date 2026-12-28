@@ -19,7 +19,14 @@
     "sell",
     "neighbourhoods",
     "agents",
-    "journal"
+    "journal",
+    "off-market",
+    "services",
+    "countries",
+    "knowledge",
+    "reviews",
+    "account",
+    "country"
   ],
   "repeatable": false,
   "fields": {

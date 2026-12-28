@@ -1,0 +1,22 @@
+<section class="section cd-reviews" id="{{uid}}">
+  <div class="container">
+    <div class="cd-reviews__head">
+      <div class="cd-score" data-reveal>
+        <p class="cd-score__value num"><bdi>{{data.score}}</bdi></p>
+        <p class="c-review__stars cd-score__stars" style="--stars: {{data.rating}}" role="img" aria-label="{{data.score}} / 5"><span aria-hidden="true">★★★★★</span></p>
+        {{#data.source}}<p class="cd-score__source">{{data.source}}</p>{{/data.source}}
+      </div>
+      {{> section-head}}
+      {{#data.cta}}<a class="cd-link" href="{{href}}" data-reveal>{{label}} <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{{/data.cta}}
+    </div>
+    <ul class="cd-reviews__list" role="list">
+      {{#data.items}}
+      <li class="cd-review" data-reveal>
+        {{#rating}}<p class="c-review__stars" style="--stars: {{rating}}" role="img" aria-label="{{ratingFmt}} / 5"><span aria-hidden="true">★★★★★</span></p>{{/rating}}
+        <blockquote><p>{{quote}}</p></blockquote>
+        <p class="cd-review__who"><strong>{{name}}</strong>{{#role}}<span>{{role}}</span>{{/role}}</p>
+      </li>
+      {{/data.items}}
+    </ul>
+  </div>
+</section>

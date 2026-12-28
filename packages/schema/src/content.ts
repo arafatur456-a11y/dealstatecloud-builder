@@ -263,11 +263,34 @@ export const agentSchema = z.strictObject({
 });
 export type Agent = z.infer<typeof agentSchema>;
 
+/**
+ * The countries (markets) the agency works in, each with a page at /<lang>/countries/<slug>/: a picture, a
+ * summary and the cities it covers. The page lists the listings and projects in those cities (matched by the
+ * city's English name), and designs place each country on a map by its coordinates.
+ */
+export const countrySchema = z.strictObject({
+  slug: slugSchema,
+  name: localizedText(80),
+  /** One line under the name, e.g. "Riyadh, Jeddah and the Red Sea coast". */
+  tagline: localizedText(160).optional(),
+  summary: localizedText(3000),
+  image: mediaRefSchema,
+  /** Cities covered; listings and projects in these cities show on the country's page. */
+  cities: z
+    .array(z.strictObject({ name: localizedText(80) }))
+    .max(20)
+    .default([]),
+  /** The map pin. */
+  geo: geoSchema,
+});
+export type Country = z.infer<typeof countrySchema>;
+
 export const siteContentSchema = z
   .strictObject({
     properties: z.array(propertySchema).max(5000).default([]),
     projects: z.array(projectSchema).max(200).default([]),
     agents: z.array(agentSchema).max(200).default([]),
+    countries: z.array(countrySchema).max(60).default([]),
   })
   .superRefine((content, ctx) => {
     const unique = <T>(items: T[], key: (item: T) => string | number, path: string, field: string) => {
@@ -283,6 +306,7 @@ export const siteContentSchema = z
     unique(content.properties, (p) => p.slug, 'properties', 'slug');
     unique(content.projects, (p) => p.slug, 'projects', 'slug');
     unique(content.agents, (a) => a.slug, 'agents', 'slug');
+    unique(content.countries, (c) => c.slug, 'countries', 'slug');
     const agents = new Set(content.agents.map((agent) => agent.slug));
     content.properties.forEach((property, index) => {
       if (property.agent && !agents.has(property.agent))

@@ -1,0 +1,27 @@
+<section class="cd-hero" id="{{uid}}">
+  <img class="cd-hero__bg" src="{{data.image}}" alt="{{data.imageAlt}}" width="2000" height="1250" fetchpriority="high">
+  <div class="cd-hero__scrim" aria-hidden="true"></div>
+  <div class="container cd-hero__inner">
+    {{#data.eyebrow}}<p class="eyebrow cd-hero__eyebrow">{{data.eyebrow}}</p>{{/data.eyebrow}}
+    <h1 class="cd-hero__title">{{data.title}}</h1>
+    {{#data.intro}}<p class="cd-hero__intro">{{data.intro}}</p>{{/data.intro}}
+    {{#site.listingsUrl}}
+    <form class="cd-search" action="{{site.listingsUrl}}" method="get" role="search" aria-label="{{t.searchTitle}}">
+      <div class="cd-search__fields">
+        <div class="cd-search__field"><label for="{{uid}}-city">{{t.searchLocation}}</label><select id="{{uid}}-city" name="city"><option value="">{{t.searchAnywhere}}</option>{{#facets.cities}}<option value="{{value}}">{{label}}</option>{{/facets.cities}}</select></div>
+        <div class="cd-search__field"><label for="{{uid}}-type">{{t.searchType}}</label><select id="{{uid}}-type" name="type"><option value="">{{t.filterAny}}</option>{{#facets.types}}<option value="{{value}}">{{label}}</option>{{/facets.types}}</select></div>
+        <div class="cd-search__field"><label for="{{uid}}-beds">{{t.searchRooms}}</label><select id="{{uid}}-beds" name="beds"><option value="">{{t.filterAny}}</option>{{#facets.beds}}<option value="{{value}}">{{label}}</option>{{/facets.beds}}</select></div>
+        <div class="cd-search__field"><label for="{{uid}}-area">{{t.searchArea}}</label><select id="{{uid}}-area" name="area"><option value="">{{t.filterAny}}</option>{{#facets.areas}}<option value="{{value}}">{{label}}</option>{{/facets.areas}}</select></div>
+        <div class="cd-search__field"><label for="{{uid}}-price">{{t.searchPrice}}</label><select id="{{uid}}-price" name="price"><option value="">{{t.filterAny}}</option>{{#facets.prices}}<option value="{{value}}">{{label}}</option>{{/facets.prices}}</select></div>
+        <button class="btn cd-search__go" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>{{t.searchGo}}</button>
+      </div>
+      <div class="cd-search__more">
+        <a href="{{site.listingsUrl}}"><svg class="icon" aria-hidden="true"><use href="#cd-i-sliders"></use></svg>{{t.searchAdvanced}}</a>
+        {{#data.waterfrontLabel}}
+        <label class="cd-switch"><input type="checkbox" name="feature" value="{{data.waterfrontFeature}}"><span class="cd-switch__track" aria-hidden="true"></span><svg class="icon" aria-hidden="true"><use href="#cd-i-wave"></use></svg>{{data.waterfrontLabel}}</label>
+        {{/data.waterfrontLabel}}
+      </div>
+    </form>
+    {{/site.listingsUrl}}
+  </div>
+</section>

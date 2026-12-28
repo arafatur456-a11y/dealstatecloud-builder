@@ -1,4 +1,4 @@
-import type { Agent, Language, Project, Property } from '@dsb/schema';
+import type { Agent, Country, Language, Project, Property } from '@dsb/schema';
 import type { MediaRegistry } from './media';
 import { inlineJson, richText } from './html';
 import type { Locale } from './strings';
@@ -11,6 +11,13 @@ import type { Locale } from './strings';
 export const pageUrl = (lang: Language, path = '') => `/${lang}/${path ? `${path.replace(/^\/|\/$/g, '')}/` : ''}`;
 
 const humanize = (key: string) => key.replace(/[_-]+/g, ' ').replace(/^\w/, (c) => c.toUpperCase());
+
+function bedroomsRange(beds: number[], locale: Locale): string {
+  if (!beds.length) return '';
+  const low = Math.min(...beds);
+  const high = Math.max(...beds);
+  return low === high ? locale.number(low) : `${locale.number(low)}–${locale.number(high)}`;
+}
 
 export function projectVM(project: Project, locale: Locale, media: MediaRegistry) {
   const lang = locale.lang;
@@ -103,6 +110,12 @@ export function projectVM(project: Project, locale: Locale, media: MediaRegistry
     })),
     hasGallery: project.gallery.length > 0,
     startingPrice: Number.isFinite(startingPrice) && startingPrice > 0 ? locale.price(startingPrice) : '',
+    startingPriceValue: Number.isFinite(startingPrice) && startingPrice > 0 ? startingPrice : 0,
+    /** Bedrooms across the unit types: "2–4", or one number. */
+    bedroomsRange: bedroomsRange(
+      unitTypes.map((type) => type.bedrooms),
+      locale,
+    ),
     startingPriceLabel:
       Number.isFinite(startingPrice) && startingPrice > 0
         ? locale.t('from', { price: locale.price(startingPrice) })
@@ -203,6 +216,14 @@ export function propertyVM(property: Property, locale: Locale, media: MediaRegis
     // Raw values for the listings filter (data attributes) and structured data.
     priceValue: property.price_sar,
     areaValue: property.area_sqm,
+    /** Price per square metre (SAR), rounded; 0 without an area. */
+    perAreaValue: property.area_sqm > 0 ? Math.round(property.price_sar / property.area_sqm) : 0,
+    perArea:
+      property.area_sqm > 0
+        ? `${locale.price(Math.round(property.price_sar / property.area_sqm))}/${locale.t('sqm')}`
+        : '',
+    /** Feature keys, space-separated (the listings search's "feature" filter reads them). */
+    featureKeys: property.features.join(' '),
     cityKey: property.city.en,
     city: property.city[lang],
     purposeIs: { [property.purpose]: true },
@@ -338,3 +359,57 @@ export function agentVM(agent: Agent, locale: Locale, media: MediaRegistry, prop
   };
 }
 export type AgentVM = ReturnType<typeof agentVM>;
+
+/**
+ * Where a point sits on a design's world map, in percent of the map's width and height: equirectangular,
+ * longitudes −180…180 and latitudes 80…−60 (Antarctica and the far north left out).
+ */
+export function mapPoint(geo: { lat: number; lng: number }): { x: number; y: number } {
+  const round = (n: number) => Math.round(n * 100) / 100;
+  return {
+    x: round(((geo.lng + 180) / 360) * 100),
+    y: round(((80 - Math.min(80, Math.max(-60, geo.lat))) / 140) * 100),
+  };
+}
+
+/** A country (market) page: its picture and summary, the cities it covers and what is on sale there. */
+export function countryVM(
+  country: Country,
+  locale: Locale,
+  media: MediaRegistry,
+  properties: readonly Property[],
+  projects: readonly Project[],
+) {
+  const lang = locale.lang;
+  const cities = new Set(country.cities.map((city) => city.name.en));
+  const listings = properties.filter(
+    (p) => cities.has(p.city.en) && (p.status === 'available' || p.status === 'reserved'),
+  );
+  const own = projects.filter((p) => cities.has(p.city.en));
+  const point = mapPoint(country.geo);
+  return {
+    slug: country.slug,
+    url: pageUrl(lang, `countries/${country.slug}`),
+    name: country.name[lang],
+    tagline: country.tagline?.[lang] ?? '',
+    summaryHtml: richText(country.summary[lang]),
+    image: media.url(country.image),
+    cities: country.cities.map((city) => ({
+      name: city.name[lang],
+      url: `${pageUrl(lang, 'properties')}?q=${encodeURIComponent(city.name[lang])}`,
+    })),
+    citiesLabel: country.cities.map((city) => city.name[lang]).join(' · '),
+    hasCities: country.cities.length > 0,
+    listings: listings.map((p) => propertyVM(p, locale, media)),
+    hasListings: listings.length > 0,
+    listingsLabel:
+      listings.length === 1
+        ? locale.t('listings.one')
+        : locale.t('listings.count', { count: locale.number(listings.length) }),
+    projects: own.map((p) => projectVM(p, locale, media)),
+    hasProjects: own.length > 0,
+    mapX: point.x,
+    mapY: point.y,
+  };
+}
+export type CountryVM = ReturnType<typeof countryVM>;

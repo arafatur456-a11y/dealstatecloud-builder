@@ -170,6 +170,7 @@ export interface TemplateEntry {
 /** Gallery order. Every design is bilingual, so the English/Arabic filter lists them all. */
 export const templateCatalog: TemplateEntry[] = [
   { id: 'agent-copper', tags: ['luxury'], featured: true },
+  { id: 'agent-compass-door', tags: ['luxury'], featured: true },
   { id: 'dev-skyline', tags: ['luxury'], featured: true },
   { id: 'agent-noir', tags: ['luxury'], featured: true },
   { id: 'dev-oasis', tags: [], featured: true },

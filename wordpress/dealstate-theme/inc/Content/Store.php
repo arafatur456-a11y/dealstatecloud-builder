@@ -140,6 +140,109 @@ final class Store {
 	}
 
 	/**
+	 * Saves a country (content.countries item).
+	 *
+	 * @param array  $country Country.
+	 * @param int    $post_id Post to update, or 0 for a new one.
+	 * @param string $status  Post status.
+	 * @return int Post id.
+	 */
+	public static function save_country( array $country, int $post_id = 0, string $status = 'publish' ): int {
+		$id = self::save_post(
+			array(
+				'ID'          => $post_id,
+				'post_type'   => Model::COUNTRY,
+				'post_status' => $status,
+				'post_title'  => self::main_text( $country['name'] ?? array() ),
+				'post_name'   => (string) ( $country['slug'] ?? '' ),
+				'menu_order'  => (int) ( $country['_order'] ?? 0 ),
+			)
+		);
+		self::country_meta( $id, $country );
+		return $id;
+	}
+
+	/**
+	 * Writes a country's fields (the post itself is saved already).
+	 *
+	 * @param int   $id      Country post.
+	 * @param array $country Country.
+	 */
+	public static function country_meta( int $id, array $country ): void {
+		foreach ( Model::COUNTRY_FIELDS as $key => $meta ) {
+			$value = $country[ $key ] ?? null;
+			if ( in_array( $key, Model::COUNTRY_TEXTS, true ) && null !== $value ) {
+				$value = self::texts( $value );
+				$value = '' === implode( '', $value ) ? null : $value;
+			} elseif ( 'cities' === $key ) {
+				$value = array_values(
+					array_map(
+						static function ( $city ) {
+							return array( 'name' => self::texts( $city['name'] ?? array() ) );
+						},
+						(array) $value
+					)
+				);
+			} elseif ( 'geo' === $key && is_array( $value ) ) {
+				$value = array(
+					'lat' => (float) ( $value['lat'] ?? 0 ),
+					'lng' => (float) ( $value['lng'] ?? 0 ),
+				);
+			}
+			self::set_meta( $id, $meta, $value );
+		}
+		self::set_thumbnail( $id, (string) ( $country['image'] ?? '' ) );
+	}
+
+	/**
+	 * A country as content.countries has it.
+	 *
+	 * @param \WP_Post|int $post Country post.
+	 * @return array
+	 */
+	public static function country( $post ): array {
+		$post = get_post( $post );
+		$id   = (int) $post->ID;
+		$out  = array( 'slug' => $post->post_name );
+		foreach ( Model::COUNTRY_FIELDS as $key => $meta ) {
+			if ( ! metadata_exists( 'post', $id, $meta ) ) {
+				continue;
+			}
+			$value = get_post_meta( $id, $meta, true );
+			if ( in_array( $key, Model::COUNTRY_TEXTS, true ) ) {
+				$value = self::texts( $value );
+			} elseif ( 'cities' === $key ) {
+				$value = array_values(
+					array_map(
+						static function ( $city ) {
+							return array( 'name' => self::texts( $city['name'] ?? array() ) );
+						},
+						(array) $value
+					)
+				);
+			} elseif ( 'geo' === $key ) {
+				$value = array(
+					'lat' => self::number( $value['lat'] ?? 0 ),
+					'lng' => self::number( $value['lng'] ?? 0 ),
+				);
+			} else {
+				$value = (string) $value;
+			}
+			$out[ $key ] = $value;
+		}
+		foreach ( array( 'name', 'summary' ) as $key ) {
+			$out[ $key ] = $out[ $key ] ?? self::texts( array() );
+		}
+		$out['image']  = $out['image'] ?? '';
+		$out['cities'] = $out['cities'] ?? array();
+		$out['geo']    = $out['geo'] ?? array(
+			'lat' => 0,
+			'lng' => 0,
+		);
+		return $out;
+	}
+
+	/**
 	 * An agent as content.agents has it.
 	 *
 	 * @param \WP_Post|int $post Agent post.
@@ -563,7 +666,7 @@ final class Store {
 	/**
 	 * The site's published listings (units excluded), projects and agents, as the renderer's SiteContent.
 	 *
-	 * @return array{properties: array, projects: array, agents: array}
+	 * @return array{properties: array, projects: array, agents: array, countries: array}
 	 */
 	public static function site_content(): array {
 		$query = static function ( string $type, array $extra = array() ): array {
@@ -598,6 +701,7 @@ final class Store {
 			'properties' => array_map( array( self::class, 'property' ), $listings ),
 			'projects'   => array_map( array( self::class, 'project' ), $query( Model::PROJECT ) ),
 			'agents'     => array_map( array( self::class, 'agent' ), $query( Model::AGENT ) ),
+			'countries'  => array_map( array( self::class, 'country' ), $query( Model::COUNTRY ) ),
 		);
 	}
 }

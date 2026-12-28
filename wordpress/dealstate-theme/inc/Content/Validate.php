@@ -118,6 +118,36 @@ final class Validate {
 	}
 
 	/**
+	 * Problems with a country (content.countries item).
+	 *
+	 * @param array $c Country (Store::country shape).
+	 * @return string[]
+	 */
+	public static function country( array $c ): array {
+		$e = array();
+		self::slug( $e, 'slug', $c['slug'] ?? '' );
+		self::text( $e, 'name', $c['name'] ?? null, 80, true );
+		self::text( $e, 'tagline', $c['tagline'] ?? null, 160 );
+		self::text( $e, 'summary', $c['summary'] ?? null, 3000, true );
+		self::media( $e, 'image', $c['image'] ?? '' );
+		$cities = (array) ( $c['cities'] ?? array() );
+		if ( count( $cities ) > 20 ) {
+			/* translators: %d: most items. */
+			$e[] = 'cities: ' . sprintf( __( 'Choose up to %d.', 'dealstate' ), 20 );
+		}
+		foreach ( array_values( $cities ) as $i => $city ) {
+			self::text( $e, "cities.$i.name", $city['name'] ?? null, 80, true );
+		}
+		$geo = $c['geo'] ?? null;
+		if ( ! is_array( $geo ) || ! is_numeric( $geo['lat'] ?? null ) || ! is_numeric( $geo['lng'] ?? null ) ) {
+			$e[] = 'geo: ' . __( 'Give the map pin a latitude and a longitude.', 'dealstate' );
+		} else {
+			self::geo( $e, 'geo', $geo );
+		}
+		return $e;
+	}
+
+	/**
 	 * Problems with a project and its units.
 	 *
 	 * @param array $p Project (Store::project shape).

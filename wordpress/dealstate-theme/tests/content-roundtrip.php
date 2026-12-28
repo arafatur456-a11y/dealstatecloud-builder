@@ -28,9 +28,10 @@ if ( ! is_readable( $file ) ) {
 $demo    = json_decode( (string) file_get_contents( $file ), true, 512, JSON_THROW_ON_ERROR );
 $content = $demo['content'];
 // The schema's default: a demo without agents has none.
-$content['agents'] = $content['agents'] ?? array();
+$content['agents']    = $content['agents'] ?? array();
+$content['countries'] = $content['countries'] ?? array();
 
-foreach ( get_posts( array( 'post_type' => array( Model::PROPERTY, Model::PROJECT, Model::AGENT ), 'post_status' => 'any', 'posts_per_page' => -1, 'fields' => 'ids' ) ) as $id ) {
+foreach ( get_posts( array( 'post_type' => array( Model::PROPERTY, Model::PROJECT, Model::AGENT, Model::COUNTRY ), 'post_status' => 'any', 'posts_per_page' => -1, 'fields' => 'ids' ) ) as $id ) {
 	wp_delete_post( $id, true );
 }
 
@@ -59,6 +60,13 @@ foreach ( $content['agents'] as $i => $agent ) {
 		$fail( "agent {$agent['slug']}: " . implode( '; ', $errors ) );
 	}
 	Store::save_agent( $agent + array( '_order' => $i ) );
+}
+foreach ( $content['countries'] as $i => $country ) {
+	$errors = Validate::country( $country );
+	if ( $errors ) {
+		$fail( "country {$country['slug']}: " . implode( '; ', $errors ) );
+	}
+	Store::save_country( $country + array( '_order' => $i ) );
 }
 
 $back = Store::site_content();
@@ -137,4 +145,4 @@ if ( $out ) {
 if ( $failures ) {
 	WP_CLI::error( "$design: " . count( $failures ) . " failure(s)\n" . implode( "\n", $failures ) );
 }
-WP_CLI::success( sprintf( '%s: %d listings, %d projects, %d units, %d agents round-trip; %d ERP records', $design, count( $content['properties'] ), count( $content['projects'] ), $units, count( $content['agents'] ), $records ) );
+WP_CLI::success( sprintf( '%s: %d listings, %d projects, %d units, %d agents, %d countries round-trip; %d ERP records', $design, count( $content['properties'] ), count( $content['projects'] ), $units, count( $content['agents'] ), count( $content['countries'] ), $records ) );
