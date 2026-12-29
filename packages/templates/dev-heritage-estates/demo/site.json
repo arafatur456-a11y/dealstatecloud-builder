@@ -400,8 +400,8 @@
                 {
                   "image": "media/hero/dusk.jpg",
                   "alt": {
-                    "en": "A low modern villa at dusk with a lit pool",
-                    "ar": "فيلا حديثة منخفضة عند الغسق ومسبحها مضاء"
+                    "en": "A low white villa with a lit pool under a violet evening sky",
+                    "ar": "فيلا بيضاء منخفضة بمسبح مضاء تحت سماء مسائية بنفسجية"
                   },
                   "eyebrow": {
                     "en": "Riyadh and Diriyah",
@@ -512,8 +512,8 @@
               },
               "image": "media/about/home.jpg",
               "alt": {
-                "en": "A seaside terrace and pool at sunset",
-                "ar": "شرفة ومسبح على البحر عند الغروب"
+                "en": "A timber pool deck with lanterns at sunset",
+                "ar": "منصة مسبح خشبية بفوانيس عند الغروب"
               },
               "items": [
                 {

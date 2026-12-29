@@ -33,8 +33,8 @@
                       "id": "",
                       "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/dev-heritage-estates/demo/media/hero/dusk.jpg"
                     },
-                    "alt__en": "A low modern villa at dusk with a lit pool",
-                    "alt__ar": "فيلا حديثة منخفضة عند الغسق ومسبحها مضاء",
+                    "alt__en": "A low white villa with a lit pool under a violet evening sky",
+                    "alt__ar": "فيلا بيضاء منخفضة بمسبح مضاء تحت سماء مسائية بنفسجية",
                     "eyebrow__en": "Riyadh and Diriyah",
                     "eyebrow__ar": "الرياض والدرعية",
                     "title__en": "Homes worth passing on",
@@ -119,8 +119,8 @@
                   "id": "",
                   "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/dev-heritage-estates/demo/media/about/home.jpg"
                 },
-                "alt__en": "A seaside terrace and pool at sunset",
-                "alt__ar": "شرفة ومسبح على البحر عند الغروب",
+                "alt__en": "A timber pool deck with lanterns at sunset",
+                "alt__ar": "منصة مسبح خشبية بفوانيس عند الغروب",
                 "items": [
                   {
                     "_id": "02a9904",

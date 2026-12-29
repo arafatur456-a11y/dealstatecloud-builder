@@ -649,7 +649,10 @@ const pages = {
         slides: [
           {
             image: photo('hero/dusk'),
-            alt: L('A low modern villa at dusk with a lit pool', 'فيلا حديثة منخفضة عند الغسق ومسبحها مضاء'),
+            alt: L(
+              'A low white villa with a lit pool under a violet evening sky',
+              'فيلا بيضاء منخفضة بمسبح مضاء تحت سماء مسائية بنفسجية',
+            ),
             eyebrow: L('Riyadh and Diriyah', 'الرياض والدرعية'),
             title: L('Homes worth passing on', 'منازل تستحق أن تُورَّث'),
             text: L(
@@ -697,7 +700,7 @@ const pages = {
           'شركة واحدة للبحث والشراء والسنوات التي تليه.',
         ),
         image: photo('about/home'),
-        alt: L('A seaside terrace and pool at sunset', 'شرفة ومسبح على البحر عند الغروب'),
+        alt: L('A timber pool deck with lanterns at sunset', 'منصة مسبح خشبية بفوانيس عند الغروب'),
         items: [
           {
             title: L('Buying and selling homes', 'شراء المنازل وبيعها'),
