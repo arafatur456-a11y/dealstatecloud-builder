@@ -82,6 +82,28 @@ final class ContentViews {
 	}
 
 	/**
+	 * An OpenStreetMap embed showing a point and a link to the full map.
+	 *
+	 * @param array $geo  {lat, lng}.
+	 * @param float $span Degrees shown either side of the point.
+	 * @return array{embed: string, link: string}
+	 */
+	private static function map_embed( array $geo, float $span ): array {
+		$box = array_map(
+			static function ( $n ) {
+				return Html::to_fixed( $n, 5 );
+			},
+			array( $geo['lng'] - $span, $geo['lat'] - $span * 0.6, $geo['lng'] + $span, $geo['lat'] + $span * 0.6 )
+		);
+		$lat = Html::js_string( $geo['lat'] );
+		$lng = Html::js_string( $geo['lng'] );
+		return array(
+			'embed' => 'https://www.openstreetmap.org/export/embed.html?bbox=' . implode( '%2C', $box ) . '&layer=mapnik&marker=' . Html::to_fixed( $geo['lat'], 5 ) . '%2C' . Html::to_fixed( $geo['lng'], 5 ),
+			'link'  => 'https://www.openstreetmap.org/?mlat=' . $lat . '&mlon=' . $lng . '#map=14/' . $lat . '/' . $lng,
+		);
+	}
+
+	/**
 	 * A project's view model.
 	 *
 	 * @param array  $project Project.
@@ -132,11 +154,16 @@ final class ContentViews {
 				'fromPriceLabel' => $from ? $locale->t( 'from', array( 'price' => $locale->price( $from ) ) ) : '',
 				'areaLabel'      => $area_label,
 				'available'      => $available,
+				'total'            => count( $units ),
+				'totalLabel'       => $locale->number( count( $units ) ),
+				'availableCount'   => $locale->number( $available ),
+				'availablePercent' => $units ? (int) round( $available / count( $units ) * 100 ) : 0,
 				'availableLabel' => $locale->plural( 'availableUnits', $available ),
 				'soldOut'        => count( $units ) > 0 && 0 === $available,
 			);
 		}
 		$type_label = array_column( $unit_types, 'label', 'id' );
+		$type_beds  = array_column( $unit_types, 'bedroomsLabel', 'id' );
 		$counts     = array(
 			'available' => 0,
 			'reserved'  => 0,
@@ -162,6 +189,10 @@ final class ContentViews {
 				'floor'       => $unit['floor'] ?? null,
 				'area'        => $locale->number( $unit['area_sqm'] ),
 				'price'       => ! empty( $unit['price_sar'] ) ? $locale->price( $unit['price_sar'] ) : '',
+				'priceValue'    => $unit['price_sar'],
+				'floorLabel'    => isset( $unit['floor'] ) ? $locale->number( $unit['floor'] ) : '',
+				'bedroomsLabel' => $type_beds[ $unit['type'] ] ?? '',
+				'isAvailable'   => 'available' === $unit['status'],
 				'label'       => implode( ' · ', array_map( array( Html::class, 'js_string' ), $parts ) ),
 				'floorplan'   => $media->url( $unit['floorplan'] ?? null ),
 			);
@@ -245,6 +276,7 @@ final class ContentViews {
 			'district'           => $project['district'][ $lang ],
 			'location'           => self::location( $project, $lang ),
 			'mapUrl'             => $geo ? 'https://www.google.com/maps/search/?api=1&query=' . Html::js_string( $geo['lat'] ) . ',' . Html::js_string( $geo['lng'] ) : '',
+			'map'                => $geo ? self::map_embed( $geo, 0.02 ) : null,
 			'handover'           => ! empty( $project['handover'] ) ? $locale->period( $project['handover'] ) : '',
 			'handoverLabel'      => ! empty( $project['handover'] ) ? $locale->t( 'handover', array( 'date' => $locale->period( $project['handover'] ) ) ) : '',
 			'cover'              => $media->url( $project['cover'] ?? null ),
@@ -447,6 +479,7 @@ final class ContentViews {
 			'bedrooms'        => $property['bedrooms'],
 			'bedroomsLabel'   => 0 === $property['bedrooms'] ? $locale->t( 'studio' ) : $locale->plural( 'bedrooms', (int) $property['bedrooms'] ),
 			'bathrooms'       => $locale->number( $property['bathrooms'] ),
+			'bathroomsValue' => $property['bathrooms'],
 			'area'            => $locale->number( $property['area_sqm'] ) . $sqm,
 			'cover'           => $media->url( $gallery[0] ?? null ),
 			'gallery'         => $images( $gallery, 1 ),

@@ -1,0 +1,10 @@
+<footer class="he-legal">
+  <div class="container he-legal__inner">
+    <p>© <bdi class="num tabular-nums">{{site.year}}</bdi> {{site.name}}. {{t.rights}}</p>
+    {{#site.licenses}}<p class="he-legal__licences">{{#fal}}<span>{{t.falLicense}} <bdi class="num tabular-nums">{{fal}}</bdi></span>{{/fal}}{{#cr}}<span>{{t.crNumber}} <bdi class="num tabular-nums">{{cr}}</bdi></span>{{/cr}}</p>{{/site.licenses}}
+    <p class="he-legal__note">{{t.heCurrencyNote}}</p>
+  </div>
+</footer>
+{{#site.contact.whatsappHref}}
+<a class="he-fab" href="{{site.contact.whatsappHref}}" target="_blank" rel="noopener" aria-label="{{t.whatsapp}}" data-avoid="form, [data-keep-clear]"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg></a>
+{{/site.contact.whatsappHref}}

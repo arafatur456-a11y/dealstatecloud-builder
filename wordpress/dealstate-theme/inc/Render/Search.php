@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || defined( 'DEALSTATE_CLI' ) || exit;
  */
 final class Search {
 	/** The runtime's FILTER_KEYS. */
-	const KEYS = array( 'purpose', 'type', 'city', 'beds', 'price', 'area', 'feature', 'q', 'sort' );
+	const KEYS = array( 'purpose', 'type', 'city', 'beds', 'baths', 'price', 'area', 'feature', 'q', 'sort' );
 
 	/** The sort select's options (besides "newest", the empty value). */
 	const SORTS = array( 'price_asc', 'price_desc', 'area_desc' );
@@ -49,7 +49,7 @@ final class Search {
 	 *
 	 * @param array $query  From query().
 	 * @param array $facets The page's facets (Site::facets()).
-	 * @return array{purpose: string, type: string, city: string, beds: string, price: string, area: string, feature: string, q: string, sort: string}
+	 * @return array{purpose: string, type: string, city: string, beds: string, baths: string, price: string, area: string, feature: string, q: string, sort: string}
 	 */
 	public static function form( array $query, array $facets ): array {
 		$values = static function ( array $options ): array {
@@ -64,6 +64,7 @@ final class Search {
 			'type'    => $pick( 'type', $values( $facets['types'] ) ),
 			'city'    => $pick( 'city', $values( $facets['cities'] ) ),
 			'beds'    => $pick( 'beds', array_map( 'strval', self::BEDS ) ),
+			'baths'   => $pick( 'baths', array_map( 'strval', self::BEDS ) ),
 			'price'   => $pick( 'price', $values( $facets['prices'] ) ),
 			'area'    => $pick( 'area', $values( $facets['areas'] ?? array() ) ),
 			'feature' => $pick( 'feature', $values( $facets['features'] ?? array() ) ),
@@ -92,6 +93,10 @@ final class Search {
 			return false;
 		}
 		if ( $beds && $item['beds'] < $beds ) {
+			return false;
+		}
+		$baths = (float) ( $form['baths'] ?? 0 );
+		if ( $baths && ( $item['baths'] ?? 0 ) < $baths ) {
 			return false;
 		}
 		if ( $price && $item['price'] > $price ) {
@@ -158,6 +163,7 @@ final class Search {
 				'type'    => (string) $view['type'],
 				'city'    => (string) $view['cityKey'],
 				'beds'    => (float) $view['bedrooms'],
+				'baths'   => (float) ( $view['bathroomsValue'] ?? 0 ),
 				'price'   => (float) $view['priceValue'],
 				'area'    => (float) $view['areaValue'],
 				'features' => array_values( array_filter( explode( ' ', (string) ( $view['featureKeys'] ?? '' ) ) ) ),
@@ -179,7 +185,7 @@ final class Search {
 		}
 		$data['source'] = $source;
 
-		foreach ( array( 'purpose' => 'purposes', 'type' => 'types', 'city' => 'cities', 'price' => 'prices', 'beds' => 'beds', 'area' => 'areas', 'feature' => 'features' ) as $key => $list ) {
+		foreach ( array( 'purpose' => 'purposes', 'type' => 'types', 'city' => 'cities', 'price' => 'prices', 'beds' => 'beds', 'baths' => 'baths', 'area' => 'areas', 'feature' => 'features' ) as $key => $list ) {
 			foreach ( $facets[ $list ] ?? array() as $i => $option ) {
 				if ( '' !== $form[ $key ] && (string) $option['value'] === $form[ $key ] ) {
 					$facets[ $list ][ $i ]['selected'] = true;

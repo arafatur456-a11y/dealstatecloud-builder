@@ -1,0 +1,12 @@
+<section class="section he-leader" id="{{uid}}">
+  <div class="container he-leader__grid">
+    <img class="he-leader__photo" src="{{data.photo}}" alt="{{data.name}}" loading="lazy" width="800" height="1000">
+    <div>
+      {{#data.eyebrow}}<p class="eyebrow" data-reveal>{{data.eyebrow}}</p>{{/data.eyebrow}}
+      {{#data.title}}<h2 data-reveal>{{data.title}}</h2>{{/data.title}}
+      {{#data.quote}}<blockquote data-reveal><p>{{data.quote}}</p></blockquote>{{/data.quote}}
+      {{#data.bio}}<div class="prose" data-reveal>{{{data.bio}}}</div>{{/data.bio}}
+      <p class="he-leader__name"><strong>{{data.name}}</strong>{{#data.role}}<span>{{data.role}}</span>{{/data.role}}</p>
+    </div>
+  </div>
+</section>

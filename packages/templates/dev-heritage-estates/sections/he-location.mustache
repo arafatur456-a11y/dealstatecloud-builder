@@ -1,0 +1,17 @@
+{{#project}}{{#map}}
+<section class="section he-loc" id="{{uid}}">
+  <div class="container he-loc__grid">
+    <div>
+      {{#data.eyebrow}}<p class="eyebrow" data-reveal>{{data.eyebrow}}</p>{{/data.eyebrow}}
+      {{#data.title}}<h2 data-reveal>{{data.title}}</h2>{{/data.title}}
+      <p class="he-loc__place"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg>{{location}}</p>
+      {{#data.text}}<p class="lead" data-reveal>{{data.text}}</p>{{/data.text}}
+      <a class="link-arrow" href="{{link}}" target="_blank" rel="noopener">{{t.mapOpen}}</a>
+    </div>
+    <div class="he-map" data-map data-src="{{embed}}" data-title="{{t.mapTitle}}: {{name}}">
+      <svg class="he-map__art" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="he-map__water" d="M0 0h260c-30 90 40 150 10 240s-110 130-80 220 40 100 20 140H0z"/><g class="he-map__blocks"><path d="M330 60h120v90H330zM480 60h170v90H480zM690 40h140v110H690zM870 40h230v110H870zM350 190h100v120H350zM480 190h170v120H480zM870 190h110v120H870zM1010 190h140v120h-140zM330 350h120v90H330zM480 350h170v90H480zM690 350h140v90H690zM870 350h230v90H870zM350 480h300v80H350zM690 480h140v80H690zM870 480h260v80H870z"/></g><path class="he-map__park" d="M690 190h140v120H690z"/><g class="he-map__roads" fill="none"><path d="M310 0c0 200 20 400 0 600M665 0v600M850 0v600M280 170h920M280 330h920M280 460h920"/><path class="he-map__main" d="M240 600C420 440 760 420 1200 120"/></g></svg>
+      <div class="he-map__actions"><button class="btn" type="button" data-map-load><svg class="icon" aria-hidden="true"><use href="#i-map"></use></svg>{{t.heShowMap}}</button><small>{{t.mapNote}}</small></div>
+    </div>
+  </div>
+</section>
+{{/map}}{{/project}}

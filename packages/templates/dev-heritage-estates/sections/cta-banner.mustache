@@ -1,0 +1,16 @@
+<section class="section he-cta" id="{{uid}}">
+  <div class="container">
+    <div class="he-cta__panel{{#data.image}} he-cta__panel--photo{{/data.image}}" data-reveal>
+      <svg class="he-cta__lines" viewBox="0 0 600 300" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><g fill="none" stroke="currentColor"><path d="M300 300V150a150 150 0 0 1 300 0v150M325 300V150a125 125 0 0 1 250 0v150M350 300V150a100 100 0 0 1 200 0v150M375 300V150a75 75 0 0 1 150 0v150M400 300V150a50 50 0 0 1 100 0v150M425 300V150a25 25 0 0 1 50 0v150"/><path d="M0 300V150a150 150 0 0 1 300 0M25 300V150a125 125 0 0 1 250 0v150M50 300V150a100 100 0 0 1 200 0v150M75 300V150a75 75 0 0 1 150 0v150M100 300V150a50 50 0 0 1 100 0v150M125 300V150a25 25 0 0 1 50 0v150"/></g></svg>
+      <div class="he-cta__text">
+        <h2>{{data.title}}</h2>
+        {{#data.text}}<p class="lead">{{data.text}}</p>{{/data.text}}
+        <div class="btn-row">
+          {{#data.cta}}<a class="btn" href="{{href}}">{{label}} <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{{/data.cta}}
+          {{#data.secondaryCta}}<a class="btn btn--ghost" href="{{href}}">{{label}}</a>{{/data.secondaryCta}}
+        </div>
+      </div>
+      {{#data.image}}<img class="he-cta__photo" src="{{data.image}}" alt="" loading="lazy" width="1600" height="1000">{{/data.image}}
+    </div>
+  </div>
+</section>

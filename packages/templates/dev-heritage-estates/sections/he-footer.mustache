@@ -1,0 +1,53 @@
+<section class="he-foot" id="{{uid}}">
+  <div class="container">
+    <div class="he-foot__top">
+      <div class="he-foot__brand">
+        <img src="{{site.logo.dark}}" alt="{{site.name}}" height="44" width="180" loading="lazy">
+        {{#site.tagline}}<p>{{site.tagline}}</p>{{/site.tagline}}
+        {{#site.hasSocial}}<ul class="social">{{#site.social}}<li><a href="{{url}}" target="_blank" rel="noopener" aria-label="{{label}}"><svg class="icon" aria-hidden="true"><use href="#i-{{network}}"></use></svg></a></li>{{/site.social}}</ul>{{/site.hasSocial}}
+      </div>
+      {{#data.form}}
+      <div class="he-foot__news">
+        {{#data.newsletterTitle}}<h2>{{data.newsletterTitle}}</h2>{{/data.newsletterTitle}}
+        {{#data.newsletterText}}<p>{{data.newsletterText}}</p>{{/data.newsletterText}}
+        {{> lead-form}}
+      </div>
+      {{/data.form}}
+    </div>
+    {{#data.people.length}}
+    <div class="he-foot__team">
+      {{#data.peopleTitle}}<h2 class="he-foot__h">{{data.peopleTitle}}</h2>{{/data.peopleTitle}}
+      <ul>{{#data.people}}<li><strong>{{name}}</strong>{{#role}}<span>{{role}}</span>{{/role}}{{#phone}}<a href="{{href}}"><bdi class="num tabular-nums">{{label}}</bdi></a>{{/phone}}</li>{{/data.people}}</ul>
+    </div>
+    {{/data.people.length}}
+    <div class="he-foot__cols">
+      <div>
+        <h2 class="he-foot__h">{{t.hePages}}</h2>
+        <ul>
+          {{#site.links.home}}<li><a href="{{url}}">{{t.heHome}}</a></li>{{/site.links.home}}
+          {{#site.links.listings}}<li><a href="{{url}}">{{t.heListings}}</a></li>{{/site.links.listings}}
+          {{#site.links.projects}}<li><a href="{{url}}">{{t.heProjects}}</a></li>{{/site.links.projects}}
+          {{#site.links.about}}<li><a href="{{url}}">{{t.heAbout}}</a></li>{{/site.links.about}}
+          {{#site.links.contact}}<li><a href="{{url}}">{{t.heContact}}</a></li>{{/site.links.contact}}
+        </ul>
+      </div>
+      {{#data.regions.length}}
+      <div>
+        {{#data.regionsTitle}}<h2 class="he-foot__h">{{data.regionsTitle}}</h2>{{/data.regionsTitle}}
+        <ul>{{#data.regions}}{{#link}}<li><a href="{{href}}">{{label}}</a></li>{{/link}}{{/data.regions}}</ul>
+      </div>
+      {{/data.regions.length}}
+      <div>
+        <h2 class="he-foot__h">{{t.heReach}}</h2>
+        <ul>
+          {{#site.contact}}
+          {{#address}}<li>{{address}}</li>{{/address}}
+          <li><a href="{{phoneHref}}"><bdi class="num tabular-nums">{{phoneDisplay}}</bdi></a></li>
+          <li><a href="mailto:{{email}}"><bdi class="num">{{email}}</bdi></a></li>
+          {{#hours}}<li>{{hours}}</li>{{/hours}}
+          {{/site.contact}}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

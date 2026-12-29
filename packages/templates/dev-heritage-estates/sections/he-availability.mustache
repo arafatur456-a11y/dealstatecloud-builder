@@ -1,0 +1,45 @@
+{{#project}}{{#hasUnits}}
+<section class="section he-avail" id="{{uid}}">
+  <div class="container">
+    <div class="section-head">
+      {{#data.eyebrow}}<p class="eyebrow" data-reveal>{{data.eyebrow}}</p>{{/data.eyebrow}}
+      {{#data.title}}<h2 data-reveal>{{data.title}}</h2>{{/data.title}}
+    </div>
+    <div class="he-avail__summary" data-reveal>
+      <div class="he-avail__bar" aria-hidden="true"><span class="is-available" style="flex-grow: {{availability.available}}"></span><span class="is-reserved" style="flex-grow: {{availability.reserved}}"></span><span class="is-sold" style="flex-grow: {{availability.sold}}"></span></div>
+      <dl class="he-avail__legend">
+        <div class="is-available"><dt>{{statusLabels.available}}</dt><dd><bdi class="num tabular-nums">{{availability.availableLabel}}</bdi></dd></div>
+        <div class="is-reserved"><dt>{{statusLabels.reserved}}</dt><dd><bdi class="num tabular-nums">{{availability.reservedLabel}}</bdi></dd></div>
+        <div class="is-sold"><dt>{{statusLabels.sold}}</dt><dd><bdi class="num tabular-nums">{{availability.soldLabel}}</bdi></dd></div>
+      </dl>
+      {{#hasUnitTypes}}
+      <h3 class="he-sub">{{t.heByType}}</h3>
+      <ul class="he-types" role="list">
+        {{#unitTypes}}<li><span class="he-types__name">{{label}}</span><span class="he-types__track" aria-hidden="true"><span style="inline-size: {{availablePercent}}%"></span></span><span class="he-types__count"><bdi class="num tabular-nums">{{availableCount}}</bdi> {{t.heOf}} <bdi class="num tabular-nums">{{totalLabel}}</bdi> {{t.heLeft}}</span></li>{{/unitTypes}}
+      </ul>
+      {{/hasUnitTypes}}
+    </div>
+    <div class="he-avail__head">
+      {{#data.unitsTitle}}<h3>{{data.unitsTitle}}</h3>{{/data.unitsTitle}}
+      {{#data.unitsText}}<p>{{data.unitsText}}</p>{{/data.unitsText}}
+    </div>
+    {{#availability.available}}
+    <ul class="he-units" role="list">
+      {{#units}}{{#isAvailable}}
+      <li class="he-unit">
+        {{#floorplan}}<a class="he-unit__plan" href="{{floorplan}}" data-lightbox="{{uid}}-plans" data-caption="{{typeLabel}} · {{id}}"><img src="{{floorplan}}" alt="{{t.viewFloorplan}}: {{typeLabel}} {{id}}" loading="lazy" width="1200" height="900"></a>{{/floorplan}}
+        <div class="he-unit__body">
+          <p class="he-unit__id">{{t.heUnit}} <bdi class="num tabular-nums">{{id}}</bdi></p>
+          <h4>{{typeLabel}}</h4>
+          <p class="he-unit__meta"><span>{{bedroomsLabel}}</span><span><bdi class="num tabular-nums">{{area}}</bdi> {{t.sqm}}</span>{{#floorLabel}}<span>{{t.heFloor}} <bdi class="num tabular-nums">{{floorLabel}}</bdi></span>{{/floorLabel}}</p>
+          <p class="he-unit__price"><bdi class="num tabular-nums" data-price-sar="{{priceValue}}">{{price}}</bdi></p>
+          {{#data.buttonLabel}}<a class="btn btn--ghost btn--sm" href="#register" data-prefill='{"unit":"{{id}}"}'>{{data.buttonLabel}} <span class="visually-hidden">{{id}}</span></a>{{/data.buttonLabel}}
+        </div>
+      </li>
+      {{/isAvailable}}{{/units}}
+    </ul>
+    {{/availability.available}}
+    {{^availability.available}}<p class="he-avail__none">{{t.heNoUnits}}</p>{{/availability.available}}
+  </div>
+</section>
+{{/hasUnits}}{{/project}}

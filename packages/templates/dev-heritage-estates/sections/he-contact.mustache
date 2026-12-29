@@ -1,0 +1,24 @@
+<section class="section he-contact" id="{{uid}}">
+  <div class="container he-contact__grid">
+    <div class="he-card he-contact__form">
+      {{#data.eyebrow}}<p class="eyebrow" data-reveal>{{data.eyebrow}}</p>{{/data.eyebrow}}
+      {{#data.title}}<h2 data-reveal>{{data.title}}</h2>{{/data.title}}
+      {{#data.intro}}<p class="lead">{{data.intro}}</p>{{/data.intro}}
+      {{#data.form}}{{> lead-form}}{{/data.form}}
+    </div>
+    <aside class="he-contact__side">
+      {{#data.detailsTitle}}<h3>{{data.detailsTitle}}</h3>{{/data.detailsTitle}}
+      <ul class="he-reach">
+        {{#site.contact}}
+        <li><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg><a href="{{phoneHref}}"><small>{{t.hePhone}}</small><bdi class="num tabular-nums">{{phoneDisplay}}</bdi></a></li>
+        {{#whatsappHref}}<li><svg class="icon he-icon-fill" aria-hidden="true"><use href="#i-whatsapp"></use></svg><a href="{{whatsappHref}}" target="_blank" rel="noopener"><small>{{t.heWhatsapp}}</small><bdi class="num tabular-nums">{{whatsappDisplay}}</bdi></a></li>{{/whatsappHref}}
+        <li><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg><a href="mailto:{{email}}"><small>{{t.heEmail}}</small><bdi class="num">{{email}}</bdi></a></li>
+        {{/site.contact}}
+      </ul>
+      {{#data.hours.length}}
+      {{#data.hoursTitle}}<h3>{{data.hoursTitle}}</h3>{{/data.hoursTitle}}
+      <dl class="he-rows he-hours">{{#data.hours}}<div><dt>{{days}}</dt><dd><bdi class="tabular-nums">{{time}}</bdi></dd></div>{{/data.hours}}</dl>
+      {{/data.hours.length}}
+    </aside>
+  </div>
+</section>

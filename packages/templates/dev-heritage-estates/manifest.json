@@ -1,0 +1,1363 @@
+{
+  "$schema": "../../schema/json-schema/template-manifest.schema.json",
+  "id": "dev-heritage-estates",
+  "version": "1.0.0",
+  "category": "developer",
+  "name": {
+    "en": "Heritage Estates",
+    "ar": "تراث العقارية"
+  },
+  "description": {
+    "en": "Editorial luxury for a developer and brokerage: a hero slider with property search, featured homes, a project page with live unit availability, expert agents and a map-led contact page, in slate navy, warm white and brass. EN/AR.",
+    "ar": "فخامة تحريرية لمطوّر ووسيط عقاري: شرائح واجهة مع بحث، وعقارات مميزة، وصفحة مشروع بتوفّر الوحدات، ومستشارون، وصفحة تواصل بخريطة، بالكحلي الأردوازي والأبيض الدافئ والنحاسي. عربي وإنجليزي."
+  },
+  "tokens": {
+    "colors": {
+      "primary": "#C29B47",
+      "surface": "#FAFAF8",
+      "text": "#141A22",
+      "accent": "#D9BC7A",
+      "ink": "#141A22",
+      "navy": "#1E2633",
+      "cream": "#F3EEE3",
+      "gold_deep": "#7D5F1F"
+    },
+    "fonts": {
+      "en": {
+        "heading": "Cormorant Garamond",
+        "body": "Manrope"
+      },
+      "ar": {
+        "heading": "Amiri",
+        "body": "Tajawal"
+      }
+    },
+    "radius": "sm",
+    "motion": "full"
+  },
+  "pages": ["home", "listings", "property", "projects", "project", "about", "contact"],
+  "use": [
+    "page-hero",
+    "about-split",
+    "stats",
+    "listings-grid",
+    "projects-grid",
+    "property-hero",
+    "property-details",
+    "project-gallery",
+    "lead-form",
+    "cta-banner",
+    "faq",
+    "rich-text"
+  ],
+  "sections": [
+    {
+      "type": "he-hero",
+      "label": {
+        "en": "Hero slider",
+        "ar": "شرائح الواجهة"
+      },
+      "description": {
+        "en": "Large sliding photos with a headline, a button and a floating card for a featured property. A rating badge and the property search sit with it. It pauses on hover and never plays by itself for visitors who prefer less motion.",
+        "ar": "صور كبيرة متحركة مع عنوان وزر وبطاقة عائمة لعقار مميز، ومعها شارة التقييم وبحث العقارات. تتوقف عند المرور فوقها ولا تعمل تلقائياً لمن يفضّل تقليل الحركة."
+      },
+      "pages": ["home"],
+      "fields": {
+        "slides": {
+          "kind": "list",
+          "label": {
+            "en": "Slides",
+            "ar": "الشرائح"
+          },
+          "itemLabel": {
+            "en": "Slide",
+            "ar": "شريحة"
+          },
+          "min": 1,
+          "max": 6,
+          "item": {
+            "image": {
+              "kind": "image",
+              "label": {
+                "en": "Photo",
+                "ar": "الصورة"
+              },
+              "required": true
+            },
+            "alt": {
+              "kind": "text",
+              "label": {
+                "en": "Photo description (for screen readers)",
+                "ar": "وصف الصورة (لقارئات الشاشة)"
+              },
+              "max": 160
+            },
+            "eyebrow": {
+              "kind": "text",
+              "label": {
+                "en": "Small heading",
+                "ar": "العنوان الصغير"
+              },
+              "max": 60
+            },
+            "title": {
+              "kind": "text",
+              "label": {
+                "en": "Title",
+                "ar": "العنوان"
+              },
+              "max": 120,
+              "required": true
+            },
+            "text": {
+              "kind": "text",
+              "label": {
+                "en": "Text",
+                "ar": "النص"
+              },
+              "max": 260,
+              "multiline": true
+            },
+            "cta": {
+              "kind": "link",
+              "label": {
+                "en": "Button",
+                "ar": "الزر"
+              }
+            },
+            "property": {
+              "kind": "ref",
+              "collection": "properties",
+              "label": {
+                "en": "Property on the floating card",
+                "ar": "العقار في البطاقة العائمة"
+              },
+              "maxItems": 1
+            }
+          }
+        },
+        "rating": {
+          "kind": "number",
+          "label": {
+            "en": "Rating (out of 5)",
+            "ar": "التقييم (من 5)"
+          },
+          "min": 0,
+          "max": 5,
+          "step": 0.1
+        },
+        "ratingText": {
+          "kind": "text",
+          "label": {
+            "en": "Text beside the rating",
+            "ar": "النص بجانب التقييم"
+          },
+          "max": 80
+        },
+        "autoplay": {
+          "kind": "number",
+          "label": {
+            "en": "Seconds per slide (0 = no autoplay)",
+            "ar": "ثوانٍ لكل شريحة (0 = دون تشغيل تلقائي)"
+          },
+          "min": 0,
+          "max": 30,
+          "step": 1
+        },
+        "showSearch": {
+          "kind": "toggle",
+          "label": {
+            "en": "Show the search bar",
+            "ar": "إظهار شريط البحث"
+          }
+        }
+      },
+      "defaults": {
+        "autoplay": 7,
+        "showSearch": true
+      }
+    },
+    {
+      "type": "he-services",
+      "label": {
+        "en": "What we offer",
+        "ar": "ماذا نقدّم"
+      },
+      "description": {
+        "en": "A numbered list of services that opens one at a time, beside a photo.",
+        "ar": "قائمة خدمات مرقّمة تُفتح واحدة تلو الأخرى بجانب صورة."
+      },
+      "pages": ["home", "about"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Small heading",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 120,
+          "required": true
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "max": 400,
+          "multiline": true
+        },
+        "image": {
+          "kind": "image",
+          "label": {
+            "en": "Photo",
+            "ar": "الصورة"
+          }
+        },
+        "alt": {
+          "kind": "text",
+          "label": {
+            "en": "Photo description (for screen readers)",
+            "ar": "وصف الصورة (لقارئات الشاشة)"
+          },
+          "max": 160
+        },
+        "items": {
+          "kind": "list",
+          "label": {
+            "en": "Services",
+            "ar": "الخدمات"
+          },
+          "itemLabel": {
+            "en": "Service",
+            "ar": "خدمة"
+          },
+          "min": 1,
+          "max": 8,
+          "item": {
+            "title": {
+              "kind": "text",
+              "label": {
+                "en": "Title",
+                "ar": "العنوان"
+              },
+              "max": 120,
+              "required": true
+            },
+            "text": {
+              "kind": "text",
+              "label": {
+                "en": "Text",
+                "ar": "النص"
+              },
+              "max": 500,
+              "multiline": true,
+              "required": true
+            },
+            "cta": {
+              "kind": "link",
+              "label": {
+                "en": "Link",
+                "ar": "الرابط"
+              }
+            }
+          }
+        }
+      },
+      "defaults": {}
+    },
+    {
+      "type": "he-featured",
+      "label": {
+        "en": "Featured properties",
+        "ar": "عقارات مميزة"
+      },
+      "description": {
+        "en": "A row of property cards that slides sideways. Choose properties by hand or by filter.",
+        "ar": "صف من بطاقات العقارات ينزلق أفقياً. اختر العقارات يدوياً أو بالتصفية."
+      },
+      "pages": ["home", "property", "about", "project"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Small heading",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 120,
+          "required": true
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "max": 400,
+          "multiline": true
+        },
+        "source": {
+          "kind": "ref",
+          "collection": "properties",
+          "label": {
+            "en": "Properties",
+            "ar": "العقارات"
+          },
+          "maxItems": 12
+        },
+        "cta": {
+          "kind": "link",
+          "label": {
+            "en": "Button",
+            "ar": "الزر"
+          }
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "Featured properties",
+          "ar": "عقارات مميزة"
+        },
+        "source": {
+          "filter": {
+            "featured": true
+          },
+          "limit": 6
+        }
+      }
+    },
+    {
+      "type": "he-agents",
+      "label": {
+        "en": "Expert agents",
+        "ar": "المستشارون"
+      },
+      "description": {
+        "en": "Portraits of your agents with their role, phone and email.",
+        "ar": "صور المستشارين مع المسمى والهاتف والبريد."
+      },
+      "pages": ["home", "about", "contact", "project", "property"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Small heading",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 120,
+          "required": true
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "max": 400,
+          "multiline": true
+        },
+        "layout": {
+          "kind": "select",
+          "label": {
+            "en": "Layout",
+            "ar": "التخطيط"
+          },
+          "options": [
+            {
+              "value": "cards",
+              "label": {
+                "en": "Portrait cards",
+                "ar": "بطاقات بصور"
+              }
+            },
+            {
+              "value": "strip",
+              "label": {
+                "en": "Compact strip",
+                "ar": "شريط مختصر"
+              }
+            }
+          ]
+        },
+        "people": {
+          "kind": "list",
+          "label": {
+            "en": "Agents",
+            "ar": "المستشارون"
+          },
+          "itemLabel": {
+            "en": "Agent",
+            "ar": "مستشار"
+          },
+          "min": 1,
+          "max": 12,
+          "item": {
+            "photo": {
+              "kind": "image",
+              "label": {
+                "en": "Photo",
+                "ar": "الصورة"
+              },
+              "required": true
+            },
+            "name": {
+              "kind": "text",
+              "label": {
+                "en": "Name",
+                "ar": "الاسم"
+              },
+              "max": 80,
+              "required": true
+            },
+            "role": {
+              "kind": "text",
+              "label": {
+                "en": "Role",
+                "ar": "المسمى"
+              },
+              "max": 80
+            },
+            "languages": {
+              "kind": "text",
+              "label": {
+                "en": "Languages",
+                "ar": "اللغات"
+              },
+              "max": 80
+            },
+            "phone": {
+              "kind": "link",
+              "label": {
+                "en": "Phone (link tel:…)",
+                "ar": "الهاتف (رابط tel:…)"
+              },
+              "localized": false
+            },
+            "email": {
+              "kind": "link",
+              "label": {
+                "en": "Email (link mailto:…)",
+                "ar": "البريد (رابط mailto:…)"
+              },
+              "localized": false
+            }
+          }
+        },
+        "cta": {
+          "kind": "link",
+          "label": {
+            "en": "Button",
+            "ar": "الزر"
+          }
+        }
+      },
+      "defaults": {
+        "layout": "cards"
+      }
+    },
+    {
+      "type": "he-project-hero",
+      "label": {
+        "en": "Project hero",
+        "ar": "واجهة المشروع"
+      },
+      "description": {
+        "en": "The project’s photo on a dark band with its starting price, total units, available units and completion date.",
+        "ar": "صورة المشروع على شريط داكن مع سعر البداية وإجمالي الوحدات والمتاح منها وموعد الإنجاز."
+      },
+      "pages": ["project"],
+      "fields": {
+        "cta": {
+          "kind": "link",
+          "label": {
+            "en": "Main button",
+            "ar": "الزر الرئيسي"
+          }
+        },
+        "cta2": {
+          "kind": "link",
+          "label": {
+            "en": "Second button",
+            "ar": "الزر الثاني"
+          }
+        }
+      },
+      "defaults": {
+        "cta": {
+          "label": {
+            "en": "Register interest",
+            "ar": "سجّل اهتمامك"
+          },
+          "href": "#register"
+        },
+        "cta2": {
+          "label": {
+            "en": "See available units",
+            "ar": "اعرض الوحدات المتاحة"
+          },
+          "href": "#availability"
+        }
+      }
+    },
+    {
+      "type": "he-project-about",
+      "label": {
+        "en": "About this development",
+        "ar": "عن المشروع"
+      },
+      "description": {
+        "en": "The project’s description and amenities, with a card of key facts.",
+        "ar": "وصف المشروع ومرافقه مع بطاقة للمعلومات الأساسية."
+      },
+      "pages": ["project"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Small heading",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 120,
+          "required": true
+        },
+        "cardTitle": {
+          "kind": "text",
+          "label": {
+            "en": "Card title",
+            "ar": "عنوان البطاقة"
+          },
+          "max": 80
+        },
+        "facts": {
+          "kind": "list",
+          "label": {
+            "en": "Extra facts on the card",
+            "ar": "معلومات إضافية في البطاقة"
+          },
+          "itemLabel": {
+            "en": "Fact",
+            "ar": "معلومة"
+          },
+          "max": 6,
+          "item": {
+            "label": {
+              "kind": "text",
+              "label": {
+                "en": "Label",
+                "ar": "التسمية"
+              },
+              "max": 60,
+              "required": true
+            },
+            "value": {
+              "kind": "text",
+              "label": {
+                "en": "Value",
+                "ar": "القيمة"
+              },
+              "max": 120,
+              "required": true
+            }
+          }
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "About this development",
+          "ar": "عن هذا المشروع"
+        },
+        "cardTitle": {
+          "en": "Development details",
+          "ar": "تفاصيل المشروع"
+        }
+      }
+    },
+    {
+      "type": "he-availability",
+      "label": {
+        "en": "Unit availability",
+        "ar": "توفّر الوحدات"
+      },
+      "description": {
+        "en": "A bar of available, reserved and sold units, the share left of each home type, and a card for every available unit. It reads the project’s units.",
+        "ar": "شريط للوحدات المتاحة والمحجوزة والمباعة، ونسبة المتبقي من كل نوع، وبطاقة لكل وحدة متاحة. تُقرأ من وحدات المشروع."
+      },
+      "pages": ["project"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Small heading",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 120,
+          "required": true
+        },
+        "unitsTitle": {
+          "kind": "text",
+          "label": {
+            "en": "Title above the units",
+            "ar": "العنوان فوق الوحدات"
+          },
+          "max": 120
+        },
+        "unitsText": {
+          "kind": "text",
+          "label": {
+            "en": "Text above the units",
+            "ar": "النص فوق الوحدات"
+          },
+          "max": 300,
+          "multiline": true
+        },
+        "buttonLabel": {
+          "kind": "text",
+          "label": {
+            "en": "Button on each unit",
+            "ar": "زر كل وحدة"
+          },
+          "max": 40
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "Unit availability",
+          "ar": "توفّر الوحدات"
+        },
+        "unitsTitle": {
+          "en": "Available units",
+          "ar": "الوحدات المتاحة"
+        },
+        "buttonLabel": {
+          "en": "Register interest",
+          "ar": "سجّل اهتمامك"
+        }
+      }
+    },
+    {
+      "type": "he-timeline",
+      "label": {
+        "en": "Construction timeline",
+        "ar": "الجدول الزمني للبناء"
+      },
+      "description": {
+        "en": "The project’s progress updates, oldest first, each with its date, percentage and photo.",
+        "ar": "تحديثات تقدّم المشروع من الأقدم، ولكل منها تاريخ ونسبة وصورة."
+      },
+      "pages": ["project"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Small heading",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 120,
+          "required": true
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "max": 400,
+          "multiline": true
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "Construction timeline",
+          "ar": "الجدول الزمني للبناء"
+        }
+      }
+    },
+    {
+      "type": "he-location",
+      "label": {
+        "en": "Project location",
+        "ar": "موقع المشروع"
+      },
+      "description": {
+        "en": "The project’s map. It loads only when the visitor asks for it.",
+        "ar": "خريطة المشروع، ولا تُحمّل إلا عندما يطلبها الزائر."
+      },
+      "pages": ["project"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Small heading",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 120,
+          "required": true
+        },
+        "text": {
+          "kind": "text",
+          "label": {
+            "en": "Text",
+            "ar": "النص"
+          },
+          "max": 400,
+          "multiline": true
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "Location",
+          "ar": "الموقع"
+        }
+      }
+    },
+    {
+      "type": "he-contact-hero",
+      "label": {
+        "en": "Map hero",
+        "ar": "واجهة الخريطة"
+      },
+      "description": {
+        "en": "The page title over a drawn map, with your address on a card. A live map opens when the visitor asks for it.",
+        "ar": "عنوان الصفحة فوق خريطة مرسومة، وعنوانك على بطاقة. تُفتح الخريطة الحية عندما يطلبها الزائر."
+      },
+      "pages": ["contact"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Small heading",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 120,
+          "required": true
+        },
+        "text": {
+          "kind": "text",
+          "label": {
+            "en": "Text",
+            "ar": "النص"
+          },
+          "max": 300,
+          "multiline": true
+        },
+        "pinTitle": {
+          "kind": "text",
+          "label": {
+            "en": "Card title",
+            "ar": "عنوان البطاقة"
+          },
+          "max": 80
+        },
+        "mapEmbed": {
+          "kind": "text",
+          "label": {
+            "en": "Map embed address (https://…)",
+            "ar": "رابط تضمين الخريطة (https://…)"
+          },
+          "max": 500,
+          "localized": false
+        },
+        "directions": {
+          "kind": "link",
+          "label": {
+            "en": "Directions link",
+            "ar": "رابط الاتجاهات"
+          }
+        }
+      },
+      "defaults": {}
+    },
+    {
+      "type": "he-contact",
+      "label": {
+        "en": "Enquiry form and office hours",
+        "ar": "نموذج الاستفسار وساعات العمل"
+      },
+      "description": {
+        "en": "The enquiry form with your contact details and the opening hours of each day.",
+        "ar": "نموذج الاستفسار مع بيانات التواصل وساعات العمل لكل يوم."
+      },
+      "pages": ["contact", "about"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Small heading",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 120,
+          "required": true
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "max": 400,
+          "multiline": true
+        },
+        "form": {
+          "kind": "form",
+          "label": {
+            "en": "Form",
+            "ar": "النموذج"
+          },
+          "required": true
+        },
+        "detailsTitle": {
+          "kind": "text",
+          "label": {
+            "en": "Contact details title",
+            "ar": "عنوان بيانات التواصل"
+          },
+          "max": 80
+        },
+        "hoursTitle": {
+          "kind": "text",
+          "label": {
+            "en": "Office hours title",
+            "ar": "عنوان ساعات العمل"
+          },
+          "max": 80
+        },
+        "hours": {
+          "kind": "list",
+          "label": {
+            "en": "Office hours",
+            "ar": "ساعات العمل"
+          },
+          "itemLabel": {
+            "en": "Days",
+            "ar": "أيام"
+          },
+          "max": 7,
+          "item": {
+            "days": {
+              "kind": "text",
+              "label": {
+                "en": "Days",
+                "ar": "الأيام"
+              },
+              "max": 60,
+              "required": true
+            },
+            "time": {
+              "kind": "text",
+              "label": {
+                "en": "Hours",
+                "ar": "الساعات"
+              },
+              "max": 60,
+              "required": true
+            }
+          }
+        }
+      },
+      "defaults": {
+        "detailsTitle": {
+          "en": "Contact details",
+          "ar": "بيانات التواصل"
+        },
+        "hoursTitle": {
+          "en": "Office hours",
+          "ar": "ساعات العمل"
+        }
+      }
+    },
+    {
+      "type": "he-pillars",
+      "label": {
+        "en": "What sets us apart",
+        "ar": "ما يميّزنا"
+      },
+      "description": {
+        "en": "Short reasons to choose you, each with an icon.",
+        "ar": "أسباب مختصرة لاختياركم، ولكل منها أيقونة."
+      },
+      "pages": ["about", "home"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Small heading",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 120,
+          "required": true
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "max": 400,
+          "multiline": true
+        },
+        "items": {
+          "kind": "list",
+          "label": {
+            "en": "Reasons",
+            "ar": "الأسباب"
+          },
+          "itemLabel": {
+            "en": "Reason",
+            "ar": "سبب"
+          },
+          "min": 1,
+          "max": 8,
+          "item": {
+            "icon": {
+              "kind": "select",
+              "label": {
+                "en": "Icon",
+                "ar": "الأيقونة"
+              },
+              "options": [
+                {
+                  "value": "key",
+                  "label": {
+                    "en": "Key",
+                    "ar": "مفتاح"
+                  }
+                },
+                {
+                  "value": "building",
+                  "label": {
+                    "en": "Building",
+                    "ar": "مبنى"
+                  }
+                },
+                {
+                  "value": "chart",
+                  "label": {
+                    "en": "Chart",
+                    "ar": "رسم بياني"
+                  }
+                },
+                {
+                  "value": "star",
+                  "label": {
+                    "en": "Star",
+                    "ar": "نجمة"
+                  }
+                },
+                {
+                  "value": "map",
+                  "label": {
+                    "en": "Map",
+                    "ar": "خريطة"
+                  }
+                },
+                {
+                  "value": "check",
+                  "label": {
+                    "en": "Check mark",
+                    "ar": "علامة صح"
+                  }
+                }
+              ]
+            },
+            "title": {
+              "kind": "text",
+              "label": {
+                "en": "Title",
+                "ar": "العنوان"
+              },
+              "max": 120,
+              "required": true
+            },
+            "text": {
+              "kind": "text",
+              "label": {
+                "en": "Text",
+                "ar": "النص"
+              },
+              "max": 400,
+              "multiline": true,
+              "required": true
+            }
+          }
+        }
+      },
+      "defaults": {}
+    },
+    {
+      "type": "he-leader",
+      "label": {
+        "en": "Leadership",
+        "ar": "القيادة"
+      },
+      "description": {
+        "en": "A portrait of the person who leads the company, with a quote and a short biography.",
+        "ar": "صورة قائد الشركة مع اقتباس وسيرة مختصرة."
+      },
+      "pages": ["about"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Small heading",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 120,
+          "required": true
+        },
+        "photo": {
+          "kind": "image",
+          "label": {
+            "en": "Photo",
+            "ar": "الصورة"
+          },
+          "required": true
+        },
+        "name": {
+          "kind": "text",
+          "label": {
+            "en": "Name",
+            "ar": "الاسم"
+          },
+          "max": 80,
+          "required": true
+        },
+        "role": {
+          "kind": "text",
+          "label": {
+            "en": "Role",
+            "ar": "المسمى"
+          },
+          "max": 80
+        },
+        "quote": {
+          "kind": "text",
+          "label": {
+            "en": "Quote",
+            "ar": "اقتباس"
+          },
+          "max": 400,
+          "multiline": true
+        },
+        "bio": {
+          "kind": "richtext",
+          "label": {
+            "en": "Biography",
+            "ar": "السيرة"
+          },
+          "max": 3000
+        }
+      },
+      "defaults": {}
+    },
+    {
+      "type": "he-locations",
+      "label": {
+        "en": "Where we work",
+        "ar": "أين نعمل"
+      },
+      "description": {
+        "en": "A grid of cities or regions, each with a photo and a link.",
+        "ar": "شبكة من المدن أو المناطق، ولكل منها صورة ورابط."
+      },
+      "pages": ["about", "home", "listings", "projects"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Small heading",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 120,
+          "required": true
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "max": 400,
+          "multiline": true
+        },
+        "items": {
+          "kind": "list",
+          "label": {
+            "en": "Places",
+            "ar": "الأماكن"
+          },
+          "itemLabel": {
+            "en": "Place",
+            "ar": "مكان"
+          },
+          "min": 1,
+          "max": 12,
+          "item": {
+            "image": {
+              "kind": "image",
+              "label": {
+                "en": "Photo",
+                "ar": "الصورة"
+              },
+              "required": true
+            },
+            "alt": {
+              "kind": "text",
+              "label": {
+                "en": "Photo description (for screen readers)",
+                "ar": "وصف الصورة (لقارئات الشاشة)"
+              },
+              "max": 160
+            },
+            "name": {
+              "kind": "text",
+              "label": {
+                "en": "Name",
+                "ar": "الاسم"
+              },
+              "max": 80,
+              "required": true
+            },
+            "text": {
+              "kind": "text",
+              "label": {
+                "en": "Text",
+                "ar": "النص"
+              },
+              "max": 200,
+              "multiline": true
+            },
+            "cta": {
+              "kind": "link",
+              "label": {
+                "en": "Link",
+                "ar": "الرابط"
+              }
+            }
+          }
+        }
+      },
+      "defaults": {}
+    },
+    {
+      "type": "he-footer",
+      "label": {
+        "en": "Footer",
+        "ar": "التذييل"
+      },
+      "description": {
+        "en": "The dark footer: newsletter form, team contacts, page links and links by region. Contact details, licences and social links come from the site settings.",
+        "ar": "التذييل الداكن: نموذج النشرة، وجهات اتصال الفريق، وروابط الصفحات والمناطق. بيانات التواصل والتراخيص والروابط الاجتماعية من إعدادات الموقع."
+      },
+      "pages": ["home", "listings", "property", "projects", "project", "about", "contact"],
+      "fields": {
+        "newsletterTitle": {
+          "kind": "text",
+          "label": {
+            "en": "Newsletter title",
+            "ar": "عنوان النشرة"
+          },
+          "max": 100
+        },
+        "newsletterText": {
+          "kind": "text",
+          "label": {
+            "en": "Newsletter text",
+            "ar": "نص النشرة"
+          },
+          "max": 240,
+          "multiline": true
+        },
+        "form": {
+          "kind": "form",
+          "label": {
+            "en": "Form",
+            "ar": "النموذج"
+          }
+        },
+        "peopleTitle": {
+          "kind": "text",
+          "label": {
+            "en": "Team title",
+            "ar": "عنوان الفريق"
+          },
+          "max": 80
+        },
+        "people": {
+          "kind": "list",
+          "label": {
+            "en": "Team contacts",
+            "ar": "جهات اتصال الفريق"
+          },
+          "itemLabel": {
+            "en": "Person",
+            "ar": "شخص"
+          },
+          "max": 4,
+          "item": {
+            "name": {
+              "kind": "text",
+              "label": {
+                "en": "Name",
+                "ar": "الاسم"
+              },
+              "max": 80,
+              "required": true
+            },
+            "role": {
+              "kind": "text",
+              "label": {
+                "en": "Role",
+                "ar": "المسمى"
+              },
+              "max": 80
+            },
+            "phone": {
+              "kind": "link",
+              "label": {
+                "en": "Phone (link tel:…)",
+                "ar": "الهاتف (رابط tel:…)"
+              },
+              "localized": false
+            }
+          }
+        },
+        "regionsTitle": {
+          "kind": "text",
+          "label": {
+            "en": "Regions title",
+            "ar": "عنوان المناطق"
+          },
+          "max": 80
+        },
+        "regions": {
+          "kind": "list",
+          "label": {
+            "en": "Region links",
+            "ar": "روابط المناطق"
+          },
+          "itemLabel": {
+            "en": "Region",
+            "ar": "منطقة"
+          },
+          "max": 10,
+          "item": {
+            "link": {
+              "kind": "link",
+              "label": {
+                "en": "Link",
+                "ar": "الرابط"
+              },
+              "required": true
+            }
+          }
+        }
+      },
+      "defaults": {
+        "peopleTitle": {
+          "en": "Speak to our team",
+          "ar": "تحدث إلى فريقنا"
+        },
+        "regionsTitle": {
+          "en": "Regions",
+          "ar": "المناطق"
+        }
+      }
+    }
+  ]
+}

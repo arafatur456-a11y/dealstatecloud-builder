@@ -19,6 +19,15 @@ function bedroomsRange(beds: number[], locale: Locale): string {
   return low === high ? locale.number(low) : `${locale.number(low)}–${locale.number(high)}`;
 }
 
+/** An OpenStreetMap embed showing a point (`span` degrees either side) and a link to the full map. */
+function mapEmbed(geo: { lat: number; lng: number }, span: number) {
+  const box = [geo.lng - span, geo.lat - span * 0.6, geo.lng + span, geo.lat + span * 0.6].map((n) => n.toFixed(5));
+  return {
+    embed: `https://www.openstreetmap.org/export/embed.html?bbox=${box.join('%2C')}&layer=mapnik&marker=${geo.lat.toFixed(5)}%2C${geo.lng.toFixed(5)}`,
+    link: `https://www.openstreetmap.org/?mlat=${geo.lat}&mlon=${geo.lng}#map=14/${geo.lat}/${geo.lng}`,
+  };
+}
+
 export function projectVM(project: Project, locale: Locale, media: MediaRegistry) {
   const lang = locale.lang;
   const unitTypes = project.unitTypes.map((type) => {
@@ -39,11 +48,17 @@ export function projectVM(project: Project, locale: Locale, media: MediaRegistry
         ? `${locale.number(Math.min(...areas))}${Math.max(...areas) !== Math.min(...areas) ? `–${locale.number(Math.max(...areas))}` : ''} ${locale.t('sqm')}`
         : '',
       available,
+      /** Homes of this type in all, and the share still available (whole percent), for availability bars. */
+      total: units.length,
+      totalLabel: locale.number(units.length),
+      availableCount: locale.number(available),
+      availablePercent: units.length ? Math.round((available / units.length) * 100) : 0,
       availableLabel: locale.plural('availableUnits', available),
       soldOut: units.length > 0 && available === 0,
     };
   });
   const typeLabel = new Map(unitTypes.map((type) => [type.id, type.label]));
+  const typeBeds = new Map(unitTypes.map((type) => [type.id, type.bedroomsLabel]));
   const counts = { available: 0, reserved: 0, sold: 0 };
   for (const unit of project.units) counts[unit.status] += 1;
   const units = project.units.map((unit) => {
@@ -63,6 +78,10 @@ export function projectVM(project: Project, locale: Locale, media: MediaRegistry
       floor: unit.floor ?? null,
       area: locale.number(unit.area_sqm),
       price: unit.price_sar ? locale.price(unit.price_sar) : '',
+      priceValue: unit.price_sar,
+      floorLabel: unit.floor === undefined ? '' : locale.number(unit.floor),
+      bedroomsLabel: typeBeds.get(unit.type) ?? '',
+      isAvailable: unit.status === 'available',
       label: parts.join(' · '),
       floorplan: media.url(unit.floorplan),
     };
@@ -100,6 +119,8 @@ export function projectVM(project: Project, locale: Locale, media: MediaRegistry
     district: project.district[lang],
     location,
     mapUrl: project.geo ? `https://www.google.com/maps/search/?api=1&query=${project.geo.lat},${project.geo.lng}` : '',
+    /** An embeddable map around the project's pin, and its page on OpenStreetMap (as listings have). */
+    map: project.geo ? mapEmbed(project.geo, 0.02) : null,
     handover: project.handover ? locale.period(project.handover) : '',
     handoverLabel: project.handover ? locale.t('handover', { date: locale.period(project.handover) }) : '',
     cover: media.url(project.cover),
@@ -208,6 +229,7 @@ export function propertyVM(property: Property, locale: Locale, media: MediaRegis
     bedrooms: property.bedrooms,
     bedroomsLabel: property.bedrooms === 0 ? locale.t('studio') : locale.plural('bedrooms', property.bedrooms),
     bathrooms: locale.number(property.bathrooms),
+    bathroomsValue: property.bathrooms,
     area: `${locale.number(property.area_sqm)} ${locale.t('sqm')}`,
     cover: media.url(cover),
     gallery: property.gallery.map((ref, index) => ({ src: media.url(ref), index: index + 1 })),

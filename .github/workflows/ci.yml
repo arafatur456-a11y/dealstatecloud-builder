@@ -146,6 +146,8 @@ jobs:
         run: php wordpress/dealstate-theme/tests/parity.php
       - name: Every demo section as Elementor settings and back
         run: php wordpress/dealstate-theme/tests/editor-fields.php
+      - name: Elementor template files of Heritage Estates are up to date
+        run: php wordpress/dealstate-theme/tests/elementor-templates.php dev-heritage-estates packages/templates/dev-heritage-estates/elementor --check
       - name: Lead checks (theme = static site's ERP bridge)
         run: php wordpress/dealstate-theme/tests/lead-parity.php
       - name: Start WordPress with the theme and the free Elementor
@@ -159,21 +161,21 @@ jobs:
       - name: Every page type of every design in EN/AR, with axe WCAG 2.1 AA (the script picks the design and imports its demo)
         run: |
           for design in dev-skyline dev-oasis dev-meridian dev-vertex dev-lumiere \
-                        agent-noir agent-coast agent-atelier agent-metro agent-heritage agent-copper agent-compass-door dev-emarat-floors; do
+                        agent-noir agent-coast agent-atelier agent-metro agent-heritage agent-copper agent-compass-door dev-emarat-floors dev-heritage-estates; do
             node scripts/qa-theme.mjs --design "$design" --shots qa-shots/theme
           done
       - name: Content round trip (every demo saved in WordPress and read back; ERP records = the platform's)
         run: |
           mkdir -p out/wp-content
           for design in dev-skyline dev-oasis dev-meridian dev-vertex dev-lumiere \
-                        agent-noir agent-coast agent-atelier agent-metro agent-heritage agent-copper agent-compass-door dev-emarat-floors; do
+                        agent-noir agent-coast agent-atelier agent-metro agent-heritage agent-copper agent-compass-door dev-emarat-floors dev-heritage-estates; do
             .tmp/wordpress/wp eval-file wordpress/dealstate-theme/tests/content-roundtrip.php "$design" "out/wp-content/$design.json"
           done
           npx tsx scripts/wp-content-check.ts out/wp-content/*.json
       - name: Site pages (made editable, read back from the Elementor layout, edited) for every design
         run: |
           for design in dev-skyline dev-oasis dev-meridian dev-vertex dev-lumiere \
-                        agent-noir agent-coast agent-atelier agent-metro agent-heritage agent-copper agent-compass-door dev-emarat-floors; do
+                        agent-noir agent-coast agent-atelier agent-metro agent-heritage agent-copper agent-compass-door dev-emarat-floors dev-heritage-estates; do
             .tmp/wordpress/wp eval-file wordpress/dealstate-theme/tests/content-roundtrip.php "$design"
             .tmp/wordpress/wp eval-file wordpress/dealstate-theme/tests/site-pages.php "$design"
           done
@@ -194,6 +196,7 @@ jobs:
           node scripts/qa-elementor.mjs --design dev-skyline --password ci-admin-pass --shots qa-shots/elementor
           node scripts/qa-elementor.mjs --design agent-noir --password ci-admin-pass --shots qa-shots/elementor
           node scripts/qa-elementor.mjs --design dev-emarat-floors --password ci-admin-pass --shots qa-shots/elementor
+          node scripts/qa-elementor.mjs --design dev-heritage-estates --password ci-admin-pass --shots qa-shots/elementor
       - name: Listing search (server page = script, EN/AR) and agent and developer profiles
         run: npx tsx scripts/wp-search-test.ts --password ci-admin-pass --shots qa-shots/search
       - name: Theme Check on the release ZIP (no REQUIRED result beyond the accepted ones)
@@ -257,6 +260,7 @@ jobs:
             agent-copper,
             agent-compass-door,
             dev-emarat-floors,
+            dev-heritage-estates,
           ]
     steps:
       - uses: actions/checkout@v4
@@ -282,6 +286,8 @@ jobs:
         run: node scripts/qa-compass.mjs
       - if: matrix.design == 'dev-emarat-floors'
         run: node scripts/qa-emarat.mjs
+      - if: matrix.design == 'dev-heritage-estates'
+        run: node scripts/qa-heritage.mjs
       - if: always()
         uses: actions/upload-artifact@v4
         with:

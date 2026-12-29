@@ -1,0 +1,20 @@
+{{#project}}{{#hasProgress}}
+<section class="section he-time" id="{{uid}}">
+  <div class="container">
+    <div class="section-head">
+      {{#data.eyebrow}}<p class="eyebrow" data-reveal>{{data.eyebrow}}</p>{{/data.eyebrow}}
+      {{#data.title}}<h2 data-reveal>{{data.title}}</h2>{{/data.title}}
+      {{#data.intro}}<p class="lead" data-reveal>{{data.intro}}</p>{{/data.intro}}
+    </div>
+    <ol class="he-time__list">
+      {{#progress}}
+      <li class="he-step{{#latest}} he-step--latest{{/latest}}" data-reveal>
+        {{#cover}}<img src="{{cover}}" alt="" loading="lazy" width="1600" height="1000">{{/cover}}
+        <p class="he-step__date"><bdi class="tabular-nums">{{date}}</bdi></p>
+        <p class="he-step__text"><strong><bdi class="num tabular-nums">{{percentLabel}}</bdi></strong> {{caption}}</p>
+      </li>
+      {{/progress}}
+    </ol>
+  </div>
+</section>
+{{/hasProgress}}{{/project}}

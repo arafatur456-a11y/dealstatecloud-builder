@@ -1,0 +1,19 @@
+<li class="c-listing he-listing"{{#hidden}} hidden{{/hidden}} data-item data-purpose="{{purpose}}" data-type="{{type}}" data-city="{{cityKey}}" data-beds="{{bedrooms}}" data-baths="{{bathroomsValue}}" data-price="{{priceValue}}" data-area="{{areaValue}}" data-features="{{featureKeys}}">
+  <article class="card he-prop{{#closed}} is-closed{{/closed}}">
+    <div class="card__media">
+      <img src="{{cover}}" alt="" loading="lazy" width="1600" height="1000">
+      <p class="he-prop__tags"><span class="he-tag">{{purposeLabel}}</span><span class="he-tag he-tag--{{status}}">{{statusLabel}}</span></p>
+    </div>
+    <div class="card__body">
+      <p class="he-prop__price"><bdi class="num tabular-nums" data-price-sar="{{priceValue}}">{{price}}</bdi>{{#priceSuffix}} <small>{{priceSuffix}}</small>{{/priceSuffix}}</p>
+      <h3 class="card__title"><a class="card__link" href="{{url}}">{{title}}</a></h3>
+      <p class="he-prop__loc"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg>{{location}}</p>
+      <dl class="he-specs">
+        {{#hasRooms}}<div><dt><svg class="icon" aria-hidden="true"><use href="#i-bed"></use></svg><span class="visually-hidden">{{t.heBeds}}</span></dt><dd><bdi class="num tabular-nums">{{bedrooms}}</bdi></dd></div>
+        <div><dt><svg class="icon" aria-hidden="true"><use href="#i-bath"></use></svg><span class="visually-hidden">{{t.heBaths}}</span></dt><dd><bdi class="num tabular-nums">{{bathrooms}}</bdi></dd></div>{{/hasRooms}}
+        <div><dt><svg class="icon" aria-hidden="true"><use href="#i-area"></use></svg><span class="visually-hidden">{{t.area}}</span></dt><dd><bdi class="num tabular-nums">{{area}}</bdi></dd></div>
+        <div class="he-specs__type"><dt class="visually-hidden">{{t.heType}}</dt><dd>{{typeLabel}}</dd></div>
+      </dl>
+    </div>
+  </article>
+</li>

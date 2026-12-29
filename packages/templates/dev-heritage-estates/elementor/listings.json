@@ -1,0 +1,178 @@
+{
+  "version": "0.4",
+  "title": "Heritage Estates - listings",
+  "type": "page",
+  "page_settings": [],
+  "content": [
+    {
+      "id": "3e4e69e",
+      "elType": "section",
+      "isInner": false,
+      "settings": {
+        "layout": "full_width",
+        "gap": "no"
+      },
+      "elements": [
+        {
+          "id": "cd939c6",
+          "elType": "column",
+          "isInner": false,
+          "settings": {
+            "_column_size": 100
+          },
+          "elements": [
+            {
+              "id": "cc1560a",
+              "elType": "widget",
+              "widgetType": "dsb-page-hero",
+              "settings": {
+                "eyebrow__en": "",
+                "eyebrow__ar": "",
+                "title__en": "Properties",
+                "title__ar": "العقارات",
+                "intro__en": "Homes we have visited ourselves, in five places we know well.",
+                "intro__ar": "منازل زرناها بأنفسنا، في خمسة أماكن نعرفها جيداً.",
+                "image": {
+                  "id": "",
+                  "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/dev-heritage-estates/demo/media/pages/listings.jpg"
+                },
+                "dsb_uid": "listings-hero",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "88eccf6",
+              "elType": "widget",
+              "widgetType": "dsb-listings-grid",
+              "settings": {
+                "eyebrow__en": "",
+                "eyebrow__ar": "",
+                "title__en": "Find your home",
+                "title__ar": "ابحث عن منزلك",
+                "intro__en": "",
+                "intro__ar": "",
+                "source__ids": [],
+                "source__filter": "",
+                "source__sort": "",
+                "source__limit": "",
+                "filters": "yes",
+                "layout": "grid",
+                "cta__label__en": "",
+                "cta__label__ar": "",
+                "cta__href": "",
+                "dsb_uid": "results",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "39e008e",
+              "elType": "widget",
+              "widgetType": "dsb-cta-banner",
+              "settings": {
+                "title__en": "Ready to Find Your Dream Property?",
+                "title__ar": "هل أنت مستعد للعثور على عقار أحلامك؟",
+                "text__en": "Tell us how you want to live and an adviser will send a shortlist within two days.",
+                "text__ar": "أخبرنا كيف تريد أن تعيش، وسيرسل لك أحد المستشارين قائمة مختارة خلال يومين.",
+                "cta__label__en": "Talk to an adviser",
+                "cta__label__ar": "تحدث إلى مستشار",
+                "cta__href": "/contact",
+                "secondaryCta__label__en": "Browse properties",
+                "secondaryCta__label__ar": "تصفّح العقارات",
+                "secondaryCta__href": "/properties",
+                "image": {
+                  "id": "",
+                  "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/dev-heritage-estates/demo/media/listings/courtyard.jpg"
+                },
+                "dsb_uid": "cta",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "d48e8dd",
+              "elType": "widget",
+              "widgetType": "dsb-he-footer",
+              "settings": {
+                "newsletterTitle__en": "New homes, once a month",
+                "newsletterTitle__ar": "منازل جديدة، مرة كل شهر",
+                "newsletterText__en": "A short letter with the month’s new listings and project launches.",
+                "newsletterText__ar": "رسالة قصيرة بأحدث العقارات وإطلاقات المشاريع خلال الشهر.",
+                "form": "newsletter",
+                "peopleTitle__en": "Speak to our team",
+                "peopleTitle__ar": "تحدث إلى فريقنا",
+                "people": [
+                  {
+                    "_id": "675bcec",
+                    "name__en": "Leen Haddad",
+                    "name__ar": "لين حداد",
+                    "role__en": "Private homes, Riyadh and Diriyah",
+                    "role__ar": "المنازل الخاصة، الرياض والدرعية",
+                    "phone__label": "+966 50 000 0002",
+                    "phone__href": "tel:+966500000002"
+                  },
+                  {
+                    "_id": "41266a9",
+                    "name__en": "Yousef Karam",
+                    "name__ar": "يوسف كرم",
+                    "role__en": "Coastal homes, Jeddah and Al Khobar",
+                    "role__ar": "المنازل الساحلية، جدة والخبر",
+                    "phone__label": "+966 50 000 0003",
+                    "phone__href": "tel:+966500000003"
+                  },
+                  {
+                    "_id": "f8dca59",
+                    "name__en": "Maya Ramgoolam",
+                    "name__ar": "مايا رامغولام",
+                    "role__en": "Mauritius and overseas buyers",
+                    "role__ar": "موريشيوس والمشترون من الخارج",
+                    "phone__label": "+230 5000 0004",
+                    "phone__href": "tel:+23050000004"
+                  }
+                ],
+                "regionsTitle__en": "Homes by region",
+                "regionsTitle__ar": "المنازل حسب المنطقة",
+                "regions": [
+                  {
+                    "_id": "3c8433e",
+                    "link__label__en": "Riyadh",
+                    "link__label__ar": "الرياض",
+                    "link__href": "/properties?city=Riyadh"
+                  },
+                  {
+                    "_id": "e9c93af",
+                    "link__label__en": "Diriyah",
+                    "link__label__ar": "الدرعية",
+                    "link__href": "/properties?city=Diriyah"
+                  },
+                  {
+                    "_id": "c4195b6",
+                    "link__label__en": "Jeddah",
+                    "link__label__ar": "جدة",
+                    "link__href": "/properties?city=Jeddah"
+                  },
+                  {
+                    "_id": "dca81ec",
+                    "link__label__en": "Al Khobar",
+                    "link__label__ar": "الخبر",
+                    "link__href": "/properties?city=Al%20Khobar"
+                  },
+                  {
+                    "_id": "38c9a2e",
+                    "link__label__en": "Mauritius",
+                    "link__label__ar": "موريشيوس",
+                    "link__href": "/properties?city=Mauritius"
+                  }
+                ],
+                "dsb_uid": "footer",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

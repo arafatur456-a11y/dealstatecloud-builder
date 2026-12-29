@@ -1,0 +1,28 @@
+<section class="section he-agents{{#data.layoutIs.strip}} he-agents--strip{{/data.layoutIs.strip}}" id="{{uid}}">
+  <div class="container">
+    <div class="c-head-row">
+      <div class="section-head">
+      {{#data.eyebrow}}<p class="eyebrow" data-reveal>{{data.eyebrow}}</p>{{/data.eyebrow}}
+      {{#data.title}}<h2 data-reveal>{{data.title}}</h2>{{/data.title}}
+      {{#data.intro}}<p class="lead" data-reveal>{{data.intro}}</p>{{/data.intro}}
+      </div>
+      {{#data.cta}}<a class="btn btn--ghost" href="{{href}}">{{label}}</a>{{/data.cta}}
+    </div>
+    <ul class="he-agents__grid" role="list">
+      {{#data.people}}
+      <li class="he-agent" data-reveal>
+        <img src="{{photo}}" alt="{{name}}" loading="lazy" width="800" height="1000">
+        <div class="he-agent__body">
+          <h3>{{name}}</h3>
+          {{#role}}<p>{{role}}</p>{{/role}}
+          {{#languages}}<p class="he-agent__langs">{{languages}}</p>{{/languages}}
+          <div class="he-agent__links">
+            {{#phone}}<a href="{{href}}"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg><bdi class="num tabular-nums">{{label}}</bdi></a>{{/phone}}
+            {{#email}}<a href="{{href}}"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg><bdi class="num">{{label}}</bdi></a>{{/email}}
+          </div>
+        </div>
+      </li>
+      {{/data.people}}
+    </ul>
+  </div>
+</section>
