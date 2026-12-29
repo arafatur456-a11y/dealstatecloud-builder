@@ -1,0 +1,265 @@
+{
+  "version": "0.4",
+  "title": "Heritage Estates - contact",
+  "type": "page",
+  "page_settings": [],
+  "content": [
+    {
+      "id": "9d998df",
+      "elType": "section",
+      "isInner": false,
+      "settings": {
+        "layout": "full_width",
+        "gap": "no"
+      },
+      "elements": [
+        {
+          "id": "c31e405",
+          "elType": "column",
+          "isInner": false,
+          "settings": {
+            "_column_size": 100
+          },
+          "elements": [
+            {
+              "id": "5e01fce",
+              "elType": "widget",
+              "widgetType": "dsb-he-contact-hero",
+              "settings": {
+                "eyebrow__en": "",
+                "eyebrow__ar": "",
+                "title__en": "Come and see us",
+                "title__ar": "تفضل بزيارتنا",
+                "text__en": "Coffee is ready, and there is parking at the door.",
+                "text__ar": "القهوة جاهزة، والمواقف أمام الباب.",
+                "pinTitle__en": "Riyadh office",
+                "pinTitle__ar": "مكتب الرياض",
+                "mapEmbed": "https://www.openstreetmap.org/export/embed.html?bbox=46.58200%2C24.75700%2C46.62200%2C24.78100&layer=mapnik&marker=24.76900%2C46.60200",
+                "directions__label__en": "Get directions",
+                "directions__label__ar": "احصل على الاتجاهات",
+                "directions__href": "https://www.google.com/maps/search/?api=1&query=24.769,46.602",
+                "dsb_uid": "contact-hero",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "d03f303",
+              "elType": "widget",
+              "widgetType": "dsb-he-contact",
+              "settings": {
+                "eyebrow__en": "",
+                "eyebrow__ar": "",
+                "title__en": "Send an enquiry",
+                "title__ar": "أرسل استفساراً",
+                "intro__en": "The more you tell us, the shorter the list we send back.",
+                "intro__ar": "كلما أخبرتنا أكثر، كانت القائمة التي نرسلها أدق.",
+                "form": "enquiry",
+                "detailsTitle__en": "Contact details",
+                "detailsTitle__ar": "بيانات التواصل",
+                "hoursTitle__en": "Office hours",
+                "hoursTitle__ar": "ساعات العمل",
+                "hours": [
+                  {
+                    "_id": "f3df83c",
+                    "days__en": "Sunday to Thursday",
+                    "days__ar": "الأحد إلى الخميس",
+                    "time__en": "9:00–18:00",
+                    "time__ar": "9:00–18:00"
+                  },
+                  {
+                    "_id": "cbc6fca",
+                    "days__en": "Saturday",
+                    "days__ar": "السبت",
+                    "time__en": "10:00–16:00",
+                    "time__ar": "10:00–16:00"
+                  },
+                  {
+                    "_id": "14d89d7",
+                    "days__en": "Friday",
+                    "days__ar": "الجمعة",
+                    "time__en": "Closed",
+                    "time__ar": "مغلق"
+                  }
+                ],
+                "dsb_uid": "enquiry",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "cfc1b6a",
+              "elType": "widget",
+              "widgetType": "dsb-he-agents",
+              "settings": {
+                "eyebrow__en": "Our people",
+                "eyebrow__ar": "فريقنا",
+                "title__en": "Or call someone directly",
+                "title__ar": "أو اتصل بأحدنا مباشرة",
+                "intro__en": "",
+                "intro__ar": "",
+                "layout": "cards",
+                "people": [
+                  {
+                    "_id": "675bcec",
+                    "photo": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/dev-heritage-estates/demo/media/team/1.jpg"
+                    },
+                    "name__en": "Abdulrahman Al Faris",
+                    "name__ar": "عبدالرحمن الفارس",
+                    "role__en": "Founder and chairman",
+                    "role__ar": "المؤسس ورئيس مجلس الإدارة",
+                    "languages__en": "Arabic, English",
+                    "languages__ar": "العربية والإنجليزية",
+                    "phone__label": "+966 50 000 0001",
+                    "phone__href": "tel:+966500000001",
+                    "email__label": "faris@heritage.example",
+                    "email__href": "mailto:faris@heritage.example"
+                  },
+                  {
+                    "_id": "41266a9",
+                    "photo": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/dev-heritage-estates/demo/media/team/2.jpg"
+                    },
+                    "name__en": "Leen Haddad",
+                    "name__ar": "لين حداد",
+                    "role__en": "Private homes, Riyadh and Diriyah",
+                    "role__ar": "المنازل الخاصة، الرياض والدرعية",
+                    "languages__en": "Arabic, English, French",
+                    "languages__ar": "العربية والإنجليزية والفرنسية",
+                    "phone__label": "+966 50 000 0002",
+                    "phone__href": "tel:+966500000002",
+                    "email__label": "leen@heritage.example",
+                    "email__href": "mailto:leen@heritage.example"
+                  },
+                  {
+                    "_id": "f8dca59",
+                    "photo": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/dev-heritage-estates/demo/media/team/3.jpg"
+                    },
+                    "name__en": "Yousef Karam",
+                    "name__ar": "يوسف كرم",
+                    "role__en": "Coastal homes, Jeddah and Al Khobar",
+                    "role__ar": "المنازل الساحلية، جدة والخبر",
+                    "languages__en": "Arabic, English",
+                    "languages__ar": "العربية والإنجليزية",
+                    "phone__label": "+966 50 000 0003",
+                    "phone__href": "tel:+966500000003",
+                    "email__label": "yousef@heritage.example",
+                    "email__href": "mailto:yousef@heritage.example"
+                  },
+                  {
+                    "_id": "8f56ecc",
+                    "photo": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/dev-heritage-estates/demo/media/team/4.jpg"
+                    },
+                    "name__en": "Maya Ramgoolam",
+                    "name__ar": "مايا رامغولام",
+                    "role__en": "Mauritius and overseas buyers",
+                    "role__ar": "موريشيوس والمشترون من الخارج",
+                    "languages__en": "English, French, Creole",
+                    "languages__ar": "الإنجليزية والفرنسية والكريولية",
+                    "phone__label": "+230 5000 0004",
+                    "phone__href": "tel:+23050000004",
+                    "email__label": "maya@heritage.example",
+                    "email__href": "mailto:maya@heritage.example"
+                  }
+                ],
+                "cta__label__en": "",
+                "cta__label__ar": "",
+                "cta__href": "",
+                "dsb_uid": "agents",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "6bc8483",
+              "elType": "widget",
+              "widgetType": "dsb-he-footer",
+              "settings": {
+                "newsletterTitle__en": "New homes, once a month",
+                "newsletterTitle__ar": "منازل جديدة، مرة كل شهر",
+                "newsletterText__en": "A short letter with the month’s new listings and project launches.",
+                "newsletterText__ar": "رسالة قصيرة بأحدث العقارات وإطلاقات المشاريع خلال الشهر.",
+                "form": "newsletter",
+                "peopleTitle__en": "Speak to our team",
+                "peopleTitle__ar": "تحدث إلى فريقنا",
+                "people": [
+                  {
+                    "_id": "675bcec",
+                    "name__en": "Leen Haddad",
+                    "name__ar": "لين حداد",
+                    "role__en": "Private homes, Riyadh and Diriyah",
+                    "role__ar": "المنازل الخاصة، الرياض والدرعية",
+                    "phone__label": "+966 50 000 0002",
+                    "phone__href": "tel:+966500000002"
+                  },
+                  {
+                    "_id": "41266a9",
+                    "name__en": "Yousef Karam",
+                    "name__ar": "يوسف كرم",
+                    "role__en": "Coastal homes, Jeddah and Al Khobar",
+                    "role__ar": "المنازل الساحلية، جدة والخبر",
+                    "phone__label": "+966 50 000 0003",
+                    "phone__href": "tel:+966500000003"
+                  },
+                  {
+                    "_id": "f8dca59",
+                    "name__en": "Maya Ramgoolam",
+                    "name__ar": "مايا رامغولام",
+                    "role__en": "Mauritius and overseas buyers",
+                    "role__ar": "موريشيوس والمشترون من الخارج",
+                    "phone__label": "+230 5000 0004",
+                    "phone__href": "tel:+23050000004"
+                  }
+                ],
+                "regionsTitle__en": "Homes by region",
+                "regionsTitle__ar": "المنازل حسب المنطقة",
+                "regions": [
+                  {
+                    "_id": "3c8433e",
+                    "link__label__en": "Riyadh",
+                    "link__label__ar": "الرياض",
+                    "link__href": "/properties?city=Riyadh"
+                  },
+                  {
+                    "_id": "e9c93af",
+                    "link__label__en": "Diriyah",
+                    "link__label__ar": "الدرعية",
+                    "link__href": "/properties?city=Diriyah"
+                  },
+                  {
+                    "_id": "c4195b6",
+                    "link__label__en": "Jeddah",
+                    "link__label__ar": "جدة",
+                    "link__href": "/properties?city=Jeddah"
+                  },
+                  {
+                    "_id": "dca81ec",
+                    "link__label__en": "Al Khobar",
+                    "link__label__ar": "الخبر",
+                    "link__href": "/properties?city=Al%20Khobar"
+                  },
+                  {
+                    "_id": "38c9a2e",
+                    "link__label__en": "Mauritius",
+                    "link__label__ar": "موريشيوس",
+                    "link__href": "/properties?city=Mauritius"
+                  }
+                ],
+                "dsb_uid": "footer",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

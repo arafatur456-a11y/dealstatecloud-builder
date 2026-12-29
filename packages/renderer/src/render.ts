@@ -200,6 +200,7 @@ function listingFacets(content: SiteContent, locale: Locale) {
     purposes: purposes.map((value) => ({ value, label: locale.t(`purpose.${value}`) })),
     hasPurposes: purposes.length > 1,
     beds: [1, 2, 3, 4, 5].map((value) => ({ value, label: locale.t('beds.min', { count: locale.number(value) }) })),
+    baths: [1, 2, 3, 4, 5].map((value) => ({ value, label: locale.t('beds.min', { count: locale.number(value) }) })),
     prices: steps.map((value) => ({ value, label: locale.t('price.max', { price: locale.price(value) }) })),
     areas: areaSteps.map((value) => ({ value, label: locale.t('area.min', { area: locale.number(value) }) })),
     features: features.map((value) => ({

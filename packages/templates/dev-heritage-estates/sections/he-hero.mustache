@@ -1,0 +1,48 @@
+<section class="he-hero" id="{{uid}}" aria-roledescription="carousel" aria-label="{{t.heSlides}}" data-carousel data-autoplay="{{data.autoplay}}000">
+  <div class="he-hero__stage">
+    <div class="he-hero__track" data-carousel-track tabindex="0" role="group" aria-label="{{t.heSlides}}">
+      {{#data.slides}}
+      <article class="he-slide" data-slide aria-roledescription="slide">
+        <img class="he-slide__photo" src="{{image}}" alt="{{alt}}" width="2000" height="1250"{{#first}} fetchpriority="high"{{/first}}{{^first}} loading="lazy"{{/first}}>
+        <div class="container he-slide__inner">
+          <div class="he-slide__text">
+            {{#eyebrow}}<p class="he-slide__eyebrow">{{eyebrow}}</p>{{/eyebrow}}
+            {{#first}}<h1 class="he-slide__title">{{title}}</h1>{{/first}}{{^first}}<h2 class="he-slide__title">{{title}}</h2>{{/first}}
+            {{#text}}<p class="he-slide__lead">{{text}}</p>{{/text}}
+            {{#cta}}<a class="btn" href="{{href}}">{{label}} <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{{/cta}}
+          </div>
+          {{#property}}
+          <a class="he-float" data-keep-clear href="{{url}}">
+            <span class="he-float__label">{{t.heFeaturedCard}}</span>
+            <strong class="he-float__title">{{title}}</strong>
+            <span class="he-float__loc">{{location}}</span>
+            <span class="he-float__foot"><bdi class="num tabular-nums" data-price-sar="{{priceValue}}">{{price}}</bdi><svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+          </a>
+          {{/property}}
+        </div>
+      </article>
+      {{/data.slides}}
+    </div>
+    <div class="container he-hero__bar" data-keep-clear>
+      {{#data.rating}}
+      <p class="he-rating"><svg class="icon he-icon-fill" aria-hidden="true"><use href="#i-star"></use></svg><strong><bdi class="num tabular-nums">{{data.ratingFmt}}</bdi> <span class="visually-hidden">{{t.heOutOf}}</span></strong>{{#data.ratingText}}<span>{{data.ratingText}}</span>{{/data.ratingText}}</p>
+      {{/data.rating}}
+      <div class="he-hero__controls">
+        <div class="he-dots" data-carousel-dots data-label="{{t.heSlide}}"></div>
+        <button class="he-round" type="button" data-carousel-toggle aria-pressed="false" aria-label="{{t.hePause}}"><svg class="he-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2v10M10 2v10" stroke="currentColor" stroke-width="2"/></svg><svg class="he-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 1.8v10.4L12 7z" fill="currentColor"/></svg></button>
+        <button class="he-round he-round--prev" type="button" data-carousel-prev aria-label="{{t.hePrev}}"><svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+        <button class="he-round" type="button" data-carousel-next aria-label="{{t.heNext}}"><svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+      </div>
+    </div>
+  </div>
+  {{#data.showSearch}}{{#site.listingsUrl}}
+  <div class="container he-hero__search">
+    <form class="he-search" action="{{site.listingsUrl}}" method="get" role="search" aria-label="{{t.heSearchTitle}}">
+      <div class="field"><label for="{{uid}}-type">{{t.heType}}</label><select id="{{uid}}-type" name="type"><option value="">{{t.filterAny}}</option>{{#facets.types}}<option value="{{value}}">{{label}}</option>{{/facets.types}}</select></div>
+      <div class="field"><label for="{{uid}}-beds">{{t.heBeds}}</label><select id="{{uid}}-beds" name="beds"><option value="">{{t.filterAny}}</option>{{#facets.beds}}<option value="{{value}}">{{value}}+</option>{{/facets.beds}}</select></div>
+      <div class="field"><label for="{{uid}}-baths">{{t.heBaths}}</label><select id="{{uid}}-baths" name="baths"><option value="">{{t.filterAny}}</option>{{#facets.baths}}<option value="{{value}}">{{value}}+</option>{{/facets.baths}}</select></div>
+      <button class="btn" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>{{t.heSearch}}</button>
+    </form>
+  </div>
+  {{/site.listingsUrl}}{{/data.showSearch}}
+</section>

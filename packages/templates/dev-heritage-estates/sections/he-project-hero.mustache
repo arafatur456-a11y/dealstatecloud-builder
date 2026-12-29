@@ -1,0 +1,26 @@
+{{#project}}
+<section class="he-phead" id="{{uid}}">
+  <div class="container he-phead__grid">
+    <div class="he-phead__text">
+      <nav class="c-crumbs" aria-label="{{t.allProjects}}">{{#site.links.projects}}<a href="{{url}}">{{t.allProjects}}</a>{{/site.links.projects}}<svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg><span>{{name}}</span></nav>
+      <p><span class="he-tag he-tag--{{status}}">{{statusLabel}}</span></p>
+      <h1>{{name}}</h1>
+      <p class="he-phead__loc"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg>{{location}}</p>
+      <p class="lead">{{summary}}</p>
+      <div class="btn-row">
+        {{#data.cta}}<a class="btn" href="{{href}}">{{label}}</a>{{/data.cta}}
+        {{#data.cta2}}<a class="btn btn--line" href="{{href}}">{{label}}</a>{{/data.cta2}}
+      </div>
+    </div>
+    <img class="he-phead__photo" src="{{cover}}" alt="{{name}}" fetchpriority="high" width="1600" height="1000">
+  </div>
+  <div class="container">
+    <dl class="he-kpis">
+      {{#startingPrice}}<div><dt>{{t.heStartingFrom}}</dt><dd><bdi class="num tabular-nums" data-price-sar="{{startingPriceValue}}">{{startingPrice}}</bdi></dd></div>{{/startingPrice}}
+      {{#availability.total}}<div><dt>{{t.heTotalUnits}}</dt><dd><bdi class="num tabular-nums">{{availability.totalLabel}}</bdi></dd></div>
+      <div><dt>{{t.heAvailable}}</dt><dd><bdi class="num tabular-nums">{{availability.availableLabel}}</bdi></dd></div>{{/availability.total}}
+      {{#handover}}<div><dt>{{t.heCompletion}}</dt><dd><bdi class="tabular-nums">{{handover}}</bdi></dd></div>{{/handover}}
+    </dl>
+  </div>
+</section>
+{{/project}}

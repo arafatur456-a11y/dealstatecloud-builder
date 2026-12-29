@@ -1,0 +1,221 @@
+{
+  "version": "0.4",
+  "title": "Heritage Estates - projects",
+  "type": "page",
+  "page_settings": [],
+  "content": [
+    {
+      "id": "f96fc87",
+      "elType": "section",
+      "isInner": false,
+      "settings": {
+        "layout": "full_width",
+        "gap": "no"
+      },
+      "elements": [
+        {
+          "id": "183a0e1",
+          "elType": "column",
+          "isInner": false,
+          "settings": {
+            "_column_size": 100
+          },
+          "elements": [
+            {
+              "id": "6787fb6",
+              "elType": "widget",
+              "widgetType": "dsb-page-hero",
+              "settings": {
+                "eyebrow__en": "",
+                "eyebrow__ar": "",
+                "title__en": "Projects",
+                "title__ar": "المشاريع",
+                "intro__en": "Buildings we plan, build and still answer for years later.",
+                "intro__ar": "مبانٍ نخططها ونبنيها ونبقى مسؤولين عنها بعد سنوات.",
+                "image": {
+                  "id": "",
+                  "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/dev-heritage-estates/demo/media/pages/projects.jpg"
+                },
+                "dsb_uid": "projects-hero",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "a7fe469",
+              "elType": "widget",
+              "widgetType": "dsb-projects-grid",
+              "settings": {
+                "eyebrow__en": "Portfolio",
+                "eyebrow__ar": "أعمالنا",
+                "title__en": "Our projects",
+                "title__ar": "مشاريعنا",
+                "intro__en": "",
+                "intro__ar": "",
+                "source__ids": [],
+                "source__filter": "",
+                "source__sort": "",
+                "source__limit": "",
+                "layout": "grid",
+                "cta__label__en": "",
+                "cta__label__ar": "",
+                "cta__href": "",
+                "dsb_uid": "projects",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "cda65b3",
+              "elType": "widget",
+              "widgetType": "dsb-stats",
+              "settings": {
+                "eyebrow__en": "Track record",
+                "eyebrow__ar": "سجل الإنجازات",
+                "title__en": "",
+                "title__ar": "",
+                "items": [
+                  {
+                    "_id": "02a9904",
+                    "value": 5,
+                    "suffix": "",
+                    "label__en": "Projects",
+                    "label__ar": "مشاريع"
+                  },
+                  {
+                    "_id": "ccca8ca",
+                    "value": 1240,
+                    "suffix": "",
+                    "label__en": "Homes delivered",
+                    "label__ar": "منزل تم تسليمه"
+                  },
+                  {
+                    "_id": "c1e8633",
+                    "value": 98,
+                    "suffix": "%",
+                    "label__en": "Handed over on time",
+                    "label__ar": "سُلّمت في موعدها"
+                  },
+                  {
+                    "_id": "543c212",
+                    "value": 10,
+                    "suffix": "",
+                    "label__en": "Years of structural warranty",
+                    "label__ar": "سنوات ضمان على الهيكل"
+                  }
+                ],
+                "dsb_uid": "numbers",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "9ea7855",
+              "elType": "widget",
+              "widgetType": "dsb-cta-banner",
+              "settings": {
+                "title__en": "Ready to Find Your Dream Property?",
+                "title__ar": "هل أنت مستعد للعثور على عقار أحلامك؟",
+                "text__en": "Tell us how you want to live and an adviser will send a shortlist within two days.",
+                "text__ar": "أخبرنا كيف تريد أن تعيش، وسيرسل لك أحد المستشارين قائمة مختارة خلال يومين.",
+                "cta__label__en": "Talk to an adviser",
+                "cta__label__ar": "تحدث إلى مستشار",
+                "cta__href": "/contact",
+                "secondaryCta__label__en": "Browse properties",
+                "secondaryCta__label__ar": "تصفّح العقارات",
+                "secondaryCta__href": "/properties",
+                "image": {
+                  "id": "",
+                  "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/dev-heritage-estates/demo/media/interiors/gallery.jpg"
+                },
+                "dsb_uid": "cta",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "34674c1",
+              "elType": "widget",
+              "widgetType": "dsb-he-footer",
+              "settings": {
+                "newsletterTitle__en": "New homes, once a month",
+                "newsletterTitle__ar": "منازل جديدة، مرة كل شهر",
+                "newsletterText__en": "A short letter with the month’s new listings and project launches.",
+                "newsletterText__ar": "رسالة قصيرة بأحدث العقارات وإطلاقات المشاريع خلال الشهر.",
+                "form": "newsletter",
+                "peopleTitle__en": "Speak to our team",
+                "peopleTitle__ar": "تحدث إلى فريقنا",
+                "people": [
+                  {
+                    "_id": "675bcec",
+                    "name__en": "Leen Haddad",
+                    "name__ar": "لين حداد",
+                    "role__en": "Private homes, Riyadh and Diriyah",
+                    "role__ar": "المنازل الخاصة، الرياض والدرعية",
+                    "phone__label": "+966 50 000 0002",
+                    "phone__href": "tel:+966500000002"
+                  },
+                  {
+                    "_id": "41266a9",
+                    "name__en": "Yousef Karam",
+                    "name__ar": "يوسف كرم",
+                    "role__en": "Coastal homes, Jeddah and Al Khobar",
+                    "role__ar": "المنازل الساحلية، جدة والخبر",
+                    "phone__label": "+966 50 000 0003",
+                    "phone__href": "tel:+966500000003"
+                  },
+                  {
+                    "_id": "f8dca59",
+                    "name__en": "Maya Ramgoolam",
+                    "name__ar": "مايا رامغولام",
+                    "role__en": "Mauritius and overseas buyers",
+                    "role__ar": "موريشيوس والمشترون من الخارج",
+                    "phone__label": "+230 5000 0004",
+                    "phone__href": "tel:+23050000004"
+                  }
+                ],
+                "regionsTitle__en": "Homes by region",
+                "regionsTitle__ar": "المنازل حسب المنطقة",
+                "regions": [
+                  {
+                    "_id": "3c8433e",
+                    "link__label__en": "Riyadh",
+                    "link__label__ar": "الرياض",
+                    "link__href": "/properties?city=Riyadh"
+                  },
+                  {
+                    "_id": "e9c93af",
+                    "link__label__en": "Diriyah",
+                    "link__label__ar": "الدرعية",
+                    "link__href": "/properties?city=Diriyah"
+                  },
+                  {
+                    "_id": "c4195b6",
+                    "link__label__en": "Jeddah",
+                    "link__label__ar": "جدة",
+                    "link__href": "/properties?city=Jeddah"
+                  },
+                  {
+                    "_id": "dca81ec",
+                    "link__label__en": "Al Khobar",
+                    "link__label__ar": "الخبر",
+                    "link__href": "/properties?city=Al%20Khobar"
+                  },
+                  {
+                    "_id": "38c9a2e",
+                    "link__label__en": "Mauritius",
+                    "link__label__ar": "موريشيوس",
+                    "link__href": "/properties?city=Mauritius"
+                  }
+                ],
+                "dsb_uid": "footer",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

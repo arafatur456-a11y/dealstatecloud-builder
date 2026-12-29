@@ -1,0 +1,393 @@
+{
+  "version": "0.4",
+  "title": "Heritage Estates - home",
+  "type": "page",
+  "page_settings": [],
+  "content": [
+    {
+      "id": "40a8912",
+      "elType": "section",
+      "isInner": false,
+      "settings": {
+        "layout": "full_width",
+        "gap": "no"
+      },
+      "elements": [
+        {
+          "id": "a965f4f",
+          "elType": "column",
+          "isInner": false,
+          "settings": {
+            "_column_size": 100
+          },
+          "elements": [
+            {
+              "id": "1d589b8",
+              "elType": "widget",
+              "widgetType": "dsb-he-hero",
+              "settings": {
+                "slides": [
+                  {
+                    "_id": "92d1ca1",
+                    "image": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/dev-heritage-estates/demo/media/hero/dusk.jpg"
+                    },
+                    "alt__en": "A low white villa with a lit pool under a violet evening sky",
+                    "alt__ar": "فيلا بيضاء منخفضة بمسبح مضاء تحت سماء مسائية بنفسجية",
+                    "eyebrow__en": "Riyadh and Diriyah",
+                    "eyebrow__ar": "الرياض والدرعية",
+                    "title__en": "Homes worth passing on",
+                    "title__ar": "منازل تستحق أن تُورَّث",
+                    "text__en": "We build, sell and look after fine homes in Saudi Arabia and Mauritius.",
+                    "text__ar": "نبني المنازل الراقية ونبيعها ونعتني بها في السعودية وموريشيوس.",
+                    "cta__label__en": "Browse properties",
+                    "cta__label__ar": "تصفّح العقارات",
+                    "cta__href": "/properties",
+                    "property__ids": ["dusk-estate"],
+                    "property__filter": "",
+                    "property__sort": "",
+                    "property__limit": ""
+                  },
+                  {
+                    "_id": "006379d",
+                    "image": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/dev-heritage-estates/demo/media/hero/palms.jpg"
+                    },
+                    "alt__en": "A white residence with timber screens behind tall palms",
+                    "alt__ar": "منزل أبيض بمشربيات خشبية خلف نخيل طويل",
+                    "eyebrow__en": "New to the market",
+                    "eyebrow__ar": "جديد في السوق",
+                    "title__en": "Shade, water and room for family",
+                    "title__ar": "ظل وماء ومتسع للعائلة",
+                    "text__en": "Villas in north Riyadh planned around the garden and the majlis.",
+                    "text__ar": "فلل في شمال الرياض صُممت حول الحديقة والمجلس.",
+                    "cta__label__en": "See villas",
+                    "cta__label__ar": "شاهد الفلل",
+                    "cta__href": "/properties?type=villa",
+                    "property__ids": ["palm-court-villa"],
+                    "property__filter": "",
+                    "property__sort": "",
+                    "property__limit": ""
+                  },
+                  {
+                    "_id": "a068aea",
+                    "image": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/dev-heritage-estates/demo/media/hero/lagoon.jpg"
+                    },
+                    "alt__en": "An infinity pool above a blue bay",
+                    "alt__ar": "مسبح لا متناهٍ فوق خليج أزرق",
+                    "eyebrow__en": "Mauritius",
+                    "eyebrow__ar": "موريشيوس",
+                    "title__en": "A second home on the lagoon",
+                    "title__ar": "منزلك الثاني على البحيرة",
+                    "text__en": "Freehold villas for overseas buyers, with the permit handled for you.",
+                    "text__ar": "فلل بتملك حر للمشترين من الخارج، ونتولى عنك التصريح.",
+                    "cta__label__en": "Homes in Mauritius",
+                    "cta__label__ar": "منازل في موريشيوس",
+                    "cta__href": "/properties?city=Mauritius",
+                    "property__ids": ["tamarin-infinity-villa"],
+                    "property__filter": "",
+                    "property__sort": "",
+                    "property__limit": ""
+                  }
+                ],
+                "rating": 4.9,
+                "ratingText__en": "from 320 client reviews",
+                "ratingText__ar": "من 320 تقييماً من عملائنا",
+                "autoplay": 7,
+                "showSearch": "yes",
+                "dsb_uid": "hero",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "e5e4768",
+              "elType": "widget",
+              "widgetType": "dsb-he-services",
+              "settings": {
+                "eyebrow__en": "Services",
+                "eyebrow__ar": "خدماتنا",
+                "title__en": "What We Offer?",
+                "title__ar": "ماذا نقدّم؟",
+                "intro__en": "One firm for the search, the purchase and the years after it.",
+                "intro__ar": "شركة واحدة للبحث والشراء والسنوات التي تليه.",
+                "image": {
+                  "id": "",
+                  "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/dev-heritage-estates/demo/media/about/home.jpg"
+                },
+                "alt__en": "A timber pool deck with lanterns at sunset",
+                "alt__ar": "منصة مسبح خشبية بفوانيس عند الغروب",
+                "items": [
+                  {
+                    "_id": "02a9904",
+                    "title__en": "Buying and selling homes",
+                    "title__ar": "شراء المنازل وبيعها",
+                    "text__en": "We visit every home before we list it, agree a fair price from recent sales and stay with you until the deed is signed.",
+                    "text__ar": "نزور كل منزل قبل عرضه، ونتفق على سعر عادل بناءً على الصفقات الأخيرة، ونبقى معك حتى إفراغ الصك.",
+                    "cta__label__en": "Browse properties",
+                    "cta__label__ar": "تصفّح العقارات",
+                    "cta__href": "/properties"
+                  },
+                  {
+                    "_id": "ccca8ca",
+                    "title__en": "Our own developments",
+                    "title__ar": "مشاريعنا",
+                    "text__en": "Five projects from Riyadh to Tamarin Bay, each with payment plans held in escrow and monthly progress updates.",
+                    "text__ar": "خمسة مشاريع من الرياض إلى خليج تامارين، بخطط سداد في حساب ضمان وتحديثات شهرية للتقدم.",
+                    "cta__label__en": "See projects",
+                    "cta__label__ar": "شاهد المشاريع",
+                    "cta__href": "/projects"
+                  },
+                  {
+                    "_id": "c1e8633",
+                    "title__en": "Letting and management",
+                    "title__ar": "التأجير وإدارة الأملاك",
+                    "text__en": "We find the tenant, register the contract on Ejar and take care of repairs. You get one statement a month.",
+                    "text__ar": "نجد المستأجر ونوثق العقد في إيجار ونتولى الصيانة. وتصلك كشوفات شهرية واضحة.",
+                    "cta__label__en": "Ask about letting",
+                    "cta__label__ar": "اسأل عن التأجير",
+                    "cta__href": "/contact"
+                  },
+                  {
+                    "_id": "543c212",
+                    "title__en": "Buying in Mauritius",
+                    "title__ar": "الشراء في موريشيوس",
+                    "text__en": "Our office in Tamarin handles the residence permit, the notary and the bank, in Arabic, English or French.",
+                    "text__ar": "يتولى مكتبنا في تامارين تصريح الإقامة والتوثيق والبنك، بالعربية أو الإنجليزية أو الفرنسية.",
+                    "cta__label__en": "Meet the team",
+                    "cta__label__ar": "تعرّف على الفريق",
+                    "cta__href": "/about"
+                  }
+                ],
+                "dsb_uid": "services",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "cd2680a",
+              "elType": "widget",
+              "widgetType": "dsb-he-featured",
+              "settings": {
+                "eyebrow__en": "Chosen this month",
+                "eyebrow__ar": "مختارات الشهر",
+                "title__en": "Featured Properties",
+                "title__ar": "عقارات مميزة",
+                "intro__en": "",
+                "intro__ar": "",
+                "source__ids": [],
+                "source__filter": "featured=true",
+                "source__sort": "",
+                "source__limit": 6,
+                "cta__label__en": "View all properties",
+                "cta__label__ar": "عرض جميع العقارات",
+                "cta__href": "/properties",
+                "dsb_uid": "featured",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "deb838a",
+              "elType": "widget",
+              "widgetType": "dsb-he-agents",
+              "settings": {
+                "eyebrow__en": "Our people",
+                "eyebrow__ar": "فريقنا",
+                "title__en": "Meet Our Expert Agents",
+                "title__ar": "تعرّف على مستشارينا",
+                "intro__en": "Each adviser knows a few districts well.",
+                "intro__ar": "كل مستشار يعرف أحياءه معرفة وثيقة.",
+                "layout": "cards",
+                "people": [
+                  {
+                    "_id": "675bcec",
+                    "photo": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/dev-heritage-estates/demo/media/team/1.jpg"
+                    },
+                    "name__en": "Abdulrahman Al Faris",
+                    "name__ar": "عبدالرحمن الفارس",
+                    "role__en": "Founder and chairman",
+                    "role__ar": "المؤسس ورئيس مجلس الإدارة",
+                    "languages__en": "Arabic, English",
+                    "languages__ar": "العربية والإنجليزية",
+                    "phone__label": "+966 50 000 0001",
+                    "phone__href": "tel:+966500000001",
+                    "email__label": "faris@heritage.example",
+                    "email__href": "mailto:faris@heritage.example"
+                  },
+                  {
+                    "_id": "41266a9",
+                    "photo": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/dev-heritage-estates/demo/media/team/2.jpg"
+                    },
+                    "name__en": "Leen Haddad",
+                    "name__ar": "لين حداد",
+                    "role__en": "Private homes, Riyadh and Diriyah",
+                    "role__ar": "المنازل الخاصة، الرياض والدرعية",
+                    "languages__en": "Arabic, English, French",
+                    "languages__ar": "العربية والإنجليزية والفرنسية",
+                    "phone__label": "+966 50 000 0002",
+                    "phone__href": "tel:+966500000002",
+                    "email__label": "leen@heritage.example",
+                    "email__href": "mailto:leen@heritage.example"
+                  },
+                  {
+                    "_id": "f8dca59",
+                    "photo": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/dev-heritage-estates/demo/media/team/3.jpg"
+                    },
+                    "name__en": "Yousef Karam",
+                    "name__ar": "يوسف كرم",
+                    "role__en": "Coastal homes, Jeddah and Al Khobar",
+                    "role__ar": "المنازل الساحلية، جدة والخبر",
+                    "languages__en": "Arabic, English",
+                    "languages__ar": "العربية والإنجليزية",
+                    "phone__label": "+966 50 000 0003",
+                    "phone__href": "tel:+966500000003",
+                    "email__label": "yousef@heritage.example",
+                    "email__href": "mailto:yousef@heritage.example"
+                  },
+                  {
+                    "_id": "8f56ecc",
+                    "photo": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/dev-heritage-estates/demo/media/team/4.jpg"
+                    },
+                    "name__en": "Maya Ramgoolam",
+                    "name__ar": "مايا رامغولام",
+                    "role__en": "Mauritius and overseas buyers",
+                    "role__ar": "موريشيوس والمشترون من الخارج",
+                    "languages__en": "English, French, Creole",
+                    "languages__ar": "الإنجليزية والفرنسية والكريولية",
+                    "phone__label": "+230 5000 0004",
+                    "phone__href": "tel:+23050000004",
+                    "email__label": "maya@heritage.example",
+                    "email__href": "mailto:maya@heritage.example"
+                  }
+                ],
+                "cta__label__en": "",
+                "cta__label__ar": "",
+                "cta__href": "",
+                "dsb_uid": "agents",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "e07e624",
+              "elType": "widget",
+              "widgetType": "dsb-cta-banner",
+              "settings": {
+                "title__en": "Ready to Find Your Dream Property?",
+                "title__ar": "هل أنت مستعد للعثور على عقار أحلامك؟",
+                "text__en": "Tell us how you want to live and an adviser will send a shortlist within two days.",
+                "text__ar": "أخبرنا كيف تريد أن تعيش، وسيرسل لك أحد المستشارين قائمة مختارة خلال يومين.",
+                "cta__label__en": "Talk to an adviser",
+                "cta__label__ar": "تحدث إلى مستشار",
+                "cta__href": "/contact",
+                "secondaryCta__label__en": "Browse properties",
+                "secondaryCta__label__ar": "تصفّح العقارات",
+                "secondaryCta__href": "/properties",
+                "image": {
+                  "id": "",
+                  "url": ""
+                },
+                "dsb_uid": "cta",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "f9a9549",
+              "elType": "widget",
+              "widgetType": "dsb-he-footer",
+              "settings": {
+                "newsletterTitle__en": "New homes, once a month",
+                "newsletterTitle__ar": "منازل جديدة، مرة كل شهر",
+                "newsletterText__en": "A short letter with the month’s new listings and project launches.",
+                "newsletterText__ar": "رسالة قصيرة بأحدث العقارات وإطلاقات المشاريع خلال الشهر.",
+                "form": "newsletter",
+                "peopleTitle__en": "Speak to our team",
+                "peopleTitle__ar": "تحدث إلى فريقنا",
+                "people": [
+                  {
+                    "_id": "675bcec",
+                    "name__en": "Leen Haddad",
+                    "name__ar": "لين حداد",
+                    "role__en": "Private homes, Riyadh and Diriyah",
+                    "role__ar": "المنازل الخاصة، الرياض والدرعية",
+                    "phone__label": "+966 50 000 0002",
+                    "phone__href": "tel:+966500000002"
+                  },
+                  {
+                    "_id": "41266a9",
+                    "name__en": "Yousef Karam",
+                    "name__ar": "يوسف كرم",
+                    "role__en": "Coastal homes, Jeddah and Al Khobar",
+                    "role__ar": "المنازل الساحلية، جدة والخبر",
+                    "phone__label": "+966 50 000 0003",
+                    "phone__href": "tel:+966500000003"
+                  },
+                  {
+                    "_id": "f8dca59",
+                    "name__en": "Maya Ramgoolam",
+                    "name__ar": "مايا رامغولام",
+                    "role__en": "Mauritius and overseas buyers",
+                    "role__ar": "موريشيوس والمشترون من الخارج",
+                    "phone__label": "+230 5000 0004",
+                    "phone__href": "tel:+23050000004"
+                  }
+                ],
+                "regionsTitle__en": "Homes by region",
+                "regionsTitle__ar": "المنازل حسب المنطقة",
+                "regions": [
+                  {
+                    "_id": "3c8433e",
+                    "link__label__en": "Riyadh",
+                    "link__label__ar": "الرياض",
+                    "link__href": "/properties?city=Riyadh"
+                  },
+                  {
+                    "_id": "e9c93af",
+                    "link__label__en": "Diriyah",
+                    "link__label__ar": "الدرعية",
+                    "link__href": "/properties?city=Diriyah"
+                  },
+                  {
+                    "_id": "c4195b6",
+                    "link__label__en": "Jeddah",
+                    "link__label__ar": "جدة",
+                    "link__href": "/properties?city=Jeddah"
+                  },
+                  {
+                    "_id": "dca81ec",
+                    "link__label__en": "Al Khobar",
+                    "link__label__ar": "الخبر",
+                    "link__href": "/properties?city=Al%20Khobar"
+                  },
+                  {
+                    "_id": "38c9a2e",
+                    "link__label__en": "Mauritius",
+                    "link__label__ar": "موريشيوس",
+                    "link__href": "/properties?city=Mauritius"
+                  }
+                ],
+                "dsb_uid": "footer",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,436 @@
+{
+  "creditsNote": "Some of these photographs also appear in other designs of this repository; each design keeps its own copies, so it can be changed or removed on its own.",
+  "queries": {
+    "hero": {
+      "query": "modern luxury villa pool dusk",
+      "orientation": "landscape"
+    },
+    "coast": {
+      "query": "seafront villa terrace turquoise sea",
+      "orientation": "landscape"
+    },
+    "towers": {
+      "query": "modern residential building balconies",
+      "orientation": "landscape"
+    },
+    "interiors": {
+      "query": "luxury living room neutral interior",
+      "orientation": "landscape"
+    },
+    "team": {
+      "query": "business portrait office professional",
+      "orientation": "portrait"
+    },
+    "saudi": {
+      "query": "Riyadh skyline",
+      "orientation": "portrait"
+    }
+  },
+  "slots": {
+    "hero/dusk.jpg": {
+      "id": "CPlvrZlUQqs",
+      "width": 2000,
+      "height": 1250,
+      "alt": {
+        "en": "A low white villa with a lit pool and desert garden under a violet evening sky",
+        "ar": "فيلا بيضاء منخفضة بمسبح مضاء وحديقة صحراوية تحت سماء مسائية بنفسجية"
+      }
+    },
+    "hero/palms.jpg": {
+      "id": "_tEBCVrEnyo",
+      "width": 2000,
+      "height": 1250,
+      "alt": {
+        "en": "A white low-rise residence with timber screens and wide glass terraces behind tall palms",
+        "ar": "مسكن أبيض منخفض الارتفاع بستائر خشبية وشرفات زجاجية واسعة خلف نخيل باسقة"
+      }
+    },
+    "hero/lagoon.jpg": {
+      "id": "XtnNrQYC7ts",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "An infinity pool and white pergola above a blue bay",
+        "ar": "مسبح لا متناهٍ وعريشة بيضاء فوق خليج أزرق"
+      }
+    },
+    "og.jpg": {
+      "id": "CPlvrZlUQqs",
+      "width": 1200,
+      "height": 630,
+      "alt": {
+        "en": "A low white villa with a lit pool and desert garden under a violet evening sky",
+        "ar": "فيلا بيضاء منخفضة بمسبح مضاء وحديقة صحراوية تحت سماء مسائية بنفسجية"
+      }
+    },
+    "pages/listings.jpg": {
+      "id": "Xx1pYni_Rt0",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A villa at dusk with a long pool and a fire table on the terrace",
+        "ar": "فيلا عند الغسق بمسبح طويل وموقد نار على الشرفة"
+      }
+    },
+    "pages/projects.jpg": {
+      "id": "AEXgwZhAAnA",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A residential building with rounded glass balconies against a bright sky",
+        "ar": "مبنى سكني بشرفات زجاجية مستديرة تحت سماء مشرقة"
+      }
+    },
+    "pages/about.jpg": {
+      "id": "mH_A2dRbuWw",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A stone house with a warmly lit glass room above still water",
+        "ar": "منزل حجري بغرفة زجاجية دافئة الإضاءة فوق ماء ساكن"
+      }
+    },
+    "about/home.jpg": {
+      "id": "eA-UGrg8AJA",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A timber pool deck with lanterns and palms at sunset",
+        "ar": "منصة مسبح خشبية بفوانيس ونخيل عند الغروب"
+      }
+    },
+    "listings/palm-court.jpg": {
+      "id": "_tEBCVrEnyo",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A white low-rise residence with timber screens and wide glass terraces behind tall palms",
+        "ar": "مسكن أبيض منخفض الارتفاع بستائر خشبية وشرفات زجاجية واسعة خلف نخيل باسقة"
+      }
+    },
+    "listings/courtyard.jpg": {
+      "id": "ym2uwKruG7A",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A villa courtyard around a pool, with trees and open rooms on two sides",
+        "ar": "فناء فيلا حول مسبح تحيط به الأشجار وغرف مفتوحة من جهتين"
+      }
+    },
+    "listings/obhur-shore.jpg": {
+      "id": "_o7mUH009ns",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A beachfront terrace and pool facing the sea at dusk",
+        "ar": "شرفة ومسبح على الشاطئ يطلان على البحر عند الغسق"
+      }
+    },
+    "listings/corniche-penthouse.jpg": {
+      "id": "HaP28Y3ZGSg",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A sunlit living room with city towers beyond the glass",
+        "ar": "غرفة معيشة مشمسة تطل على أبراج المدينة"
+      }
+    },
+    "listings/malqa-townhouse.jpg": {
+      "id": "4KXEQrDUizs",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A modern two-storey house with a timber garage door and lawn",
+        "ar": "منزل حديث من طابقين بباب مرآب خشبي وحديقة"
+      }
+    },
+    "listings/diriyah-duplex.jpg": {
+      "id": "0n94KqRz6rQ",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A white and brick house with a pergola lit at dusk",
+        "ar": "منزل أبيض وطوب بمظلة مضاءة عند الغسق"
+      }
+    },
+    "listings/grand-baie.jpg": {
+      "id": "tVzyDSV84w8",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A white villa with a swimming pool and outdoor lounge",
+        "ar": "فيلا بيضاء بمسبح وجلسة خارجية"
+      }
+    },
+    "listings/tamarin-infinity.jpg": {
+      "id": "XtnNrQYC7ts",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "An infinity pool and white pergola above a blue bay",
+        "ar": "مسبح لا متناهٍ وعريشة بيضاء فوق خليج أزرق"
+      }
+    },
+    "listings/dusk-estate.jpg": {
+      "id": "CPlvrZlUQqs",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A low white villa with a lit pool and desert garden under a violet evening sky",
+        "ar": "فيلا بيضاء منخفضة بمسبح مضاء وحديقة صحراوية تحت سماء مسائية بنفسجية"
+      }
+    },
+    "listings/khobar-apartment.jpg": {
+      "id": "W3MckxPY6Mo",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A dining room with glass walls looking over the seafront",
+        "ar": "غرفة طعام بجدران زجاجية تطل على الواجهة البحرية"
+      }
+    },
+    "listings/blue-bay.jpg": {
+      "id": "VnLxZi8cKa0",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "An aerial view of a white villa on the coast",
+        "ar": "منظر جوي لفيلا بيضاء على الساحل"
+      }
+    },
+    "interiors/living.jpg": {
+      "id": "yxO8YG082v8",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A living room with a marble wall, a deep sofa and a tall window",
+        "ar": "غرفة معيشة بجدار رخامي وأريكة عميقة ونافذة عالية"
+      }
+    },
+    "interiors/sitting.jpg": {
+      "id": "BRgyXJDJKBk",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A sitting room with timber armchairs in front of sheer curtains",
+        "ar": "غرفة جلوس بكراسٍ خشبية أمام ستائر شفافة"
+      }
+    },
+    "interiors/bedroom.jpg": {
+      "id": "yOs9Zc5JvTw",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A bedroom in timber and linen with its own bathroom",
+        "ar": "غرفة نوم بالخشب والكتان مع حمّام خاص"
+      }
+    },
+    "interiors/lounge.jpg": {
+      "id": "4UJdTZdwh8o",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A soft cream living room with a long sofa and two prints",
+        "ar": "غرفة معيشة كريمية هادئة بأريكة طويلة ولوحتين"
+      }
+    },
+    "interiors/gallery.jpg": {
+      "id": "DjaSE8vgUXg",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A lounge with a concrete wall and two carved panels",
+        "ar": "صالة بجدار خرساني ولوحين منقوشين"
+      }
+    },
+    "interiors/family.jpg": {
+      "id": "epBX0Rfhz-s",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A double-height family room with a curved sofa and a fireplace",
+        "ar": "غرفة عائلية بارتفاع طابقين وأريكة منحنية ومدفأة"
+      }
+    },
+    "interiors/terrace.jpg": {
+      "id": "q4xDwMz0ktU",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A pool edge and bench above a turquoise sea",
+        "ar": "حافة مسبح ومقعد فوق بحر فيروزي"
+      }
+    },
+    "interiors/salon.jpg": {
+      "id": "lgOnObd8XII",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "An open living and dining room with tall black-framed windows",
+        "ar": "غرفة معيشة وطعام مفتوحة بنوافذ عالية ذات إطارات سوداء"
+      }
+    },
+    "interiors/warm.jpg": {
+      "id": "Hnec2oEbbxk",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A living room and kitchen lined with warm timber",
+        "ar": "غرفة معيشة ومطبخ مكسوّان بالخشب الدافئ"
+      }
+    },
+    "projects/vantage.jpg": {
+      "id": "GXiOp0SMz0A",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A dark-glass residential tower rising above trees",
+        "ar": "برج سكني بزجاج داكن يرتفع فوق الأشجار"
+      }
+    },
+    "projects/peninsula.jpg": {
+      "id": "QbhTJ3bvpa8",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A curved residential tower with wraparound balconies",
+        "ar": "برج سكني منحني بشرفات ممتدة حوله"
+      }
+    },
+    "projects/west-bay.jpg": {
+      "id": "AHNlf29SmLU",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A round white tower wrapped in continuous balconies",
+        "ar": "برج أبيض دائري تحيط به شرفات متصلة"
+      }
+    },
+    "projects/wadi-edge.jpg": {
+      "id": "D57JVFBixhA",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A sandstone-coloured residential building seen past palm fronds",
+        "ar": "مبنى سكني بلون الحجر الرملي يظهر خلف سعف النخيل"
+      }
+    },
+    "projects/tamarin.jpg": {
+      "id": "McAUsp58jME",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "Two white towers with a woven façade against the sky",
+        "ar": "برجان أبيضان بواجهة منسوجة أمام السماء"
+      }
+    },
+    "projects/facade.jpg": {
+      "id": "TQo9nPem5Z4",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A façade of staggered box balconies against a clear sky",
+        "ar": "واجهة بشرفات صندوقية متدرجة تحت سماء صافية"
+      }
+    },
+    "projects/lobby.jpg": {
+      "id": "Ey3xBOzagPY",
+      "width": 1600,
+      "height": 1000,
+      "alt": {
+        "en": "A double-height lobby with a lit screen wall and lounge chairs",
+        "ar": "ردهة بارتفاع مزدوج بجدار مضاء ومقاعد استراحة"
+      }
+    },
+    "locations/riyadh.jpg": {
+      "id": "rN6tBPjZLBs",
+      "width": 900,
+      "height": 1100,
+      "alt": {
+        "en": "Al Faisaliah Tower in Riyadh framed by palms",
+        "ar": "برج الفيصلية في الرياض بين أشجار النخيل"
+      }
+    },
+    "locations/jeddah.jpg": {
+      "id": "fwRCftPs02M",
+      "width": 900,
+      "height": 1100,
+      "alt": {
+        "en": "A white seaside mosque among palms on the Jeddah corniche",
+        "ar": "مسجد أبيض على البحر بين النخيل في كورنيش جدة"
+      }
+    },
+    "locations/khobar.jpg": {
+      "id": "QALfH1EItc4",
+      "width": 900,
+      "height": 1100,
+      "alt": {
+        "en": "White arches of a seafront pavilion",
+        "ar": "أقواس بيضاء لجناح على الواجهة البحرية"
+      }
+    },
+    "locations/mauritius.jpg": {
+      "id": "XsBIRkXQbA4",
+      "width": 900,
+      "height": 1000,
+      "alt": {
+        "en": "A white sand spit curving into clear turquoise water below rocky hills",
+        "ar": "لسان رملي أبيض ينحني في مياه فيروزية صافية أسفل تلال صخرية"
+      }
+    },
+    "progress/cranes.jpg": {
+      "id": "5AmT_FPF5Jo",
+      "width": 1200,
+      "height": 750,
+      "alt": {
+        "en": "Tower cranes over a building site at sunset",
+        "ar": "رافعات برجية فوق موقع بناء عند الغروب"
+      }
+    },
+    "progress/structure.jpg": {
+      "id": "7Nury9JUjFE",
+      "width": 1200,
+      "height": 750,
+      "alt": {
+        "en": "A concrete frame rising floor by floor beside a crane",
+        "ar": "هيكل خرساني يرتفع طابقاً بعد طابق بجانب رافعة"
+      }
+    },
+    "team/1.jpg": {
+      "id": "ZvUO_4eT04M",
+      "width": 800,
+      "height": 1000,
+      "alt": {
+        "en": "Portrait of a smiling man with a grey beard in a pale thobe",
+        "ar": "صورة رجل مبتسم بلحية رمادية يرتدي ثوباً فاتحاً"
+      }
+    },
+    "team/2.jpg": {
+      "id": "W00KNqGWyJI",
+      "width": 800,
+      "height": 1000,
+      "alt": {
+        "en": "Portrait of a woman in a black blouse at her desk",
+        "ar": "صورة امرأة بقميص أسود على مكتبها"
+      }
+    },
+    "team/3.jpg": {
+      "id": "TeXGRnuaOjo",
+      "width": 800,
+      "height": 1000,
+      "alt": {
+        "en": "Portrait of a smiling man in a navy shirt at a meeting table",
+        "ar": "صورة لرجل مبتسم بقميص كحلي على طاولة اجتماعات"
+      }
+    },
+    "team/4.jpg": {
+      "id": "kXfBDl0fR1E",
+      "width": 800,
+      "height": 1000,
+      "alt": {
+        "en": "Portrait of a woman in a black blazer at a laptop",
+        "ar": "صورة امرأة بسترة سوداء أمام حاسوبها"
+      }
+    }
+  }
+}

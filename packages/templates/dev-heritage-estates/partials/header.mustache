@@ -1,0 +1,34 @@
+<header class="site-header he-header" data-header>
+  <div class="he-top">
+    <div class="container he-top__inner">
+      {{> he-lang}}
+      {{> he-currency}}
+      <div class="he-top__contact">
+        <a href="{{site.contact.phoneHref}}"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg><bdi class="num tabular-nums">{{site.contact.phoneDisplay}}</bdi></a>
+        {{#site.contact.whatsappHref}}<a href="{{site.contact.whatsappHref}}" target="_blank" rel="noopener"><svg class="icon he-icon-fill" aria-hidden="true"><use href="#i-whatsapp"></use></svg><span>{{t.heWhatsapp}}</span></a>{{/site.contact.whatsappHref}}
+      </div>
+    </div>
+  </div>
+  <div class="he-bar">
+    <div class="container he-bar__inner">
+      <a class="brand" href="{{site.homeUrl}}"><img src="{{site.logo.light}}" alt="{{site.name}}" height="44" width="180"></a>
+      <nav class="site-nav he-nav" id="site-nav" aria-label="{{t.mainNav}}">
+        <ul class="site-nav__list">
+          {{#site.links.home}}<li><a href="{{url}}"{{#current}} aria-current="page"{{/current}}>{{t.heHome}}</a></li>{{/site.links.home}}
+          {{#site.links.listings}}<li><a href="{{url}}"{{#current}} aria-current="page"{{/current}}>{{t.heListings}}</a></li>{{/site.links.listings}}
+          {{#site.links.projects}}<li><a href="{{url}}"{{#current}} aria-current="page"{{/current}}>{{t.heProjects}}</a></li>{{/site.links.projects}}
+          {{#site.links.about}}<li><a href="{{url}}"{{#current}} aria-current="page"{{/current}}>{{t.heAbout}}</a></li>{{/site.links.about}}
+          {{#site.links.contact}}<li><a href="{{url}}"{{#current}} aria-current="page"{{/current}}>{{t.heContact}}</a></li>{{/site.links.contact}}
+        </ul>
+        <div class="he-drawer">
+          {{> he-lang}}
+          {{> he-currency}}
+          <a class="btn btn--ghost" href="{{site.contact.phoneHref}}"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg><bdi class="num tabular-nums">{{site.contact.phoneDisplay}}</bdi></a>
+          {{#site.links.contact}}<a class="btn" href="{{url}}">{{t.heStart}}</a>{{/site.links.contact}}
+        </div>
+      </nav>
+      {{#site.links.contact}}<a class="btn he-start" href="{{url}}">{{t.heStart}}</a>{{/site.links.contact}}
+      <button class="nav-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="{{t.menu}}"><span></span></button>
+    </div>
+  </div>
+</header>

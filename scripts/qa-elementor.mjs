@@ -117,7 +117,7 @@ function editEverything({ image, tag }) {
   walk(window.elementor.documents.getCurrent().container);
   const expected = [];
   let short = 0;
-  const valueFor = (name, control, current, marker) => {
+  const valueFor = (name, control, current, marker, controls) => {
     switch (control.type) {
       case 'text':
       case 'textarea':
@@ -130,7 +130,7 @@ function editEverything({ image, tag }) {
         }
         return `${marker}${name.endsWith('__ar') ? 'a' : 'e'}`;
       case 'number': {
-        if (name.endsWith('__limit')) return 2;
+        if (name.endsWith('__limit')) return Math.min(2, control.max || 2);
         const min = control.min ?? 0;
         const max = control.max ?? min + 1000;
         let value = Math.min(max, min + 3);
@@ -142,7 +142,11 @@ function editEverything({ image, tag }) {
         return keys[keys.length - 1] ?? current;
       }
       case 'select2':
-        return Object.keys(control.options).slice(0, 2);
+        // A field that shows one item takes one.
+        return Object.keys(control.options).slice(
+          0,
+          Math.min(2, controls[name.replace(/__ids$/, '__limit')]?.max || 2),
+        );
       case 'switcher':
         return current === 'yes' ? '' : 'yes';
       case 'color':
@@ -162,7 +166,7 @@ function editEverything({ image, tag }) {
       if (control.section && control.section !== 'dsb_content') continue;
       if (['section', 'raw_html', 'repeater', 'tab', 'tabs'].includes(control.type) || name.startsWith('_')) continue;
       n += 1;
-      const value = valueFor(name, control, current[name], `${prefix}f${n}`);
+      const value = valueFor(name, control, current[name], `${prefix}f${n}`, controls);
       if (value === undefined) continue;
       settings[name] = value;
       expected.push({ path: `${path}${name}`, type: control.type, value });

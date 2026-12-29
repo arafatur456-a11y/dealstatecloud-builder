@@ -1,0 +1,21 @@
+{{#data.sourceCount}}
+<section class="section he-featured" id="{{uid}}" data-carousel>
+  <div class="container">
+    <div class="c-head-row">
+      <div class="section-head">
+      {{#data.eyebrow}}<p class="eyebrow" data-reveal>{{data.eyebrow}}</p>{{/data.eyebrow}}
+      {{#data.title}}<h2 data-reveal>{{data.title}}</h2>{{/data.title}}
+      {{#data.intro}}<p class="lead" data-reveal>{{data.intro}}</p>{{/data.intro}}
+      </div>
+      <div class="he-featured__tools">
+        {{#data.cta}}<a class="link-arrow" href="{{href}}">{{label}}</a>{{/data.cta}}
+        <button class="he-round he-round--line he-round--prev" type="button" data-carousel-prev aria-label="{{t.hePrev}}"><svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+        <button class="he-round he-round--line" type="button" data-carousel-next aria-label="{{t.heNext}}"><svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+      </div>
+    </div>
+    <ul class="he-featured__track" role="list" data-carousel-track>
+      {{#data.source}}{{> property-card}}{{/data.source}}
+    </ul>
+  </div>
+</section>
+{{/data.sourceCount}}

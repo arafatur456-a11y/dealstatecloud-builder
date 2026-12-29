@@ -1,4 +1,5 @@
 import { pageContext } from './core';
+import { initAvoid } from './modules/avoid';
 import { initCarousels } from './modules/carousel';
 import { initCounters } from './modules/counter';
 import { initCurrency } from './modules/currency';
@@ -55,6 +56,7 @@ function start(): void {
     ['favourites', () => initFavourites()],
     ['toggles', () => initToggles()],
     ['routes', () => initRoutes()],
+    ['avoid', () => initAvoid()],
   ];
   for (const [name, init] of modules) {
     try {
@@ -90,6 +92,7 @@ function refresh(root: ParentNode): void {
     ['favourites', () => initFavourites(root)],
     ['toggles', () => initToggles(root)],
     ['routes', () => initRoutes(root)],
+    ['avoid', () => initAvoid(root)],
   ];
   for (const [name, init] of modules) {
     try {

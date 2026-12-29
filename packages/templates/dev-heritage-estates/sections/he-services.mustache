@@ -1,0 +1,18 @@
+<section class="section he-services" id="{{uid}}">
+  <div class="container he-services__grid">
+    <div class="he-services__lead">
+      {{#data.eyebrow}}<p class="eyebrow" data-reveal>{{data.eyebrow}}</p>{{/data.eyebrow}}
+      {{#data.title}}<h2 data-reveal>{{data.title}}</h2>{{/data.title}}
+      {{#data.intro}}<p class="lead" data-reveal>{{data.intro}}</p>{{/data.intro}}
+      {{#data.image}}<img class="he-services__photo" src="{{data.image}}" alt="{{data.alt}}" loading="lazy" width="1600" height="1000" data-reveal>{{/data.image}}
+    </div>
+    <div class="he-services__list" data-reveal>
+      {{#data.items}}
+      <details class="he-service" name="{{uid}}"{{#first}} open{{/first}}>
+        <summary><bdi class="he-service__no num tabular-nums" aria-hidden="true">0{{index}}</bdi><h3>{{title}}</h3><svg class="icon he-service__sign" aria-hidden="true"><use href="#i-plus"></use></svg></summary>
+        <div class="he-service__body"><p>{{text}}</p>{{#cta}}<a class="link-arrow" href="{{href}}">{{label}} <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{{/cta}}</div>
+      </details>
+      {{/data.items}}
+    </div>
+  </div>
+</section>

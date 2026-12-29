@@ -7,7 +7,7 @@ describe('starter sites', () => {
   const templates = listTemplates();
 
   it('offers five developer and seven agent designs', () => {
-    expect(templates.filter((t) => t.category === 'developer')).toHaveLength(6);
+    expect(templates.filter((t) => t.category === 'developer')).toHaveLength(7);
     expect(templates.filter((t) => t.category === 'agent')).toHaveLength(7);
   });
 

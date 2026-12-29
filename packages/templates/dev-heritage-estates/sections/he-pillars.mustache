@@ -1,0 +1,12 @@
+<section class="section he-pillars" id="{{uid}}">
+  <div class="container">
+    <div class="section-head">
+      {{#data.eyebrow}}<p class="eyebrow" data-reveal>{{data.eyebrow}}</p>{{/data.eyebrow}}
+      {{#data.title}}<h2 data-reveal>{{data.title}}</h2>{{/data.title}}
+      {{#data.intro}}<p class="lead" data-reveal>{{data.intro}}</p>{{/data.intro}}
+    </div>
+    <ul class="he-pillars__grid" role="list">
+      {{#data.items}}<li data-reveal>{{#icon}}<svg class="icon" aria-hidden="true"><use href="#i-{{icon}}"></use></svg>{{/icon}}<h3>{{title}}</h3><p>{{text}}</p></li>{{/data.items}}
+    </ul>
+  </div>
+</section>

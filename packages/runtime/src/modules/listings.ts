@@ -7,6 +7,8 @@ export interface ListingFilter {
   city: string;
   /** Minimum bedrooms */
   beds: number;
+  /** Minimum bathrooms */
+  baths?: number;
   /** Maximum price in SAR (0 = any) */
   price: number;
   /** Minimum floor area in m² (0 = any) */
@@ -21,6 +23,7 @@ export interface ListingItem {
   type: string;
   city: string;
   beds: number;
+  baths?: number;
   price: number;
   area: number;
   /** Feature keys from data-features. */
@@ -34,6 +37,7 @@ export function matches(item: ListingItem, filter: ListingFilter): boolean {
   if (filter.type && item.type !== filter.type) return false;
   if (filter.city && item.city !== filter.city) return false;
   if (filter.beds && item.beds < filter.beds) return false;
+  if (filter.baths && (item.baths ?? 0) < filter.baths) return false;
   if (filter.price && item.price > filter.price) return false;
   if (filter.area && item.area < filter.area) return false;
   if (filter.feature && !(item.features ?? []).includes(filter.feature)) return false;
@@ -54,11 +58,11 @@ export function compare(sort: string): (a: ListingItem, b: ListingItem) => numbe
   }
 }
 
-const FILTER_KEYS = ['purpose', 'type', 'city', 'beds', 'price', 'area', 'feature', 'q', 'sort'] as const;
+const FILTER_KEYS = ['purpose', 'type', 'city', 'beds', 'baths', 'price', 'area', 'feature', 'q', 'sort'] as const;
 
 /**
  * Listings search: [data-listings] holding a form [data-filters] (selects/inputs named purpose, type, city,
- * beds, price, area, feature, q, sort; a checkbox counts only when ticked), a list [data-results] of [data-item] elements carrying the same values as data
+ * beds, baths, price, area, feature, q, sort; a checkbox counts only when ticked), a list [data-results] of [data-item] elements carrying the same values as data
  * attributes, a count [data-results-count] and an empty state [data-empty]. Filters start from the address
  * (?purpose=rent&city=…), so a search form on another page can link here, and are written back to it.
  */
@@ -76,6 +80,7 @@ export function initListings(ctx: PageContext, root: ParentNode = document, win:
         type: d.type ?? '',
         city: d.city ?? '',
         beds: Number(d.beds ?? 0),
+        baths: Number(d.baths ?? 0),
         price: Number(d.price ?? 0),
         area: Number(d.area ?? 0),
         features: (d.features ?? '').split(' ').filter(Boolean),
@@ -103,6 +108,7 @@ export function initListings(ctx: PageContext, root: ParentNode = document, win:
           type: text('type'),
           city: text('city'),
           beds: Number(text('beds')) || 0,
+          baths: Number(text('baths')) || 0,
           price: Number(text('price')) || 0,
           area: Number(text('area')) || 0,
           feature: text('feature'),

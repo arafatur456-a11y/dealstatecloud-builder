@@ -22,6 +22,7 @@ Pages work without it: content, links and forms are in the HTML, and CSS hides r
 | `data-lightbox="group"`, `data-caption` | lightbox | Native `<dialog>` gallery; arrow keys follow reading direction; click to zoom |
 | `data-dsb-form`, `data-endpoint`, `data-success`, `data-download`, `data-error-for`, `data-form-status`, `<template data-form-download>` | forms | Bilingual validation, honeypot, UTM capture, posts to the site's ERP bridge; after success shows the message and, if the form has a file, the download link from the template |
 | `data-prefill='{"unit":"T-01","_download":"/media/x.pdf"}'` | forms | A link or button that fills the target form's fields (`_download` picks the file the form unlocks) |
+| `data-avoid="form, [data-keep-clear]"` | avoid | A floating element that steps aside (`is-avoiding`, `inert`) while it would cover anything the selector matches |
 
 Lead payload (POST JSON to `/erp-bridge/index.php?route=lead`):
 

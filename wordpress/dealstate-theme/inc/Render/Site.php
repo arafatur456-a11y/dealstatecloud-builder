@@ -888,6 +888,15 @@ final class Site {
 				},
 				array( 1, 2, 3, 4, 5 )
 			),
+			'baths'       => array_map(
+				static function ( $value ) use ( $locale ) {
+					return array(
+						'value' => $value,
+						'label' => $locale->t( 'beds.min', array( 'count' => $locale->number( $value ) ) ),
+					);
+				},
+				array( 1, 2, 3, 4, 5 )
+			),
 			'prices'      => array_map(
 				static function ( $value ) use ( $locale ) {
 					return array(

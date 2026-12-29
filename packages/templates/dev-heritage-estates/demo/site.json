@@ -1,0 +1,4833 @@
+{
+  "config": {
+    "$schema": "../../../schema/json-schema/site-config.schema.json",
+    "schemaVersion": 1,
+    "site": {
+      "id": "heritage-estates-demo",
+      "category": "developer",
+      "template": {
+        "id": "dev-heritage-estates",
+        "version": "1.0.0"
+      },
+      "languages": {
+        "default": "ar",
+        "enabled": ["ar", "en"],
+        "digits": "latn"
+      },
+      "domain": null
+    },
+    "brand": {
+      "name": {
+        "en": "Heritage Estates",
+        "ar": "تراث العقارية"
+      },
+      "tagline": {
+        "en": "Fine homes in Saudi Arabia and Mauritius",
+        "ar": "منازل راقية في السعودية وموريشيوس"
+      },
+      "logo": {
+        "light": "media/logo-light.svg",
+        "dark": "media/logo-dark.svg"
+      },
+      "favicon": "media/favicon.svg",
+      "contact": {
+        "phone": "+966500000000",
+        "whatsapp": "+966500000000",
+        "email": "hello@heritage.example",
+        "address": {
+          "en": "Prince Turki Road, Hittin, Riyadh",
+          "ar": "طريق الأمير تركي، حطين، الرياض"
+        },
+        "hours": {
+          "en": "Sun–Thu 9:00–18:00, Sat 10:00–16:00",
+          "ar": "الأحد–الخميس 9:00–18:00، السبت 10:00–16:00"
+        },
+        "social": {
+          "instagram": "https://instagram.com/heritage-estates-demo.example",
+          "x": "https://x.com/heritage_estates_demo_example"
+        }
+      },
+      "licenses": {
+        "fal": "1100000041",
+        "cr": "1010000041"
+      }
+    },
+    "seo": {
+      "title": {
+        "en": "Heritage Estates | Homes in Riyadh, Jeddah and Mauritius",
+        "ar": "تراث العقارية | منازل في الرياض وجدة وموريشيوس"
+      },
+      "description": {
+        "en": "Villas, penthouses and new developments in Saudi Arabia and Mauritius, from a family developer and brokerage.",
+        "ar": "فلل وبنتهاوس ومشاريع جديدة في السعودية وموريشيوس من مطوّر ووسيط عقاري عائلي."
+      },
+      "ogImage": "media/og.jpg"
+    },
+    "forms": {
+      "enquiry": {
+        "purpose": "contact",
+        "title": {
+          "en": "Send an enquiry",
+          "ar": "أرسل استفساراً"
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Full name",
+              "ar": "الاسم الكامل"
+            }
+          },
+          {
+            "name": "phone",
+            "kind": "phone",
+            "required": true,
+            "label": {
+              "en": "Mobile",
+              "ar": "الجوال"
+            },
+            "placeholder": {
+              "en": "+966 5x xxx xxxx",
+              "ar": "‎+966 5x xxx xxxx"
+            }
+          },
+          {
+            "name": "email",
+            "kind": "email",
+            "label": {
+              "en": "Email",
+              "ar": "البريد الإلكتروني"
+            }
+          },
+          {
+            "name": "type",
+            "kind": "select",
+            "optionsFrom": "properties.types",
+            "label": {
+              "en": "Property type",
+              "ar": "نوع العقار"
+            }
+          },
+          {
+            "name": "budget",
+            "kind": "select",
+            "label": {
+              "en": "Budget",
+              "ar": "الميزانية"
+            },
+            "options": [
+              {
+                "value": "under-1m",
+                "label": {
+                  "en": "Under 1 million",
+                  "ar": "أقل من مليون"
+                }
+              },
+              {
+                "value": "1m-3m",
+                "label": {
+                  "en": "1 to 3 million",
+                  "ar": "من 1 إلى 3 ملايين"
+                }
+              },
+              {
+                "value": "3m-7m",
+                "label": {
+                  "en": "3 to 7 million",
+                  "ar": "من 3 إلى 7 ملايين"
+                }
+              },
+              {
+                "value": "7m-15m",
+                "label": {
+                  "en": "7 to 15 million",
+                  "ar": "من 7 إلى 15 مليوناً"
+                }
+              },
+              {
+                "value": "over-15m",
+                "label": {
+                  "en": "Over 15 million",
+                  "ar": "أكثر من 15 مليوناً"
+                }
+              }
+            ]
+          },
+          {
+            "name": "currency",
+            "kind": "select",
+            "label": {
+              "en": "Currency",
+              "ar": "العملة"
+            },
+            "options": [
+              {
+                "value": "SAR",
+                "label": {
+                  "en": "SAR, Saudi riyal",
+                  "ar": "ريال سعودي"
+                }
+              },
+              {
+                "value": "USD",
+                "label": {
+                  "en": "USD, US dollar",
+                  "ar": "دولار أمريكي"
+                }
+              },
+              {
+                "value": "EUR",
+                "label": {
+                  "en": "EUR, euro",
+                  "ar": "يورو"
+                }
+              },
+              {
+                "value": "MUR",
+                "label": {
+                  "en": "MUR, Mauritian rupee",
+                  "ar": "روبية موريشية"
+                }
+              }
+            ]
+          },
+          {
+            "name": "message",
+            "kind": "textarea",
+            "label": {
+              "en": "What are you looking for?",
+              "ar": "ما الذي تبحث عنه؟"
+            }
+          }
+        ],
+        "submitLabel": {
+          "en": "Send enquiry",
+          "ar": "أرسل الاستفسار"
+        },
+        "success": {
+          "en": "Thank you. An adviser will reply within one working day.",
+          "ar": "شكراً لك. سيرد عليك أحد المستشارين خلال يوم عمل."
+        },
+        "consent": {
+          "en": "I agree to be contacted about my enquiry.",
+          "ar": "أوافق على التواصل معي بخصوص استفساري."
+        },
+        "erp": {
+          "category": "buyer",
+          "opportunity_stage": "new",
+          "tag": "contact"
+        }
+      },
+      "register-interest": {
+        "purpose": "register-interest",
+        "title": {
+          "en": "Register your interest",
+          "ar": "سجّل اهتمامك"
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Full name",
+              "ar": "الاسم الكامل"
+            }
+          },
+          {
+            "name": "phone",
+            "kind": "phone",
+            "required": true,
+            "label": {
+              "en": "Mobile",
+              "ar": "الجوال"
+            },
+            "placeholder": {
+              "en": "+966 5x xxx xxxx",
+              "ar": "‎+966 5x xxx xxxx"
+            }
+          },
+          {
+            "name": "email",
+            "kind": "email",
+            "label": {
+              "en": "Email",
+              "ar": "البريد الإلكتروني"
+            }
+          },
+          {
+            "name": "unit_type",
+            "kind": "select",
+            "optionsFrom": "units.types",
+            "label": {
+              "en": "Home type",
+              "ar": "نوع الوحدة"
+            }
+          },
+          {
+            "name": "unit",
+            "kind": "text",
+            "label": {
+              "en": "Unit number (optional)",
+              "ar": "رقم الوحدة (اختياري)"
+            }
+          }
+        ],
+        "submitLabel": {
+          "en": "Register interest",
+          "ar": "سجّل اهتمامك"
+        },
+        "success": {
+          "en": "Thank you. A sales advisor will call you shortly.",
+          "ar": "شكراً لك. سيتواصل معك أحد مستشاري المبيعات قريباً."
+        },
+        "consent": {
+          "en": "I agree to be contacted about Heritage Estates projects.",
+          "ar": "أوافق على التواصل معي بخصوص مشاريع تراث العقارية."
+        },
+        "erp": {
+          "category": "buyer",
+          "opportunity_stage": "interested",
+          "tag": "website"
+        }
+      },
+      "viewing": {
+        "purpose": "viewing",
+        "title": {
+          "en": "Book a viewing",
+          "ar": "احجز معاينة"
+        },
+        "intro": {
+          "en": "Choose a day and we will call to agree the time.",
+          "ar": "اختر اليوم وسنتصل بك للاتفاق على الوقت."
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Full name",
+              "ar": "الاسم الكامل"
+            }
+          },
+          {
+            "name": "phone",
+            "kind": "phone",
+            "required": true,
+            "label": {
+              "en": "Mobile",
+              "ar": "الجوال"
+            },
+            "placeholder": {
+              "en": "+966 5x xxx xxxx",
+              "ar": "‎+966 5x xxx xxxx"
+            }
+          },
+          {
+            "name": "date",
+            "kind": "date",
+            "label": {
+              "en": "Preferred day",
+              "ar": "اليوم المفضل"
+            }
+          }
+        ],
+        "submitLabel": {
+          "en": "Request viewing",
+          "ar": "اطلب المعاينة"
+        },
+        "success": {
+          "en": "Thank you. We will call you to confirm the viewing.",
+          "ar": "شكراً لك. سنتصل بك لتأكيد موعد المعاينة."
+        },
+        "erp": {
+          "category": "buyer",
+          "opportunity_stage": "hot",
+          "tag": "viewing"
+        }
+      },
+      "newsletter": {
+        "purpose": "contact",
+        "title": {
+          "en": "Newsletter",
+          "ar": "النشرة البريدية"
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Name",
+              "ar": "الاسم"
+            }
+          },
+          {
+            "name": "email",
+            "kind": "email",
+            "label": {
+              "en": "Email",
+              "ar": "البريد الإلكتروني"
+            },
+            "required": true
+          }
+        ],
+        "submitLabel": {
+          "en": "Subscribe",
+          "ar": "اشترك"
+        },
+        "success": {
+          "en": "Thank you. The next letter is on its way to you.",
+          "ar": "شكراً لك. ستصلك النشرة القادمة."
+        },
+        "erp": {
+          "category": "buyer",
+          "tag": "newsletter"
+        }
+      }
+    },
+    "pages": {
+      "home": {
+        "sections": [
+          {
+            "uid": "hero",
+            "type": "he-hero",
+            "data": {
+              "slides": [
+                {
+                  "image": "media/hero/dusk.jpg",
+                  "alt": {
+                    "en": "A low white villa with a lit pool under a violet evening sky",
+                    "ar": "فيلا بيضاء منخفضة بمسبح مضاء تحت سماء مسائية بنفسجية"
+                  },
+                  "eyebrow": {
+                    "en": "Riyadh and Diriyah",
+                    "ar": "الرياض والدرعية"
+                  },
+                  "title": {
+                    "en": "Homes worth passing on",
+                    "ar": "منازل تستحق أن تُورَّث"
+                  },
+                  "text": {
+                    "en": "We build, sell and look after fine homes in Saudi Arabia and Mauritius.",
+                    "ar": "نبني المنازل الراقية ونبيعها ونعتني بها في السعودية وموريشيوس."
+                  },
+                  "cta": {
+                    "label": {
+                      "en": "Browse properties",
+                      "ar": "تصفّح العقارات"
+                    },
+                    "href": "/properties"
+                  },
+                  "property": {
+                    "ids": ["dusk-estate"]
+                  }
+                },
+                {
+                  "image": "media/hero/palms.jpg",
+                  "alt": {
+                    "en": "A white residence with timber screens behind tall palms",
+                    "ar": "منزل أبيض بمشربيات خشبية خلف نخيل طويل"
+                  },
+                  "eyebrow": {
+                    "en": "New to the market",
+                    "ar": "جديد في السوق"
+                  },
+                  "title": {
+                    "en": "Shade, water and room for family",
+                    "ar": "ظل وماء ومتسع للعائلة"
+                  },
+                  "text": {
+                    "en": "Villas in north Riyadh planned around the garden and the majlis.",
+                    "ar": "فلل في شمال الرياض صُممت حول الحديقة والمجلس."
+                  },
+                  "cta": {
+                    "label": {
+                      "en": "See villas",
+                      "ar": "شاهد الفلل"
+                    },
+                    "href": "/properties?type=villa"
+                  },
+                  "property": {
+                    "ids": ["palm-court-villa"]
+                  }
+                },
+                {
+                  "image": "media/hero/lagoon.jpg",
+                  "alt": {
+                    "en": "An infinity pool above a blue bay",
+                    "ar": "مسبح لا متناهٍ فوق خليج أزرق"
+                  },
+                  "eyebrow": {
+                    "en": "Mauritius",
+                    "ar": "موريشيوس"
+                  },
+                  "title": {
+                    "en": "A second home on the lagoon",
+                    "ar": "منزلك الثاني على البحيرة"
+                  },
+                  "text": {
+                    "en": "Freehold villas for overseas buyers, with the permit handled for you.",
+                    "ar": "فلل بتملك حر للمشترين من الخارج، ونتولى عنك التصريح."
+                  },
+                  "cta": {
+                    "label": {
+                      "en": "Homes in Mauritius",
+                      "ar": "منازل في موريشيوس"
+                    },
+                    "href": "/properties?city=Mauritius"
+                  },
+                  "property": {
+                    "ids": ["tamarin-infinity-villa"]
+                  }
+                }
+              ],
+              "rating": 4.9,
+              "ratingText": {
+                "en": "from 320 client reviews",
+                "ar": "من 320 تقييماً من عملائنا"
+              },
+              "autoplay": 7,
+              "showSearch": true
+            }
+          },
+          {
+            "uid": "services",
+            "type": "he-services",
+            "data": {
+              "eyebrow": {
+                "en": "Services",
+                "ar": "خدماتنا"
+              },
+              "title": {
+                "en": "What We Offer?",
+                "ar": "ماذا نقدّم؟"
+              },
+              "intro": {
+                "en": "One firm for the search, the purchase and the years after it.",
+                "ar": "شركة واحدة للبحث والشراء والسنوات التي تليه."
+              },
+              "image": "media/about/home.jpg",
+              "alt": {
+                "en": "A timber pool deck with lanterns at sunset",
+                "ar": "منصة مسبح خشبية بفوانيس عند الغروب"
+              },
+              "items": [
+                {
+                  "title": {
+                    "en": "Buying and selling homes",
+                    "ar": "شراء المنازل وبيعها"
+                  },
+                  "text": {
+                    "en": "We visit every home before we list it, agree a fair price from recent sales and stay with you until the deed is signed.",
+                    "ar": "نزور كل منزل قبل عرضه، ونتفق على سعر عادل بناءً على الصفقات الأخيرة، ونبقى معك حتى إفراغ الصك."
+                  },
+                  "cta": {
+                    "label": {
+                      "en": "Browse properties",
+                      "ar": "تصفّح العقارات"
+                    },
+                    "href": "/properties"
+                  }
+                },
+                {
+                  "title": {
+                    "en": "Our own developments",
+                    "ar": "مشاريعنا"
+                  },
+                  "text": {
+                    "en": "Five projects from Riyadh to Tamarin Bay, each with payment plans held in escrow and monthly progress updates.",
+                    "ar": "خمسة مشاريع من الرياض إلى خليج تامارين، بخطط سداد في حساب ضمان وتحديثات شهرية للتقدم."
+                  },
+                  "cta": {
+                    "label": {
+                      "en": "See projects",
+                      "ar": "شاهد المشاريع"
+                    },
+                    "href": "/projects"
+                  }
+                },
+                {
+                  "title": {
+                    "en": "Letting and management",
+                    "ar": "التأجير وإدارة الأملاك"
+                  },
+                  "text": {
+                    "en": "We find the tenant, register the contract on Ejar and take care of repairs. You get one statement a month.",
+                    "ar": "نجد المستأجر ونوثق العقد في إيجار ونتولى الصيانة. وتصلك كشوفات شهرية واضحة."
+                  },
+                  "cta": {
+                    "label": {
+                      "en": "Ask about letting",
+                      "ar": "اسأل عن التأجير"
+                    },
+                    "href": "/contact"
+                  }
+                },
+                {
+                  "title": {
+                    "en": "Buying in Mauritius",
+                    "ar": "الشراء في موريشيوس"
+                  },
+                  "text": {
+                    "en": "Our office in Tamarin handles the residence permit, the notary and the bank, in Arabic, English or French.",
+                    "ar": "يتولى مكتبنا في تامارين تصريح الإقامة والتوثيق والبنك، بالعربية أو الإنجليزية أو الفرنسية."
+                  },
+                  "cta": {
+                    "label": {
+                      "en": "Meet the team",
+                      "ar": "تعرّف على الفريق"
+                    },
+                    "href": "/about"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "featured",
+            "type": "he-featured",
+            "data": {
+              "eyebrow": {
+                "en": "Chosen this month",
+                "ar": "مختارات الشهر"
+              },
+              "title": {
+                "en": "Featured Properties",
+                "ar": "عقارات مميزة"
+              },
+              "source": {
+                "filter": {
+                  "featured": true
+                },
+                "limit": 6
+              },
+              "cta": {
+                "label": {
+                  "en": "View all properties",
+                  "ar": "عرض جميع العقارات"
+                },
+                "href": "/properties"
+              }
+            }
+          },
+          {
+            "uid": "agents",
+            "type": "he-agents",
+            "data": {
+              "eyebrow": {
+                "en": "Our people",
+                "ar": "فريقنا"
+              },
+              "title": {
+                "en": "Meet Our Expert Agents",
+                "ar": "تعرّف على مستشارينا"
+              },
+              "intro": {
+                "en": "Each adviser knows a few districts well.",
+                "ar": "كل مستشار يعرف أحياءه معرفة وثيقة."
+              },
+              "layout": "cards",
+              "people": [
+                {
+                  "photo": "media/team/1.jpg",
+                  "name": {
+                    "en": "Abdulrahman Al Faris",
+                    "ar": "عبدالرحمن الفارس"
+                  },
+                  "role": {
+                    "en": "Founder and chairman",
+                    "ar": "المؤسس ورئيس مجلس الإدارة"
+                  },
+                  "languages": {
+                    "en": "Arabic, English",
+                    "ar": "العربية والإنجليزية"
+                  },
+                  "phone": {
+                    "label": "+966 50 000 0001",
+                    "href": "tel:+966500000001"
+                  },
+                  "email": {
+                    "label": "faris@heritage.example",
+                    "href": "mailto:faris@heritage.example"
+                  }
+                },
+                {
+                  "photo": "media/team/2.jpg",
+                  "name": {
+                    "en": "Leen Haddad",
+                    "ar": "لين حداد"
+                  },
+                  "role": {
+                    "en": "Private homes, Riyadh and Diriyah",
+                    "ar": "المنازل الخاصة، الرياض والدرعية"
+                  },
+                  "languages": {
+                    "en": "Arabic, English, French",
+                    "ar": "العربية والإنجليزية والفرنسية"
+                  },
+                  "phone": {
+                    "label": "+966 50 000 0002",
+                    "href": "tel:+966500000002"
+                  },
+                  "email": {
+                    "label": "leen@heritage.example",
+                    "href": "mailto:leen@heritage.example"
+                  }
+                },
+                {
+                  "photo": "media/team/3.jpg",
+                  "name": {
+                    "en": "Yousef Karam",
+                    "ar": "يوسف كرم"
+                  },
+                  "role": {
+                    "en": "Coastal homes, Jeddah and Al Khobar",
+                    "ar": "المنازل الساحلية، جدة والخبر"
+                  },
+                  "languages": {
+                    "en": "Arabic, English",
+                    "ar": "العربية والإنجليزية"
+                  },
+                  "phone": {
+                    "label": "+966 50 000 0003",
+                    "href": "tel:+966500000003"
+                  },
+                  "email": {
+                    "label": "yousef@heritage.example",
+                    "href": "mailto:yousef@heritage.example"
+                  }
+                },
+                {
+                  "photo": "media/team/4.jpg",
+                  "name": {
+                    "en": "Maya Ramgoolam",
+                    "ar": "مايا رامغولام"
+                  },
+                  "role": {
+                    "en": "Mauritius and overseas buyers",
+                    "ar": "موريشيوس والمشترون من الخارج"
+                  },
+                  "languages": {
+                    "en": "English, French, Creole",
+                    "ar": "الإنجليزية والفرنسية والكريولية"
+                  },
+                  "phone": {
+                    "label": "+230 5000 0004",
+                    "href": "tel:+23050000004"
+                  },
+                  "email": {
+                    "label": "maya@heritage.example",
+                    "href": "mailto:maya@heritage.example"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "cta",
+            "type": "cta-banner",
+            "data": {
+              "title": {
+                "en": "Ready to Find Your Dream Property?",
+                "ar": "هل أنت مستعد للعثور على عقار أحلامك؟"
+              },
+              "text": {
+                "en": "Tell us how you want to live and an adviser will send a shortlist within two days.",
+                "ar": "أخبرنا كيف تريد أن تعيش، وسيرسل لك أحد المستشارين قائمة مختارة خلال يومين."
+              },
+              "cta": {
+                "label": {
+                  "en": "Talk to an adviser",
+                  "ar": "تحدث إلى مستشار"
+                },
+                "href": "/contact"
+              },
+              "secondaryCta": {
+                "label": {
+                  "en": "Browse properties",
+                  "ar": "تصفّح العقارات"
+                },
+                "href": "/properties"
+              }
+            }
+          },
+          {
+            "uid": "footer",
+            "type": "he-footer",
+            "data": {
+              "newsletterTitle": {
+                "en": "New homes, once a month",
+                "ar": "منازل جديدة، مرة كل شهر"
+              },
+              "newsletterText": {
+                "en": "A short letter with the month’s new listings and project launches.",
+                "ar": "رسالة قصيرة بأحدث العقارات وإطلاقات المشاريع خلال الشهر."
+              },
+              "form": "newsletter",
+              "peopleTitle": {
+                "en": "Speak to our team",
+                "ar": "تحدث إلى فريقنا"
+              },
+              "people": [
+                {
+                  "name": {
+                    "en": "Leen Haddad",
+                    "ar": "لين حداد"
+                  },
+                  "role": {
+                    "en": "Private homes, Riyadh and Diriyah",
+                    "ar": "المنازل الخاصة، الرياض والدرعية"
+                  },
+                  "phone": {
+                    "label": "+966 50 000 0002",
+                    "href": "tel:+966500000002"
+                  }
+                },
+                {
+                  "name": {
+                    "en": "Yousef Karam",
+                    "ar": "يوسف كرم"
+                  },
+                  "role": {
+                    "en": "Coastal homes, Jeddah and Al Khobar",
+                    "ar": "المنازل الساحلية، جدة والخبر"
+                  },
+                  "phone": {
+                    "label": "+966 50 000 0003",
+                    "href": "tel:+966500000003"
+                  }
+                },
+                {
+                  "name": {
+                    "en": "Maya Ramgoolam",
+                    "ar": "مايا رامغولام"
+                  },
+                  "role": {
+                    "en": "Mauritius and overseas buyers",
+                    "ar": "موريشيوس والمشترون من الخارج"
+                  },
+                  "phone": {
+                    "label": "+230 5000 0004",
+                    "href": "tel:+23050000004"
+                  }
+                }
+              ],
+              "regionsTitle": {
+                "en": "Homes by region",
+                "ar": "المنازل حسب المنطقة"
+              },
+              "regions": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "Riyadh",
+                      "ar": "الرياض"
+                    },
+                    "href": "/properties?city=Riyadh"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Diriyah",
+                      "ar": "الدرعية"
+                    },
+                    "href": "/properties?city=Diriyah"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Jeddah",
+                      "ar": "جدة"
+                    },
+                    "href": "/properties?city=Jeddah"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Al Khobar",
+                      "ar": "الخبر"
+                    },
+                    "href": "/properties?city=Al%20Khobar"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Mauritius",
+                      "ar": "موريشيوس"
+                    },
+                    "href": "/properties?city=Mauritius"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "listings": {
+        "seo": {
+          "title": {
+            "en": "Properties for sale and rent",
+            "ar": "عقارات للبيع والإيجار"
+          },
+          "description": {
+            "en": "Villas, penthouses and apartments in Riyadh, Diriyah, Jeddah, Al Khobar and Mauritius.",
+            "ar": "فلل وبنتهاوس وشقق في الرياض والدرعية وجدة والخبر وموريشيوس."
+          }
+        },
+        "sections": [
+          {
+            "uid": "listings-hero",
+            "type": "page-hero",
+            "data": {
+              "title": {
+                "en": "Properties",
+                "ar": "العقارات"
+              },
+              "intro": {
+                "en": "Homes we have visited ourselves, in five places we know well.",
+                "ar": "منازل زرناها بأنفسنا، في خمسة أماكن نعرفها جيداً."
+              },
+              "image": "media/pages/listings.jpg"
+            }
+          },
+          {
+            "uid": "results",
+            "type": "listings-grid",
+            "data": {
+              "title": {
+                "en": "Find your home",
+                "ar": "ابحث عن منزلك"
+              },
+              "source": {},
+              "filters": true,
+              "layout": "grid"
+            }
+          },
+          {
+            "uid": "cta",
+            "type": "cta-banner",
+            "data": {
+              "title": {
+                "en": "Ready to Find Your Dream Property?",
+                "ar": "هل أنت مستعد للعثور على عقار أحلامك؟"
+              },
+              "text": {
+                "en": "Tell us how you want to live and an adviser will send a shortlist within two days.",
+                "ar": "أخبرنا كيف تريد أن تعيش، وسيرسل لك أحد المستشارين قائمة مختارة خلال يومين."
+              },
+              "cta": {
+                "label": {
+                  "en": "Talk to an adviser",
+                  "ar": "تحدث إلى مستشار"
+                },
+                "href": "/contact"
+              },
+              "secondaryCta": {
+                "label": {
+                  "en": "Browse properties",
+                  "ar": "تصفّح العقارات"
+                },
+                "href": "/properties"
+              },
+              "image": "media/listings/courtyard.jpg"
+            }
+          },
+          {
+            "uid": "footer",
+            "type": "he-footer",
+            "data": {
+              "newsletterTitle": {
+                "en": "New homes, once a month",
+                "ar": "منازل جديدة، مرة كل شهر"
+              },
+              "newsletterText": {
+                "en": "A short letter with the month’s new listings and project launches.",
+                "ar": "رسالة قصيرة بأحدث العقارات وإطلاقات المشاريع خلال الشهر."
+              },
+              "form": "newsletter",
+              "peopleTitle": {
+                "en": "Speak to our team",
+                "ar": "تحدث إلى فريقنا"
+              },
+              "people": [
+                {
+                  "name": {
+                    "en": "Leen Haddad",
+                    "ar": "لين حداد"
+                  },
+                  "role": {
+                    "en": "Private homes, Riyadh and Diriyah",
+                    "ar": "المنازل الخاصة، الرياض والدرعية"
+                  },
+                  "phone": {
+                    "label": "+966 50 000 0002",
+                    "href": "tel:+966500000002"
+                  }
+                },
+                {
+                  "name": {
+                    "en": "Yousef Karam",
+                    "ar": "يوسف كرم"
+                  },
+                  "role": {
+                    "en": "Coastal homes, Jeddah and Al Khobar",
+                    "ar": "المنازل الساحلية، جدة والخبر"
+                  },
+                  "phone": {
+                    "label": "+966 50 000 0003",
+                    "href": "tel:+966500000003"
+                  }
+                },
+                {
+                  "name": {
+                    "en": "Maya Ramgoolam",
+                    "ar": "مايا رامغولام"
+                  },
+                  "role": {
+                    "en": "Mauritius and overseas buyers",
+                    "ar": "موريشيوس والمشترون من الخارج"
+                  },
+                  "phone": {
+                    "label": "+230 5000 0004",
+                    "href": "tel:+23050000004"
+                  }
+                }
+              ],
+              "regionsTitle": {
+                "en": "Homes by region",
+                "ar": "المنازل حسب المنطقة"
+              },
+              "regions": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "Riyadh",
+                      "ar": "الرياض"
+                    },
+                    "href": "/properties?city=Riyadh"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Diriyah",
+                      "ar": "الدرعية"
+                    },
+                    "href": "/properties?city=Diriyah"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Jeddah",
+                      "ar": "جدة"
+                    },
+                    "href": "/properties?city=Jeddah"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Al Khobar",
+                      "ar": "الخبر"
+                    },
+                    "href": "/properties?city=Al%20Khobar"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Mauritius",
+                      "ar": "موريشيوس"
+                    },
+                    "href": "/properties?city=Mauritius"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "property": {
+        "sections": [
+          {
+            "uid": "property-hero",
+            "type": "property-hero",
+            "data": {
+              "cta": {
+                "label": {
+                  "en": "Book a viewing",
+                  "ar": "احجز معاينة"
+                },
+                "href": "#viewing"
+              }
+            }
+          },
+          {
+            "uid": "details",
+            "type": "property-details",
+            "data": {
+              "form": "viewing",
+              "showMap": true
+            }
+          },
+          {
+            "uid": "similar",
+            "type": "he-featured",
+            "data": {
+              "title": {
+                "en": "More homes to see",
+                "ar": "منازل أخرى"
+              },
+              "source": {
+                "filter": {
+                  "status": "available"
+                },
+                "sort": "featured",
+                "limit": 6
+              },
+              "cta": {
+                "label": {
+                  "en": "View all properties",
+                  "ar": "عرض جميع العقارات"
+                },
+                "href": "/properties"
+              }
+            }
+          },
+          {
+            "uid": "footer",
+            "type": "he-footer",
+            "data": {
+              "newsletterTitle": {
+                "en": "New homes, once a month",
+                "ar": "منازل جديدة، مرة كل شهر"
+              },
+              "newsletterText": {
+                "en": "A short letter with the month’s new listings and project launches.",
+                "ar": "رسالة قصيرة بأحدث العقارات وإطلاقات المشاريع خلال الشهر."
+              },
+              "form": "newsletter",
+              "peopleTitle": {
+                "en": "Speak to our team",
+                "ar": "تحدث إلى فريقنا"
+              },
+              "people": [
+                {
+                  "name": {
+                    "en": "Leen Haddad",
+                    "ar": "لين حداد"
+                  },
+                  "role": {
+                    "en": "Private homes, Riyadh and Diriyah",
+                    "ar": "المنازل الخاصة، الرياض والدرعية"
+                  },
+                  "phone": {
+                    "label": "+966 50 000 0002",
+                    "href": "tel:+966500000002"
+                  }
+                },
+                {
+                  "name": {
+                    "en": "Yousef Karam",
+                    "ar": "يوسف كرم"
+                  },
+                  "role": {
+                    "en": "Coastal homes, Jeddah and Al Khobar",
+                    "ar": "المنازل الساحلية، جدة والخبر"
+                  },
+                  "phone": {
+                    "label": "+966 50 000 0003",
+                    "href": "tel:+966500000003"
+                  }
+                },
+                {
+                  "name": {
+                    "en": "Maya Ramgoolam",
+                    "ar": "مايا رامغولام"
+                  },
+                  "role": {
+                    "en": "Mauritius and overseas buyers",
+                    "ar": "موريشيوس والمشترون من الخارج"
+                  },
+                  "phone": {
+                    "label": "+230 5000 0004",
+                    "href": "tel:+23050000004"
+                  }
+                }
+              ],
+              "regionsTitle": {
+                "en": "Homes by region",
+                "ar": "المنازل حسب المنطقة"
+              },
+              "regions": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "Riyadh",
+                      "ar": "الرياض"
+                    },
+                    "href": "/properties?city=Riyadh"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Diriyah",
+                      "ar": "الدرعية"
+                    },
+                    "href": "/properties?city=Diriyah"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Jeddah",
+                      "ar": "جدة"
+                    },
+                    "href": "/properties?city=Jeddah"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Al Khobar",
+                      "ar": "الخبر"
+                    },
+                    "href": "/properties?city=Al%20Khobar"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Mauritius",
+                      "ar": "موريشيوس"
+                    },
+                    "href": "/properties?city=Mauritius"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "projects": {
+        "seo": {
+          "title": {
+            "en": "Projects",
+            "ar": "المشاريع"
+          },
+          "description": {
+            "en": "Five Heritage Estates developments in Saudi Arabia and Mauritius, with live unit availability.",
+            "ar": "خمسة مشاريع من تراث العقارية في السعودية وموريشيوس، مع الوحدات المتاحة أولاً بأول."
+          }
+        },
+        "sections": [
+          {
+            "uid": "projects-hero",
+            "type": "page-hero",
+            "data": {
+              "title": {
+                "en": "Projects",
+                "ar": "المشاريع"
+              },
+              "intro": {
+                "en": "Buildings we plan, build and still answer for years later.",
+                "ar": "مبانٍ نخططها ونبنيها ونبقى مسؤولين عنها بعد سنوات."
+              },
+              "image": "media/pages/projects.jpg"
+            }
+          },
+          {
+            "uid": "projects",
+            "type": "projects-grid",
+            "data": {
+              "source": {},
+              "layout": "grid"
+            }
+          },
+          {
+            "uid": "numbers",
+            "type": "stats",
+            "data": {
+              "items": [
+                {
+                  "value": 5,
+                  "suffix": "",
+                  "label": {
+                    "en": "Projects",
+                    "ar": "مشاريع"
+                  }
+                },
+                {
+                  "value": 1240,
+                  "suffix": "",
+                  "label": {
+                    "en": "Homes delivered",
+                    "ar": "منزل تم تسليمه"
+                  }
+                },
+                {
+                  "value": 98,
+                  "suffix": "%",
+                  "label": {
+                    "en": "Handed over on time",
+                    "ar": "سُلّمت في موعدها"
+                  }
+                },
+                {
+                  "value": 10,
+                  "suffix": "",
+                  "label": {
+                    "en": "Years of structural warranty",
+                    "ar": "سنوات ضمان على الهيكل"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "cta",
+            "type": "cta-banner",
+            "data": {
+              "title": {
+                "en": "Ready to Find Your Dream Property?",
+                "ar": "هل أنت مستعد للعثور على عقار أحلامك؟"
+              },
+              "text": {
+                "en": "Tell us how you want to live and an adviser will send a shortlist within two days.",
+                "ar": "أخبرنا كيف تريد أن تعيش، وسيرسل لك أحد المستشارين قائمة مختارة خلال يومين."
+              },
+              "cta": {
+                "label": {
+                  "en": "Talk to an adviser",
+                  "ar": "تحدث إلى مستشار"
+                },
+                "href": "/contact"
+              },
+              "secondaryCta": {
+                "label": {
+                  "en": "Browse properties",
+                  "ar": "تصفّح العقارات"
+                },
+                "href": "/properties"
+              },
+              "image": "media/interiors/gallery.jpg"
+            }
+          },
+          {
+            "uid": "footer",
+            "type": "he-footer",
+            "data": {
+              "newsletterTitle": {
+                "en": "New homes, once a month",
+                "ar": "منازل جديدة، مرة كل شهر"
+              },
+              "newsletterText": {
+                "en": "A short letter with the month’s new listings and project launches.",
+                "ar": "رسالة قصيرة بأحدث العقارات وإطلاقات المشاريع خلال الشهر."
+              },
+              "form": "newsletter",
+              "peopleTitle": {
+                "en": "Speak to our team",
+                "ar": "تحدث إلى فريقنا"
+              },
+              "people": [
+                {
+                  "name": {
+                    "en": "Leen Haddad",
+                    "ar": "لين حداد"
+                  },
+                  "role": {
+                    "en": "Private homes, Riyadh and Diriyah",
+                    "ar": "المنازل الخاصة، الرياض والدرعية"
+                  },
+                  "phone": {
+                    "label": "+966 50 000 0002",
+                    "href": "tel:+966500000002"
+                  }
+                },
+                {
+                  "name": {
+                    "en": "Yousef Karam",
+                    "ar": "يوسف كرم"
+                  },
+                  "role": {
+                    "en": "Coastal homes, Jeddah and Al Khobar",
+                    "ar": "المنازل الساحلية، جدة والخبر"
+                  },
+                  "phone": {
+                    "label": "+966 50 000 0003",
+                    "href": "tel:+966500000003"
+                  }
+                },
+                {
+                  "name": {
+                    "en": "Maya Ramgoolam",
+                    "ar": "مايا رامغولام"
+                  },
+                  "role": {
+                    "en": "Mauritius and overseas buyers",
+                    "ar": "موريشيوس والمشترون من الخارج"
+                  },
+                  "phone": {
+                    "label": "+230 5000 0004",
+                    "href": "tel:+23050000004"
+                  }
+                }
+              ],
+              "regionsTitle": {
+                "en": "Homes by region",
+                "ar": "المنازل حسب المنطقة"
+              },
+              "regions": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "Riyadh",
+                      "ar": "الرياض"
+                    },
+                    "href": "/properties?city=Riyadh"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Diriyah",
+                      "ar": "الدرعية"
+                    },
+                    "href": "/properties?city=Diriyah"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Jeddah",
+                      "ar": "جدة"
+                    },
+                    "href": "/properties?city=Jeddah"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Al Khobar",
+                      "ar": "الخبر"
+                    },
+                    "href": "/properties?city=Al%20Khobar"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Mauritius",
+                      "ar": "موريشيوس"
+                    },
+                    "href": "/properties?city=Mauritius"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "project": {
+        "sections": [
+          {
+            "uid": "project-hero",
+            "type": "he-project-hero",
+            "data": {
+              "cta": {
+                "label": {
+                  "en": "Register interest",
+                  "ar": "سجّل اهتمامك"
+                },
+                "href": "#register"
+              },
+              "cta2": {
+                "label": {
+                  "en": "See available units",
+                  "ar": "اعرض الوحدات المتاحة"
+                },
+                "href": "#availability"
+              }
+            }
+          },
+          {
+            "uid": "about",
+            "type": "he-project-about",
+            "data": {
+              "title": {
+                "en": "About This Development",
+                "ar": "عن هذا المشروع"
+              },
+              "cardTitle": {
+                "en": "Development details",
+                "ar": "تفاصيل المشروع"
+              },
+              "facts": [
+                {
+                  "label": {
+                    "en": "Ownership",
+                    "ar": "الملكية"
+                  },
+                  "value": {
+                    "en": "Freehold",
+                    "ar": "تملك حر"
+                  }
+                },
+                {
+                  "label": {
+                    "en": "Payments",
+                    "ar": "الدفعات"
+                  },
+                  "value": {
+                    "en": "Held in escrow",
+                    "ar": "في حساب ضمان"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "availability",
+            "type": "he-availability",
+            "data": {
+              "title": {
+                "en": "Unit Availability",
+                "ar": "توفّر الوحدات"
+              },
+              "unitsTitle": {
+                "en": "Available Units",
+                "ar": "الوحدات المتاحة"
+              },
+              "unitsText": {
+                "en": "Choose a home and we will hold it for 48 hours while you decide.",
+                "ar": "اختر وحدة وسنحجزها لك 48 ساعة حتى تقرر."
+              },
+              "buttonLabel": {
+                "en": "Register interest",
+                "ar": "سجّل اهتمامك"
+              }
+            }
+          },
+          {
+            "uid": "gallery",
+            "type": "project-gallery",
+            "data": {
+              "title": {
+                "en": "Gallery",
+                "ar": "معرض الصور"
+              }
+            }
+          },
+          {
+            "uid": "timeline",
+            "type": "he-timeline",
+            "data": {
+              "title": {
+                "en": "Construction timeline",
+                "ar": "الجدول الزمني للبناء"
+              }
+            }
+          },
+          {
+            "uid": "location",
+            "type": "he-location",
+            "data": {
+              "title": {
+                "en": "Location",
+                "ar": "الموقع"
+              }
+            }
+          },
+          {
+            "uid": "register",
+            "type": "lead-form",
+            "data": {
+              "title": {
+                "en": "Register Interest",
+                "ar": "سجّل اهتمامك"
+              },
+              "intro": {
+                "en": "We will call to answer questions, send the price list and arrange a visit to the show home.",
+                "ar": "سنتصل بك للإجابة عن أسئلتك وإرسال قائمة الأسعار وترتيب زيارة للوحدة النموذجية."
+              },
+              "form": "register-interest",
+              "showContact": true
+            }
+          },
+          {
+            "uid": "agents",
+            "type": "he-agents",
+            "data": {
+              "eyebrow": {
+                "en": "Our people",
+                "ar": "فريقنا"
+              },
+              "title": {
+                "en": "Your advisers for this project",
+                "ar": "مستشاروك لهذا المشروع"
+              },
+              "layout": "strip",
+              "people": [
+                {
+                  "photo": "media/team/2.jpg",
+                  "name": {
+                    "en": "Leen Haddad",
+                    "ar": "لين حداد"
+                  },
+                  "role": {
+                    "en": "Private homes, Riyadh and Diriyah",
+                    "ar": "المنازل الخاصة، الرياض والدرعية"
+                  },
+                  "languages": {
+                    "en": "Arabic, English, French",
+                    "ar": "العربية والإنجليزية والفرنسية"
+                  },
+                  "phone": {
+                    "label": "+966 50 000 0002",
+                    "href": "tel:+966500000002"
+                  },
+                  "email": {
+                    "label": "leen@heritage.example",
+                    "href": "mailto:leen@heritage.example"
+                  }
+                },
+                {
+                  "photo": "media/team/3.jpg",
+                  "name": {
+                    "en": "Yousef Karam",
+                    "ar": "يوسف كرم"
+                  },
+                  "role": {
+                    "en": "Coastal homes, Jeddah and Al Khobar",
+                    "ar": "المنازل الساحلية، جدة والخبر"
+                  },
+                  "languages": {
+                    "en": "Arabic, English",
+                    "ar": "العربية والإنجليزية"
+                  },
+                  "phone": {
+                    "label": "+966 50 000 0003",
+                    "href": "tel:+966500000003"
+                  },
+                  "email": {
+                    "label": "yousef@heritage.example",
+                    "href": "mailto:yousef@heritage.example"
+                  }
+                },
+                {
+                  "photo": "media/team/4.jpg",
+                  "name": {
+                    "en": "Maya Ramgoolam",
+                    "ar": "مايا رامغولام"
+                  },
+                  "role": {
+                    "en": "Mauritius and overseas buyers",
+                    "ar": "موريشيوس والمشترون من الخارج"
+                  },
+                  "languages": {
+                    "en": "English, French, Creole",
+                    "ar": "الإنجليزية والفرنسية والكريولية"
+                  },
+                  "phone": {
+                    "label": "+230 5000 0004",
+                    "href": "tel:+23050000004"
+                  },
+                  "email": {
+                    "label": "maya@heritage.example",
+                    "href": "mailto:maya@heritage.example"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "footer",
+            "type": "he-footer",
+            "data": {
+              "newsletterTitle": {
+                "en": "New homes, once a month",
+                "ar": "منازل جديدة، مرة كل شهر"
+              },
+              "newsletterText": {
+                "en": "A short letter with the month’s new listings and project launches.",
+                "ar": "رسالة قصيرة بأحدث العقارات وإطلاقات المشاريع خلال الشهر."
+              },
+              "form": "newsletter",
+              "peopleTitle": {
+                "en": "Speak to our team",
+                "ar": "تحدث إلى فريقنا"
+              },
+              "people": [
+                {
+                  "name": {
+                    "en": "Leen Haddad",
+                    "ar": "لين حداد"
+                  },
+                  "role": {
+                    "en": "Private homes, Riyadh and Diriyah",
+                    "ar": "المنازل الخاصة، الرياض والدرعية"
+                  },
+                  "phone": {
+                    "label": "+966 50 000 0002",
+                    "href": "tel:+966500000002"
+                  }
+                },
+                {
+                  "name": {
+                    "en": "Yousef Karam",
+                    "ar": "يوسف كرم"
+                  },
+                  "role": {
+                    "en": "Coastal homes, Jeddah and Al Khobar",
+                    "ar": "المنازل الساحلية، جدة والخبر"
+                  },
+                  "phone": {
+                    "label": "+966 50 000 0003",
+                    "href": "tel:+966500000003"
+                  }
+                },
+                {
+                  "name": {
+                    "en": "Maya Ramgoolam",
+                    "ar": "مايا رامغولام"
+                  },
+                  "role": {
+                    "en": "Mauritius and overseas buyers",
+                    "ar": "موريشيوس والمشترون من الخارج"
+                  },
+                  "phone": {
+                    "label": "+230 5000 0004",
+                    "href": "tel:+23050000004"
+                  }
+                }
+              ],
+              "regionsTitle": {
+                "en": "Homes by region",
+                "ar": "المنازل حسب المنطقة"
+              },
+              "regions": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "Riyadh",
+                      "ar": "الرياض"
+                    },
+                    "href": "/properties?city=Riyadh"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Diriyah",
+                      "ar": "الدرعية"
+                    },
+                    "href": "/properties?city=Diriyah"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Jeddah",
+                      "ar": "جدة"
+                    },
+                    "href": "/properties?city=Jeddah"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Al Khobar",
+                      "ar": "الخبر"
+                    },
+                    "href": "/properties?city=Al%20Khobar"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Mauritius",
+                      "ar": "موريشيوس"
+                    },
+                    "href": "/properties?city=Mauritius"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "about": {
+        "seo": {
+          "title": {
+            "en": "About us",
+            "ar": "من نحن"
+          },
+          "description": {
+            "en": "A family firm building and selling fine homes since 1998, from Riyadh to Mauritius.",
+            "ar": "شركة عائلية تبني المنازل الراقية وتبيعها منذ 1998، من الرياض إلى موريشيوس."
+          }
+        },
+        "sections": [
+          {
+            "uid": "about-hero",
+            "type": "page-hero",
+            "data": {
+              "title": {
+                "en": "About Heritage Estates",
+                "ar": "عن تراث العقارية"
+              },
+              "intro": {
+                "en": "A family firm that has built and sold homes since 1998.",
+                "ar": "شركة عائلية تبني المنازل وتبيعها منذ 1998."
+              },
+              "image": "media/pages/about.jpg"
+            }
+          },
+          {
+            "uid": "story",
+            "type": "about-split",
+            "data": {
+              "title": {
+                "en": "We began with one street in Riyadh",
+                "ar": "بدأنا بشارع واحد في الرياض"
+              },
+              "body": {
+                "en": "Our first eleven houses stand on a single street in Al Malqa. Nine are still owned by the families who bought them.\n\nThat is how we judge the work: whether people keep a home, and whether their children want it.",
+                "ar": "منازلنا الأولى أحد عشر منزلاً في شارع واحد بالملقا. وما زالت تسعة منها ملكاً للعائلات التي اشترتها.\n\nبهذا نقيس عملنا: أن يتمسك الناس بمنازلهم، وأن يرغب فيها أبناؤهم."
+              },
+              "image": "media/interiors/warm.jpg",
+              "imageSide": "end",
+              "cta": {
+                "label": {
+                  "en": "See our projects",
+                  "ar": "شاهد مشاريعنا"
+                },
+                "href": "/projects"
+              }
+            }
+          },
+          {
+            "uid": "leadership",
+            "type": "he-leader",
+            "data": {
+              "title": {
+                "en": "Leadership",
+                "ar": "القيادة"
+              },
+              "photo": "media/team/1.jpg",
+              "name": {
+                "en": "Abdulrahman Al Faris",
+                "ar": "عبدالرحمن الفارس"
+              },
+              "role": {
+                "en": "Founder and chairman",
+                "ar": "المؤسس ورئيس مجلس الإدارة"
+              },
+              "quote": {
+                "en": "I ask one question of every plan: would I give this house to my daughter?",
+                "ar": "أسأل عن كل مخطط سؤالاً واحداً: هل أعطي هذا المنزل لابنتي؟"
+              },
+              "bio": {
+                "en": "Abdulrahman trained as a civil engineer and spent twelve years on building sites before he founded the firm. He still walks every project once a week.",
+                "ar": "درس عبدالرحمن الهندسة المدنية وأمضى اثني عشر عاماً في مواقع البناء قبل أن يؤسس الشركة. وما زال يتفقد كل مشروع مرة في الأسبوع."
+              }
+            }
+          },
+          {
+            "uid": "apart",
+            "type": "he-pillars",
+            "data": {
+              "title": {
+                "en": "What Sets Us Apart",
+                "ar": "ما يميّزنا"
+              },
+              "items": [
+                {
+                  "icon": "key",
+                  "title": {
+                    "en": "We build what we sell",
+                    "ar": "نبني ما نبيع"
+                  },
+                  "text": {
+                    "en": "Our advisers can ask the engineer, because the engineer works down the corridor.",
+                    "ar": "يستطيع مستشارونا سؤال المهندس مباشرة، فمكتبه في الممر نفسه."
+                  }
+                },
+                {
+                  "icon": "chart",
+                  "title": {
+                    "en": "Prices you can check",
+                    "ar": "أسعار يمكنك التحقق منها"
+                  },
+                  "text": {
+                    "en": "Every valuation lists the recent sales it is based on, with dates and areas.",
+                    "ar": "يذكر كل تقييم الصفقات الأخيرة التي بُني عليها، بتواريخها ومساحاتها."
+                  }
+                },
+                {
+                  "icon": "building",
+                  "title": {
+                    "en": "Ten years of cover",
+                    "ar": "ضمان لعشر سنوات"
+                  },
+                  "text": {
+                    "en": "The structure of every home we build is covered for ten years after handover.",
+                    "ar": "هيكل كل منزل نبنيه مضمون عشر سنوات بعد التسليم."
+                  }
+                },
+                {
+                  "icon": "map",
+                  "title": {
+                    "en": "At home in two countries",
+                    "ar": "حضور في بلدين"
+                  },
+                  "text": {
+                    "en": "Offices in Riyadh, Jeddah and Tamarin, and advisers in four languages.",
+                    "ar": "مكاتب في الرياض وجدة وتامارين، ومستشارون بأربع لغات."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "numbers",
+            "type": "stats",
+            "data": {
+              "items": [
+                {
+                  "value": 28,
+                  "suffix": "",
+                  "label": {
+                    "en": "Years in business",
+                    "ar": "عاماً من العمل"
+                  }
+                },
+                {
+                  "value": 1240,
+                  "suffix": "",
+                  "label": {
+                    "en": "Homes delivered",
+                    "ar": "منزل تم تسليمه"
+                  }
+                },
+                {
+                  "value": 3,
+                  "suffix": "",
+                  "label": {
+                    "en": "Offices",
+                    "ar": "مكاتب"
+                  }
+                },
+                {
+                  "value": 64,
+                  "suffix": "%",
+                  "label": {
+                    "en": "Clients who come back or refer",
+                    "ar": "من العملاء يعودون أو يرشحوننا"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "places",
+            "type": "he-locations",
+            "data": {
+              "title": {
+                "en": "Where we work",
+                "ar": "أين نعمل"
+              },
+              "items": [
+                {
+                  "image": "media/locations/riyadh.jpg",
+                  "alt": {
+                    "en": "A Riyadh tower framed by palms",
+                    "ar": "برج في الرياض يحيط به النخيل"
+                  },
+                  "name": {
+                    "en": "Riyadh",
+                    "ar": "الرياض"
+                  },
+                  "text": {
+                    "en": "Hittin, Al Malqa and Diriyah",
+                    "ar": "حطين والملقا والدرعية"
+                  },
+                  "cta": {
+                    "label": {
+                      "en": "See homes",
+                      "ar": "شاهد المنازل"
+                    },
+                    "href": "/properties?city=Riyadh"
+                  }
+                },
+                {
+                  "image": "media/locations/jeddah.jpg",
+                  "alt": {
+                    "en": "A white mosque on the Jeddah corniche",
+                    "ar": "مسجد أبيض على كورنيش جدة"
+                  },
+                  "name": {
+                    "en": "Jeddah",
+                    "ar": "جدة"
+                  },
+                  "text": {
+                    "en": "The Corniche and Obhur",
+                    "ar": "الكورنيش وأبحر"
+                  },
+                  "cta": {
+                    "label": {
+                      "en": "See homes",
+                      "ar": "شاهد المنازل"
+                    },
+                    "href": "/properties?city=Jeddah"
+                  }
+                },
+                {
+                  "image": "media/locations/khobar.jpg",
+                  "alt": {
+                    "en": "White arches by the sea",
+                    "ar": "أقواس بيضاء على البحر"
+                  },
+                  "name": {
+                    "en": "Al Khobar",
+                    "ar": "الخبر"
+                  },
+                  "text": {
+                    "en": "The corniche and Al Yarmouk",
+                    "ar": "الكورنيش واليرموك"
+                  },
+                  "cta": {
+                    "label": {
+                      "en": "See homes",
+                      "ar": "شاهد المنازل"
+                    },
+                    "href": "/properties?city=Al%20Khobar"
+                  }
+                },
+                {
+                  "image": "media/locations/mauritius.jpg",
+                  "alt": {
+                    "en": "A sand spit in turquoise water",
+                    "ar": "لسان رملي في ماء فيروزي"
+                  },
+                  "name": {
+                    "en": "Mauritius",
+                    "ar": "موريشيوس"
+                  },
+                  "text": {
+                    "en": "Grand Baie, Tamarin and Blue Bay",
+                    "ar": "غراند باي وتامارين وبلو باي"
+                  },
+                  "cta": {
+                    "label": {
+                      "en": "See homes",
+                      "ar": "شاهد المنازل"
+                    },
+                    "href": "/properties?city=Mauritius"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "agents",
+            "type": "he-agents",
+            "data": {
+              "eyebrow": {
+                "en": "Our people",
+                "ar": "فريقنا"
+              },
+              "title": {
+                "en": "Meet the advisers",
+                "ar": "تعرّف على المستشارين"
+              },
+              "layout": "cards",
+              "people": [
+                {
+                  "photo": "media/team/1.jpg",
+                  "name": {
+                    "en": "Abdulrahman Al Faris",
+                    "ar": "عبدالرحمن الفارس"
+                  },
+                  "role": {
+                    "en": "Founder and chairman",
+                    "ar": "المؤسس ورئيس مجلس الإدارة"
+                  },
+                  "languages": {
+                    "en": "Arabic, English",
+                    "ar": "العربية والإنجليزية"
+                  },
+                  "phone": {
+                    "label": "+966 50 000 0001",
+                    "href": "tel:+966500000001"
+                  },
+                  "email": {
+                    "label": "faris@heritage.example",
+                    "href": "mailto:faris@heritage.example"
+                  }
+                },
+                {
+                  "photo": "media/team/2.jpg",
+                  "name": {
+                    "en": "Leen Haddad",
+                    "ar": "لين حداد"
+                  },
+                  "role": {
+                    "en": "Private homes, Riyadh and Diriyah",
+                    "ar": "المنازل الخاصة، الرياض والدرعية"
+                  },
+                  "languages": {
+                    "en": "Arabic, English, French",
+                    "ar": "العربية والإنجليزية والفرنسية"
+                  },
+                  "phone": {
+                    "label": "+966 50 000 0002",
+                    "href": "tel:+966500000002"
+                  },
+                  "email": {
+                    "label": "leen@heritage.example",
+                    "href": "mailto:leen@heritage.example"
+                  }
+                },
+                {
+                  "photo": "media/team/3.jpg",
+                  "name": {
+                    "en": "Yousef Karam",
+                    "ar": "يوسف كرم"
+                  },
+                  "role": {
+                    "en": "Coastal homes, Jeddah and Al Khobar",
+                    "ar": "المنازل الساحلية، جدة والخبر"
+                  },
+                  "languages": {
+                    "en": "Arabic, English",
+                    "ar": "العربية والإنجليزية"
+                  },
+                  "phone": {
+                    "label": "+966 50 000 0003",
+                    "href": "tel:+966500000003"
+                  },
+                  "email": {
+                    "label": "yousef@heritage.example",
+                    "href": "mailto:yousef@heritage.example"
+                  }
+                },
+                {
+                  "photo": "media/team/4.jpg",
+                  "name": {
+                    "en": "Maya Ramgoolam",
+                    "ar": "مايا رامغولام"
+                  },
+                  "role": {
+                    "en": "Mauritius and overseas buyers",
+                    "ar": "موريشيوس والمشترون من الخارج"
+                  },
+                  "languages": {
+                    "en": "English, French, Creole",
+                    "ar": "الإنجليزية والفرنسية والكريولية"
+                  },
+                  "phone": {
+                    "label": "+230 5000 0004",
+                    "href": "tel:+23050000004"
+                  },
+                  "email": {
+                    "label": "maya@heritage.example",
+                    "href": "mailto:maya@heritage.example"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "cta",
+            "type": "cta-banner",
+            "data": {
+              "title": {
+                "en": "Ready to Find Your Dream Property?",
+                "ar": "هل أنت مستعد للعثور على عقار أحلامك؟"
+              },
+              "text": {
+                "en": "Tell us how you want to live and an adviser will send a shortlist within two days.",
+                "ar": "أخبرنا كيف تريد أن تعيش، وسيرسل لك أحد المستشارين قائمة مختارة خلال يومين."
+              },
+              "cta": {
+                "label": {
+                  "en": "Talk to an adviser",
+                  "ar": "تحدث إلى مستشار"
+                },
+                "href": "/contact"
+              },
+              "secondaryCta": {
+                "label": {
+                  "en": "Browse properties",
+                  "ar": "تصفّح العقارات"
+                },
+                "href": "/properties"
+              },
+              "image": "media/listings/obhur-shore.jpg"
+            }
+          },
+          {
+            "uid": "footer",
+            "type": "he-footer",
+            "data": {
+              "newsletterTitle": {
+                "en": "New homes, once a month",
+                "ar": "منازل جديدة، مرة كل شهر"
+              },
+              "newsletterText": {
+                "en": "A short letter with the month’s new listings and project launches.",
+                "ar": "رسالة قصيرة بأحدث العقارات وإطلاقات المشاريع خلال الشهر."
+              },
+              "form": "newsletter",
+              "peopleTitle": {
+                "en": "Speak to our team",
+                "ar": "تحدث إلى فريقنا"
+              },
+              "people": [
+                {
+                  "name": {
+                    "en": "Leen Haddad",
+                    "ar": "لين حداد"
+                  },
+                  "role": {
+                    "en": "Private homes, Riyadh and Diriyah",
+                    "ar": "المنازل الخاصة، الرياض والدرعية"
+                  },
+                  "phone": {
+                    "label": "+966 50 000 0002",
+                    "href": "tel:+966500000002"
+                  }
+                },
+                {
+                  "name": {
+                    "en": "Yousef Karam",
+                    "ar": "يوسف كرم"
+                  },
+                  "role": {
+                    "en": "Coastal homes, Jeddah and Al Khobar",
+                    "ar": "المنازل الساحلية، جدة والخبر"
+                  },
+                  "phone": {
+                    "label": "+966 50 000 0003",
+                    "href": "tel:+966500000003"
+                  }
+                },
+                {
+                  "name": {
+                    "en": "Maya Ramgoolam",
+                    "ar": "مايا رامغولام"
+                  },
+                  "role": {
+                    "en": "Mauritius and overseas buyers",
+                    "ar": "موريشيوس والمشترون من الخارج"
+                  },
+                  "phone": {
+                    "label": "+230 5000 0004",
+                    "href": "tel:+23050000004"
+                  }
+                }
+              ],
+              "regionsTitle": {
+                "en": "Homes by region",
+                "ar": "المنازل حسب المنطقة"
+              },
+              "regions": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "Riyadh",
+                      "ar": "الرياض"
+                    },
+                    "href": "/properties?city=Riyadh"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Diriyah",
+                      "ar": "الدرعية"
+                    },
+                    "href": "/properties?city=Diriyah"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Jeddah",
+                      "ar": "جدة"
+                    },
+                    "href": "/properties?city=Jeddah"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Al Khobar",
+                      "ar": "الخبر"
+                    },
+                    "href": "/properties?city=Al%20Khobar"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Mauritius",
+                      "ar": "موريشيوس"
+                    },
+                    "href": "/properties?city=Mauritius"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "contact": {
+        "seo": {
+          "title": {
+            "en": "Contact us",
+            "ar": "تواصل معنا"
+          },
+          "description": {
+            "en": "Visit our Riyadh office, call an adviser or send an enquiry with your budget.",
+            "ar": "زر مكتبنا في الرياض أو اتصل بأحد المستشارين أو أرسل استفساراً بميزانيتك."
+          }
+        },
+        "sections": [
+          {
+            "uid": "contact-hero",
+            "type": "he-contact-hero",
+            "data": {
+              "title": {
+                "en": "Come and see us",
+                "ar": "تفضل بزيارتنا"
+              },
+              "text": {
+                "en": "Coffee is ready, and there is parking at the door.",
+                "ar": "القهوة جاهزة، والمواقف أمام الباب."
+              },
+              "pinTitle": {
+                "en": "Riyadh office",
+                "ar": "مكتب الرياض"
+              },
+              "mapEmbed": "https://www.openstreetmap.org/export/embed.html?bbox=46.58200%2C24.75700%2C46.62200%2C24.78100&layer=mapnik&marker=24.76900%2C46.60200",
+              "directions": {
+                "label": {
+                  "en": "Get directions",
+                  "ar": "احصل على الاتجاهات"
+                },
+                "href": "https://www.google.com/maps/search/?api=1&query=24.769,46.602"
+              }
+            }
+          },
+          {
+            "uid": "enquiry",
+            "type": "he-contact",
+            "data": {
+              "title": {
+                "en": "Send an enquiry",
+                "ar": "أرسل استفساراً"
+              },
+              "intro": {
+                "en": "The more you tell us, the shorter the list we send back.",
+                "ar": "كلما أخبرتنا أكثر، كانت القائمة التي نرسلها أدق."
+              },
+              "form": "enquiry",
+              "detailsTitle": {
+                "en": "Contact details",
+                "ar": "بيانات التواصل"
+              },
+              "hoursTitle": {
+                "en": "Office hours",
+                "ar": "ساعات العمل"
+              },
+              "hours": [
+                {
+                  "days": {
+                    "en": "Sunday to Thursday",
+                    "ar": "الأحد إلى الخميس"
+                  },
+                  "time": {
+                    "en": "9:00–18:00",
+                    "ar": "9:00–18:00"
+                  }
+                },
+                {
+                  "days": {
+                    "en": "Saturday",
+                    "ar": "السبت"
+                  },
+                  "time": {
+                    "en": "10:00–16:00",
+                    "ar": "10:00–16:00"
+                  }
+                },
+                {
+                  "days": {
+                    "en": "Friday",
+                    "ar": "الجمعة"
+                  },
+                  "time": {
+                    "en": "Closed",
+                    "ar": "مغلق"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "agents",
+            "type": "he-agents",
+            "data": {
+              "eyebrow": {
+                "en": "Our people",
+                "ar": "فريقنا"
+              },
+              "title": {
+                "en": "Or call someone directly",
+                "ar": "أو اتصل بأحدنا مباشرة"
+              },
+              "layout": "cards",
+              "people": [
+                {
+                  "photo": "media/team/1.jpg",
+                  "name": {
+                    "en": "Abdulrahman Al Faris",
+                    "ar": "عبدالرحمن الفارس"
+                  },
+                  "role": {
+                    "en": "Founder and chairman",
+                    "ar": "المؤسس ورئيس مجلس الإدارة"
+                  },
+                  "languages": {
+                    "en": "Arabic, English",
+                    "ar": "العربية والإنجليزية"
+                  },
+                  "phone": {
+                    "label": "+966 50 000 0001",
+                    "href": "tel:+966500000001"
+                  },
+                  "email": {
+                    "label": "faris@heritage.example",
+                    "href": "mailto:faris@heritage.example"
+                  }
+                },
+                {
+                  "photo": "media/team/2.jpg",
+                  "name": {
+                    "en": "Leen Haddad",
+                    "ar": "لين حداد"
+                  },
+                  "role": {
+                    "en": "Private homes, Riyadh and Diriyah",
+                    "ar": "المنازل الخاصة، الرياض والدرعية"
+                  },
+                  "languages": {
+                    "en": "Arabic, English, French",
+                    "ar": "العربية والإنجليزية والفرنسية"
+                  },
+                  "phone": {
+                    "label": "+966 50 000 0002",
+                    "href": "tel:+966500000002"
+                  },
+                  "email": {
+                    "label": "leen@heritage.example",
+                    "href": "mailto:leen@heritage.example"
+                  }
+                },
+                {
+                  "photo": "media/team/3.jpg",
+                  "name": {
+                    "en": "Yousef Karam",
+                    "ar": "يوسف كرم"
+                  },
+                  "role": {
+                    "en": "Coastal homes, Jeddah and Al Khobar",
+                    "ar": "المنازل الساحلية، جدة والخبر"
+                  },
+                  "languages": {
+                    "en": "Arabic, English",
+                    "ar": "العربية والإنجليزية"
+                  },
+                  "phone": {
+                    "label": "+966 50 000 0003",
+                    "href": "tel:+966500000003"
+                  },
+                  "email": {
+                    "label": "yousef@heritage.example",
+                    "href": "mailto:yousef@heritage.example"
+                  }
+                },
+                {
+                  "photo": "media/team/4.jpg",
+                  "name": {
+                    "en": "Maya Ramgoolam",
+                    "ar": "مايا رامغولام"
+                  },
+                  "role": {
+                    "en": "Mauritius and overseas buyers",
+                    "ar": "موريشيوس والمشترون من الخارج"
+                  },
+                  "languages": {
+                    "en": "English, French, Creole",
+                    "ar": "الإنجليزية والفرنسية والكريولية"
+                  },
+                  "phone": {
+                    "label": "+230 5000 0004",
+                    "href": "tel:+23050000004"
+                  },
+                  "email": {
+                    "label": "maya@heritage.example",
+                    "href": "mailto:maya@heritage.example"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "footer",
+            "type": "he-footer",
+            "data": {
+              "newsletterTitle": {
+                "en": "New homes, once a month",
+                "ar": "منازل جديدة، مرة كل شهر"
+              },
+              "newsletterText": {
+                "en": "A short letter with the month’s new listings and project launches.",
+                "ar": "رسالة قصيرة بأحدث العقارات وإطلاقات المشاريع خلال الشهر."
+              },
+              "form": "newsletter",
+              "peopleTitle": {
+                "en": "Speak to our team",
+                "ar": "تحدث إلى فريقنا"
+              },
+              "people": [
+                {
+                  "name": {
+                    "en": "Leen Haddad",
+                    "ar": "لين حداد"
+                  },
+                  "role": {
+                    "en": "Private homes, Riyadh and Diriyah",
+                    "ar": "المنازل الخاصة، الرياض والدرعية"
+                  },
+                  "phone": {
+                    "label": "+966 50 000 0002",
+                    "href": "tel:+966500000002"
+                  }
+                },
+                {
+                  "name": {
+                    "en": "Yousef Karam",
+                    "ar": "يوسف كرم"
+                  },
+                  "role": {
+                    "en": "Coastal homes, Jeddah and Al Khobar",
+                    "ar": "المنازل الساحلية، جدة والخبر"
+                  },
+                  "phone": {
+                    "label": "+966 50 000 0003",
+                    "href": "tel:+966500000003"
+                  }
+                },
+                {
+                  "name": {
+                    "en": "Maya Ramgoolam",
+                    "ar": "مايا رامغولام"
+                  },
+                  "role": {
+                    "en": "Mauritius and overseas buyers",
+                    "ar": "موريشيوس والمشترون من الخارج"
+                  },
+                  "phone": {
+                    "label": "+230 5000 0004",
+                    "href": "tel:+23050000004"
+                  }
+                }
+              ],
+              "regionsTitle": {
+                "en": "Homes by region",
+                "ar": "المنازل حسب المنطقة"
+              },
+              "regions": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "Riyadh",
+                      "ar": "الرياض"
+                    },
+                    "href": "/properties?city=Riyadh"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Diriyah",
+                      "ar": "الدرعية"
+                    },
+                    "href": "/properties?city=Diriyah"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Jeddah",
+                      "ar": "جدة"
+                    },
+                    "href": "/properties?city=Jeddah"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Al Khobar",
+                      "ar": "الخبر"
+                    },
+                    "href": "/properties?city=Al%20Khobar"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Mauritius",
+                      "ar": "موريشيوس"
+                    },
+                    "href": "/properties?city=Mauritius"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "content": {
+    "projects": [
+      {
+        "slug": "the-vantage",
+        "name": {
+          "en": "The Vantage",
+          "ar": "ذا فانتج"
+        },
+        "summary": {
+          "en": "A dark-glass tower of one- to three-bedroom homes above the trees of north Riyadh, with penthouses at the top.",
+          "ar": "برج زجاجي داكن من الوحدات بغرفة إلى ثلاث غرف فوق أشجار شمال الرياض، وفي أعلاه شقق بنتهاوس."
+        },
+        "description": {
+          "en": "The Vantage stands on the last plot before the escarpment in Hittin, so the view west will stay open. Homes are planned around one long living room, with bedrooms on the quiet side.\n\nResidents share a 25-metre pool, a gym and a lobby with a café. Two basement levels hold parking for every home.",
+          "ar": "يقع ذا فانتج على آخر قطعة قبل حافة الجبل في حطين، فتبقى الإطلالة الغربية مفتوحة. وُزعت الوحدات حول صالة معيشة طويلة، وغرف النوم في الجهة الهادئة.\n\nيتشارك السكان مسبحاً بطول 25 متراً ونادياً رياضياً وبهواً فيه مقهى. ويوفر طابقا القبو موقفاً لكل وحدة."
+        },
+        "status": "under-construction",
+        "city": {
+          "en": "Riyadh",
+          "ar": "الرياض"
+        },
+        "district": {
+          "en": "Hittin",
+          "ar": "حطين"
+        },
+        "geo": {
+          "lat": 24.7689,
+          "lng": 46.5968
+        },
+        "handover": "2027-Q4",
+        "cover": "media/projects/vantage.jpg",
+        "gallery": [
+          "media/projects/lobby.jpg",
+          "media/interiors/salon.jpg",
+          "media/interiors/living.jpg",
+          "media/interiors/bedroom.jpg",
+          "media/interiors/sitting.jpg"
+        ],
+        "unitTypes": [
+          {
+            "id": "1br",
+            "label": {
+              "en": "One-bedroom residence",
+              "ar": "وحدة بغرفة نوم"
+            },
+            "bedrooms": 1,
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "2br",
+            "label": {
+              "en": "Two-bedroom residence",
+              "ar": "وحدة بغرفتي نوم"
+            },
+            "bedrooms": 2,
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "3br",
+            "label": {
+              "en": "Three-bedroom residence",
+              "ar": "وحدة بثلاث غرف نوم"
+            },
+            "bedrooms": 3,
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "penthouse",
+            "label": {
+              "en": "Penthouse",
+              "ar": "بنتهاوس"
+            },
+            "bedrooms": 4,
+            "floorplan": "media/plans/villa.svg"
+          }
+        ],
+        "units": [
+          {
+            "id": "V-401",
+            "type": "1br",
+            "floor": 4,
+            "area_sqm": 91,
+            "price_sar": 985000,
+            "status": "reserved",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "V-402",
+            "type": "2br",
+            "floor": 4,
+            "area_sqm": 147,
+            "price_sar": 1590000,
+            "status": "sold",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "V-403",
+            "type": "3br",
+            "floor": 4,
+            "area_sqm": 208,
+            "price_sar": 2245000,
+            "status": "reserved",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "V-404",
+            "type": "2br",
+            "floor": 4,
+            "area_sqm": 139,
+            "price_sar": 1500000,
+            "status": "reserved",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "V-501",
+            "type": "1br",
+            "floor": 5,
+            "area_sqm": 93,
+            "price_sar": 1015000,
+            "status": "reserved",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "V-502",
+            "type": "2br",
+            "floor": 5,
+            "area_sqm": 145,
+            "price_sar": 1585000,
+            "status": "sold",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "V-503",
+            "type": "3br",
+            "floor": 5,
+            "area_sqm": 202,
+            "price_sar": 2210000,
+            "status": "sold",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "V-504",
+            "type": "2br",
+            "floor": 5,
+            "area_sqm": 148,
+            "price_sar": 1620000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "V-601",
+            "type": "1br",
+            "floor": 6,
+            "area_sqm": 86,
+            "price_sar": 950000,
+            "status": "available",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "V-602",
+            "type": "2br",
+            "floor": 6,
+            "area_sqm": 144,
+            "price_sar": 1595000,
+            "status": "reserved",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "V-603",
+            "type": "3br",
+            "floor": 6,
+            "area_sqm": 204,
+            "price_sar": 2255000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "V-604",
+            "type": "2br",
+            "floor": 6,
+            "area_sqm": 146,
+            "price_sar": 1615000,
+            "status": "sold",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "V-701",
+            "type": "1br",
+            "floor": 7,
+            "area_sqm": 90,
+            "price_sar": 1005000,
+            "status": "sold",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "V-702",
+            "type": "2br",
+            "floor": 7,
+            "area_sqm": 149,
+            "price_sar": 1665000,
+            "status": "sold",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "V-703",
+            "type": "3br",
+            "floor": 7,
+            "area_sqm": 200,
+            "price_sar": 2240000,
+            "status": "sold",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "V-704",
+            "type": "2br",
+            "floor": 7,
+            "area_sqm": 142,
+            "price_sar": 1590000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "V-801",
+            "type": "1br",
+            "floor": 8,
+            "area_sqm": 94,
+            "price_sar": 1065000,
+            "status": "sold",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "V-802",
+            "type": "2br",
+            "floor": 8,
+            "area_sqm": 142,
+            "price_sar": 1605000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "V-803",
+            "type": "3br",
+            "floor": 8,
+            "area_sqm": 206,
+            "price_sar": 2330000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "V-804",
+            "type": "2br",
+            "floor": 8,
+            "area_sqm": 146,
+            "price_sar": 1650000,
+            "status": "sold",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "V-901",
+            "type": "1br",
+            "floor": 9,
+            "area_sqm": 96,
+            "price_sar": 1100000,
+            "status": "available",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "V-902",
+            "type": "2br",
+            "floor": 9,
+            "area_sqm": 150,
+            "price_sar": 1715000,
+            "status": "sold",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "V-903",
+            "type": "3br",
+            "floor": 9,
+            "area_sqm": 201,
+            "price_sar": 2300000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "V-904",
+            "type": "2br",
+            "floor": 9,
+            "area_sqm": 139,
+            "price_sar": 1590000,
+            "status": "sold",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "V-1001",
+            "type": "1br",
+            "floor": 10,
+            "area_sqm": 91,
+            "price_sar": 1055000,
+            "status": "reserved",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "V-1002",
+            "type": "2br",
+            "floor": 10,
+            "area_sqm": 142,
+            "price_sar": 1645000,
+            "status": "reserved",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "V-1003",
+            "type": "3br",
+            "floor": 10,
+            "area_sqm": 206,
+            "price_sar": 2385000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "V-1004",
+            "type": "2br",
+            "floor": 10,
+            "area_sqm": 147,
+            "price_sar": 1700000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "VP-2201",
+            "type": "penthouse",
+            "floor": 22,
+            "area_sqm": 382,
+            "price_sar": 5920000,
+            "status": "reserved",
+            "floorplan": "media/plans/villa.svg"
+          },
+          {
+            "id": "VP-2202",
+            "type": "penthouse",
+            "floor": 22,
+            "area_sqm": 375,
+            "price_sar": 5815000,
+            "status": "available",
+            "floorplan": "media/plans/villa.svg"
+          }
+        ],
+        "paymentPlans": [
+          {
+            "name": {
+              "en": "10 / 50 / 40",
+              "ar": "10 / 50 / 40"
+            },
+            "milestones": [
+              {
+                "label": {
+                  "en": "On booking",
+                  "ar": "عند الحجز"
+                },
+                "percent": 10
+              },
+              {
+                "label": {
+                  "en": "Structure complete",
+                  "ar": "اكتمال الهيكل"
+                },
+                "percent": 25
+              },
+              {
+                "label": {
+                  "en": "Facade complete",
+                  "ar": "اكتمال الواجهات"
+                },
+                "percent": 25
+              },
+              {
+                "label": {
+                  "en": "On handover",
+                  "ar": "عند التسليم"
+                },
+                "percent": 40
+              }
+            ]
+          },
+          {
+            "name": {
+              "en": "Post-handover 30 / 70",
+              "ar": "بعد التسليم 30 / 70"
+            },
+            "milestones": [
+              {
+                "label": {
+                  "en": "On booking",
+                  "ar": "عند الحجز"
+                },
+                "percent": 10
+              },
+              {
+                "label": {
+                  "en": "During construction",
+                  "ar": "أثناء البناء"
+                },
+                "percent": 20
+              },
+              {
+                "label": {
+                  "en": "On handover",
+                  "ar": "عند التسليم"
+                },
+                "percent": 30
+              },
+              {
+                "label": {
+                  "en": "12 months after handover",
+                  "ar": "بعد 12 شهراً من التسليم"
+                },
+                "percent": 40
+              }
+            ]
+          }
+        ],
+        "progress": [
+          {
+            "date": "2026-02",
+            "percent": 12,
+            "caption": {
+              "en": "Ground works and basement",
+              "ar": "أعمال الأرض والقبو"
+            },
+            "media": ["media/progress/cranes.jpg"]
+          },
+          {
+            "date": "2026-07",
+            "percent": 34,
+            "caption": {
+              "en": "Frame at floor nine",
+              "ar": "الهيكل عند الطابق التاسع"
+            },
+            "media": ["media/progress/structure.jpg"]
+          },
+          {
+            "date": "2026-11",
+            "percent": 56,
+            "caption": {
+              "en": "First façade panels fixed",
+              "ar": "تركيب أول ألواح الواجهة"
+            },
+            "media": ["media/projects/facade.jpg"]
+          }
+        ],
+        "amenities": ["pool", "gym", "concierge", "parking", "security", "mosque", "smart"]
+      },
+      {
+        "slug": "the-peninsula",
+        "name": {
+          "en": "The Peninsula",
+          "ar": "ذا بنينسولا"
+        },
+        "summary": {
+          "en": "A curved tower on the Jeddah waterfront where every home has a wraparound balcony facing the sea.",
+          "ar": "برج منحنٍ على واجهة جدة البحرية، ولكل وحدة فيه شرفة ملتفة تواجه البحر."
+        },
+        "description": {
+          "en": "The curve of The Peninsula turns each living room towards the water and keeps neighbours out of sight. Balconies are three metres deep, enough for a dining table in the shade.\n\nThe ground floor opens to the public promenade, with a separate residents’ entrance on the garden side.",
+          "ar": "يوجّه انحناء ذا بنينسولا كل صالة نحو الماء ويحفظ خصوصية الجيران. عمق الشرفات ثلاثة أمتار، يتسع لطاولة طعام في الظل.\n\nينفتح الدور الأرضي على الممشى البحري، وللسكان مدخل مستقل من جهة الحديقة."
+        },
+        "status": "launching",
+        "city": {
+          "en": "Jeddah",
+          "ar": "جدة"
+        },
+        "district": {
+          "en": "Ash Shati",
+          "ar": "الشاطئ"
+        },
+        "geo": {
+          "lat": 21.5964,
+          "lng": 39.1107
+        },
+        "handover": "2028-Q3",
+        "cover": "media/projects/peninsula.jpg",
+        "gallery": [
+          "media/projects/facade.jpg",
+          "media/interiors/lounge.jpg",
+          "media/interiors/terrace.jpg",
+          "media/interiors/family.jpg",
+          "media/interiors/bedroom.jpg"
+        ],
+        "unitTypes": [
+          {
+            "id": "2br",
+            "label": {
+              "en": "Two-bedroom residence",
+              "ar": "وحدة بغرفتي نوم"
+            },
+            "bedrooms": 2,
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "3br",
+            "label": {
+              "en": "Three-bedroom residence",
+              "ar": "وحدة بثلاث غرف نوم"
+            },
+            "bedrooms": 3,
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "penthouse",
+            "label": {
+              "en": "Penthouse",
+              "ar": "بنتهاوس"
+            },
+            "bedrooms": 4,
+            "floorplan": "media/plans/villa.svg"
+          }
+        ],
+        "units": [
+          {
+            "id": "P-301",
+            "type": "2br",
+            "floor": 3,
+            "area_sqm": 139,
+            "price_sar": 1835000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "P-302",
+            "type": "3br",
+            "floor": 3,
+            "area_sqm": 205,
+            "price_sar": 2705000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "P-303",
+            "type": "2br",
+            "floor": 3,
+            "area_sqm": 143,
+            "price_sar": 1890000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "P-401",
+            "type": "2br",
+            "floor": 4,
+            "area_sqm": 145,
+            "price_sar": 1935000,
+            "status": "sold",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "P-402",
+            "type": "3br",
+            "floor": 4,
+            "area_sqm": 208,
+            "price_sar": 2780000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "P-403",
+            "type": "2br",
+            "floor": 4,
+            "area_sqm": 148,
+            "price_sar": 1975000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "P-501",
+            "type": "2br",
+            "floor": 5,
+            "area_sqm": 139,
+            "price_sar": 1880000,
+            "status": "sold",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "P-502",
+            "type": "3br",
+            "floor": 5,
+            "area_sqm": 208,
+            "price_sar": 2810000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "P-503",
+            "type": "2br",
+            "floor": 5,
+            "area_sqm": 148,
+            "price_sar": 2000000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "P-601",
+            "type": "2br",
+            "floor": 6,
+            "area_sqm": 144,
+            "price_sar": 1970000,
+            "status": "reserved",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "P-602",
+            "type": "3br",
+            "floor": 6,
+            "area_sqm": 210,
+            "price_sar": 2870000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "P-603",
+            "type": "2br",
+            "floor": 6,
+            "area_sqm": 150,
+            "price_sar": 2050000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "P-701",
+            "type": "2br",
+            "floor": 7,
+            "area_sqm": 141,
+            "price_sar": 1950000,
+            "status": "reserved",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "P-702",
+            "type": "3br",
+            "floor": 7,
+            "area_sqm": 198,
+            "price_sar": 2740000,
+            "status": "reserved",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "P-703",
+            "type": "2br",
+            "floor": 7,
+            "area_sqm": 143,
+            "price_sar": 1980000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "P-801",
+            "type": "2br",
+            "floor": 8,
+            "area_sqm": 151,
+            "price_sar": 2115000,
+            "status": "reserved",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "P-802",
+            "type": "3br",
+            "floor": 8,
+            "area_sqm": 209,
+            "price_sar": 2925000,
+            "status": "sold",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "P-803",
+            "type": "2br",
+            "floor": 8,
+            "area_sqm": 147,
+            "price_sar": 2055000,
+            "status": "sold",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "PP-2801",
+            "type": "penthouse",
+            "floor": 28,
+            "area_sqm": 374,
+            "price_sar": 6805000,
+            "status": "available",
+            "floorplan": "media/plans/villa.svg"
+          },
+          {
+            "id": "PP-2802",
+            "type": "penthouse",
+            "floor": 28,
+            "area_sqm": 376,
+            "price_sar": 6845000,
+            "status": "available",
+            "floorplan": "media/plans/villa.svg"
+          }
+        ],
+        "paymentPlans": [
+          {
+            "name": {
+              "en": "10 / 50 / 40",
+              "ar": "10 / 50 / 40"
+            },
+            "milestones": [
+              {
+                "label": {
+                  "en": "On booking",
+                  "ar": "عند الحجز"
+                },
+                "percent": 10
+              },
+              {
+                "label": {
+                  "en": "Structure complete",
+                  "ar": "اكتمال الهيكل"
+                },
+                "percent": 25
+              },
+              {
+                "label": {
+                  "en": "Facade complete",
+                  "ar": "اكتمال الواجهات"
+                },
+                "percent": 25
+              },
+              {
+                "label": {
+                  "en": "On handover",
+                  "ar": "عند التسليم"
+                },
+                "percent": 40
+              }
+            ]
+          },
+          {
+            "name": {
+              "en": "Post-handover 30 / 70",
+              "ar": "بعد التسليم 30 / 70"
+            },
+            "milestones": [
+              {
+                "label": {
+                  "en": "On booking",
+                  "ar": "عند الحجز"
+                },
+                "percent": 10
+              },
+              {
+                "label": {
+                  "en": "During construction",
+                  "ar": "أثناء البناء"
+                },
+                "percent": 20
+              },
+              {
+                "label": {
+                  "en": "On handover",
+                  "ar": "عند التسليم"
+                },
+                "percent": 30
+              },
+              {
+                "label": {
+                  "en": "12 months after handover",
+                  "ar": "بعد 12 شهراً من التسليم"
+                },
+                "percent": 40
+              }
+            ]
+          }
+        ],
+        "progress": [
+          {
+            "date": "2026-10",
+            "percent": 6,
+            "caption": {
+              "en": "Site cleared and piling begun",
+              "ar": "تجهيز الموقع وبدء الأساسات"
+            },
+            "media": ["media/progress/cranes.jpg"]
+          }
+        ],
+        "amenities": ["pool", "spa", "gym", "concierge", "retail", "parking"]
+      },
+      {
+        "slug": "west-bay-residences",
+        "name": {
+          "en": "West Bay Residences",
+          "ar": "وست باي ريزيدنسز"
+        },
+        "summary": {
+          "en": "A round white tower in Al Khobar, two minutes from the corniche, with homes of one to three bedrooms.",
+          "ar": "برج أبيض دائري في الخبر على بعد دقيقتين من الكورنيش، بوحدات من غرفة إلى ثلاث غرف."
+        },
+        "description": {
+          "en": "West Bay is a round building with four homes to a floor, so each one is a corner. Continuous balconies shade the glass below them and cut cooling bills.\n\nThe finishes are done and the first owners collect their keys in spring.",
+          "ar": "وست باي مبنى دائري بأربع وحدات في كل طابق، فكل وحدة فيه زاوية. وتظلّل الشرفات المتصلة الزجاج أسفلها وتخفض تكلفة التبريد.\n\nاكتملت التشطيبات، ويستلم أوائل الملاك مفاتيحهم في الربيع."
+        },
+        "status": "under-construction",
+        "city": {
+          "en": "Al Khobar",
+          "ar": "الخبر"
+        },
+        "district": {
+          "en": "Al Corniche",
+          "ar": "الكورنيش"
+        },
+        "geo": {
+          "lat": 26.2989,
+          "lng": 50.2201
+        },
+        "handover": "2027-Q1",
+        "cover": "media/projects/west-bay.jpg",
+        "gallery": [
+          "media/projects/lobby.jpg",
+          "media/interiors/warm.jpg",
+          "media/interiors/sitting.jpg",
+          "media/interiors/bedroom.jpg"
+        ],
+        "unitTypes": [
+          {
+            "id": "1br",
+            "label": {
+              "en": "One-bedroom residence",
+              "ar": "وحدة بغرفة نوم"
+            },
+            "bedrooms": 1,
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "2br",
+            "label": {
+              "en": "Two-bedroom residence",
+              "ar": "وحدة بغرفتي نوم"
+            },
+            "bedrooms": 2,
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "3br",
+            "label": {
+              "en": "Three-bedroom residence",
+              "ar": "وحدة بثلاث غرف نوم"
+            },
+            "bedrooms": 3,
+            "floorplan": "media/plans/3br.svg"
+          }
+        ],
+        "units": [
+          {
+            "id": "W-201",
+            "type": "1br",
+            "floor": 2,
+            "area_sqm": 91,
+            "price_sar": 785000,
+            "status": "sold",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "W-202",
+            "type": "2br",
+            "floor": 2,
+            "area_sqm": 138,
+            "price_sar": 1185000,
+            "status": "sold",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "W-203",
+            "type": "2br",
+            "floor": 2,
+            "area_sqm": 141,
+            "price_sar": 1215000,
+            "status": "sold",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "W-204",
+            "type": "3br",
+            "floor": 2,
+            "area_sqm": 198,
+            "price_sar": 1705000,
+            "status": "sold",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "W-301",
+            "type": "1br",
+            "floor": 3,
+            "area_sqm": 93,
+            "price_sar": 810000,
+            "status": "sold",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "W-302",
+            "type": "2br",
+            "floor": 3,
+            "area_sqm": 146,
+            "price_sar": 1270000,
+            "status": "sold",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "W-303",
+            "type": "2br",
+            "floor": 3,
+            "area_sqm": 141,
+            "price_sar": 1225000,
+            "status": "sold",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "W-304",
+            "type": "3br",
+            "floor": 3,
+            "area_sqm": 209,
+            "price_sar": 1820000,
+            "status": "sold",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "W-401",
+            "type": "1br",
+            "floor": 4,
+            "area_sqm": 97,
+            "price_sar": 855000,
+            "status": "available",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "W-402",
+            "type": "2br",
+            "floor": 4,
+            "area_sqm": 146,
+            "price_sar": 1285000,
+            "status": "sold",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "W-403",
+            "type": "2br",
+            "floor": 4,
+            "area_sqm": 140,
+            "price_sar": 1235000,
+            "status": "sold",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "W-404",
+            "type": "3br",
+            "floor": 4,
+            "area_sqm": 198,
+            "price_sar": 1745000,
+            "status": "sold",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "W-501",
+            "type": "1br",
+            "floor": 5,
+            "area_sqm": 88,
+            "price_sar": 785000,
+            "status": "sold",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "W-502",
+            "type": "2br",
+            "floor": 5,
+            "area_sqm": 142,
+            "price_sar": 1265000,
+            "status": "sold",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "W-503",
+            "type": "2br",
+            "floor": 5,
+            "area_sqm": 145,
+            "price_sar": 1290000,
+            "status": "sold",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "W-504",
+            "type": "3br",
+            "floor": 5,
+            "area_sqm": 210,
+            "price_sar": 1870000,
+            "status": "reserved",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "W-601",
+            "type": "1br",
+            "floor": 6,
+            "area_sqm": 89,
+            "price_sar": 800000,
+            "status": "sold",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "W-602",
+            "type": "2br",
+            "floor": 6,
+            "area_sqm": 140,
+            "price_sar": 1260000,
+            "status": "sold",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "W-603",
+            "type": "2br",
+            "floor": 6,
+            "area_sqm": 151,
+            "price_sar": 1360000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "W-604",
+            "type": "3br",
+            "floor": 6,
+            "area_sqm": 199,
+            "price_sar": 1795000,
+            "status": "sold",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "W-701",
+            "type": "1br",
+            "floor": 7,
+            "area_sqm": 94,
+            "price_sar": 855000,
+            "status": "reserved",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "W-702",
+            "type": "2br",
+            "floor": 7,
+            "area_sqm": 150,
+            "price_sar": 1365000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "W-703",
+            "type": "2br",
+            "floor": 7,
+            "area_sqm": 141,
+            "price_sar": 1285000,
+            "status": "sold",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "W-704",
+            "type": "3br",
+            "floor": 7,
+            "area_sqm": 196,
+            "price_sar": 1785000,
+            "status": "sold",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "W-801",
+            "type": "1br",
+            "floor": 8,
+            "area_sqm": 98,
+            "price_sar": 905000,
+            "status": "sold",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "W-802",
+            "type": "2br",
+            "floor": 8,
+            "area_sqm": 139,
+            "price_sar": 1280000,
+            "status": "reserved",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "W-803",
+            "type": "2br",
+            "floor": 8,
+            "area_sqm": 142,
+            "price_sar": 1310000,
+            "status": "sold",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "W-804",
+            "type": "3br",
+            "floor": 8,
+            "area_sqm": 203,
+            "price_sar": 1870000,
+            "status": "reserved",
+            "floorplan": "media/plans/3br.svg"
+          }
+        ],
+        "paymentPlans": [
+          {
+            "name": {
+              "en": "Post-handover 30 / 70",
+              "ar": "بعد التسليم 30 / 70"
+            },
+            "milestones": [
+              {
+                "label": {
+                  "en": "On booking",
+                  "ar": "عند الحجز"
+                },
+                "percent": 10
+              },
+              {
+                "label": {
+                  "en": "During construction",
+                  "ar": "أثناء البناء"
+                },
+                "percent": 20
+              },
+              {
+                "label": {
+                  "en": "On handover",
+                  "ar": "عند التسليم"
+                },
+                "percent": 30
+              },
+              {
+                "label": {
+                  "en": "12 months after handover",
+                  "ar": "بعد 12 شهراً من التسليم"
+                },
+                "percent": 40
+              }
+            ]
+          }
+        ],
+        "progress": [
+          {
+            "date": "2025-09",
+            "percent": 40,
+            "caption": {
+              "en": "Frame topped out",
+              "ar": "اكتمال الهيكل"
+            },
+            "media": ["media/progress/structure.jpg"]
+          },
+          {
+            "date": "2026-04",
+            "percent": 71,
+            "caption": {
+              "en": "Balconies and glazing complete",
+              "ar": "اكتمال الشرفات والزجاج"
+            },
+            "media": ["media/projects/facade.jpg"]
+          },
+          {
+            "date": "2026-12",
+            "percent": 94,
+            "caption": {
+              "en": "Lobby and homes finished",
+              "ar": "اكتمال البهو والوحدات"
+            },
+            "media": ["media/projects/lobby.jpg"]
+          }
+        ],
+        "amenities": ["pool", "gym", "parking", "security", "kids"]
+      },
+      {
+        "slug": "wadi-edge",
+        "name": {
+          "en": "Wadi Edge",
+          "ar": "حافة الوادي"
+        },
+        "summary": {
+          "en": "Stone apartments and garden townhouses among palms in Diriyah, a short walk from At-Turaif.",
+          "ar": "شقق حجرية وبيوت بحدائق بين النخيل في الدرعية، على مسافة قصيرة من حي الطريف."
+        },
+        "description": {
+          "en": "Wadi Edge is built low, four floors at most, in the same warm stone as the old town. The townhouses have walled gardens; the apartments share a palm court.\n\nCars stay underground, so children can walk from the front door to the park.",
+          "ar": "بُني حافة الوادي منخفضاً بأربعة أدوار على الأكثر، وبالحجر الدافئ نفسه الذي بُنيت به البلدة القديمة. لبيوت التاون هاوس حدائق مسوّرة، وتتشارك الشقق فناءً من النخيل.\n\nتبقى السيارات تحت الأرض، فيمشي الأطفال من باب المنزل إلى الحديقة."
+        },
+        "status": "off-plan",
+        "city": {
+          "en": "Diriyah",
+          "ar": "الدرعية"
+        },
+        "district": {
+          "en": "Al Bujairi",
+          "ar": "البجيري"
+        },
+        "geo": {
+          "lat": 24.7344,
+          "lng": 46.5779
+        },
+        "handover": "2028-Q4",
+        "cover": "media/projects/wadi-edge.jpg",
+        "gallery": [
+          "media/listings/diriyah-duplex.jpg",
+          "media/interiors/gallery.jpg",
+          "media/interiors/warm.jpg",
+          "media/interiors/family.jpg"
+        ],
+        "unitTypes": [
+          {
+            "id": "2br",
+            "label": {
+              "en": "Two-bedroom residence",
+              "ar": "وحدة بغرفتي نوم"
+            },
+            "bedrooms": 2,
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "3br",
+            "label": {
+              "en": "Three-bedroom residence",
+              "ar": "وحدة بثلاث غرف نوم"
+            },
+            "bedrooms": 3,
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "townhouse",
+            "label": {
+              "en": "Garden townhouse",
+              "ar": "تاون هاوس بحديقة"
+            },
+            "bedrooms": 4,
+            "floorplan": "media/plans/townhouse.svg"
+          }
+        ],
+        "units": [
+          {
+            "id": "E-101",
+            "type": "2br",
+            "area_sqm": 150,
+            "price_sar": 1740000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg",
+            "floor": 1
+          },
+          {
+            "id": "E-102",
+            "type": "3br",
+            "area_sqm": 205,
+            "price_sar": 2380000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg",
+            "floor": 1
+          },
+          {
+            "id": "E-103",
+            "type": "2br",
+            "area_sqm": 150,
+            "price_sar": 1740000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg",
+            "floor": 1
+          },
+          {
+            "id": "E-104",
+            "type": "townhouse",
+            "area_sqm": 301,
+            "price_sar": 3490000,
+            "status": "available",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "E-201",
+            "type": "2br",
+            "area_sqm": 139,
+            "price_sar": 1630000,
+            "status": "reserved",
+            "floorplan": "media/plans/2br.svg",
+            "floor": 2
+          },
+          {
+            "id": "E-202",
+            "type": "3br",
+            "area_sqm": 208,
+            "price_sar": 2440000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg",
+            "floor": 2
+          },
+          {
+            "id": "E-203",
+            "type": "2br",
+            "area_sqm": 143,
+            "price_sar": 1680000,
+            "status": "sold",
+            "floorplan": "media/plans/2br.svg",
+            "floor": 2
+          },
+          {
+            "id": "E-204",
+            "type": "townhouse",
+            "area_sqm": 294,
+            "price_sar": 3450000,
+            "status": "available",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "E-301",
+            "type": "2br",
+            "area_sqm": 142,
+            "price_sar": 1685000,
+            "status": "reserved",
+            "floorplan": "media/plans/2br.svg",
+            "floor": 3
+          },
+          {
+            "id": "E-302",
+            "type": "3br",
+            "area_sqm": 207,
+            "price_sar": 2460000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg",
+            "floor": 3
+          },
+          {
+            "id": "E-303",
+            "type": "2br",
+            "area_sqm": 142,
+            "price_sar": 1685000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg",
+            "floor": 3
+          },
+          {
+            "id": "E-304",
+            "type": "townhouse",
+            "area_sqm": 291,
+            "price_sar": 3455000,
+            "status": "available",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "E-401",
+            "type": "2br",
+            "area_sqm": 140,
+            "price_sar": 1680000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg",
+            "floor": 4
+          },
+          {
+            "id": "E-402",
+            "type": "3br",
+            "area_sqm": 200,
+            "price_sar": 2405000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg",
+            "floor": 4
+          },
+          {
+            "id": "E-403",
+            "type": "2br",
+            "area_sqm": 150,
+            "price_sar": 1805000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg",
+            "floor": 4
+          },
+          {
+            "id": "E-404",
+            "type": "townhouse",
+            "area_sqm": 288,
+            "price_sar": 3460000,
+            "status": "available",
+            "floorplan": "media/plans/townhouse.svg"
+          }
+        ],
+        "paymentPlans": [
+          {
+            "name": {
+              "en": "10 / 50 / 40",
+              "ar": "10 / 50 / 40"
+            },
+            "milestones": [
+              {
+                "label": {
+                  "en": "On booking",
+                  "ar": "عند الحجز"
+                },
+                "percent": 10
+              },
+              {
+                "label": {
+                  "en": "Structure complete",
+                  "ar": "اكتمال الهيكل"
+                },
+                "percent": 25
+              },
+              {
+                "label": {
+                  "en": "Facade complete",
+                  "ar": "اكتمال الواجهات"
+                },
+                "percent": 25
+              },
+              {
+                "label": {
+                  "en": "On handover",
+                  "ar": "عند التسليم"
+                },
+                "percent": 40
+              }
+            ]
+          },
+          {
+            "name": {
+              "en": "Post-handover 30 / 70",
+              "ar": "بعد التسليم 30 / 70"
+            },
+            "milestones": [
+              {
+                "label": {
+                  "en": "On booking",
+                  "ar": "عند الحجز"
+                },
+                "percent": 10
+              },
+              {
+                "label": {
+                  "en": "During construction",
+                  "ar": "أثناء البناء"
+                },
+                "percent": 20
+              },
+              {
+                "label": {
+                  "en": "On handover",
+                  "ar": "عند التسليم"
+                },
+                "percent": 30
+              },
+              {
+                "label": {
+                  "en": "12 months after handover",
+                  "ar": "بعد 12 شهراً من التسليم"
+                },
+                "percent": 40
+              }
+            ]
+          }
+        ],
+        "progress": [
+          {
+            "date": "2026-12",
+            "percent": 3,
+            "caption": {
+              "en": "Site survey and permits",
+              "ar": "مسح الموقع والتصاريح"
+            },
+            "media": ["media/projects/wadi-edge.jpg"]
+          }
+        ],
+        "amenities": ["park", "mosque", "kids", "clubhouse", "parking", "security"]
+      },
+      {
+        "slug": "tamarin-bay-towers",
+        "name": {
+          "en": "Tamarin Bay",
+          "ar": "تامارين باي"
+        },
+        "summary": {
+          "en": "Two white towers above Tamarin Bay in Mauritius, delivered and lived in, with a few ready homes left.",
+          "ar": "برجان أبيضان فوق خليج تامارين في موريشيوس، سُلّما ويسكنهما ملاكهما، وبقيت فيهما وحدات قليلة جاهزة."
+        },
+        "description": {
+          "en": "The woven façade of Tamarin Bay lets the trade wind through and keeps the afternoon sun off the rooms. Every home has a view of the bay or the mountain behind it.\n\nOverseas buyers can own freehold here. Our Mauritius office handles the permit, the bank and the rental programme.",
+          "ar": "تسمح الواجهة المنسوجة في تامارين باي بمرور الرياح التجارية وتحجب شمس العصر عن الغرف. ولكل وحدة إطلالة على الخليج أو الجبل خلفه.\n\nيمكن للمشترين من الخارج التملك الحر هنا. ويتولى مكتبنا في موريشيوس التصريح والبنك وبرنامج التأجير."
+        },
+        "status": "delivered",
+        "city": {
+          "en": "Mauritius",
+          "ar": "موريشيوس"
+        },
+        "district": {
+          "en": "Tamarin",
+          "ar": "تامارين"
+        },
+        "geo": {
+          "lat": -20.3275,
+          "lng": 57.3741
+        },
+        "handover": "2026-Q2",
+        "cover": "media/projects/tamarin.jpg",
+        "gallery": [
+          "media/interiors/terrace.jpg",
+          "media/interiors/lounge.jpg",
+          "media/interiors/living.jpg",
+          "media/interiors/bedroom.jpg"
+        ],
+        "unitTypes": [
+          {
+            "id": "1br",
+            "label": {
+              "en": "One-bedroom residence",
+              "ar": "وحدة بغرفة نوم"
+            },
+            "bedrooms": 1,
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "2br",
+            "label": {
+              "en": "Two-bedroom residence",
+              "ar": "وحدة بغرفتي نوم"
+            },
+            "bedrooms": 2,
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "3br",
+            "label": {
+              "en": "Three-bedroom residence",
+              "ar": "وحدة بثلاث غرف نوم"
+            },
+            "bedrooms": 3,
+            "floorplan": "media/plans/3br.svg"
+          }
+        ],
+        "units": [
+          {
+            "id": "T-201",
+            "type": "1br",
+            "floor": 2,
+            "area_sqm": 90,
+            "price_sar": 845000,
+            "status": "sold",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "T-202",
+            "type": "2br",
+            "floor": 2,
+            "area_sqm": 142,
+            "price_sar": 1335000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "T-203",
+            "type": "3br",
+            "floor": 2,
+            "area_sqm": 198,
+            "price_sar": 1860000,
+            "status": "sold",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "T-204",
+            "type": "2br",
+            "floor": 2,
+            "area_sqm": 142,
+            "price_sar": 1335000,
+            "status": "reserved",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "T-301",
+            "type": "1br",
+            "floor": 3,
+            "area_sqm": 98,
+            "price_sar": 930000,
+            "status": "available",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "T-302",
+            "type": "2br",
+            "floor": 3,
+            "area_sqm": 141,
+            "price_sar": 1340000,
+            "status": "sold",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "T-303",
+            "type": "3br",
+            "floor": 3,
+            "area_sqm": 200,
+            "price_sar": 1905000,
+            "status": "sold",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "T-304",
+            "type": "2br",
+            "floor": 3,
+            "area_sqm": 145,
+            "price_sar": 1380000,
+            "status": "reserved",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "T-401",
+            "type": "1br",
+            "floor": 4,
+            "area_sqm": 91,
+            "price_sar": 875000,
+            "status": "sold",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "T-402",
+            "type": "2br",
+            "floor": 4,
+            "area_sqm": 148,
+            "price_sar": 1425000,
+            "status": "sold",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "T-403",
+            "type": "3br",
+            "floor": 4,
+            "area_sqm": 204,
+            "price_sar": 1965000,
+            "status": "reserved",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "T-404",
+            "type": "2br",
+            "floor": 4,
+            "area_sqm": 139,
+            "price_sar": 1340000,
+            "status": "reserved",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "T-501",
+            "type": "1br",
+            "floor": 5,
+            "area_sqm": 90,
+            "price_sar": 875000,
+            "status": "sold",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "T-502",
+            "type": "2br",
+            "floor": 5,
+            "area_sqm": 144,
+            "price_sar": 1400000,
+            "status": "sold",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "T-503",
+            "type": "3br",
+            "floor": 5,
+            "area_sqm": 209,
+            "price_sar": 2035000,
+            "status": "sold",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "T-504",
+            "type": "2br",
+            "floor": 5,
+            "area_sqm": 149,
+            "price_sar": 1450000,
+            "status": "sold",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "T-601",
+            "type": "1br",
+            "floor": 6,
+            "area_sqm": 95,
+            "price_sar": 935000,
+            "status": "sold",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "T-602",
+            "type": "2br",
+            "floor": 6,
+            "area_sqm": 140,
+            "price_sar": 1380000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "T-603",
+            "type": "3br",
+            "floor": 6,
+            "area_sqm": 201,
+            "price_sar": 1980000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "T-604",
+            "type": "2br",
+            "floor": 6,
+            "area_sqm": 151,
+            "price_sar": 1490000,
+            "status": "sold",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "T-701",
+            "type": "1br",
+            "floor": 7,
+            "area_sqm": 91,
+            "price_sar": 905000,
+            "status": "reserved",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "T-702",
+            "type": "2br",
+            "floor": 7,
+            "area_sqm": 143,
+            "price_sar": 1425000,
+            "status": "sold",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "T-703",
+            "type": "3br",
+            "floor": 7,
+            "area_sqm": 207,
+            "price_sar": 2065000,
+            "status": "sold",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "T-704",
+            "type": "2br",
+            "floor": 7,
+            "area_sqm": 138,
+            "price_sar": 1375000,
+            "status": "sold",
+            "floorplan": "media/plans/2br.svg"
+          }
+        ],
+        "paymentPlans": [],
+        "progress": [
+          {
+            "date": "2024-11",
+            "percent": 30,
+            "caption": {
+              "en": "Frame of the first tower",
+              "ar": "هيكل البرج الأول"
+            },
+            "media": ["media/progress/structure.jpg"]
+          },
+          {
+            "date": "2025-10",
+            "percent": 75,
+            "caption": {
+              "en": "Façade complete on both towers",
+              "ar": "اكتمال واجهة البرجين"
+            },
+            "media": ["media/projects/facade.jpg"]
+          },
+          {
+            "date": "2026-05",
+            "percent": 100,
+            "caption": {
+              "en": "Keys handed over",
+              "ar": "تسليم المفاتيح"
+            },
+            "media": ["media/projects/tamarin.jpg"]
+          }
+        ],
+        "amenities": ["pool", "gym", "park", "security", "parking"]
+      }
+    ],
+    "properties": [
+      {
+        "property_id": 1,
+        "purpose": "sale",
+        "rent_period": null,
+        "slug": "palm-court-villa",
+        "title": {
+          "en": "Palm Court Villa",
+          "ar": "فيلا فناء النخيل"
+        },
+        "description": {
+          "en": "A long, low villa behind mature palms in Hittin. Timber screens shade the west side, and every reception room opens to the garden.\n\nThe guest majlis has its own entrance and dining room. Upstairs are five en-suite bedrooms, the main one with a dressing room and a terrace over the pool.",
+          "ar": "فيلا أفقية ممتدة خلف نخيل معمّر في حطين. تظلّل المشربيات الخشبية واجهتها الغربية، وتنفتح جميع صالاتها على الحديقة.\n\nلمجلس الضيوف مدخل وغرفة طعام مستقلان. وفي الدور العلوي خمس غرف نوم بحمامات خاصة، وللجناح الرئيسي غرفة ملابس وشرفة تطل على المسبح."
+        },
+        "price_sar": 9800000,
+        "type": "villa",
+        "status": "available",
+        "city": {
+          "en": "Riyadh",
+          "ar": "الرياض"
+        },
+        "district": {
+          "en": "Hittin",
+          "ar": "حطين"
+        },
+        "bedrooms": 6,
+        "bathrooms": 7,
+        "garage": 3,
+        "area_sqm": 720,
+        "land_area_sqm": 900,
+        "features": ["pool", "majlis", "garden", "maid_room", "driver_room", "smart_home", "elevator"],
+        "geo": {
+          "lat": 24.7668,
+          "lng": 46.6012
+        },
+        "gallery": [
+          "media/listings/palm-court.jpg",
+          "media/listings/courtyard.jpg",
+          "media/interiors/salon.jpg",
+          "media/interiors/living.jpg",
+          "media/interiors/bedroom.jpg"
+        ],
+        "floorplans": ["media/plans/villa.svg"],
+        "featured": true
+      },
+      {
+        "property_id": 2,
+        "purpose": "sale",
+        "rent_period": null,
+        "slug": "obhur-shore-villa",
+        "title": {
+          "en": "Obhur Shore Villa",
+          "ar": "فيلا شاطئ أبحر"
+        },
+        "description": {
+          "en": "Set directly on the water at Obhur Al Shamaliyah, with a private beach and a pool that catches the last light.\n\nLiving, dining and kitchen share one 14-metre room facing the sea. A separate annex holds a guest suite and staff rooms.",
+          "ar": "على الماء مباشرة في أبحر الشمالية، بشاطئ خاص ومسبح يستقبل آخر ضوء النهار.\n\nتجتمع المعيشة والطعام والمطبخ في قاعة واحدة بطول 14 متراً تواجه البحر. ويضم ملحق مستقل جناحاً للضيوف وغرفاً للعاملين."
+        },
+        "price_sar": 14500000,
+        "type": "villa",
+        "status": "available",
+        "city": {
+          "en": "Jeddah",
+          "ar": "جدة"
+        },
+        "district": {
+          "en": "Obhur Al Shamaliyah",
+          "ar": "أبحر الشمالية"
+        },
+        "bedrooms": 5,
+        "bathrooms": 6,
+        "garage": 4,
+        "area_sqm": 680,
+        "land_area_sqm": 1200,
+        "features": ["sea_view", "pool", "garden", "annex", "majlis", "security"],
+        "geo": {
+          "lat": 21.7612,
+          "lng": 39.0987
+        },
+        "gallery": [
+          "media/listings/obhur-shore.jpg",
+          "media/interiors/terrace.jpg",
+          "media/interiors/lounge.jpg",
+          "media/interiors/family.jpg",
+          "media/interiors/bedroom.jpg"
+        ],
+        "floorplans": ["media/plans/villa.svg"],
+        "featured": true
+      },
+      {
+        "property_id": 3,
+        "purpose": "sale",
+        "rent_period": null,
+        "slug": "corniche-sky-penthouse",
+        "title": {
+          "en": "Corniche Sky Penthouse",
+          "ar": "بنتهاوس سماء الكورنيش"
+        },
+        "description": {
+          "en": "The whole 31st floor of a tower on the north Corniche. Glass on three sides frames the Red Sea to the west and the city to the east.\n\nFour en-suite bedrooms, a family room and a show kitchen with a service kitchen behind it. Two private lifts open into the hall.",
+          "ar": "الدور الحادي والثلاثون كاملاً في برج على الكورنيش الشمالي. زجاج من ثلاث جهات يطل على البحر الأحمر غرباً وعلى المدينة شرقاً.\n\nأربع غرف نوم بحمامات خاصة وغرفة عائلية ومطبخ رئيسي خلفه مطبخ خدمة. ويصل مصعدان خاصان إلى بهو الشقة."
+        },
+        "price_sar": 8250000,
+        "type": "penthouse",
+        "status": "reserved",
+        "city": {
+          "en": "Jeddah",
+          "ar": "جدة"
+        },
+        "district": {
+          "en": "Ash Shati",
+          "ar": "الشاطئ"
+        },
+        "bedrooms": 4,
+        "bathrooms": 5,
+        "garage": 3,
+        "area_sqm": 465,
+        "features": ["sea_view", "elevator", "city_view", "gym", "security", "maid_room"],
+        "geo": {
+          "lat": 21.6031,
+          "lng": 39.1086
+        },
+        "gallery": [
+          "media/listings/corniche-penthouse.jpg",
+          "media/interiors/salon.jpg",
+          "media/interiors/sitting.jpg",
+          "media/interiors/bedroom.jpg"
+        ],
+        "floorplans": ["media/plans/3br.svg"],
+        "featured": true
+      },
+      {
+        "property_id": 4,
+        "purpose": "sale",
+        "rent_period": null,
+        "slug": "malqa-garden-townhouse",
+        "title": {
+          "en": "Malqa Garden Townhouse",
+          "ar": "تاون هاوس حديقة الملقا"
+        },
+        "description": {
+          "en": "A corner townhouse on a quiet street in Al Malqa, with a lawn at the front and a paved court behind.\n\nFour bedrooms over two floors and a study that works as a fifth. Schools, a mosque and the neighbourhood park are within a ten-minute walk.",
+          "ar": "تاون هاوس على زاوية في شارع هادئ بالملقا، بمسطح أخضر أمامه وفناء مرصوف خلفه.\n\nأربع غرف نوم على دورين، ومكتب يصلح غرفةً خامسة. المدارس والمسجد وحديقة الحي على بعد عشر دقائق سيراً."
+        },
+        "price_sar": 3450000,
+        "type": "townhouse",
+        "status": "available",
+        "city": {
+          "en": "Riyadh",
+          "ar": "الرياض"
+        },
+        "district": {
+          "en": "Al Malqa",
+          "ar": "الملقا"
+        },
+        "bedrooms": 4,
+        "bathrooms": 5,
+        "garage": 2,
+        "area_sqm": 335,
+        "land_area_sqm": 300,
+        "features": ["garden", "maid_room", "central_ac", "kitchen", "parking"],
+        "geo": {
+          "lat": 24.8093,
+          "lng": 46.6117
+        },
+        "gallery": [
+          "media/listings/malqa-townhouse.jpg",
+          "media/interiors/family.jpg",
+          "media/interiors/warm.jpg",
+          "media/interiors/bedroom.jpg"
+        ],
+        "floorplans": ["media/plans/townhouse.svg"],
+        "featured": false
+      },
+      {
+        "property_id": 5,
+        "purpose": "sale",
+        "rent_period": null,
+        "slug": "diriyah-brick-duplex",
+        "title": {
+          "en": "Diriyah Brick Duplex",
+          "ar": "دوبلكس الدرعية"
+        },
+        "description": {
+          "en": "White render over warm brick, five minutes from At-Turaif. A pergola joins the living room to a walled terrace.\n\nThree bedrooms upstairs, a majlis and a guest bedroom below, and a roof terrace that looks across the wadi.",
+          "ar": "بياض فوق طوب دافئ على بعد خمس دقائق من حي الطريف. تصل المظلة الخشبية غرفة المعيشة بشرفة مسوّرة.\n\nثلاث غرف نوم في الأعلى، ومجلس وغرفة ضيوف في الأسفل، وسطح يطل على الوادي."
+        },
+        "price_sar": 4200000,
+        "type": "duplex",
+        "status": "available",
+        "city": {
+          "en": "Diriyah",
+          "ar": "الدرعية"
+        },
+        "district": {
+          "en": "Al Bujairi",
+          "ar": "البجيري"
+        },
+        "bedrooms": 4,
+        "bathrooms": 4,
+        "garage": 2,
+        "area_sqm": 360,
+        "land_area_sqm": 380,
+        "features": ["roof", "majlis", "garden", "central_ac", "smart_home"],
+        "geo": {
+          "lat": 24.7371,
+          "lng": 46.5751
+        },
+        "gallery": [
+          "media/listings/diriyah-duplex.jpg",
+          "media/interiors/warm.jpg",
+          "media/interiors/gallery.jpg",
+          "media/interiors/sitting.jpg"
+        ],
+        "floorplans": ["media/plans/3br.svg"],
+        "featured": false
+      },
+      {
+        "property_id": 6,
+        "purpose": "sale",
+        "rent_period": null,
+        "slug": "grand-baie-villa",
+        "title": {
+          "en": "Grand Baie Villa",
+          "ar": "فيلا غراند باي"
+        },
+        "description": {
+          "en": "A white villa two streets back from the lagoon in Grand Baie, arranged around a lap pool and an outdoor lounge.\n\nSold freehold under the island’s scheme for overseas buyers, with a residence permit for the owner’s family. Fully furnished.",
+          "ar": "فيلا بيضاء على بعد شارعين من البحيرة الشاطئية في غراند باي، تتوزع حول مسبح طولي وجلسة خارجية.\n\nتُباع بتملك حر ضمن برنامج الجزيرة للمشترين من الخارج، مع إقامة لعائلة المالك. مفروشة بالكامل."
+        },
+        "price_sar": 6900000,
+        "type": "villa",
+        "status": "available",
+        "city": {
+          "en": "Mauritius",
+          "ar": "موريشيوس"
+        },
+        "district": {
+          "en": "Grand Baie",
+          "ar": "غراند باي"
+        },
+        "bedrooms": 4,
+        "bathrooms": 4,
+        "garage": 2,
+        "area_sqm": 390,
+        "land_area_sqm": 850,
+        "features": ["pool", "garden", "furnished", "security", "parking"],
+        "geo": {
+          "lat": -20.0089,
+          "lng": 57.5812
+        },
+        "gallery": [
+          "media/listings/grand-baie.jpg",
+          "media/interiors/lounge.jpg",
+          "media/interiors/living.jpg",
+          "media/interiors/terrace.jpg"
+        ],
+        "floorplans": ["media/plans/townhouse.svg"],
+        "featured": true
+      },
+      {
+        "property_id": 7,
+        "purpose": "sale",
+        "rent_period": null,
+        "slug": "tamarin-infinity-villa",
+        "title": {
+          "en": "Tamarin Infinity Villa",
+          "ar": "فيلا أفق تامارين"
+        },
+        "description": {
+          "en": "On the hillside above Tamarin Bay, with an infinity pool that runs the full width of the terrace.\n\nThree bedrooms face the water, each with its own shaded deck. The surf beach is six minutes away by car.",
+          "ar": "على سفح يطل على خليج تامارين، بمسبح لا متناهٍ يمتد على عرض الشرفة كاملاً.\n\nثلاث غرف نوم تواجه الماء، ولكل منها جلسة مظللة خاصة. ويبعد شاطئ ركوب الأمواج ست دقائق بالسيارة."
+        },
+        "price_sar": 5600000,
+        "type": "villa",
+        "status": "available",
+        "city": {
+          "en": "Mauritius",
+          "ar": "موريشيوس"
+        },
+        "district": {
+          "en": "Tamarin",
+          "ar": "تامارين"
+        },
+        "bedrooms": 3,
+        "bathrooms": 4,
+        "garage": 2,
+        "area_sqm": 310,
+        "land_area_sqm": 720,
+        "features": ["sea_view", "pool", "balcony", "furnished", "smart_home"],
+        "geo": {
+          "lat": -20.3256,
+          "lng": 57.3778
+        },
+        "gallery": [
+          "media/listings/tamarin-infinity.jpg",
+          "media/interiors/terrace.jpg",
+          "media/interiors/lounge.jpg",
+          "media/interiors/bedroom.jpg"
+        ],
+        "floorplans": ["media/plans/3br.svg"],
+        "featured": true
+      },
+      {
+        "property_id": 8,
+        "purpose": "sale",
+        "rent_period": null,
+        "slug": "dusk-estate",
+        "title": {
+          "en": "Dusk Estate",
+          "ar": "منزل الغسق"
+        },
+        "description": {
+          "en": "A single-storey estate on the edge of Wadi Hanifah, planned so that every room looks on to water or palms.\n\nThe main house has five bedrooms. A pool pavilion with its own kitchen serves as a second majlis on winter evenings.",
+          "ar": "منزل واسع من دور واحد على طرف وادي حنيفة، صُمم لتطل كل غرفة فيه على الماء أو النخيل.\n\nيضم المنزل الرئيسي خمس غرف نوم. وتصلح استراحة المسبح بمطبخها المستقل مجلساً ثانياً في أمسيات الشتاء."
+        },
+        "price_sar": 18750000,
+        "type": "villa",
+        "status": "available",
+        "city": {
+          "en": "Diriyah",
+          "ar": "الدرعية"
+        },
+        "district": {
+          "en": "Wadi Hanifah",
+          "ar": "وادي حنيفة"
+        },
+        "bedrooms": 5,
+        "bathrooms": 7,
+        "garage": 5,
+        "area_sqm": 940,
+        "land_area_sqm": 2400,
+        "features": ["pool", "majlis", "garden", "annex", "gym", "smart_home", "driver_room", "maid_room"],
+        "geo": {
+          "lat": 24.7295,
+          "lng": 46.5688
+        },
+        "gallery": [
+          "media/listings/dusk-estate.jpg",
+          "media/pages/listings.jpg",
+          "media/interiors/gallery.jpg",
+          "media/interiors/salon.jpg",
+          "media/interiors/bedroom.jpg"
+        ],
+        "floorplans": ["media/plans/villa.svg"],
+        "featured": true
+      },
+      {
+        "property_id": 9,
+        "purpose": "rent",
+        "rent_period": "yearly",
+        "slug": "khobar-corniche-apartment",
+        "title": {
+          "en": "Khobar Corniche Apartment",
+          "ar": "شقة كورنيش الخبر"
+        },
+        "description": {
+          "en": "Two bright bedrooms and an open living room with oak floors, one street from the Khobar corniche.\n\nLet furnished on a yearly contract. Rent includes the gym, one parking space and maintenance.",
+          "ar": "غرفتا نوم مضيئتان ومعيشة مفتوحة بأرضية من البلوط، على بعد شارع واحد من كورنيش الخبر.\n\nتؤجر مفروشة بعقد سنوي. ويشمل الإيجار النادي الرياضي وموقف سيارة والصيانة."
+        },
+        "price_sar": 98000,
+        "type": "apartment",
+        "status": "available",
+        "city": {
+          "en": "Al Khobar",
+          "ar": "الخبر"
+        },
+        "district": {
+          "en": "Al Corniche",
+          "ar": "الكورنيش"
+        },
+        "bedrooms": 2,
+        "bathrooms": 3,
+        "garage": 1,
+        "area_sqm": 148,
+        "features": ["furnished", "elevator", "gym", "balcony", "security"],
+        "geo": {
+          "lat": 26.2946,
+          "lng": 50.2222
+        },
+        "gallery": [
+          "media/listings/khobar-apartment.jpg",
+          "media/interiors/sitting.jpg",
+          "media/interiors/warm.jpg",
+          "media/interiors/bedroom.jpg"
+        ],
+        "floorplans": ["media/plans/2br.svg"],
+        "featured": false
+      },
+      {
+        "property_id": 10,
+        "purpose": "sale",
+        "rent_period": null,
+        "slug": "blue-bay-estate",
+        "title": {
+          "en": "Blue Bay Estate",
+          "ar": "منزل بلو باي"
+        },
+        "description": {
+          "en": "A white estate on its own point of land in the south-east of Mauritius, beside the Blue Bay marine park.\n\nSix suites in three pavilions, a jetty and a kitchen garden. Sold in October to a family from Jeddah.",
+          "ar": "منزل أبيض على لسان خاص من اليابسة في جنوب شرق موريشيوس، بجوار محمية بلو باي البحرية.\n\nستة أجنحة موزعة على ثلاثة مبانٍ، ومرسى وحديقة للمطبخ. بيع في أكتوبر لعائلة من جدة."
+        },
+        "price_sar": 21000000,
+        "type": "villa",
+        "status": "sold",
+        "city": {
+          "en": "Mauritius",
+          "ar": "موريشيوس"
+        },
+        "district": {
+          "en": "Blue Bay",
+          "ar": "بلو باي"
+        },
+        "bedrooms": 6,
+        "bathrooms": 8,
+        "garage": 4,
+        "area_sqm": 860,
+        "land_area_sqm": 3100,
+        "features": ["sea_view", "pool", "garden", "annex", "furnished", "security"],
+        "geo": {
+          "lat": -20.4447,
+          "lng": 57.7093
+        },
+        "gallery": [
+          "media/listings/blue-bay.jpg",
+          "media/interiors/terrace.jpg",
+          "media/interiors/family.jpg",
+          "media/interiors/lounge.jpg"
+        ],
+        "floorplans": ["media/plans/villa.svg"],
+        "featured": false
+      }
+    ]
+  }
+}

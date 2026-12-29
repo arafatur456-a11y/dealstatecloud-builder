@@ -1,0 +1,6 @@
+{{#page.switch}}
+<div class="he-lang" role="group" aria-label="{{t.heLanguage}}">
+  {{#t.heIsEn}}<span class="he-lang__item" lang="en" dir="ltr" aria-current="true">{{> he-flag-en}}EN</span><a class="he-lang__item" data-lang-switch href="{{href}}" hreflang="ar" lang="ar" dir="ltr" title="{{title}}">{{> he-flag-ar}}AR</a>{{/t.heIsEn}}
+  {{^t.heIsEn}}<a class="he-lang__item" data-lang-switch href="{{href}}" hreflang="en" lang="en" dir="ltr" title="{{title}}">{{> he-flag-en}}EN</a><span class="he-lang__item" lang="ar" dir="ltr" aria-current="true">{{> he-flag-ar}}AR</span>{{/t.heIsEn}}
+</div>
+{{/page.switch}}
