@@ -375,6 +375,7 @@ export async function renderSite(options: RenderOptions): Promise<RenderResult> 
                 lang,
                 number: locale.number,
                 insights,
+                pages: manifest.pages,
               });
               const view = {
                 uid: section.uid,
@@ -519,6 +520,8 @@ export async function renderSite(options: RenderOptions): Promise<RenderResult> 
   if (config.site.domain) files.push({ path: 'sitemap.xml', content: sitemapXml(config, sitemap, languages) });
 
   const missingMedia: string[] = [];
+  // One page for the builder: its photos are served one by one, not copied along with every change.
+  if (options.only) return { files, missingMedia };
   for (const ref of [...media.used].sort()) {
     const supplied = options.readMedia?.(ref);
     const source = options.mediaRoot ? join(options.mediaRoot, ref) : '';

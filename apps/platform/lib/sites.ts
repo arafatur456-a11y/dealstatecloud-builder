@@ -108,7 +108,7 @@ export function newErpSecret(): string {
  * Replaces the demo brand's name everywhere in the starter text with the customer's. Whole words only:
  * the Arabic demo name "دار …" must not rewrite "مدار" inside another word.
  */
-function rename(value: unknown, pairs: [string, string][]): unknown {
+export function rename(value: unknown, pairs: [string, string][]): unknown {
   const patterns = pairs
     .filter(([from]) => from.trim())
     .map(([from, to]) => {

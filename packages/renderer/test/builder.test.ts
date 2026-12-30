@@ -28,7 +28,7 @@ const text = (files: { path: string; content: string | Buffer }[], path: string)
 const withoutNotes = (html: string) =>
   html
     .replace(/<div data-dsb-section="[^"]*" data-dsb-s="[^"]*" data-dsb-empty><\/div>/g, '')
-    .replace(/<!--\/?dsb(?::[^>]*)?-->/g, '')
+    .replace(/<!--\/?dsb[^>]*-->/g, '')
     .replace(/ data-dsb-(?:s|attr|section)="[^"]*"/g, '')
     .replace(/ motion-none/, '')
     .replace(/assets\/css\/site\.\w+\.css/, 'CSS');

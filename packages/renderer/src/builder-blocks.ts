@@ -118,6 +118,17 @@ const CSS = {
 .dsb-post div{padding:1.25rem}
 .dsb-post h3{margin-block-end:.5rem;font-size:1.25rem}
 .dsb-post p{margin:0}`,
+  row: `
+.dsb-row{display:flex;gap:1.25rem;list-style:none;margin:0;padding:0 0 1rem;overflow-x:auto;scroll-snap-type:x proximity}
+.dsb-row>li{flex:0 0 min(85%,21rem);scroll-snap-align:start}
+.dsb-row__price{font-weight:700;margin-block-start:.5rem!important}`,
+  home: `
+.dsb-home{position:relative;display:flex;align-items:end;min-block-size:min(80vh,42rem);overflow:hidden;color:#fff;background:#14171d}
+.dsb-home__photo{position:absolute;inset:0;inline-size:100%;block-size:100%;object-fit:cover}
+.dsb-home::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 15%,rgb(0 0 0/.8));pointer-events:none}
+.dsb-home__body{position:relative;z-index:1;padding-block:6rem 3rem;inline-size:100%}
+.dsb-home__body :is(h2,h2 a,p){color:#fff;margin-block:0 .5rem}
+.dsb-home__price{font-size:1.5rem;font-weight:700}`,
   footer: `
 .dsb-foot{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))}
 .dsb-foot h2{font-size:1.125rem;margin-block-end:.75rem}
@@ -218,6 +229,49 @@ const BLOCKS: Block[] = [
 <div class="btn-row">{{#data.cta}}<a class="btn" href="{{href}}">{{label}}</a>{{/data.cta}}{{#data.secondCta}}<a class="btn btn--ghost" href="{{href}}">{{label}}</a>{{/data.secondCta}}</div></div>
 </div></div></section>`,
     css: ['agent'],
+  },
+  {
+    def: {
+      type: 'dsb-property-hero',
+      label: t('One property', 'عقار واحد'),
+      description: t('A large photo of one property, with its price.', 'صورة كبيرة لعقار واحد مع سعره.'),
+      fields: {
+        eyebrow: head.eyebrow,
+        source: {
+          kind: 'ref',
+          label: t('Property', 'العقار'),
+          collection: 'properties',
+          maxItems: 1,
+        },
+        cta: link(),
+      },
+      defaults: {
+        source: {},
+        eyebrow: t('Featured', 'مميز'),
+        cta: { label: t('Arrange a viewing', 'احجز معاينة'), href: '/contact/' },
+      },
+    },
+    markup: `<section class="dsb-home" id="{{uid}}">{{#data.homes}}{{#image}}<img class="dsb-home__photo" src="{{image}}" alt="" loading="lazy">{{/image}}<div class="container dsb-home__body">{{/data.homes}}
+{{#data.homes}}{{#data.eyebrow}}<p class="eyebrow">{{data.eyebrow}}</p>{{/data.eyebrow}}<h2>{{#url}}<a href="{{url}}">{{title}}</a>{{/url}}{{^url}}{{title}}{{/url}}</h2><p class="dsb-home__price"><bdi>{{price}}</bdi> {{priceSuffix}}</p><p>{{place}}{{#meta}} · {{meta}}{{/meta}}</p>{{/data.homes}}
+{{#data.homes}}{{#data.cta}}<a class="btn" href="{{href}}">{{label}}</a>{{/data.cta}}</div>{{/data.homes}}</section>`,
+    css: ['home'],
+  },
+  {
+    def: {
+      type: 'dsb-listings-row',
+      label: t('Properties, side by side', 'عقارات جنباً إلى جنب'),
+      description: t('Your properties in a row visitors can swipe.', 'عقاراتك في صف يمكن للزوار تمريره.'),
+      fields: {
+        ...head,
+        source: { kind: 'ref', label: t('Properties', 'العقارات'), collection: 'properties', maxItems: 24 },
+      },
+      defaults: { source: {}, title: t('Featured properties', 'عقارات مميزة') },
+    },
+    markup: `<section class="dsb-b" id="{{uid}}"><div class="container">
+${HEAD}
+<ul class="dsb-row" role="list" tabindex="0">{{#data.homes}}<li class="dsb-b__card dsb-post">{{#image}}<img src="{{image}}" alt="" loading="lazy" width="900" height="600">{{/image}}<div><h3>{{#url}}<a href="{{url}}">{{title}}</a>{{/url}}{{^url}}{{title}}{{/url}}</h3><p>{{place}}</p>{{#meta}}<p>{{meta}}</p>{{/meta}}<p class="dsb-row__price"><bdi>{{price}}</bdi> {{priceSuffix}}</p></div></li>{{/data.homes}}</ul>
+</div></section>`,
+    css: ['posts', 'row'],
   },
   {
     def: {
@@ -495,6 +549,9 @@ export function loadBuilderTemplate(id: string): LoadedTemplate {
 
   for (const block of BLOCKS) {
     const def = sectionDefSchema.parse({ ...block.def, repeatable: true, pages: manifest.pages });
+    // Developers' designs without property pages show projects instead.
+    if (def.fields.source?.kind === 'ref' && !manifest.pages.includes('property'))
+      def.fields.source = { ...def.fields.source, collection: 'projects', label: t('Projects', 'المشاريع') };
     defs.push(def);
     sections[def.type] = block.markup;
     blocks.css[def.type] = compactCss([CSS.shared, ...block.css.map((key) => CSS[key])].join('\n'));
@@ -525,7 +582,9 @@ export function blocksCss(template: LoadedTemplate, config: SiteConfig): string 
 export interface BlockContext {
   lang: 'en' | 'ar';
   number: (value: number, digits?: number) => string;
-  insights: readonly unknown[];
+  insights: readonly object[];
+  /** Pages the design has: links to others are left out. */
+  pages: readonly PageKey[];
 }
 
 /** Extra values some of the blocks above need in their markup. */
@@ -562,7 +621,21 @@ export function blockData(
         .filter((item) => Math.min(count, Math.max(1, Number(item.column ?? 1))) === index + 1),
     }));
   }
-  if (def.type === 'dsb-posts') out.posts = ctx.insights.slice(0, 3);
+  if (def.type === 'dsb-posts')
+    out.posts = ctx.insights.slice(0, 3).map((post) => (ctx.pages.includes('insight') ? post : { ...post, url: '' }));
+  if (def.type === 'dsb-property-hero' || def.type === 'dsb-listings-row')
+    out.homes = ((data.source as Record<string, unknown>[] | undefined) ?? []).map((home) => {
+      const isProject = 'unitTypes' in home;
+      return {
+        title: isProject ? home.name : home.title,
+        place: home.location,
+        image: home.cover,
+        price: isProject ? home.startingPriceLabel : home.price,
+        priceSuffix: isProject ? '' : home.priceSuffix,
+        meta: isProject ? '' : [home.hasRooms ? home.bedroomsLabel : '', home.area].filter(Boolean).join(' · '),
+        url: ctx.pages.includes(isProject ? 'project' : 'property') ? home.url : '',
+      };
+    });
   if (def.type === 'dsb-roi') {
     const n = (key: string) => Number(raw[key] ?? 0);
     const [price, rent, costs, growth, years] = [

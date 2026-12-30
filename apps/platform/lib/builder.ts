@@ -3,11 +3,11 @@ import { randomBytes } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { and, eq, sql } from 'drizzle-orm';
-import { loadTemplate } from '@dsb/renderer';
+import { loadBuilderTemplate, type LoadedTemplate } from '@dsb/renderer';
 import { validateSite, type Problem, type SiteConfig, type TemplateManifest } from '@dsb/schema';
 import { keepLockedParts, mediaRefs } from './builder-model';
 import type { Db } from './db/index';
-import { siteMedia, sites } from './db/schema';
+import { siteDesigns, siteMedia, sites } from './db/schema';
 import {
   isMediaPath,
   MAX_SITE_BYTES,
@@ -20,15 +20,19 @@ import {
 import type { SiteRow } from './sites';
 import { starterMediaRoot } from './templates';
 
-const manifests = new Map<string, TemplateManifest>();
+const templates = new Map<string, LoadedTemplate>();
 
-export function templateManifest(templateId: string): TemplateManifest {
-  const hit = manifests.get(templateId);
+/** A design with the builder's widgets, as every customer site is edited, previewed and published. */
+export function siteTemplate(templateId: string): LoadedTemplate {
+  const hit = templates.get(templateId);
   if (hit) return hit;
-  const { manifest } = loadTemplate(templateId);
-  if (process.env.NODE_ENV === 'production') manifests.set(templateId, manifest);
-  return manifest;
+  const template = loadBuilderTemplate(templateId);
+  // Designs change only with a new deployment; reloaded in development to see edits.
+  if (process.env.NODE_ENV === 'production') templates.set(templateId, template);
+  return template;
 }
+
+export const templateManifest = (templateId: string): TemplateManifest => siteTemplate(templateId).manifest;
 
 export type SaveResult =
   | { ok: true; revision: number; updatedAt: string }
@@ -73,7 +77,7 @@ export interface MediaItem {
   source: 'site' | 'design';
 }
 
-function designMedia(templateId: string): MediaItem[] {
+export function designMedia(templateId: string): MediaItem[] {
   const root = starterMediaRoot(templateId);
   const dir = join(root, 'media');
   if (!existsSync(dir)) return [];
@@ -131,6 +135,9 @@ export type DeleteResult = 'deleted' | 'in-use' | 'not-found';
 export async function deleteMedia(db: Db, site: SiteRow, path: string): Promise<DeleteResult> {
   if (!isMediaPath(path)) return 'not-found';
   if (mediaRefs(site.config).has(path) || mediaRefs(site.content).has(path)) return 'in-use';
+  // Versions kept from other designs may come back.
+  const kept = await db.select({ config: siteDesigns.config }).from(siteDesigns).where(eq(siteDesigns.siteId, site.id));
+  if (kept.some((design) => mediaRefs(design.config).has(path))) return 'in-use';
   const [result] = (await db
     .delete(siteMedia)
     .where(and(eq(siteMedia.siteId, site.id), eq(siteMedia.path, path)))) as unknown as [{ affectedRows: number }];

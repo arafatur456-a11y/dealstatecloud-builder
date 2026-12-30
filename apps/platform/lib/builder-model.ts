@@ -115,14 +115,20 @@ export function newSection(
   def: SectionDef,
   existing: readonly SectionInstance[],
   config: Pick<SiteConfig, 'forms'>,
+  /** Sample content by section type (lib/section-starters.ts). */
+  starters: Record<string, Record<string, unknown>> = {},
 ): SectionInstance {
-  const data: Record<string, unknown> = structuredClone(def.defaults);
+  const data: Record<string, unknown> = structuredClone({ ...def.defaults, ...starters[def.type] });
   for (const [key, field] of Object.entries(def.fields)) {
     if (data[key] === undefined && field.required) {
       const value = blankValue(field, config);
       if (value !== undefined) data[key] = value;
     }
   }
+  // A sample's form may be one this site does not have.
+  for (const [key, field] of Object.entries(def.fields))
+    if (field.kind === 'form' && data[key] !== undefined && !config.forms[String(data[key])])
+      data[key] = blankValue(field, config);
   return {
     uid: newUid(
       def.type,

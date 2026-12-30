@@ -5,7 +5,9 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { getDb } from '../../../../lib/db/index';
 import { contentType } from '../../../../lib/content-type';
-import { renderPreview } from '../../../../lib/preview';
+import { readMediaFile } from '../../../../lib/builder';
+import { EDIT, renderCanvas, renderPreview } from '../../../../lib/preview';
+import type { SiteRow } from '../../../../lib/sites';
 import { currentUser } from '../../../../lib/session';
 import { siteForOwner, siteMediaFiles } from '../../../../lib/sites';
 
@@ -23,11 +25,48 @@ async function load(context: Context) {
   return { site, path };
 }
 
+const serve = (body: Buffer | string, file: string, status = 200, cache = 'private, no-store') =>
+  new NextResponse(typeof body === 'string' ? body : new Uint8Array(body), {
+    status,
+    headers: { 'Content-Type': contentType(file), 'Cache-Control': cache },
+  });
+
+/** The builder's version of a page, drawn from the saved site; unsaved changes come from /api/sites/<id>/canvas. */
+async function editPage(site: SiteRow, path: string[]) {
+  const file = path.join('/');
+  if (path[0] === 'media') {
+    const media = await readMediaFile(getDb(), site.id, site.templateId, file);
+    return media
+      ? new NextResponse(new Uint8Array(media.bytes), {
+          headers: {
+            'Content-Type': media.mime,
+            'Cache-Control': 'private, max-age=300',
+            // An SVG opened on its own must not run anything.
+            'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; sandbox",
+          },
+        })
+      : new NextResponse('Not found', { status: 404 });
+  }
+  const isPage = path[0] === 'en' || path[0] === 'ar';
+  const canvas = await renderCanvas(site, {
+    lang: isPage ? (path[0] as 'en' | 'ar') : 'en',
+    path: isPage ? path.slice(1).join('/') : '',
+  });
+  if (isPage) return canvas.html ? serve(canvas.html, 'index.html') : new NextResponse('Not found', { status: 404 });
+  // The stylesheet's name changes with the site; a page drawn just before a save still gets one.
+  if (/^assets\/css\/[\w.-]+\.css$/.test(file)) return serve(canvas.css, 'site.css');
+  const asset = canvas.files.get(file);
+  return asset
+    ? serve(asset, file, 200, 'private, max-age=31536000, immutable')
+    : new NextResponse('Not found', { status: 404 });
+}
+
 export async function GET(request: NextRequest, context: Context) {
   const loaded = await load(context);
   if (loaded.problem === 'sign-in') return NextResponse.redirect(new URL('/sign-in', request.url));
   if (loaded.problem) return new NextResponse('Not found', { status: 404 });
   const { site, path } = loaded;
+  if (path[0] === EDIT) return editPage(site, path.slice(1).map(decodeURIComponent));
   const db = getDb();
   const files = await renderPreview({ ...site, media: () => siteMediaFiles(db, site.id) });
 
