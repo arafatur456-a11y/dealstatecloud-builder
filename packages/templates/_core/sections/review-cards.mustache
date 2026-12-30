@@ -1,7 +1,7 @@
 <section class="section bk-reviews bk-reviews--{{data.layout}}" id="{{uid}}"{{#data.layoutIs.slider}} data-carousel{{/data.layoutIs.slider}}>
   <div class="container"><div class="bk-reviews__panel">
     {{> bk-head}}
-    <ul class="bk-reviews__list" role="list"{{#data.layoutIs.slider}} data-carousel-track{{/data.layoutIs.slider}}>
+    <ul class="bk-reviews__list" role="list"{{#data.layoutIs.slider}} data-carousel-track tabindex="0"{{#data.title}} aria-label="{{data.title}}"{{/data.title}}{{/data.layoutIs.slider}}>
       {{#data.items}}
       <li class="bk-review" data-slide>
         <figure>

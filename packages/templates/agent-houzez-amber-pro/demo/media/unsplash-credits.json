@@ -53,6 +53,24 @@
         "profile": "https://unsplash.com/@ernestflowerss"
       },
       "tracked": "2026-12-30"
+    },
+    "_UwO7vkWkE0": {
+      "id": "_UwO7vkWkE0",
+      "width": 3840,
+      "height": 2160,
+      "color": "#262626",
+      "description": "Gemini said Modern Scandinavian architectural design by JEMM Builders. Expert construction in Trece Martires Cavite, featuring minimalist lines, expansive windows, and a sleek, functional carport.",
+      "alt_description": "Modern house with a car in the driveway",
+      "raw": "https://images.unsplash.com/photo-1771558969707-45e93dfd2570?ixid=M3wxMTc3MTczfDB8MXxzZWFyY2h8MTN8fG1vZGVybiUyMGhvdXNlJTIwZXh0ZXJpb3IlMjBnYXJkZW58ZW58MXwwfHx8MTc5ODYzMDE0MHww&ixlib=rb-4.1.0",
+      "thumb": "https://images.unsplash.com/photo-1771558969707-45e93dfd2570?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc3MTczfDB8MXxzZWFyY2h8MTN8fG1vZGVybiUyMGhvdXNlJTIwZXh0ZXJpb3IlMjBnYXJkZW58ZW58MXwwfHx8MTc5ODYzMDE0MHww&ixlib=rb-4.1.0&q=80&w=400",
+      "html": "https://unsplash.com/photos/modern-house-with-a-car-in-the-driveway-_UwO7vkWkE0",
+      "download_location": "https://api.unsplash.com/photos/_UwO7vkWkE0/download?ixid=M3wxMTc3MTczfDB8MXxzZWFyY2h8MTN8fG1vZGVybiUyMGhvdXNlJTIwZXh0ZXJpb3IlMjBnYXJkZW58ZW58MXwwfHx8MTc5ODYzMDE0MHww",
+      "author": {
+        "name": "JEMM Builders",
+        "username": "jemmbuilders",
+        "profile": "https://unsplash.com/@jemmbuilders"
+      },
+      "tracked": "2026-12-30"
     }
   },
   "files": {
@@ -72,6 +90,15 @@
       "alt": {
         "en": "Single-storey house with a lit porch under a violet sky",
         "ar": "منزل من دور واحد بمدخل مضاء تحت سماء بنفسجية"
+      }
+    },
+    "expert.jpg": {
+      "id": "wUNKdvUkXAU",
+      "width": 800,
+      "height": 1000,
+      "alt": {
+        "en": "Portrait of a smiling man in a dark suit with folded arms",
+        "ar": "صورة رجل مبتسم ببدلة داكنة وذراعين متشابكتين"
       }
     }
   }

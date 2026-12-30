@@ -48,7 +48,16 @@
     "type": "image/jpeg",
     "filesize": 30828,
     "width": 800,
-    "height": 1000
+    "height": 1000,
+    "alt": {
+      "en": "Portrait of a smiling man in a dark suit with folded arms",
+      "ar": "صورة رجل مبتسم ببدلة داكنة وذراعين متشابكتين"
+    },
+    "credit": {
+      "photographer": "Ernest Flowers",
+      "source": "Unsplash",
+      "id": "wUNKdvUkXAU"
+    }
   },
   {
     "file": "media/villa-fins.jpg",
@@ -174,7 +183,7 @@
   {
     "file": "media/villa-gable.jpg",
     "type": "image/jpeg",
-    "filesize": 58796,
+    "filesize": 91637,
     "width": 1280,
     "height": 853
   },
