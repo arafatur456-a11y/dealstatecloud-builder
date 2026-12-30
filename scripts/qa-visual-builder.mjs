@@ -129,11 +129,16 @@ async function run(manifest) {
 
     const frame = () => page.frames().find((f) => f.url().includes('/~edit/'));
     /** Everything is saved and the page shows it. */
-    const settle = () =>
-      page.waitForFunction(() => {
+    const settle = async () => {
+      await page.evaluate(() => (window.__qaStill = 0));
+      await page.waitForFunction(() => {
         const at = (s, a) => document.querySelector(s)?.getAttribute(a);
-        const scroll = document.querySelector('[data-preview-frame]')?.contentWindow?.scrollY;
-        const still = scroll === window.__qaScroll;
+        const canvas = document.querySelector('[data-preview-frame]');
+        const box = canvas?.getBoundingClientRect();
+        const scroll = [canvas?.contentWindow?.scrollY, box?.left, box?.width].join();
+        // Not scrolling and not changing size, for a few frames.
+        window.__qaStill = scroll === window.__qaScroll ? (window.__qaStill ?? 0) + 1 : 0;
+        const still = window.__qaStill > 4;
         window.__qaScroll = scroll;
         return (
           still &&
@@ -141,6 +146,7 @@ async function run(manifest) {
           at('[data-builder]', 'data-version') === at('[data-preview]', 'data-version')
         );
       });
+    };
     const version = () => page.locator('[data-builder]').getAttribute('data-version').then(Number);
     const edit = async (action) => {
       const before = await version();
@@ -206,19 +212,27 @@ async function run(manifest) {
     let clicked = 0;
     const wrong = [];
     for (let i = 0; i < marks.length; i += 1) {
-      const point = await frame().evaluate((n) => window.__qa.point(n), i);
-      if (!point) continue;
       const want = `${marks[i].uid}/${marks[i].path.replace(/~.*$/, '')}`;
-      // Away from the bar of the section, which floats over it.
-      await page.mouse.click(...(await onScreen(point)));
-      const ok = await page
-        .waitForFunction((w) => document.querySelector('[data-builder]').getAttribute('data-selected') === w, want, {
-          timeout: 1000,
-        })
-        .then(
-          () => true,
-          () => false,
-        );
+      const pick = async () => {
+        const point = await frame().evaluate((n) => window.__qa.point(n), i);
+        if (!point) return null;
+        await page.mouse.click(...(await onScreen(point)));
+        return page
+          .waitForFunction((w) => document.querySelector('[data-builder]').getAttribute('data-selected') === w, want, {
+            timeout: 1000,
+          })
+          .then(
+            () => true,
+            () => false,
+          );
+      };
+      let ok = await pick();
+      // The click before may have started a cross-fade (another slide, another country): once it is over, again.
+      if (ok === false) {
+        await page.waitForTimeout(700);
+        ok = await pick();
+      }
+      if (ok === null) continue;
       clicked += 1;
       if (!ok) wrong.push(`${want} → ${await selected()}`);
       else if (!(await page.locator('[data-element-editor] [data-field]').count())) wrong.push(`${want}: no field`);
@@ -385,6 +399,7 @@ async function run(manifest) {
     };
     await page.locator('[data-back]').click();
     if (await page.locator('[data-inspector]').count()) await page.locator('[data-back]').click();
+    await settle();
     let line;
     const intoBlock = await centreOf(`[data-dsb-section="${block}"] [data-dsb-col="1"]`);
     await edit(async () => {
@@ -398,6 +413,7 @@ async function run(manifest) {
     check(!(await page.locator('[data-toast]').count()), 'the message about deleting is gone after other changes');
     await page.locator('[data-back]').click();
     if (await page.locator('[data-inspector]').count()) await page.locator('[data-back]').click();
+    await settle();
     const before = await order();
     const last = before[before.length - 1];
     const lastTop = await frame().evaluate((u) => {
@@ -469,6 +485,7 @@ async function run(manifest) {
         `${device} shows the page ${width} px wide`,
       );
     }
+    await settle();
     await frame().evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
     await shot('5-phone');
     if (plain) {

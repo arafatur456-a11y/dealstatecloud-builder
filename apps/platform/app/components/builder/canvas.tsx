@@ -85,6 +85,8 @@ export function Canvas(props: Props) {
   const css = useRef('');
   const inline = useRef<{ uid: string; stop: () => void } | null>(null);
   const waiting = useRef<Selection | null>(null);
+  /** The selection comes from a click on the page: what was clicked is in view, so the page stays put. */
+  const clicked = useRef(false);
   const [shown, setShown] = useState<{ config: SiteConfig; at: string } | null>(null);
   const [ready, setReady] = useState({ address: '', load: 0 });
   const latest = useRef(props);
@@ -167,7 +169,10 @@ export function Canvas(props: Props) {
       doc,
       { ...latest.current.text, sectionName: (uid) => latest.current.text.sectionName(uid) },
       {
-        onSelect: on('onSelect'),
+        onSelect: (hit) => {
+          clicked.current = true;
+          latest.current.onSelect(hit);
+        },
         onFrame: on('onFrame'),
         onInline: on('onInline'),
         onPhoto: on('onPhoto'),
@@ -261,7 +266,9 @@ export function Canvas(props: Props) {
 
   useEffect(() => {
     overlay.current?.select(selection);
-    if (!selection) return;
+    const inView = clicked.current;
+    clicked.current = false;
+    if (!selection || inView) return;
     // Something just added is not drawn yet: shown when it is.
     waiting.current = overlay.current?.reveal(selection) ? null : selection;
   }, [selection]);
