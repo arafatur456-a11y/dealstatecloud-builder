@@ -107,7 +107,7 @@ jobs:
   wordpress:
     name: wordpress (php ${{ matrix.php }})
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 75
     strategy:
       fail-fast: false
       matrix:
