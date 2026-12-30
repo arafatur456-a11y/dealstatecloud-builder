@@ -563,7 +563,7 @@ const tiles = (uid, title, layout, items, extra = {}) =>
       image: photo(image),
       title: name,
       text,
-      link: { label: name, href },
+      link: link('See properties', 'شاهد العقارات', href),
     })),
     ...extra,
   });

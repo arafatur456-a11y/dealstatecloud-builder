@@ -532,7 +532,12 @@ const places = (uid, title, extra = {}) =>
       ],
       ['riyadh-tower', area.diplomatic, L('Gardens and wadi paths', 'حدائق وممرات الوادي'), '/properties?q=Diplomatic'],
       ['villa-screen', area.bujairi, L('Next to the old town', 'بجوار البلدة القديمة'), '/properties?city=Diriyah'],
-    ].map(([image, name, text, href]) => ({ image: photo(image), title: name, text, link: { label: name, href } })),
+    ].map(([image, name, text, href]) => ({
+      image: photo(image),
+      title: name,
+      text,
+      link: link('See properties', 'شاهد العقارات', href),
+    })),
     ...extra,
   });
 const split = (uid = 'selection') =>

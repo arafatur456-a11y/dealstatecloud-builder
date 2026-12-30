@@ -761,8 +761,8 @@
                   },
                   "link": {
                     "label": {
-                      "en": "On the water",
-                      "ar": "على الماء"
+                      "en": "See properties",
+                      "ar": "شاهد العقارات"
                     },
                     "href": "/properties?feature=sea_view"
                   }
@@ -779,8 +779,8 @@
                   },
                   "link": {
                     "label": {
-                      "en": "Corniche living",
-                      "ar": "حياة الكورنيش"
+                      "en": "See properties",
+                      "ar": "شاهد العقارات"
                     },
                     "href": "/properties?type=apartment"
                   }
@@ -797,8 +797,8 @@
                   },
                   "link": {
                     "label": {
-                      "en": "Homes with a pool",
-                      "ar": "منازل بمسبح"
+                      "en": "See properties",
+                      "ar": "شاهد العقارات"
                     },
                     "href": "/properties?feature=pool"
                   }
@@ -815,8 +815,8 @@
                   },
                   "link": {
                     "label": {
-                      "en": "Weekend houses",
-                      "ar": "منازل نهاية الأسبوع"
+                      "en": "See properties",
+                      "ar": "شاهد العقارات"
                     },
                     "href": "/properties?type=chalet"
                   }
@@ -833,8 +833,8 @@
                   },
                   "link": {
                     "label": {
-                      "en": "Room for the family",
-                      "ar": "مساحة للعائلة"
+                      "en": "See properties",
+                      "ar": "شاهد العقارات"
                     },
                     "href": "/properties?type=villa"
                   }
@@ -937,8 +937,8 @@
                   },
                   "link": {
                     "label": {
-                      "en": "Jeddah",
-                      "ar": "جدة"
+                      "en": "See properties",
+                      "ar": "شاهد العقارات"
                     },
                     "href": "/properties?city=Jeddah"
                   }
@@ -955,8 +955,8 @@
                   },
                   "link": {
                     "label": {
-                      "en": "Al Khobar",
-                      "ar": "الخبر"
+                      "en": "See properties",
+                      "ar": "شاهد العقارات"
                     },
                     "href": "/properties?city=Al%20Khobar"
                   }
@@ -973,8 +973,8 @@
                   },
                   "link": {
                     "label": {
-                      "en": "Yanbu",
-                      "ar": "ينبع"
+                      "en": "See properties",
+                      "ar": "شاهد العقارات"
                     },
                     "href": "/properties?city=Yanbu"
                   }
@@ -991,8 +991,8 @@
                   },
                   "link": {
                     "label": {
-                      "en": "Umluj",
-                      "ar": "أملج"
+                      "en": "See properties",
+                      "ar": "شاهد العقارات"
                     },
                     "href": "/properties?city=Umluj"
                   }

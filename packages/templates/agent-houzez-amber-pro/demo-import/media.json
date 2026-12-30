@@ -62,7 +62,7 @@
   {
     "file": "media/villa-fins.jpg",
     "type": "image/jpeg",
-    "filesize": 64012,
+    "filesize": 94743,
     "width": 1280,
     "height": 853
   },
@@ -185,7 +185,16 @@
     "type": "image/jpeg",
     "filesize": 91637,
     "width": 1280,
-    "height": 853
+    "height": 853,
+    "alt": {
+      "en": "House with a tall glazed gable and a carport",
+      "ar": "منزل بواجهة زجاجية عالية ومظلة سيارة"
+    },
+    "credit": {
+      "photographer": "JEMM Builders",
+      "source": "Unsplash",
+      "id": "_UwO7vkWkE0"
+    }
   },
   {
     "file": "media/living-ring.jpg",

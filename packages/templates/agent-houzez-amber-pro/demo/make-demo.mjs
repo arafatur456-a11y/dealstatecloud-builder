@@ -685,7 +685,11 @@ const pages = {
         ['house-gable', 'Farmhouses', 'مزارع', '/properties?type=farm'],
         ['office', 'Offices', 'مكاتب', '/properties?type=office'],
         ['shop', 'Shops', 'محلات', '/properties?type=shop'],
-      ].map(([image, en, ar, href]) => ({ image: photo(image), title: L(en, ar), link: link(en, ar, href) })),
+      ].map(([image, en, ar, href]) => ({
+        image: photo(image),
+        title: L(en, ar),
+        link: link('See properties', 'شاهد العقارات', href),
+      })),
     }),
     agentsSection(),
     reviews(),

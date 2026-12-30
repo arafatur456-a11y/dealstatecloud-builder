@@ -320,8 +320,8 @@
                     "title__ar": "على الماء",
                     "text__en": "Decks, jetties and creek views",
                     "text__ar": "منصات ومراسٍ وإطلالات",
-                    "link__label__en": "On the water",
-                    "link__label__ar": "على الماء",
+                    "link__label__en": "See properties",
+                    "link__label__ar": "شاهد العقارات",
                     "link__href": "/properties?feature=sea_view"
                   },
                   {
@@ -334,8 +334,8 @@
                     "title__ar": "حياة الكورنيش",
                     "text__en": "Apartments with a terrace",
                     "text__ar": "شقق بشرفات",
-                    "link__label__en": "Corniche living",
-                    "link__label__ar": "حياة الكورنيش",
+                    "link__label__en": "See properties",
+                    "link__label__ar": "شاهد العقارات",
                     "link__href": "/properties?type=apartment"
                   },
                   {
@@ -348,8 +348,8 @@
                     "title__ar": "منازل بمسبح",
                     "text__en": "For long summers",
                     "text__ar": "لصيف طويل",
-                    "link__label__en": "Homes with a pool",
-                    "link__label__ar": "منازل بمسبح",
+                    "link__label__en": "See properties",
+                    "link__label__ar": "شاهد العقارات",
                     "link__href": "/properties?feature=pool"
                   },
                   {
@@ -362,8 +362,8 @@
                     "title__ar": "منازل نهاية الأسبوع",
                     "text__en": "Chalets near the islands",
                     "text__ar": "شاليهات قرب الجزر",
-                    "link__label__en": "Weekend houses",
-                    "link__label__ar": "منازل نهاية الأسبوع",
+                    "link__label__en": "See properties",
+                    "link__label__ar": "شاهد العقارات",
                     "link__href": "/properties?type=chalet"
                   },
                   {
@@ -376,8 +376,8 @@
                     "title__ar": "مساحة للعائلة",
                     "text__en": "Villas with gardens",
                     "text__ar": "فلل بحدائق",
-                    "link__label__en": "Room for the family",
-                    "link__label__ar": "مساحة للعائلة",
+                    "link__label__en": "See properties",
+                    "link__label__ar": "شاهد العقارات",
                     "link__href": "/properties?type=villa"
                   }
                 ],
@@ -479,8 +479,8 @@
                     "title__ar": "جدة",
                     "text__en": "Corniche towers and creek villas",
                     "text__ar": "أبراج الكورنيش وفلل الخليج",
-                    "link__label__en": "Jeddah",
-                    "link__label__ar": "جدة",
+                    "link__label__en": "See properties",
+                    "link__label__ar": "شاهد العقارات",
                     "link__href": "/properties?city=Jeddah"
                   },
                   {
@@ -493,8 +493,8 @@
                     "title__ar": "الخبر",
                     "text__en": "Gulf breeze, short commutes",
                     "text__ar": "نسيم الخليج ومشاوير قصيرة",
-                    "link__label__en": "Al Khobar",
-                    "link__label__ar": "الخبر",
+                    "link__label__en": "See properties",
+                    "link__label__ar": "شاهد العقارات",
                     "link__href": "/properties?city=Al%20Khobar"
                   },
                   {
@@ -507,8 +507,8 @@
                     "title__ar": "ينبع",
                     "text__en": "Diving, palms and quiet roads",
                     "text__ar": "غوص ونخيل وطرق هادئة",
-                    "link__label__en": "Yanbu",
-                    "link__label__ar": "ينبع",
+                    "link__label__en": "See properties",
+                    "link__label__ar": "شاهد العقارات",
                     "link__href": "/properties?city=Yanbu"
                   },
                   {
@@ -521,8 +521,8 @@
                     "title__ar": "أملج",
                     "text__en": "Islands an hour from the door",
                     "text__ar": "جزر على بعد ساعة من بابك",
-                    "link__label__en": "Umluj",
-                    "link__label__ar": "أملج",
+                    "link__label__en": "See properties",
+                    "link__label__ar": "شاهد العقارات",
                     "link__href": "/properties?city=Umluj"
                   }
                 ],

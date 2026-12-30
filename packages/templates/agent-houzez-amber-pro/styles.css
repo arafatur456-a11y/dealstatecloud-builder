@@ -320,6 +320,7 @@ h2 {
   --c-muted: rgb(255 255 255 / 0.75);
   --c-surface: #1d222d;
   --bk-stars: var(--c-accent);
+  --c-primary: var(--c-accent);
 }
 
 .bk-reviews .bk-round:hover {

@@ -67,8 +67,8 @@
                     "title__ar": "حطين",
                     "text__en": "Quiet streets above the escarpment",
                     "text__ar": "شوارع هادئة فوق حافة الجبل",
-                    "link__label__en": "Hittin",
-                    "link__label__ar": "حطين",
+                    "link__label__en": "See properties",
+                    "link__label__ar": "شاهد العقارات",
                     "link__href": "/properties?q=Hittin"
                   },
                   {
@@ -81,8 +81,8 @@
                     "title__ar": "الملقا",
                     "text__en": "Young families, new parks",
                     "text__ar": "عائلات شابة وحدائق جديدة",
-                    "link__label__en": "Al Malqa",
-                    "link__label__ar": "الملقا",
+                    "link__label__en": "See properties",
+                    "link__label__ar": "شاهد العقارات",
                     "link__href": "/properties?q=Malqa"
                   },
                   {
@@ -95,8 +95,8 @@
                     "title__ar": "النخيل",
                     "text__en": "Large plots, old palms",
                     "text__ar": "أراضٍ واسعة ونخيل معمّر",
-                    "link__label__en": "Al Nakheel",
-                    "link__label__ar": "النخيل",
+                    "link__label__en": "See properties",
+                    "link__label__ar": "شاهد العقارات",
                     "link__href": "/properties?q=Nakheel"
                   },
                   {
@@ -109,8 +109,8 @@
                     "title__ar": "الشاطئ",
                     "text__en": "The sea at the end of the road",
                     "text__ar": "البحر في آخر الشارع",
-                    "link__label__en": "Ash Shati",
-                    "link__label__ar": "الشاطئ",
+                    "link__label__en": "See properties",
+                    "link__label__ar": "شاهد العقارات",
                     "link__href": "/properties?city=Jeddah"
                   },
                   {
@@ -123,8 +123,8 @@
                     "title__ar": "حي السفارات",
                     "text__en": "Gardens and wadi paths",
                     "text__ar": "حدائق وممرات الوادي",
-                    "link__label__en": "Diplomatic Quarter",
-                    "link__label__ar": "حي السفارات",
+                    "link__label__en": "See properties",
+                    "link__label__ar": "شاهد العقارات",
                     "link__href": "/properties?q=Diplomatic"
                   },
                   {
@@ -137,8 +137,8 @@
                     "title__ar": "البجيري",
                     "text__en": "Next to the old town",
                     "text__ar": "بجوار البلدة القديمة",
-                    "link__label__en": "Al Bujairi",
-                    "link__label__ar": "البجيري",
+                    "link__label__en": "See properties",
+                    "link__label__ar": "شاهد العقارات",
                     "link__href": "/properties?city=Diriyah"
                   }
                 ],

@@ -604,7 +604,11 @@ const pages = {
         ['block-white', 'Yearly rentals', 'إيجار سنوي', '/properties?purpose=rent'],
         ['office', 'Offices', 'مكاتب', '/properties?type=office'],
         ['shop', 'Shops', 'محلات', '/properties?type=shop'],
-      ].map(([image, en, ar, href]) => ({ image: photo(image), title: L(en, ar), link: link(en, ar, href) })),
+      ].map(([image, en, ar, href]) => ({
+        image: photo(image),
+        title: L(en, ar),
+        link: link('See properties', 'شاهد العقارات', href),
+      })),
     }),
     reviews(),
     section('partners', 'partners', { title: L('Partners we work with', 'شركاء نعمل معهم'), items: partners }),

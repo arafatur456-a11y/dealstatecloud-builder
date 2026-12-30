@@ -312,8 +312,8 @@
                     "title__ar": "فلل",
                     "text__en": "",
                     "text__ar": "",
-                    "link__label__en": "Villas",
-                    "link__label__ar": "فلل",
+                    "link__label__en": "See properties",
+                    "link__label__ar": "شاهد العقارات",
                     "link__href": "/properties?type=villa"
                   },
                   {
@@ -326,8 +326,8 @@
                     "title__ar": "شقق",
                     "text__en": "",
                     "text__ar": "",
-                    "link__label__en": "Apartments",
-                    "link__label__ar": "شقق",
+                    "link__label__en": "See properties",
+                    "link__label__ar": "شاهد العقارات",
                     "link__href": "/properties?type=apartment"
                   },
                   {
@@ -340,8 +340,8 @@
                     "title__ar": "مزارع",
                     "text__en": "",
                     "text__ar": "",
-                    "link__label__en": "Farmhouses",
-                    "link__label__ar": "مزارع",
+                    "link__label__en": "See properties",
+                    "link__label__ar": "شاهد العقارات",
                     "link__href": "/properties?type=farm"
                   },
                   {
@@ -354,8 +354,8 @@
                     "title__ar": "مكاتب",
                     "text__en": "",
                     "text__ar": "",
-                    "link__label__en": "Offices",
-                    "link__label__ar": "مكاتب",
+                    "link__label__en": "See properties",
+                    "link__label__ar": "شاهد العقارات",
                     "link__href": "/properties?type=office"
                   },
                   {
@@ -368,8 +368,8 @@
                     "title__ar": "محلات",
                     "text__en": "",
                     "text__ar": "",
-                    "link__label__en": "Shops",
-                    "link__label__ar": "محلات",
+                    "link__label__en": "See properties",
+                    "link__label__ar": "شاهد العقارات",
                     "link__href": "/properties?type=shop"
                   }
                 ],

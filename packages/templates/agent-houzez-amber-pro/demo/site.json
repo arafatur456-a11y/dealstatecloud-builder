@@ -832,8 +832,8 @@
                   },
                   "link": {
                     "label": {
-                      "en": "Villas",
-                      "ar": "فلل"
+                      "en": "See properties",
+                      "ar": "شاهد العقارات"
                     },
                     "href": "/properties?type=villa"
                   }
@@ -846,8 +846,8 @@
                   },
                   "link": {
                     "label": {
-                      "en": "Apartments",
-                      "ar": "شقق"
+                      "en": "See properties",
+                      "ar": "شاهد العقارات"
                     },
                     "href": "/properties?type=apartment"
                   }
@@ -860,8 +860,8 @@
                   },
                   "link": {
                     "label": {
-                      "en": "Farmhouses",
-                      "ar": "مزارع"
+                      "en": "See properties",
+                      "ar": "شاهد العقارات"
                     },
                     "href": "/properties?type=farm"
                   }
@@ -874,8 +874,8 @@
                   },
                   "link": {
                     "label": {
-                      "en": "Offices",
-                      "ar": "مكاتب"
+                      "en": "See properties",
+                      "ar": "شاهد العقارات"
                     },
                     "href": "/properties?type=office"
                   }
@@ -888,8 +888,8 @@
                   },
                   "link": {
                     "label": {
-                      "en": "Shops",
-                      "ar": "محلات"
+                      "en": "See properties",
+                      "ar": "شاهد العقارات"
                     },
                     "href": "/properties?type=shop"
                   }

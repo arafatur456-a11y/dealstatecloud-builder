@@ -881,8 +881,8 @@
                   },
                   "link": {
                     "label": {
-                      "en": "Family villas",
-                      "ar": "فلل عائلية"
+                      "en": "See properties",
+                      "ar": "شاهد العقارات"
                     },
                     "href": "/properties?type=villa"
                   }
@@ -895,8 +895,8 @@
                   },
                   "link": {
                     "label": {
-                      "en": "City lofts",
-                      "ar": "لوفت في المدينة"
+                      "en": "See properties",
+                      "ar": "شاهد العقارات"
                     },
                     "href": "/properties?type=apartment"
                   }
@@ -909,8 +909,8 @@
                   },
                   "link": {
                     "label": {
-                      "en": "Townhouses",
-                      "ar": "تاون هاوس"
+                      "en": "See properties",
+                      "ar": "شاهد العقارات"
                     },
                     "href": "/properties?type=townhouse"
                   }
@@ -923,8 +923,8 @@
                   },
                   "link": {
                     "label": {
-                      "en": "Yearly rentals",
-                      "ar": "إيجار سنوي"
+                      "en": "See properties",
+                      "ar": "شاهد العقارات"
                     },
                     "href": "/properties?purpose=rent"
                   }
@@ -937,8 +937,8 @@
                   },
                   "link": {
                     "label": {
-                      "en": "Offices",
-                      "ar": "مكاتب"
+                      "en": "See properties",
+                      "ar": "شاهد العقارات"
                     },
                     "href": "/properties?type=office"
                   }
@@ -951,8 +951,8 @@
                   },
                   "link": {
                     "label": {
-                      "en": "Shops",
-                      "ar": "محلات"
+                      "en": "See properties",
+                      "ar": "شاهد العقارات"
                     },
                     "href": "/properties?type=shop"
                   }

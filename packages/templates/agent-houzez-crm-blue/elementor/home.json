@@ -357,8 +357,8 @@
                     "title__ar": "فلل عائلية",
                     "text__en": "",
                     "text__ar": "",
-                    "link__label__en": "Family villas",
-                    "link__label__ar": "فلل عائلية",
+                    "link__label__en": "See properties",
+                    "link__label__ar": "شاهد العقارات",
                     "link__href": "/properties?type=villa"
                   },
                   {
@@ -371,8 +371,8 @@
                     "title__ar": "لوفت في المدينة",
                     "text__en": "",
                     "text__ar": "",
-                    "link__label__en": "City lofts",
-                    "link__label__ar": "لوفت في المدينة",
+                    "link__label__en": "See properties",
+                    "link__label__ar": "شاهد العقارات",
                     "link__href": "/properties?type=apartment"
                   },
                   {
@@ -385,8 +385,8 @@
                     "title__ar": "تاون هاوس",
                     "text__en": "",
                     "text__ar": "",
-                    "link__label__en": "Townhouses",
-                    "link__label__ar": "تاون هاوس",
+                    "link__label__en": "See properties",
+                    "link__label__ar": "شاهد العقارات",
                     "link__href": "/properties?type=townhouse"
                   },
                   {
@@ -399,8 +399,8 @@
                     "title__ar": "إيجار سنوي",
                     "text__en": "",
                     "text__ar": "",
-                    "link__label__en": "Yearly rentals",
-                    "link__label__ar": "إيجار سنوي",
+                    "link__label__en": "See properties",
+                    "link__label__ar": "شاهد العقارات",
                     "link__href": "/properties?purpose=rent"
                   },
                   {
@@ -413,8 +413,8 @@
                     "title__ar": "مكاتب",
                     "text__en": "",
                     "text__ar": "",
-                    "link__label__en": "Offices",
-                    "link__label__ar": "مكاتب",
+                    "link__label__en": "See properties",
+                    "link__label__ar": "شاهد العقارات",
                     "link__href": "/properties?type=office"
                   },
                   {
@@ -427,8 +427,8 @@
                     "title__ar": "محلات",
                     "text__en": "",
                     "text__ar": "",
-                    "link__label__en": "Shops",
-                    "link__label__ar": "محلات",
+                    "link__label__en": "See properties",
+                    "link__label__ar": "شاهد العقارات",
                     "link__href": "/properties?type=shop"
                   }
                 ],

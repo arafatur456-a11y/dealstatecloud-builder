@@ -7,7 +7,7 @@
       <li class="bk-tile" data-slide>
         <img src="{{image}}" alt="" loading="lazy" width="1280" height="853">
         <div class="bk-tile__body">
-          <h3>{{#link}}<a class="card__link" href="{{href}}" aria-label="{{label}}">{{title}}</a>{{/link}}{{^link}}{{title}}{{/link}}</h3>
+          <h3>{{#link}}<a class="card__link" href="{{href}}">{{title}}<span class="visually-hidden">: {{label}}</span></a>{{/link}}{{^link}}{{title}}{{/link}}</h3>
           {{#text}}<p>{{text}}</p>{{/text}}
         </div>
       </li>
