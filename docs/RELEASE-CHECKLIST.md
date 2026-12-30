@@ -93,7 +93,7 @@ W8's "done when". The same marks: ✅ verified (where), ⏳ needs the live setup
 | ✅ | PHPCS (WordPress security, database, i18n; PHP 8.0+ compatibility): 0 errors, 0 warnings (`theme-standards`) |
 | ✅ | Every entry point reviewed: lead REST route (public, rate-limited), importer AJAX, demo removal, site pages, editors, profile fields, Elementor language, Customizer, redirects |
 | ✅ | No ERP key or password stored by the theme |
-| ✅ | Accepted on purpose, written down: own content types, taxonomies and roles (not for the WordPress.org directory); `ini_set( 'serialize_precision' )` around one `json_encode`; the reference to unsplash.com in Copper's photo credits (its demo photos are under the Unsplash License, declared in `readme.txt`); the ZIP's folder (`dealstate-theme`) differs from the text domain (`dealstate`) |
+| ✅ | Accepted on purpose, written down: own content types, taxonomies and roles (not for the WordPress.org directory); `ini_set( 'serialize_precision' )` around one `json_encode`; the reference to unsplash.com in the demo photo credits (those photos are under the Unsplash License, declared in `readme.txt`); `content.xml` and `customizer.dat` of the One Click Demo Import packages, only in `dist/designs/*/demo-import/` (approved by the project owner, 2026-12-30); the ZIP's folder (`dealstate-theme`) differs from the text domain (`dealstate`) |
 
 ## T3. Package
 
@@ -102,7 +102,7 @@ W8's "done when". The same marks: ✅ verified (where), ⏳ needs the live setup
 | ✅ | Version 1.0.0 in `style.css`, `functions.php` and `readme.txt`; changelog |
 | ✅ | Licence GPLv2 or later with copyright notice; credits: mustache.php (MIT), 15 fonts (OFL 1.1, via Fontsource), demo art original |
 | ✅ | `screenshot.jpg` 1200 × 900 |
-| ✅ | ZIP: `npm run build:theme -- --zip`, about 8.1 MB (Copper's demo photos are about 4.8 MB of it), nothing downloaded at run time |
+| ✅ | ZIP: `npm run build:theme -- --zip`, about 30 MB (nearly all of it demo photos), nothing downloaded at run time |
 
 ## T4. Live (needs the real plugin, the ERP and the client's hosting)
 
