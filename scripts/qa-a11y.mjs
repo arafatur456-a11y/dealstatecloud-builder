@@ -119,10 +119,19 @@ for (const lang of ['en', 'ar']) {
   await page.goto(`${base}/sites/${siteId}/edit`);
   await page.locator('iframe').first().waitFor();
   await audit(page, `${lang}-builder`);
+  await page.locator('[data-navigator-toggle]').click();
+  await audit(page, `${lang}-builder-sections`);
   // Open the first section, so its field editors (text, bilingual pairs, links, images, lists) are checked.
   await page.locator('[data-edit-section]').first().click();
   await page.locator('[data-section-editor] [data-field]').first().waitFor();
   await audit(page, `${lang}-builder-fields`);
+  await page.locator('[data-inspector-tab=style]').click();
+  for (const group of await page.locator('[data-style-group] summary').all()) await group.click();
+  await audit(page, `${lang}-builder-style`);
+  await page.locator('[data-inspector-tab=advanced]').click();
+  await audit(page, `${lang}-builder-advanced`);
+  await page.locator('[data-design-switcher]').click();
+  await audit(page, `${lang}-builder-designs`);
 
   await page.goto(`${base}/sites/${siteId}/content`);
   await audit(page, `${lang}-content`);

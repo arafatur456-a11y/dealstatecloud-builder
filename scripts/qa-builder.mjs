@@ -73,6 +73,9 @@ await page.locator(`[data-site-id="${siteId}"] [data-edit-site]`).click();
 await page.waitForURL(`**/sites/${siteId}/edit`);
 await page.locator('[data-preview-frame=front]').waitFor();
 await waitForPreview();
+await page.locator('[data-first-hint] button').click();
+// The sections drawer stays open for this test: it lists every section of the page.
+await page.locator('[data-navigator-toggle]').click();
 check(true, 'the dashboard opens the builder with the live preview');
 await shot('01-builder');
 
@@ -112,7 +115,12 @@ async function edit(action) {
 }
 
 const previewHtml = () =>
-  page.evaluate(() => document.querySelector('[data-preview-frame=front]').contentDocument.documentElement.outerHTML);
+  page.evaluate(() =>
+    document
+      .querySelector('[data-preview-frame=front]')
+      .contentDocument.documentElement.outerHTML // without the builder's own notes, which stand between the texts
+      .replace(/<!--\/?dsb[^>]*-->/g, ''),
+  );
 
 /* ---------- every field ---------- */
 
@@ -251,6 +259,7 @@ for (const pageKey of pages) {
   const uids = await page
     .locator('[data-section]')
     .evaluateAll((els) => els.map((e) => e.getAttribute('data-section')));
+  check(uids.length > 0, `${pageKey}: the drawer lists its ${uids.length} sections`);
   arMarkers.length = 0;
   for (const uid of uids) {
     await page.locator(`[data-edit-section="${uid}"]`).click();
@@ -288,7 +297,7 @@ for (const pageKey of pages) {
   // The same page in Arabic carries the Arabic text of every field.
   await page.locator('[data-preview-lang=ar]').click();
   await page.waitForFunction(() =>
-    document.querySelector('[data-preview-frame=front]')?.contentWindow.location.pathname.includes('/ar/'),
+    document.querySelector('[data-preview]')?.getAttribute('data-at')?.startsWith('ar/'),
   );
   await waitForPreview();
   const arHtml = await previewHtml();
@@ -340,7 +349,7 @@ check(ids[0] === homeUids[0], 'Ctrl+Z undoes too');
 
 await page.locator('[data-add-section]').click();
 await shot('03-add-section');
-await edit(() => page.locator('[data-add-type="rich-text"]').click());
+await edit(() => page.locator('[data-widget="own:rich-text"]').click());
 const added = await page.locator('[data-section-editor]').getAttribute('data-section-editor');
 check(/^rich-text-\d+$/.test(added ?? ''), `a new section opens in the editor (${added})`);
 check((await frameIds()).includes(added), 'the new section appears in the preview');
@@ -360,8 +369,6 @@ await page.waitForTimeout(800);
 await waitForPreview();
 check(true, 'an empty draft text still saves (required texts are enforced when publishing)');
 await page.locator('[data-back]').click();
-page.once('dialog', (d) => d.accept());
-await page.locator(`[data-section="${added}"] summary`).click();
 await edit(() => page.locator(`[data-delete-section="${added}"]`).click());
 check(!(await frameIds()).includes(added), 'deleting the section removes it from the preview');
 
@@ -489,7 +496,8 @@ await page.waitForFunction(() => document.documentElement.dir === 'rtl');
 await page.goto(`${base}/sites/${siteId}/edit`);
 await page.locator('[data-preview-frame=front]').waitFor();
 await waitForPreview();
-check((await page.locator('[data-tab=sections]').textContent()) === 'الأقسام', 'the builder speaks Arabic');
+check((await page.locator('[data-tab=widgets]').textContent()) === 'إضافة', 'the builder speaks Arabic');
+await page.locator('[data-navigator-toggle]').click();
 await page.locator('[data-edit-section]').first().click();
 await shot('08-builder-ar');
 await page.setViewportSize({ width: 390, height: 844 });

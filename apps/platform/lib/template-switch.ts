@@ -21,7 +21,7 @@ import { siteDesigns, siteMedia, sites } from './db/schema';
 import { erpChanges, erpRecords } from './erp-records';
 import { enqueue } from './erp-sync';
 import { MEDIA_MIME } from './media';
-import { rename, type SiteRow } from './sites';
+import { fitTitles, rename, type SiteRow } from './sites';
 import { listTemplates, starterBundle, starterMediaRoot } from './templates';
 
 export type SwitchResult =
@@ -82,6 +82,7 @@ export function redesign(
     [demoName.ar.split(' ')[0]!, old.brand.name.ar],
   ];
   const fresh = rename(structuredClone(starter), pairs) as typeof starter;
+  fitTitles(fresh.config);
 
   // The old design's sample photos that the site's own content and brand show move along, under names of their
   // own: the new design has files with the same names.

@@ -1,11 +1,17 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { fontFamilies } from '@dsb/renderer';
 import type { SiteConfig, SiteContent } from '@dsb/schema';
 import { templateManifest } from '../../../../lib/builder';
 import { getDb } from '../../../../lib/db/index';
 import { getT } from '../../../../lib/lang';
+import { plainNames } from '../../../../lib/section-names';
+import { sectionStarters } from '../../../../lib/section-starters';
 import { requireUser } from '../../../../lib/session';
 import { siteForOwner } from '../../../../lib/sites';
+import { keptDesigns } from '../../../../lib/template-switch';
+import { listTemplates } from '../../../../lib/templates';
+import { unsplashEnabled } from '../../../../lib/unsplash';
 import { Builder } from '../../../components/builder/builder';
 
 export const metadata: Metadata = { title: 'Builder' };
@@ -16,13 +22,23 @@ export default async function EditPage({ params }: { params: Promise<{ siteId: s
   const site = await siteForOwner(getDb(), siteId, user.id);
   if (!site) notFound();
   const { lang } = await getT();
+  const config = site.config as SiteConfig;
+  const kept = new Set(await keptDesigns(getDb(), site.id));
   return (
     <Builder
-      site={{ id: site.id, erpSiteId: site.erpSiteId, revision: site.revision }}
-      manifest={templateManifest(site.templateId)}
-      config={site.config as SiteConfig}
+      // Another design is another editor: nothing of the old one's state stays.
+      key={site.templateId}
+      site={{ id: site.id, revision: site.revision, templateId: site.templateId }}
+      manifest={plainNames(templateManifest(site.templateId))}
+      config={config}
       content={site.content as SiteContent}
       lang={lang}
+      starters={sectionStarters(site.templateId, config)}
+      fonts={fontFamilies()}
+      designs={listTemplates()
+        .filter((design) => design.category === site.category)
+        .map(({ id, name }) => ({ id, name, kept: kept.has(id) && id !== site.templateId }))}
+      photoSearch={unsplashEnabled()}
     />
   );
 }

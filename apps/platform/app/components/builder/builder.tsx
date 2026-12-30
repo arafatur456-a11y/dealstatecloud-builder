@@ -1,27 +1,15 @@
 'use client';
 /**
- * The visual builder: sections of each page (add, reorder, show/hide, delete), every field of the design in
- * English and Arabic side by side, site settings, a media library, undo/redo, autosave and a live preview.
+ * The visual builder. The page itself is in the middle: click a text, photo or section to edit it in the panel,
+ * double-click a text to type on the page, drag widgets and sections where they belong. Everything here changes
+ * one JSON config (pages → sections → elements); the canvas, the panel and the sections drawer all show it.
  */
-import Link from 'next/link';
-import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { PageKey, SectionInstance, SiteConfig, SiteContent, TemplateManifest } from '@dsb/schema';
+import { builderT } from '../../../lib/builder-i18n';
 import {
-  validateSite,
-  type PageKey,
-  type Problem,
-  type SectionInstance,
-  type SiteConfig,
-  type SiteContent,
-  type TemplateManifest,
-} from '@dsb/schema';
-import { builderT, type BuilderKey } from '../../../lib/builder-i18n';
-import {
-  addableSections,
   getAt,
   moveItem,
-  newSection,
-  newUid,
-  pageFromPath,
   pagePath,
   pathKey,
   problemsAt,
@@ -30,239 +18,343 @@ import {
   siteFieldValue,
   type Path,
 } from '../../../lib/builder-model';
+import {
+  addWidget,
+  dropSection,
+  duplicateSection,
+  editItems,
+  setElement,
+  targetOf,
+  type DropPlace,
+  type Selection,
+} from '../../../lib/editor-model';
 import type { Lang } from '../../../lib/i18n';
-import { BuilderContext, useBuilder, type BuilderEnv } from './context';
+import type { SectionStarters } from '../../../lib/section-starters';
+import { COLUMNS, WIDGETS, type Widget } from '../../../lib/widget-catalog';
+import { Canvas, type CanvasHandle, type Device } from './canvas';
+import type { Hit, OverlayText, Payload, SectionAction } from './canvas-overlay';
+import { BuilderContext, type BuilderEnv, type MediaKind } from './context';
 import { Field } from './fields';
+import { FirstHint } from './first-hint';
+import { Icon } from './icons';
+import { Inspector, type ItemAction } from './inspector';
 import { MediaLibrary } from './media-library';
-import { PreviewFrame, type Device } from './preview-frame';
+import { Navigator } from './navigator';
+import { TemplateSwitcher, type DesignChoice } from './template-switcher';
+import { TopBar } from './top-bar';
+import { useEditor } from './use-editor';
+import { ownWidget, WidgetLibrary } from './widget-library';
 
 interface Props {
-  site: { id: string; erpSiteId: string; revision: number };
+  site: { id: string; revision: number; templateId: string };
   manifest: TemplateManifest;
   config: SiteConfig;
   content: SiteContent;
   lang: Lang;
+  /** Sample content for new sections, by type. */
+  starters: SectionStarters;
+  /** Font families that can be chosen. */
+  fonts: string[];
+  designs: DesignChoice[];
+  /** Photo search is set up on the server. */
+  photoSearch: boolean;
 }
 
-/* ---------- edit history ---------- */
+type Picking = { onPick: (path: string) => void; kind: MediaKind };
 
-interface History {
-  config: SiteConfig;
-  past: SiteConfig[];
-  future: SiteConfig[];
-  lastKey: string | null;
-  lastAt: number;
-}
+/** The page a detail page's own content comes from; a note says where to edit it. */
+const NOTES = {
+  project: 'page.detailNote',
+  agent: 'page.agentNote',
+  country: 'page.countryNote',
+  destination: 'page.destinationNote',
+  insight: 'page.insightNote',
+} as const;
 
-type Action =
-  | { type: 'set'; path: Path; value: unknown; key: string | null }
-  | { type: 'undo' }
-  | { type: 'redo' }
-  | { type: 'replace'; config: SiteConfig };
+const inField = (target: EventTarget | null) => {
+  const el = target as Element | null;
+  return Boolean(el?.closest?.('input, textarea, select, [contenteditable]'));
+};
 
-const HISTORY = 100;
-/** Typing in one field within this time is one undo step. */
-const COALESCE_MS = 1200;
-
-function reducer(state: History, action: Action): History {
-  switch (action.type) {
-    case 'set': {
-      const config = setAt(state.config, action.path, action.value);
-      if (config === state.config) return state;
-      const now = Date.now();
-      if (action.key && action.key === state.lastKey && now - state.lastAt < COALESCE_MS)
-        return { ...state, config, lastAt: now };
-      return {
-        config,
-        past: [...state.past.slice(-(HISTORY - 1)), state.config],
-        future: [],
-        lastKey: action.key,
-        lastAt: now,
-      };
-    }
-    case 'undo': {
-      const previous = state.past[state.past.length - 1];
-      if (!previous) return state;
-      return {
-        config: previous,
-        past: state.past.slice(0, -1),
-        future: [state.config, ...state.future],
-        lastKey: null,
-        lastAt: 0,
-      };
-    }
-    case 'redo': {
-      const [next, ...rest] = state.future;
-      if (!next) return state;
-      return { config: next, past: [...state.past, state.config], future: rest, lastKey: null, lastAt: 0 };
-    }
-    case 'replace':
-      return { config: action.config, past: [], future: [], lastKey: null, lastAt: 0 };
-  }
-}
-
-type SaveState = 'saved' | 'pending' | 'saving' | 'invalid' | 'conflict' | 'error';
-const SAVE_DELAY = 600;
-
-/* ---------- the builder ---------- */
-
-export function Builder({ site, manifest, config: initial, content, lang }: Props) {
+export function Builder({
+  site,
+  manifest,
+  config: initial,
+  content,
+  lang,
+  starters,
+  fonts,
+  designs,
+  photoSearch,
+}: Props) {
   const t = useMemo(() => builderT(lang), [lang]);
-  const [history, dispatch] = useReducer(reducer, {
-    config: initial,
-    past: [],
-    future: [],
-    lastKey: null,
-    lastAt: 0,
-  });
-  const { config } = history;
+  const editor = useEditor(site, initial, content, manifest, t);
+  const { config, problems, change, set } = editor;
 
-  /* --- page, preview, selection --- */
+  /* --- what is shown --- */
   const pages = manifest.pages.filter((p) => config.pages[p]);
   const [page, setPage] = useState<PageKey>(pages[0] ?? 'home');
-  const [previewLang, setPreviewLang] = useState<'en' | 'ar'>(config.site.languages.default);
-  const [previewPath, setPreviewPath] = useState(pagePath(pages[0] ?? 'home', content) ?? '');
+  const [pageLang, setPageLang] = useState<'en' | 'ar'>(config.site.languages.default);
   const [device, setDevice] = useState<Device>('desktop');
-  const [tab, setTab] = useState<'sections' | 'site'>('sections');
-  const [selected, setSelected] = useState<string | null>(null);
+  const [tab, setTab] = useState<'widgets' | 'site'>('widgets');
   const [siteGroup, setSiteGroup] = useState<string | null>(null);
-  const [version, setVersion] = useState(0);
-  const base = `/preview/${site.id}`;
+  const [selection, setSelection] = useState<Selection | null>(null);
+  const [panelOpen, setPanelOpen] = useState(true);
+  const [navigatorOpen, setNavigatorOpen] = useState(false);
+  const [designOpen, setDesignOpen] = useState(false);
+  const [publishing, setPublishing] = useState(false);
+  /** Set by "add above / below": where the next widget from the panel goes. */
+  const [addAt, setAddAt] = useState<number | null>(null);
+  const [toast, setToast] = useState<string | null>(null);
+  const canvas = useRef<CanvasHandle>(null);
+  const dragging = useRef<Payload | null>(null);
+  const lastSection = useRef<string | null>(null);
 
+  const path = pagePath(page, content);
+  const sections = useMemo(() => config.pages[page]?.sections ?? [], [config, page]);
+  const sectionsPath = useMemo<Path>(() => ['pages', page, 'sections'], [page]);
+  const defs = useMemo(() => new Map(manifest.sections.map((d) => [d.type, d])), [manifest]);
+  const groups = useMemo(() => siteFieldGroups(manifest), [manifest]);
+  const swatches = useMemo(() => {
+    const colors = { ...(manifest.tokens.colors as Record<string, string>), ...config.brand.colors };
+    return [...new Set(Object.values(colors).filter((c) => /^#[0-9a-f]{6}$/i.test(c)))].slice(0, 8);
+  }, [manifest, config.brand.colors]);
+
+  const index = selection ? sections.findIndex((s) => s.uid === selection.uid) : -1;
+  const section = index === -1 ? null : sections[index]!;
+  const def = section ? defs.get(section.type) : undefined;
+  // What was selected may be gone (undo, a removed item): then its section, or nothing, is.
+  const active = useMemo<Selection | null>(() => {
+    if (!selection || !section || !def) return null;
+    if (selection.key === undefined) return selection;
+    return targetOf(config, [...sectionsPath, index], section, def, selection.key) ? selection : { uid: section.uid };
+  }, [selection, section, def, config, sectionsPath, index]);
+
+  const select = useCallback((next: Selection | null) => {
+    setSelection(next);
+    if (next) {
+      lastSection.current = next.uid;
+      setPanelOpen(true);
+      setAddAt(null);
+    }
+  }, []);
   const choosePage = (next: PageKey) => {
     setPage(next);
-    setSelected(null);
-    setPreviewPath(pagePath(next, content) ?? '');
+    setSelection(null);
+    setAddAt(null);
   };
 
-  const onNavigate = useCallback(
-    (pathname: string) => {
-      const match = pathname.match(new RegExp(`^${base}/(en|ar)/(.*)$`));
-      if (!match) return;
-      const [, l, rest] = match as unknown as [string, 'en' | 'ar', string];
-      setPreviewLang(l);
-      setPreviewPath(rest);
-      const next = pageFromPath(rest);
-      setPage((current) => {
-        if (current !== next) setSelected(null);
-        return manifest.pages.includes(next) ? next : current;
-      });
-    },
-    [base, manifest.pages],
-  );
-
-  /* --- validation and autosave --- */
-  const localProblems = useMemo(() => {
-    const result = validateSite({ config, content }, manifest, 'draft');
-    return result.ok ? [] : result.problems;
-  }, [config, content, manifest]);
-  const [serverProblems, setServerProblems] = useState<Problem[]>([]);
-  const problems = localProblems.length ? localProblems : serverProblems;
-
-  const [saveState, setSaveState] = useState<SaveState>('saved');
-  const configRef = useRef(config);
-  const savedRef = useRef(initial);
-  const revisionRef = useRef(site.revision);
-  const inFlight = useRef(false);
-  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const problemsRef = useRef(localProblems);
-  useEffect(() => {
-    configRef.current = config;
-    problemsRef.current = localProblems;
-  });
-
-  const save = useCallback(async () => {
-    if (inFlight.current) return;
-    const sending = configRef.current;
-    if (sending === savedRef.current) {
-      setSaveState('saved');
-      return;
-    }
-    if (problemsRef.current.length) {
-      setSaveState('invalid');
-      return;
-    }
-    inFlight.current = true;
-    setSaveState('saving');
-    let next: SaveState = 'error';
-    try {
-      const res = await fetch(`/api/sites/${site.id}/config`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ revision: revisionRef.current, config: sending }),
-      });
-      const body = (await res.json().catch(() => ({}))) as { revision?: number; problems?: Problem[] };
-      if (res.ok && typeof body.revision === 'number') {
-        revisionRef.current = body.revision;
-        savedRef.current = sending;
-        setServerProblems([]);
-        setVersion((v) => v + 1);
-        next = configRef.current === sending ? 'saved' : 'pending';
-      } else if (res.status === 409) next = 'conflict';
-      else if (res.status === 422) {
-        setServerProblems(body.problems ?? []);
-        next = 'invalid';
-      } else if (res.status === 401) window.location.href = '/sign-in';
-    } catch {
-      next = 'error';
-    }
-    inFlight.current = false;
-    setSaveState(next);
-    if (next === 'pending') timer.current = setTimeout(save, SAVE_DELAY);
-    if (next === 'error') timer.current = setTimeout(save, 3000);
-  }, [site.id]);
-
-  useEffect(() => {
-    if (saveState === 'conflict') return;
-    clearTimeout(timer.current);
-    if (config === savedRef.current) {
-      if (!inFlight.current) setSaveState('saved');
-      return;
-    }
-    if (!inFlight.current) setSaveState(localProblems.length ? 'invalid' : 'pending');
-    timer.current = setTimeout(save, SAVE_DELAY);
-    return () => clearTimeout(timer.current);
-    // runs on every edit
-  }, [config]);
-
-  useEffect(() => {
-    const warn = (e: BeforeUnloadEvent) => {
-      if (configRef.current !== savedRef.current) {
-        e.preventDefault();
-        e.returnValue = t('save.leave');
-      }
-    };
-    window.addEventListener('beforeunload', warn);
-    return () => window.removeEventListener('beforeunload', warn);
-  }, [t]);
-
-  /* --- undo / redo --- */
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
-      const key = e.key.toLowerCase();
-      if (key === 'z' && !e.shiftKey) dispatch({ type: 'undo' });
-      else if ((key === 'z' && e.shiftKey) || key === 'y') dispatch({ type: 'redo' });
-      else return;
-      e.preventDefault();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, []);
-
   /* --- media library --- */
-  const [picking, setPicking] = useState<((path: string) => void) | null>(null);
-  const pickMedia = useCallback((onPick: (path: string) => void) => setPicking(() => onPick), []);
-
-  /* --- edits --- */
-  const set = useCallback(
-    (path: Path, value: unknown, coalesce = true) =>
-      dispatch({ type: 'set', path, value, key: coalesce ? pathKey(path) : null }),
+  const [picking, setPicking] = useState<Picking | null>(null);
+  const pickMedia = useCallback(
+    (onPick: (path: string) => void, kind: MediaKind = 'image') => setPicking({ onPick, kind }),
     [],
   );
-  const sections = config.pages[page]?.sections ?? [];
-  const sectionsPath: Path = ['pages', page, 'sections'];
-  const setSections = (next: SectionInstance[]) => set(sectionsPath, next, false);
+
+  /* --- edits --- */
+  const setSections = useCallback(
+    (next: SectionInstance[], key: string | null = null) =>
+      change((c) => ({ ...c, pages: { ...c.pages, [page]: { ...c.pages[page], sections: next } } }), key),
+    [change, page],
+  );
+  /** Changes one section as it is now (several changes may come before the next render). */
+  const editSection = useCallback(
+    (uid: string, edit: (section: SectionInstance) => SectionInstance, key: string | null) =>
+      change((c) => {
+        const current = c.pages[page]?.sections ?? [];
+        return {
+          ...c,
+          pages: {
+            ...c.pages,
+            [page]: { ...c.pages[page], sections: current.map((s) => (s.uid === uid ? edit(s) : s)) },
+          },
+        };
+      }, key),
+    [change, page],
+  );
+
+  const say = useCallback((text: string) => setToast(text), []);
+  useEffect(() => {
+    if (!toast) return;
+    const timer = setTimeout(() => setToast(null), 6000);
+    return () => clearTimeout(timer);
+  }, [toast]);
+
+  const openLibrary = (at: number | null) => {
+    setSelection(null);
+    setTab('widgets');
+    setPanelOpen(true);
+    setAddAt(at);
+  };
+
+  const onAction = (action: SectionAction, uid: string) => {
+    const at = sections.findIndex((s) => s.uid === uid);
+    if (at === -1) return;
+    switch (action) {
+      case 'add-above':
+        return openLibrary(at);
+      case 'add-below':
+        return openLibrary(at + 1);
+      case 'up':
+      case 'down': {
+        const to = action === 'up' ? at - 1 : at + 1;
+        if (!sections[to]) return;
+        setSections(moveItem(sections, at, to));
+        return select({ uid });
+      }
+      case 'duplicate': {
+        if (!defs.get(sections[at]!.type)?.repeatable) return say(t('section.once'));
+        const next = duplicateSection(sections, at);
+        setSections(next);
+        return select({ uid: next[at + 1]!.uid });
+      }
+      case 'delete':
+        setSections(sections.filter((s) => s.uid !== uid));
+        setSelection((s) => (s?.uid === uid ? null : s));
+        return say(t('section.deleted'));
+    }
+  };
+
+  const onItem = (action: ItemAction, list: string, at: number) => {
+    if (!section || !def) return;
+    const result = editItems(section, def, list, at, action);
+    if (result.section === section) return;
+    setSections(sections.map((s) => (s === section ? result.section : s)));
+    const field = active?.key?.split('.')[2];
+    select(
+      result.index === null
+        ? { uid: section.uid }
+        : { uid: section.uid, key: [list, result.index, field].filter((p) => p !== undefined).join('.') },
+    );
+    if (action === 'delete') say(t('item.deleted'));
+  };
+
+  const findWidget = (id: string): Widget | null => {
+    const own = id.startsWith('own:') ? defs.get(id.slice(4)) : undefined;
+    return own ? ownWidget(own) : (WIDGETS.find((w) => w.id === id) ?? null);
+  };
+  const add = (widget: Widget, place: DropPlace) => {
+    const added = addWidget(widget, place, sections, page, manifest, config, starters);
+    if (!added) return say(t('library.notHere'));
+    setSections(added.sections);
+    select(added.selection);
+  };
+  /** A click in the panel: where "add above" or "add below" asked for it, else under the section last worked on. */
+  const addFromPanel = (widget: Widget) => {
+    const last = sections.findIndex((s) => s.uid === lastSection.current);
+    const at = addAt ?? (last === -1 ? sections.length : last + 1);
+    const near = sections[at - 1];
+    // Another heading or button after one just added goes into the same block.
+    if (widget.element && near?.type === COLUMNS && addAt === null)
+      return add(widget, { kind: 'column', uid: near.uid, column: 1, before: null });
+    add(widget, { kind: 'section', index: at });
+  };
+
+  const onDrop = (payload: Payload, place: DropPlace) => {
+    if ('section' in payload) {
+      if (place.kind !== 'section') return;
+      setSections(dropSection(sections, payload.section, place.index));
+      return select({ uid: payload.section });
+    }
+    const widget = findWidget(payload.widget);
+    if (widget) add(widget, place);
+  };
+
+  const elementOf = (hit: Hit) => {
+    const at = sections.findIndex((s) => s.uid === hit.uid);
+    const hitSection = sections[at];
+    const hitDef = hitSection && defs.get(hitSection.type);
+    if (!hitSection || !hitDef || hit.key === undefined) return null;
+    const target = targetOf(config, [...sectionsPath, at], hitSection, hitDef, hit.key);
+    return target ? { section: hitSection, def: hitDef, target } : null;
+  };
+
+  const changePhoto = (hit: Hit) => {
+    const found = elementOf(hit);
+    if (!found || !hit.key) return;
+    const { uid, key } = hit;
+    select({ uid, key });
+    pickMedia((file) => editSection(uid, (s) => setElement(s, found.def, key, file), null));
+  };
+
+  /** Typing on the page. */
+  const typeOnPage = (hit: Hit) => {
+    const found = elementOf(hit);
+    if (!found || !hit.mark || hit.key === undefined) return;
+    const { target } = found;
+    const { uid, key } = hit;
+    const { def: field } = target;
+    if (field.kind !== 'text' && field.kind !== 'richtext' && field.kind !== 'link') return;
+    const isLink = field.kind === 'link';
+    const words = isLink ? (target.value as { label: unknown }).label : target.value;
+    const localized = field.localized;
+    const value = localized ? ((words as Record<string, string> | undefined)?.[pageLang] ?? '') : String(words ?? '');
+    const inner = [...(isLink ? ['label'] : []), ...(localized ? [pageLang] : [])];
+    const write = (text: string) => {
+      const step = `${uid}/${key}:typing`;
+      if (key.startsWith('@forms.')) change((c) => setAt(c, [...target.path, ...inner], text), step);
+      else editSection(uid, (s) => setElement(s, found.def, [key, ...inner].join('.'), text), step);
+    };
+    select({ uid, key });
+    canvas.current?.startInline(hit, {
+      value,
+      max: isLink ? 60 : field.max,
+      lines: field.kind === 'richtext' || (field.kind === 'text' && field.multiline),
+      onInput: write,
+      onEnd: (text) => write(text ?? value),
+    });
+  };
+
+  /* --- keyboard, on the page and around it --- */
+  const onKey = (e: KeyboardEvent) => {
+    const command = e.ctrlKey || e.metaKey;
+    const key = e.key.toLowerCase();
+    if (command && !e.altKey && (key === 'z' || key === 'y')) {
+      e.preventDefault();
+      if (key === 'y' || e.shiftKey) editor.redo();
+      else editor.undo();
+      return;
+    }
+    if (command && key === 's') {
+      e.preventDefault();
+      void editor.flush();
+      return;
+    }
+    if (inField(e.target) || document.querySelector('dialog[open]') || !active) return;
+    const [list, at] = active.key?.split('.') ?? [];
+    const item = at !== undefined && /^\d+$/.test(at) ? Number(at) : null;
+    const isList = item !== null && def?.fields[list!]?.kind === 'list';
+    if (e.key === 'Escape') select(active.key === undefined ? null : { uid: active.uid });
+    else if (e.key === 'Delete' || e.key === 'Backspace') {
+      if (isList) onItem('delete', list!, item);
+      else if (active.key === undefined) onAction('delete', active.uid);
+      else return;
+    } else if (e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
+      const way = e.key === 'ArrowUp' ? 'up' : 'down';
+      if (isList) onItem(way, list!, item);
+      else onAction(way, active.uid);
+    } else if (command && key === 'd') {
+      if (isList) onItem('duplicate', list!, item);
+      else onAction('duplicate', active.uid);
+    } else return;
+    e.preventDefault();
+  };
+  const keys = useRef(onKey);
+  useEffect(() => {
+    keys.current = onKey;
+  });
+  useEffect(() => {
+    const listen = (e: KeyboardEvent) => keys.current(e);
+    window.addEventListener('keydown', listen);
+    return () => window.removeEventListener('keydown', listen);
+  }, []);
+
+  /* --- leaving --- */
+  const publish = async () => {
+    setPublishing(true);
+    if (await editor.flush()) window.location.href = `/sites/${site.id}/publish`;
+    else setPublishing(false);
+  };
 
   const env: BuilderEnv = {
     siteId: site.id,
@@ -272,499 +364,310 @@ export function Builder({ site, manifest, config: initial, content, lang }: Prop
     content,
     problems,
     anchors: sections.map((s) => s.uid),
+    narrow: pageLang,
     pickMedia,
   };
-
-  const selectedIndex = sections.findIndex((s) => s.uid === selected);
-  const selectedSection = selectedIndex >= 0 ? sections[selectedIndex]! : null;
-  const defs = useMemo(() => new Map(manifest.sections.map((d) => [d.type, d])), [manifest]);
-  const groups = useMemo(() => siteFieldGroups(manifest), [manifest]);
-  const src = `${base}/${previewLang}/${previewPath}`;
-  const detailWithoutContent = pagePath(page, content) === null;
+  const overlayText: OverlayText = {
+    dir: lang === 'ar' ? 'rtl' : 'ltr',
+    sectionName: (uid) => defs.get(sections.find((s) => s.uid === uid)?.type ?? '')?.label[lang] ?? uid,
+    editText: t('canvas.editText'),
+    changePhoto: t('canvas.changePhoto'),
+    editButton: t('canvas.editButton'),
+    editItem: t('canvas.editItem'),
+    empty: t('canvas.empty'),
+    drag: t('section.drag'),
+    actions: {
+      'add-above': t('section.addAbove'),
+      'add-below': t('section.addBelow'),
+      up: t('section.up'),
+      down: t('section.down'),
+      duplicate: t('section.duplicate'),
+      delete: t('section.delete'),
+    },
+  };
+  const group = siteGroup ? groups.find((g) => g.id === siteGroup) : undefined;
+  const note = page in NOTES ? t(NOTES[page as keyof typeof NOTES]) : null;
+  const design = designs.find((d) => d.id === site.templateId);
 
   return (
     <BuilderContext.Provider value={env}>
       <div
         className="fixed inset-0 z-40 grid grid-rows-[auto_1fr] bg-ink"
         data-builder
-        data-version={version}
+        data-version={editor.version}
         data-page={page}
+        data-selected={active ? `${active.uid}${active.key === undefined ? '' : `/${active.key}`}` : ''}
       >
-        {/* top bar */}
-        <header className="flex flex-wrap items-center gap-2 border-b border-line bg-panel px-3 py-2 text-sm">
-          <Link href="/dashboard" className="btn-ghost !px-3 !py-1.5">
-            <span aria-hidden className="inline-block rtl:rotate-180">
-              ←
-            </span>
-            {t('back')}
-          </Link>
-          <strong className="hidden truncate px-1 text-base font-semibold md:block md:max-w-56">
-            {config.brand.name[lang] || config.brand.name.en}
-          </strong>
-          <label className="flex items-center gap-1.5">
-            <span className="text-muted">{t('page')}</span>
-            <select
-              className="rounded-lg border border-line bg-raised px-2 py-1.5"
-              value={page}
-              data-page-select
-              onChange={(e) => choosePage(e.target.value as PageKey)}
-            >
-              {pages.map((p) => (
-                <option key={p} value={p}>
-                  {t(`page.${p}` as BuilderKey)}
-                </option>
-              ))}
-            </select>
-          </label>
-          <div className="flex rounded-lg border border-line p-0.5" role="group" aria-label={t('preview.lang')}>
-            {config.site.languages.enabled.map((l) => (
-              <button
-                key={l}
-                type="button"
-                aria-pressed={previewLang === l}
-                data-preview-lang={l}
-                className="rounded-md px-2.5 py-1 aria-pressed:bg-raised aria-pressed:text-gold"
-                onClick={() => setPreviewLang(l)}
-              >
-                {l === 'en' ? 'EN' : 'عربي'}
-              </button>
-            ))}
-          </div>
-          <div className="hidden rounded-lg border border-line p-0.5 sm:flex" role="group">
-            {(['desktop', 'tablet', 'phone'] as const).map((d) => (
-              <button
-                key={d}
-                type="button"
-                aria-pressed={device === d}
-                data-device={d}
-                className="rounded-md px-2.5 py-1 aria-pressed:bg-raised aria-pressed:text-gold"
-                onClick={() => setDevice(d)}
-              >
-                {t(`preview.${d}`)}
-              </button>
-            ))}
-          </div>
-          <div className="ms-auto flex flex-wrap items-center gap-1">
-            <button
-              type="button"
-              className="rounded-lg px-2.5 py-1.5 hover:bg-raised disabled:opacity-40"
-              disabled={!history.past.length}
-              data-undo
-              title={`${t('undo')} (Ctrl+Z)`}
-              aria-label={t('undo')}
-              onClick={() => dispatch({ type: 'undo' })}
-            >
-              <span aria-hidden className="inline-block rtl:-scale-x-100">
-                ↶
-              </span>{' '}
-              <span className="hidden xl:inline">{t('undo')}</span>
-            </button>
-            <button
-              type="button"
-              className="rounded-lg px-2.5 py-1.5 hover:bg-raised disabled:opacity-40"
-              disabled={!history.future.length}
-              data-redo
-              title={`${t('redo')} (Ctrl+Shift+Z)`}
-              aria-label={t('redo')}
-              onClick={() => dispatch({ type: 'redo' })}
-            >
-              <span aria-hidden className="inline-block rtl:-scale-x-100">
-                ↷
-              </span>{' '}
-              <span className="hidden xl:inline">{t('redo')}</span>
-            </button>
-            <SaveStatus state={saveState} t={t} />
-            <a href={src} target="_blank" rel="noopener" className="btn-ghost hidden !px-3 !py-1.5 md:inline-flex">
-              {t('preview.open')}
-            </a>
-          </div>
-        </header>
+        <TopBar
+          t={t}
+          editor={editor}
+          brand={config.brand.name[lang] || config.brand.name.en}
+          design={design?.name[lang] ?? site.templateId}
+          onDesign={() => setDesignOpen(true)}
+          page={page}
+          pages={pages}
+          onPage={choosePage}
+          device={device}
+          onDevice={setDevice}
+          languages={config.site.languages.enabled}
+          pageLang={pageLang}
+          onLang={setPageLang}
+          panelOpen={panelOpen}
+          onPanel={() => setPanelOpen((v) => !v)}
+          navigatorOpen={navigatorOpen}
+          onNavigator={() => setNavigatorOpen((v) => !v)}
+          previewUrl={`/preview/${site.id}/${pageLang}/${path ?? ''}`}
+          onPublish={publish}
+          publishing={publishing}
+        />
 
-        <div className="grid min-h-0 grid-rows-[minmax(0,1fr)_minmax(0,1fr)] lg:grid-cols-[26rem_1fr] lg:grid-rows-1">
-          {/* side panel */}
-          <aside className="flex min-h-0 flex-col border-line bg-panel lg:border-e">
-            <div className="flex border-b border-line" role="tablist">
-              {(['sections', 'site'] as const).map((id) => (
-                <button
-                  key={id}
-                  type="button"
-                  role="tab"
-                  aria-selected={tab === id}
-                  data-tab={id}
-                  className="flex-1 border-b-2 border-transparent px-4 py-2.5 text-sm font-medium text-muted aria-selected:border-gold aria-selected:text-fg"
-                  onClick={() => setTab(id)}
-                >
-                  {t(`tab.${id}`)}
-                </button>
-              ))}
-            </div>
-            <div className="min-h-0 flex-1 overflow-y-auto p-4">
-              {tab === 'sections' ? (
-                selectedSection ? (
-                  <SectionEditor
-                    section={selectedSection}
-                    path={[...sectionsPath, selectedIndex]}
-                    def={defs.get(selectedSection.type)}
-                    onBack={() => setSelected(null)}
-                    set={set}
+        <div className="relative flex min-h-0 flex-col-reverse lg:flex-row">
+          {/* panel: widgets and settings, or what is selected */}
+          <aside
+            aria-label={t('panel.title')}
+            data-panel
+            aria-hidden={!panelOpen}
+            inert={!panelOpen}
+            className={`flex min-h-0 flex-col overflow-hidden border-line bg-panel transition-[width,height] duration-300 motion-reduce:transition-none lg:h-auto lg:border-e ${panelOpen ? 'h-1/2 border-t lg:w-[19.5rem] lg:border-t-0' : 'h-0 lg:w-0 lg:border-e-0'}`}
+          >
+            <div className="flex min-h-0 w-full flex-1 flex-col lg:w-[19.5rem]">
+              {active && section && def ? (
+                <div className="min-h-0 flex-1 overflow-y-auto p-4">
+                  <Inspector
+                    // A new element opens on its content.
+                    key={`${active.uid}/${active.key ?? ''}`}
+                    section={section}
+                    sectionPath={[...sectionsPath, index]}
+                    def={def}
+                    selection={active}
+                    fonts={fonts}
+                    swatches={swatches}
+                    taken={sections.filter((s) => s !== section).map((s) => s.uid)}
+                    onSelect={select}
+                    onSection={(next, key) =>
+                      setSections(
+                        sections.map((s) => (s === section ? next : s)),
+                        key,
+                      )
+                    }
+                    onConfig={(at, value) => set(at, value)}
+                    onAction={(action) => onAction(action, section.uid)}
+                    onItem={onItem}
                   />
-                ) : (
-                  <>
-                    {page === 'project' ? <p className="mb-3 text-xs text-muted">{t('page.detailNote')}</p> : null}
-                    {page === 'agent' ? <p className="mb-3 text-xs text-muted">{t('page.agentNote')}</p> : null}
-                    {page === 'country' ? <p className="mb-3 text-xs text-muted">{t('page.countryNote')}</p> : null}
-                    {page === 'destination' || page === 'insight' ? (
-                      <p className="mb-3 text-xs text-muted">{t(`page.${page}Note`)}</p>
-                    ) : null}
-                    <SectionList
-                      sections={sections}
-                      manifest={manifest}
-                      page={page}
-                      problemsBase={sectionsPath}
-                      onSelect={setSelected}
-                      onChange={setSections}
-                    />
-                  </>
-                )
-              ) : siteGroup ? (
-                (() => {
-                  const group = groups.find((g) => g.id === siteGroup)!;
-                  return (
-                    <div className="grid gap-5">
-                      <BackButton label={t('tab.site')} onClick={() => setSiteGroup(null)} />
-                      <h2 className="text-lg font-semibold">{group.label[lang]}</h2>
-                      {group.fields.map((field) => (
-                        <Field
-                          key={pathKey(field.path)}
-                          def={field.def}
-                          path={field.path}
-                          value={getAt(config, field.path)}
-                          tokenDefault={field.tokenDefault}
-                          onChange={(v) => set(field.path, siteFieldValue(field, v))}
-                        />
-                      ))}
-                    </div>
-                  );
-                })()
+                </div>
               ) : (
-                <ul className="grid gap-2">
-                  {groups.map((group) => {
-                    const bad = group.fields.some((f) => problemsAt(problems, f.path).length > 0);
-                    return (
-                      <li key={group.id}>
+                <>
+                  <div className="flex border-b border-line" role="tablist">
+                    {(['widgets', 'site'] as const).map((id) => (
+                      <button
+                        key={id}
+                        type="button"
+                        role="tab"
+                        aria-selected={tab === id}
+                        data-tab={id}
+                        className="flex flex-1 items-center justify-center gap-1.5 border-b-2 border-transparent px-3 py-2.5 text-sm font-medium text-muted aria-selected:border-gold aria-selected:text-fg"
+                        onClick={() => setTab(id)}
+                      >
+                        <Icon name={id === 'widgets' ? 'plus' : 'settings'} className="size-4" />
+                        {t(`tab.${id}`)}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="min-h-0 flex-1 overflow-y-auto p-4">
+                    {tab === 'widgets' ? (
+                      <WidgetLibrary
+                        manifest={manifest}
+                        page={page}
+                        sections={sections}
+                        place={
+                          addAt === null
+                            ? null
+                            : sections[addAt - 1]
+                              ? t('library.below', { name: overlayText.sectionName(sections[addAt - 1]!.uid) })
+                              : t('library.top')
+                        }
+                        onCancelPlace={() => setAddAt(null)}
+                        onAdd={addFromPanel}
+                        onDrag={(payload) => {
+                          dragging.current = payload;
+                        }}
+                      />
+                    ) : group ? (
+                      <div className="grid gap-5">
                         <button
                           type="button"
-                          data-site-group={group.id}
-                          className="flex w-full items-center justify-between rounded-xl border border-line bg-raised/50 px-4 py-3 text-start hover:border-gold"
-                          onClick={() => setSiteGroup(group.id)}
+                          className="justify-self-start text-sm text-muted hover:text-gold"
+                          data-back
+                          onClick={() => setSiteGroup(null)}
                         >
-                          <span className="font-medium">{group.label[lang]}</span>
-                          {bad ? (
-                            <span className="size-2 rounded-full bg-danger" title={t('section.problems')} />
-                          ) : null}
-                          <span aria-hidden className="text-muted rtl:rotate-180">
-                            ›
-                          </span>
+                          <span aria-hidden className="inline-block rtl:rotate-180">
+                            ←
+                          </span>{' '}
+                          {t('tab.site')}
                         </button>
-                      </li>
-                    );
-                  })}
-                </ul>
+                        <h2 className="text-lg font-semibold">{group.label[lang]}</h2>
+                        {group.fields.map((field) => (
+                          <Field
+                            key={pathKey(field.path)}
+                            def={field.def}
+                            path={field.path}
+                            value={getAt(config, field.path)}
+                            tokenDefault={field.tokenDefault}
+                            onChange={(v) => set(field.path, siteFieldValue(field, v))}
+                          />
+                        ))}
+                      </div>
+                    ) : (
+                      <ul className="grid gap-2">
+                        {groups.map((g) => (
+                          <li key={g.id}>
+                            <button
+                              type="button"
+                              data-site-group={g.id}
+                              className="flex w-full items-center justify-between rounded-xl border border-line bg-raised/50 px-4 py-3 text-start hover:border-gold"
+                              onClick={() => setSiteGroup(g.id)}
+                            >
+                              <span className="font-medium">{g.label[lang]}</span>
+                              {g.fields.some((f) => problemsAt(problems, f.path).length > 0) ? (
+                                <span className="size-2 rounded-full bg-danger" title={t('section.problems')} />
+                              ) : null}
+                              <span aria-hidden className="text-muted rtl:rotate-180">
+                                ›
+                              </span>
+                            </button>
+                          </li>
+                        ))}
+                        <li className="md:hidden">
+                          <button
+                            type="button"
+                            className="btn-ghost w-full text-sm"
+                            onClick={() => setDesignOpen(true)}
+                          >
+                            {t('design.title')}
+                          </button>
+                        </li>
+                      </ul>
+                    )}
+                  </div>
+                </>
               )}
             </div>
           </aside>
 
-          {/* preview */}
-          <main className="relative min-h-0 bg-[#0b0d12] p-3" aria-label={t('preview.title')}>
-            {detailWithoutContent ? null : (
-              <PreviewFrame
-                src={src}
-                version={version}
+          {/* the page */}
+          <main className="relative min-h-0 min-w-0 flex-1 bg-[#0b0d12] p-2 lg:p-3" aria-label={t('preview.title')}>
+            {editor.backup ? (
+              <div
+                role="alert"
+                data-backup
+                className="absolute inset-x-3 top-3 z-20 mx-auto flex max-w-xl items-center gap-3 rounded-xl border border-gold bg-panel px-4 py-3 text-sm shadow-2xl"
+              >
+                <p className="flex-1">{t('backup.found')}</p>
+                <button type="button" className="btn !px-3 !py-1.5 text-sm" onClick={editor.restore}>
+                  {t('backup.restore')}
+                </button>
+                <button type="button" className="text-muted hover:text-fg" onClick={editor.discard}>
+                  {t('backup.discard')}
+                </button>
+              </div>
+            ) : null}
+            {path === null ? (
+              <p className="grid h-full place-items-center text-sm text-muted">{t('ref.empty')}</p>
+            ) : (
+              <Canvas
+                ref={canvas}
+                siteId={site.id}
+                lang={pageLang}
+                path={path}
                 device={device}
                 title={t('preview.title')}
-                sectionIds={sections.map((s) => s.uid)}
-                selectedId={selected}
-                onNavigate={onNavigate}
-                onSelect={(uid) => {
-                  setTab('sections');
-                  setSelected(uid);
+                config={config}
+                valid={editor.valid}
+                saved={{ config: editor.savedConfig, version: editor.version }}
+                sections={sections}
+                selection={active}
+                text={overlayText}
+                dragging={dragging}
+                onDrag={(payload) => {
+                  dragging.current = payload;
                 }}
+                onSelect={(hit) => select(hit.key === undefined ? { uid: hit.uid } : { uid: hit.uid, key: hit.key })}
+                onFrame={(part) => {
+                  setSelection(null);
+                  setPanelOpen(true);
+                  setTab('site');
+                  setSiteGroup(part === 'header' ? 'brand' : 'contact');
+                }}
+                onInline={typeOnPage}
+                onPhoto={changePhoto}
+                onAction={onAction}
+                onDrop={onDrop}
+                onKey={onKey}
+                loadingText={t('canvas.loading')}
               />
             )}
+            <FirstHint t={t} />
+            {toast ? (
+              <div
+                role="status"
+                data-toast
+                className="absolute inset-x-3 bottom-4 z-30 mx-auto flex w-fit max-w-full items-center gap-4 rounded-xl border border-line bg-raised px-4 py-2.5 text-sm shadow-2xl"
+              >
+                {toast}
+                {editor.canUndo ? (
+                  <button
+                    type="button"
+                    className="font-semibold text-gold"
+                    onClick={() => {
+                      editor.undo();
+                      setToast(null);
+                    }}
+                  >
+                    {t('undo')}
+                  </button>
+                ) : null}
+              </div>
+            ) : null}
           </main>
+          {navigatorOpen ? (
+            <Navigator
+              sections={sections}
+              defs={defs}
+              sectionsPath={sectionsPath}
+              selected={active?.uid ?? null}
+              note={note}
+              onSelect={(uid) => {
+                select({ uid });
+                canvas.current?.reveal({ uid });
+              }}
+              onAction={onAction}
+              onToggle={(uid, enabled) => editSection(uid, (s) => ({ ...s, enabled }), null)}
+              onDrop={(uid, at) => setSections(dropSection(sections, uid, at))}
+              onAdd={() => openLibrary(sections.length)}
+              onClose={() => setNavigatorOpen(false)}
+            />
+          ) : null}
         </div>
       </div>
       <MediaLibrary
         siteId={site.id}
         t={t}
         open={picking !== null}
-        onPick={(path) => picking?.(path)}
+        kind={picking?.kind}
+        photoSearch={photoSearch}
+        onPick={(file) => picking?.onPick(file)}
         onClose={() => setPicking(null)}
       />
+      <TemplateSwitcher
+        siteId={site.id}
+        current={site.templateId}
+        designs={designs}
+        lang={lang}
+        t={t}
+        open={designOpen}
+        onClose={() => setDesignOpen(false)}
+        prepare={async () => ((await editor.flush()) ? editor.revision() : null)}
+      />
     </BuilderContext.Provider>
-  );
-}
-
-function SaveStatus({ state, t }: { state: SaveState; t: ReturnType<typeof builderT> }) {
-  if (state === 'conflict')
-    return (
-      <span role="alert" className="flex items-center gap-2 px-2 text-danger" data-save-state={state}>
-        {t('save.conflict')}
-        <button type="button" className="underline" onClick={() => window.location.reload()}>
-          {t('save.reload')}
-        </button>
-      </span>
-    );
-  const color = state === 'saved' ? 'text-ok' : state === 'invalid' || state === 'error' ? 'text-danger' : 'text-muted';
-  return (
-    <span role="status" className={`px-2 whitespace-nowrap ${color}`} data-save-state={state}>
-      {t(`save.${state}`)}
-    </span>
-  );
-}
-
-function BackButton({ label, onClick }: { label: string; onClick: () => void }) {
-  return (
-    <button type="button" className="justify-self-start text-sm text-muted hover:text-gold" onClick={onClick} data-back>
-      <span aria-hidden className="inline-block rtl:rotate-180">
-        ←
-      </span>{' '}
-      {label}
-    </button>
-  );
-}
-
-/* ---------- section list ---------- */
-
-function summary(section: SectionInstance, lang: Lang): string {
-  for (const key of ['title', 'headline', 'eyebrow']) {
-    const value = section.data[key] as Record<string, string> | undefined;
-    if (value && typeof value === 'object' && (value[lang] || value.en)) return value[lang] || value.en || '';
-  }
-  return '';
-}
-
-function SectionList({
-  sections,
-  manifest,
-  page,
-  problemsBase,
-  onSelect,
-  onChange,
-}: {
-  sections: SectionInstance[];
-  manifest: TemplateManifest;
-  page: PageKey;
-  problemsBase: Path;
-  onSelect: (uid: string) => void;
-  onChange: (next: SectionInstance[]) => void;
-}) {
-  const { t, lang, config, problems } = useBuilder();
-  const [dragFrom, setDragFrom] = useState<number | null>(null);
-  const [adding, setAdding] = useState(false);
-  const defs = new Map(manifest.sections.map((d) => [d.type, d]));
-  const addable = addableSections(manifest, page, sections);
-
-  return (
-    <div className="grid gap-3">
-      {sections.length === 0 ? <p className="text-sm text-muted">{t('sections.empty')}</p> : null}
-      <ol className="grid gap-2" data-section-list>
-        {sections.map((section, index) => {
-          const def = defs.get(section.type);
-          const bad = problemsAt(problems, [...problemsBase, index]).length > 0;
-          return (
-            <li
-              key={section.uid}
-              data-section={section.uid}
-              draggable
-              onDragStart={() => setDragFrom(index)}
-              onDragOver={(e) => e.preventDefault()}
-              onDrop={() => {
-                if (dragFrom !== null) onChange(moveItem(sections, dragFrom, index));
-                setDragFrom(null);
-              }}
-              className={`group flex items-center gap-2 rounded-xl border bg-raised/50 px-2 py-2 ${bad ? 'border-danger/60' : 'border-line'} ${section.enabled ? '' : 'opacity-60'}`}
-            >
-              <span className="cursor-grab px-1 text-muted select-none" title={t('section.drag')} aria-hidden>
-                ⋮⋮
-              </span>
-              <button
-                type="button"
-                className="min-w-0 flex-1 text-start"
-                data-edit-section={section.uid}
-                onClick={() => onSelect(section.uid)}
-              >
-                <span className="block truncate text-sm font-medium">
-                  {def?.label[lang] ?? section.type}
-                  {bad ? (
-                    <span className="ms-1.5 inline-block size-2 rounded-full bg-danger" title={t('section.problems')} />
-                  ) : null}
-                  {section.enabled ? null : <span className="ms-1.5 text-xs text-muted">({t('section.hidden')})</span>}
-                </span>
-                <span className="block truncate text-xs text-muted">{summary(section, lang)}</span>
-              </button>
-              <label className="flex items-center" title={t('section.show')}>
-                <span className="sr-only">{t('section.show')}</span>
-                <input
-                  type="checkbox"
-                  className="size-4 accent-gold"
-                  checked={section.enabled}
-                  data-toggle-section={section.uid}
-                  onChange={(e) =>
-                    onChange(sections.map((s, i) => (i === index ? { ...s, enabled: e.target.checked } : s)))
-                  }
-                />
-              </label>
-              <div className="flex flex-col">
-                <button
-                  type="button"
-                  className="rounded px-1 text-xs leading-4 hover:bg-raised disabled:opacity-30"
-                  title={t('section.up')}
-                  aria-label={t('section.up')}
-                  data-move-up={section.uid}
-                  disabled={index === 0}
-                  onClick={() => onChange(moveItem(sections, index, index - 1))}
-                >
-                  ▲
-                </button>
-                <button
-                  type="button"
-                  className="rounded px-1 text-xs leading-4 hover:bg-raised disabled:opacity-30"
-                  title={t('section.down')}
-                  aria-label={t('section.down')}
-                  data-move-down={section.uid}
-                  disabled={index === sections.length - 1}
-                  onClick={() => onChange(moveItem(sections, index, index + 1))}
-                >
-                  ▼
-                </button>
-              </div>
-              <details className="relative">
-                <summary
-                  className="cursor-pointer list-none rounded px-1.5 py-1 text-muted hover:bg-raised"
-                  aria-label="…"
-                >
-                  ⋯
-                </summary>
-                <div className="absolute end-0 z-10 mt-1 grid w-44 rounded-lg border border-line bg-panel p-1 text-sm shadow-xl">
-                  {def?.repeatable ? (
-                    <button
-                      type="button"
-                      className="rounded px-2 py-1.5 text-start hover:bg-raised"
-                      onClick={(e) => {
-                        (e.currentTarget.closest('details') as HTMLDetailsElement).open = false;
-                        const copy = {
-                          ...structuredClone(section),
-                          uid: newUid(
-                            section.type,
-                            sections.map((s) => s.uid),
-                          ),
-                        };
-                        onChange([...sections.slice(0, index + 1), copy, ...sections.slice(index + 1)]);
-                      }}
-                    >
-                      {t('section.duplicate')}
-                    </button>
-                  ) : null}
-                  <button
-                    type="button"
-                    className="rounded px-2 py-1.5 text-start text-danger hover:bg-raised"
-                    data-delete-section={section.uid}
-                    onClick={(e) => {
-                      (e.currentTarget.closest('details') as HTMLDetailsElement).open = false;
-                      if (confirm(t('section.deleteConfirm'))) onChange(sections.filter((_, i) => i !== index));
-                    }}
-                  >
-                    {t('section.delete')}
-                  </button>
-                </div>
-              </details>
-            </li>
-          );
-        })}
-      </ol>
-      <div className="grid gap-2">
-        <button
-          type="button"
-          className="btn-ghost w-full !py-2 text-sm"
-          aria-expanded={adding}
-          data-add-section
-          onClick={() => setAdding((v) => !v)}
-        >
-          + {t('sections.add')}
-        </button>
-        {adding ? (
-          <div className="grid gap-1 rounded-xl border border-line bg-raised/40 p-2" data-addable>
-            <p className="px-2 py-1 text-xs text-muted">
-              {addable.length ? t('sections.addTitle') : t('sections.none')}
-            </p>
-            {addable.map((def) => (
-              <button
-                key={def.type}
-                type="button"
-                data-add-type={def.type}
-                className="rounded-lg px-3 py-2 text-start hover:bg-raised"
-                onClick={() => {
-                  const section = newSection(def, sections, config);
-                  onChange([...sections, section]);
-                  setAdding(false);
-                  onSelect(section.uid);
-                }}
-              >
-                <span className="block text-sm font-medium">{def.label[lang]}</span>
-                {def.description ? <span className="block text-xs text-muted">{def.description[lang]}</span> : null}
-              </button>
-            ))}
-          </div>
-        ) : null}
-      </div>
-    </div>
-  );
-}
-
-/* ---------- section editor ---------- */
-
-function SectionEditor({
-  section,
-  path,
-  def,
-  onBack,
-  set,
-}: {
-  section: SectionInstance;
-  path: Path;
-  def: TemplateManifest['sections'][number] | undefined;
-  onBack: () => void;
-  set: (path: Path, value: unknown, coalesce?: boolean) => void;
-}) {
-  const { t, lang } = useBuilder();
-  return (
-    <div className="grid gap-5" data-section-editor={section.uid}>
-      <BackButton label={t('section.backToList')} onClick={onBack} />
-      <div className="flex items-center justify-between gap-3">
-        <h2 className="text-lg font-semibold">{def?.label[lang] ?? section.type}</h2>
-        <label className="flex items-center gap-2 text-sm text-muted">
-          <input
-            type="checkbox"
-            className="size-4 accent-gold"
-            checked={section.enabled}
-            onChange={(e) => set([...path, 'enabled'], e.target.checked, false)}
-          />
-          {t('section.show')}
-        </label>
-      </div>
-      {def?.description ? <p className="-mt-3 text-sm text-muted">{def.description[lang]}</p> : null}
-      {def
-        ? Object.entries(def.fields).map(([key, field]) => (
-            <Field
-              key={`${section.uid}-${key}`}
-              def={field}
-              value={key in section.data ? section.data[key] : def.defaults[key]}
-              path={[...path, 'data', key]}
-              onChange={(v) => set([...path, 'data', key], v)}
-            />
-          ))
-        : null}
-    </div>
   );
 }

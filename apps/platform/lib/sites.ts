@@ -125,6 +125,24 @@ export function rename(value: unknown, pairs: [string, string][]): unknown {
   return walk(value);
 }
 
+/** Characters a page title may have (packages/schema seo). */
+const SEO_TITLE = 70;
+
+/** Page titles a long company name made longer than allowed end after their last whole word that fits. */
+export function fitTitles<T extends { seo?: unknown; pages?: unknown }>(config: T): T {
+  type Seo = { title?: Record<string, string> } | undefined;
+  const pages = Object.values((config.pages ?? {}) as Record<string, { seo?: Seo } | undefined>);
+  for (const seo of [config.seo as Seo, ...pages.map((page) => page?.seo)])
+    for (const [lang, title] of Object.entries(seo?.title ?? {}))
+      if (title.length > SEO_TITLE)
+        seo!.title![lang] = title
+          .slice(0, SEO_TITLE + 1)
+          .replace(/\s+\S*$/, '')
+          .slice(0, SEO_TITLE)
+          .replace(/[\s|·,–—-]+$/, '');
+  return config;
+}
+
 export interface BuiltSite {
   config: SiteConfig;
   content: SiteContent;
@@ -192,6 +210,7 @@ export function buildStarterSite(
       ar: tagline?.ar ? `${input.nameAr} | ${tagline.ar}` : input.nameAr,
     },
   };
+  fitTitles(config);
 
   const checked = validateSite({ config, content }, null, 'draft');
   if (!checked.ok) return { ok: false, problems: checked.problems };

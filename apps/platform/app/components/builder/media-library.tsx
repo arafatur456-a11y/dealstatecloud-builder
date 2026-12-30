@@ -6,6 +6,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { BT } from '../../../lib/builder-i18n';
 import { mediaUrl, type MediaKind } from './context';
+import { PhotoSearch } from './photo-search';
 
 interface MediaItem {
   path: string;
@@ -52,6 +53,7 @@ export function MediaLibrary({
   t,
   open,
   kind = 'image',
+  photoSearch = false,
   onPick,
   onClose,
 }: {
@@ -59,6 +61,8 @@ export function MediaLibrary({
   t: BT;
   open: boolean;
   kind?: MediaKind;
+  /** Offer a search for free photos (needs a key on the server, see lib/unsplash.ts). */
+  photoSearch?: boolean;
   onPick: (path: string) => void;
   onClose: () => void;
 }) {
@@ -228,6 +232,16 @@ export function MediaLibrary({
             </p>
           ) : null}
         </div>
+        {photoSearch && kind === 'image' ? (
+          <PhotoSearch
+            siteId={siteId}
+            t={t}
+            onPick={(path) => {
+              onPick(path);
+              onClose();
+            }}
+          />
+        ) : null}
         <section className="grid gap-2">
           <h3 className="text-sm font-semibold text-muted">{t('media.yours')}</h3>
           {own.length ? grid(own, true) : <p className="text-sm text-muted">{t('media.none')}</p>}

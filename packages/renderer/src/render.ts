@@ -409,7 +409,8 @@ export async function renderSite(options: RenderOptions): Promise<RenderResult> 
                   : resolved;
               const html = template.blocks?.wrap.has(section.type) ? `<div class="dsb-borrowed">${plain}</div>` : plain;
               options.onRender?.({ lang, path: notFound ? '404' : page.path, template: section.type, view, html });
-              return html;
+              // The builder replaces a section between these when it changes (apps/platform canvas-patch.ts).
+              return options.edit ? `<!--dsb-start:${section.uid}-->${html}<!--dsb-end:${section.uid}-->` : html;
             })
             .join('\n');
 

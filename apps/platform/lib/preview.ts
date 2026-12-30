@@ -47,6 +47,14 @@ export function renderPreview(site: {
 export const EDIT = '~edit';
 export const editBase = (siteId: string) => `${previewBase(siteId)}/${EDIT}`;
 
+/**
+ * Keeps the page as it was drawn, before its scripts change it (they are deferred, this is not): the builder
+ * compares later versions with it to update only what changed.
+ */
+const KEEP_SOURCE = '<script data-dsb-source>window.__dsbSource=document.documentElement.outerHTML</script>';
+/** Pages fade into each other on the site; in the builder, where the page also changes size, they just open. */
+const NO_FADE = '<style data-dsb-css>@view-transition{navigation:none}</style>';
+
 /** One page as the builder shows it (with its notes for editing), and the site's stylesheet. */
 export async function renderCanvas(
   site: { id: string; templateId: string; config: unknown; content: unknown },
@@ -63,7 +71,9 @@ export async function renderCanvas(
   const page = files.find((f) => f.path === `${only.lang}/${only.path ? `${only.path}/` : ''}index.html`);
   const css = files.find((f) => f.path.endsWith('.css'))!;
   return {
-    html: page ? String(page.content) : null,
+    html: page
+      ? String(page.content).replace('</head>', `${NO_FADE}</head>`).replace('</body>', `${KEEP_SOURCE}</body>`)
+      : null,
     css: String(css.content),
     cssPath: `${editBase(site.id)}/${css.path}`,
     files: new Map(files.map((f) => [f.path, Buffer.isBuffer(f.content) ? f.content : Buffer.from(f.content, 'utf8')])),

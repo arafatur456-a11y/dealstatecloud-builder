@@ -70,7 +70,7 @@ function FieldShell({
   );
 }
 
-const inputClass =
+export const inputClass =
   'w-full rounded-lg border border-line bg-raised px-3 py-2 text-sm text-fg outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/30 aria-invalid:border-danger';
 
 /** The id of a field's name, for inputs that are labelled by it plus their language. */
@@ -96,11 +96,12 @@ function LocalizedInputs({
   onChange: (value: LocalizedText) => void;
   idBase: string;
 }) {
-  const { t, problems, lang } = useBuilder();
-  // The interface language's box comes first (in Arabic that is the right-hand side).
-  const order = lang === 'ar' ? [...LANGS].reverse() : LANGS;
+  const { t, problems, lang, narrow } = useBuilder();
+  // The interface language's box comes first (in Arabic that is the right-hand side); in the narrow panel, the
+  // language of the page being edited.
+  const order = (narrow ?? lang) === 'ar' ? [...LANGS].reverse() : LANGS;
   return (
-    <div className="grid gap-2 sm:grid-cols-2">
+    <div className={`grid gap-2 ${narrow ? '' : 'sm:grid-cols-2'}`}>
       {order.map((l) => {
         const text = value[l] ?? '';
         const other = value[l === 'en' ? 'ar' : 'en'] ?? '';
@@ -250,7 +251,7 @@ function RefEditor({
   value: unknown;
   onChange: Change;
 }) {
-  const { t, lang, content } = useBuilder();
+  const { t, lang, content, narrow } = useBuilder();
   const ref = (value ?? {}) as {
     ids?: (string | number)[];
     filter?: Record<string, string>;
@@ -296,7 +297,7 @@ function RefEditor({
           </li>
         ))}
       </ul>
-      <div className="grid gap-2 sm:grid-cols-3">
+      <div className={`grid gap-2 ${narrow ? '' : 'sm:grid-cols-3'}`}>
         {!ids.length && statuses.length > 1 ? (
           <label className="grid gap-1 text-xs text-muted">
             {t('ref.status')}

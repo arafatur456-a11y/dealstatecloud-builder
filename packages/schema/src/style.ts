@@ -148,7 +148,7 @@ function declarations(style: ElementStyle, mediaUrl: (ref: string) => string): s
   return out;
 }
 
-function rules(id: string, style: ElementStyle, mediaUrl: (ref: string) => string): string {
+function rules(id: string, style: ElementStyle, mediaUrl: (ref: string) => string, hidden: string): string {
   const selector = `[data-dsb-s~="${id}"]`;
   const body = declarations(style, mediaUrl);
   const css = body.length ? `${selector}{${body.join(';')}}` : '';
@@ -161,7 +161,7 @@ function rules(id: string, style: ElementStyle, mediaUrl: (ref: string) => strin
     !id.includes('/') && text.length
       ? `${selector} :is(h1,h2,h3,h4,p,li,dt,dd,blockquote,.eyebrow,.lead){${text.join(';')}}`
       : '';
-  const hide = (style.hide ?? []).map((d) => `@media ${MEDIA[d]}{${selector}{display:none!important}}`).join('');
+  const hide = (style.hide ?? []).map((d) => `@media ${MEDIA[d]}{${selector}{${hidden}}}`).join('');
   return css + inner + hide;
 }
 
@@ -172,13 +172,18 @@ export interface StyledSection {
 }
 
 /** CSS for the look settings of a page's sections; empty when there are none. */
-export function sectionStylesCss(sections: readonly StyledSection[], mediaUrl: (ref: string) => string): string {
+export function sectionStylesCss(
+  sections: readonly StyledSection[],
+  mediaUrl: (ref: string) => string,
+  /** What happens to an element on a device it is hidden on; the builder only fades it, so it can be found. */
+  hidden = 'display:none!important',
+): string {
   return sections
     .map((section) =>
       [
-        section.style ? rules(styleId(section.uid), section.style, mediaUrl) : '',
+        section.style ? rules(styleId(section.uid), section.style, mediaUrl, hidden) : '',
         ...Object.entries(section.elements ?? {}).map(([key, style]) =>
-          elementKeySchema.safeParse(key).success ? rules(styleId(section.uid, key), style, mediaUrl) : '',
+          elementKeySchema.safeParse(key).success ? rules(styleId(section.uid, key), style, mediaUrl, hidden) : '',
         ),
       ].join(''),
     )
