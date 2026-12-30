@@ -1,0 +1,129 @@
+.bk-tiles__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bk-tile {
+  position: relative;
+  border-radius: var(--card-radius);
+  overflow: hidden;
+}
+
+.bk-tile img {
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease);
+}
+
+.bk-tile:hover img {
+  transform: scale(1.04);
+}
+
+.bk-tile h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.bk-tile p {
+  margin: 0;
+  font-size: var(--fs-sm);
+}
+
+.bk-tile .card__link::after {
+  z-index: 2;
+}
+
+.bk-tile__body {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: 1;
+  padding: var(--space-7) var(--space-5) var(--space-5);
+  background: linear-gradient(to top, rgb(0 0 0 / 0.85), rgb(0 0 0 / 0.55) 60%, transparent);
+  color: #fff;
+}
+
+.bk-tiles--card .bk-tile {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--card-line);
+  background: var(--card-bg);
+}
+
+.bk-tiles--card .bk-tile__body {
+  position: static;
+  padding: var(--space-4);
+  background: none;
+  color: inherit;
+}
+
+.bk-tiles--card .bk-tile p {
+  color: var(--c-muted);
+}
+
+.bk-tiles--carousel .bk-arrows,
+.bk-slider .bk-arrows {
+  margin-block-end: var(--space-4);
+}
+
+.bk-tiles--carousel .bk-tiles__grid {
+  grid-auto-flow: column;
+  grid-template-columns: none;
+  grid-auto-columns: min(78%, 290px);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.bk-tiles--carousel .bk-tile {
+  scroll-snap-align: start;
+}
+
+.bk-tiles--carousel .bk-tile img {
+  aspect-ratio: 4 / 5;
+}
+
+@media (min-width: 900px) {
+  .bk-tiles--overlay .bk-tiles__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .bk-tiles--overlay .bk-tile img {
+    aspect-ratio: 16 / 10;
+  }
+
+  .bk-tiles--mosaic .bk-tiles__grid {
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 250px;
+  }
+
+  .bk-tiles--mosaic .bk-tile img {
+    block-size: 100%;
+    aspect-ratio: auto;
+  }
+
+  .bk-tiles--mosaic .bk-tile:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .bk-tiles--mosaic .bk-tile:nth-child(4) {
+    grid-column: span 2;
+  }
+
+  /* The last row is always full: five, six or seven photos stretch, eight sit side by side. */
+  .bk-tiles--mosaic .bk-tile:nth-child(5):last-child {
+    grid-column: span 4;
+  }
+
+  .bk-tiles--mosaic .bk-tile:nth-child(5):nth-last-child(2),
+  .bk-tiles--mosaic .bk-tile:nth-child(6):last-child,
+  .bk-tiles--mosaic .bk-tile:nth-child(5):nth-last-child(3) {
+    grid-column: span 2;
+  }
+}

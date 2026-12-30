@@ -1,0 +1,9 @@
+{
+  "$comment": "agent-houzez-amber-pro UI strings, merged over _core/i18n.json (the shared ones start with \"bk\").",
+  "en": {
+    "bkCta": "Create a listing"
+  },
+  "ar": {
+    "bkCta": "أضف عقارك"
+  }
+}

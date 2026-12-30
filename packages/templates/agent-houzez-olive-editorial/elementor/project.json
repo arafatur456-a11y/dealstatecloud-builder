@@ -1,0 +1,197 @@
+{
+  "version": "0.4",
+  "title": "Olive Editorial - project",
+  "type": "page",
+  "page_settings": [],
+  "content": [
+    {
+      "id": "a2dcde1",
+      "elType": "section",
+      "isInner": false,
+      "settings": {
+        "layout": "full_width",
+        "gap": "no"
+      },
+      "elements": [
+        {
+          "id": "86aed05",
+          "elType": "column",
+          "isInner": false,
+          "settings": {
+            "_column_size": 100
+          },
+          "elements": [
+            {
+              "id": "e1e0d5a",
+              "elType": "widget",
+              "widgetType": "dsb-project-hero",
+              "settings": {
+                "cta__label__en": "Register interest",
+                "cta__label__ar": "سجّل اهتمامك",
+                "cta__href": "#register",
+                "showBrochure": "yes",
+                "dsb_uid": "project-hero",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "1ddfd9e",
+              "elType": "widget",
+              "widgetType": "dsb-project-overview",
+              "settings": {
+                "eyebrow__en": "Overview",
+                "eyebrow__ar": "نظرة عامة",
+                "title__en": "About the project",
+                "title__ar": "عن المشروع",
+                "showAmenities": "yes",
+                "dsb_uid": "overview",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "0d50c7a",
+              "elType": "widget",
+              "widgetType": "dsb-project-gallery",
+              "settings": {
+                "eyebrow__en": "Gallery",
+                "eyebrow__ar": "المعرض",
+                "title__en": "Inside and around",
+                "title__ar": "من الداخل والمحيط",
+                "dsb_uid": "gallery",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "efb6e8e",
+              "elType": "widget",
+              "widgetType": "dsb-unit-types",
+              "settings": {
+                "eyebrow__en": "Residences",
+                "eyebrow__ar": "الوحدات",
+                "title__en": "Homes and availability",
+                "title__ar": "الوحدات والتوفر",
+                "intro__en": "",
+                "intro__ar": "",
+                "showUnitsTable": "yes",
+                "dsb_uid": "homes",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "f4a2bd9",
+              "elType": "widget",
+              "widgetType": "dsb-payment-plan",
+              "settings": {
+                "eyebrow__en": "Payment plan",
+                "eyebrow__ar": "خطة الدفع",
+                "title__en": "Payment plans",
+                "title__ar": "خطط الدفع",
+                "intro__en": "Choose a residence and a plan to see what is due at each stage.",
+                "intro__ar": "اختر الوحدة والخطة لمعرفة المبلغ المستحق في كل مرحلة.",
+                "note__en": "Indicative amounts. Final prices are confirmed on booking.",
+                "note__ar": "المبالغ استرشادية، ويتم تأكيد الأسعار النهائية عند الحجز.",
+                "dsb_uid": "payment",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "e0c87e6",
+              "elType": "widget",
+              "widgetType": "dsb-lead-form",
+              "settings": {
+                "eyebrow__en": "Register interest",
+                "eyebrow__ar": "سجّل اهتمامك",
+                "title__en": "Prices and plans, sent to you",
+                "title__ar": "الأسعار والمخططات تصلك",
+                "intro__en": "",
+                "intro__ar": "",
+                "form": "register-interest",
+                "image": {
+                  "id": "",
+                  "url": ""
+                },
+                "showContact": "yes",
+                "dsb_uid": "register",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "0c12778",
+              "elType": "widget",
+              "widgetType": "dsb-broker-footer",
+              "settings": {
+                "text__en": "Exclusive homes and the neighbourhoods around them, written about honestly since 2008.",
+                "text__ar": "منازل حصرية والأحياء من حولها، نكتب عنها بصدق منذ 2008.",
+                "firstTitle__en": "Explore",
+                "firstTitle__ar": "تصفح",
+                "first": [
+                  {
+                    "_id": "d26f87c",
+                    "link__label__en": "Exclusive homes",
+                    "link__label__ar": "منازل حصرية",
+                    "link__href": "/properties"
+                  },
+                  {
+                    "_id": "9d5d6b9",
+                    "link__label__en": "Neighbourhoods",
+                    "link__label__ar": "الأحياء",
+                    "link__href": "/neighbourhoods"
+                  },
+                  {
+                    "_id": "43c75da",
+                    "link__label__en": "Projects",
+                    "link__label__ar": "المشاريع",
+                    "link__href": "/projects"
+                  },
+                  {
+                    "_id": "8460400",
+                    "link__label__en": "The blog",
+                    "link__label__ar": "المدونة",
+                    "link__href": "/journal"
+                  }
+                ],
+                "secondTitle__en": "Company",
+                "secondTitle__ar": "الشركة",
+                "second": [
+                  {
+                    "_id": "d998c67",
+                    "link__label__en": "About us",
+                    "link__label__ar": "من نحن",
+                    "link__href": "/about"
+                  },
+                  {
+                    "_id": "dae41ff",
+                    "link__label__en": "Our agents",
+                    "link__label__ar": "وكلاؤنا",
+                    "link__href": "/agents"
+                  },
+                  {
+                    "_id": "b540780",
+                    "link__label__en": "List your home",
+                    "link__label__ar": "اعرض منزلك",
+                    "link__href": "/contact#message"
+                  }
+                ],
+                "showContact": "yes",
+                "newsTitle__en": "",
+                "newsTitle__ar": "",
+                "newsText__en": "",
+                "newsText__ar": "",
+                "form": "",
+                "dsb_uid": "footer",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

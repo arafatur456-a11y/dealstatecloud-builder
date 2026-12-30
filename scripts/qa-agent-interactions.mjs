@@ -30,10 +30,12 @@ const visible = () => page.locator('[data-listings] [data-item]:visible').count(
 
 await step('home search sends its filters to the listings page', async () => {
   await page.goto(`${base}/en/`, { waitUntil: 'networkidle' });
-  // A design's home search may offer Buy/Rent (purpose) or start at the property type.
+  // A design's home search may offer Buy/Rent as a list (purpose) or start at the property type.
   const core = page.locator('form.c-search');
   const search = (await core.count()) ? core.first() : page.locator('main form[role="search"]').first();
-  const [key, value] = (await search.locator('[name="purpose"]').count()) ? ['purpose', 'rent'] : ['type', 'villa'];
+  const [key, value] = (await search.locator('select[name="purpose"]').count())
+    ? ['purpose', 'rent']
+    : ['type', 'villa'];
   await search.locator(`[name="${key}"]`).selectOption(value);
   await search.locator('button[type="submit"]').click();
   await page.waitForURL(new RegExp(`/en/properties/\\?.*${key}=${value}`));

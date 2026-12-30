@@ -1,0 +1,289 @@
+/*
+ * Olive Editorial: a magazine-like brokerage. Serif headlines, centred words, square corners, warm off-white pages.
+ * Olive lime is for fills and icons with charcoal text on it; text on light pages uses the deep olive (--c-primary).
+ * The shared parts are in _core/sections/broker-footer.css.
+ */
+:root {
+  --header-h: 128px;
+  --bk-dark: #131518;
+  --bk-tint: var(--c-cream, #f4f1ea);
+  --card-bg: #fff;
+  --card-line: #e3ded1;
+  --card-radius: 0px;
+  --panel-bg: #fff;
+  --panel-line: #e3ded1;
+  --panel-shadow: none;
+  --c-muted: #565a58;
+  --c-line: #dcd6c8;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 500;
+}
+
+.site-nav__list {
+  gap: var(--space-4);
+}
+
+/* ---------- Hero ---------- */
+
+.oe-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-block-size: min(820px, 92svh);
+  padding-block: calc(var(--header-h) + var(--space-6)) var(--space-8);
+  color: #fff;
+  text-align: center;
+}
+
+.oe-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--bk-dark);
+}
+
+.oe-hero__media img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  opacity: 0.5;
+}
+
+.oe-hero h1 {
+  margin-inline: auto;
+  max-inline-size: 18ch;
+  font-size: clamp(2.7rem, 1.6rem + 4.4vw, 5.4rem);
+}
+
+.oe-hero__inner > p {
+  margin-block-end: var(--space-6);
+  font-size: var(--fs-lg);
+}
+
+.oe-hero .bk-search {
+  margin-inline: auto;
+  max-inline-size: 1040px;
+}
+
+.oe-hero .bk-tabs {
+  justify-content: center;
+  gap: 0;
+}
+
+.bk-tabs span {
+  color: #fff;
+  background: rgb(19 21 24 / 0.7);
+}
+
+.bk-tabs input:checked + span {
+  background: var(--c-accent);
+  color: var(--c-text);
+}
+
+.bk-search__bar {
+  padding: var(--space-5);
+}
+
+/* ---------- Headings: centred ---------- */
+
+.bk-head,
+.c-head-row {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.c-head-row .eyebrow {
+  justify-content: center;
+}
+
+.bk-head__cta {
+  --bk-btn: transparent;
+  --bk-btn-ink: var(--c-primary);
+  border-color: var(--c-primary);
+}
+
+/* ---------- Property card ---------- */
+
+.bk-prop {
+  text-align: center;
+}
+
+.bk-prop .card__body {
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.bk-prop .card__title {
+  font-size: 1.45rem;
+}
+
+.bk-prop__loc,
+.bk-prop__price,
+.bk-prop__type {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--c-muted);
+}
+
+.bk-prop__price {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--c-primary);
+}
+
+.bk-prop__price small {
+  font-weight: 400;
+}
+
+.bk-specs {
+  justify-content: center;
+}
+
+.bk-prop__type {
+  margin-block-start: auto;
+  padding-block-start: var(--space-3);
+  inline-size: 100%;
+  justify-content: center;
+  border-block-start: 1px solid var(--card-line);
+}
+
+/* ---------- Green panel and photo ---------- */
+
+.oe-split {
+  display: grid;
+  background: var(--c-accent);
+}
+
+.oe-split__text {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  padding: clamp(2.5rem, 7vw, 6.5rem) clamp(1.25rem, 6vw, 6rem);
+}
+
+.oe-split .eyebrow {
+  color: var(--c-text);
+}
+
+.oe-split p {
+  max-inline-size: 44ch;
+  font-size: var(--fs-lg);
+}
+
+.oe-split .btn {
+  --bk-btn: var(--bk-dark);
+  --bk-btn-ink: #fff;
+}
+
+.oe-split > img {
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 320px;
+  object-fit: cover;
+}
+
+@media (min-width: 900px) {
+  .oe-split {
+    grid-template-columns: 1fr 1fr;
+    min-block-size: 560px;
+  }
+}
+
+/* ---------- Other sections ---------- */
+
+.bk-features,
+.bk-posts {
+  background: var(--bk-tint);
+}
+
+.bk-feature {
+  text-align: center;
+}
+
+.bk-feature__icon {
+  background: none;
+  color: var(--c-olive_deep, #62a120);
+  font-size: 2.6rem;
+  margin-block-end: var(--space-2);
+}
+
+.bk-feature__icon .icon {
+  stroke-width: 1.1;
+}
+
+.bk-feature h3 {
+  font-size: 1.4rem;
+}
+
+.bk-agents__grid--round .bk-agent {
+  border: 0;
+  background: none;
+}
+
+.bk-agents__grid--round .bk-agent__photo img {
+  inline-size: 170px;
+}
+
+.bk-agent h3 {
+  font-size: 1.4rem;
+}
+
+.bk-act {
+  border-radius: 50%;
+  padding-inline: 0;
+}
+
+.bk-tile h3 {
+  font-size: 1.6rem;
+}
+
+.bk-review figure {
+  text-align: center;
+  align-items: center;
+}
+
+.bk-review blockquote {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  line-height: 1.45;
+}
+
+.bk-news {
+  background: var(--c-surface);
+  border-block-start: 1px solid var(--c-line);
+}
+
+.c-stat {
+  border: 0;
+  text-align: center;
+}
+
+.c-page-hero {
+  min-block-size: 420px;
+}
+
+.c-page-hero__inner {
+  text-align: center;
+}
+
+.c-page-hero :is(h1, .lead) {
+  margin-inline: auto;
+}
+
+.c-page-hero .eyebrow {
+  justify-content: center;
+}
+
+.c-prop__price,
+.c-phero__price p {
+  font-family: var(--font-body);
+}

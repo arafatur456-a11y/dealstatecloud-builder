@@ -1,0 +1,9 @@
+{
+  "$comment": "agent-houzez-sky-modern UI strings, merged over _core/i18n.json (the shared ones start with \"bk\").",
+  "en": {
+    "bkCta": "Contact us"
+  },
+  "ar": {
+    "bkCta": "تواصل معنا"
+  }
+}

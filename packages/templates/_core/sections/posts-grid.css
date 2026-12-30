@@ -1,0 +1,41 @@
+.bk-posts__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bk-posts__grid--four > :nth-child(n + 5),
+.bk-posts__grid--three > :nth-child(n + 4) {
+  display: none;
+}
+
+.bk-posts__grid--all {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+}
+
+.bk-post .card__title {
+  font-size: 1.2rem;
+  line-height: 1.35;
+}
+
+.bk-post__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+  margin: 0;
+  font-size: var(--fs-xs);
+  color: var(--c-muted);
+}
+
+.bk-post__text {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--c-muted);
+}
+
+.bk-post .bk-more {
+  margin-block-start: auto;
+}

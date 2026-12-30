@@ -1,0 +1,167 @@
+{
+  "version": "0.4",
+  "title": "Amber Pro - journal",
+  "type": "page",
+  "page_settings": [],
+  "content": [
+    {
+      "id": "da56ed9",
+      "elType": "section",
+      "isInner": false,
+      "settings": {
+        "layout": "full_width",
+        "gap": "no"
+      },
+      "elements": [
+        {
+          "id": "f94301d",
+          "elType": "column",
+          "isInner": false,
+          "settings": {
+            "_column_size": 100
+          },
+          "elements": [
+            {
+              "id": "e5fef99",
+              "elType": "widget",
+              "widgetType": "dsb-page-hero",
+              "settings": {
+                "eyebrow__en": "Blog",
+                "eyebrow__ar": "المدونة",
+                "title__en": "Advice from the field",
+                "title__ar": "نصائح من الميدان",
+                "intro__en": "",
+                "intro__ar": "",
+                "image": {
+                  "id": "",
+                  "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-amber-pro/demo/media/kitchen-stone.jpg"
+                },
+                "dsb_uid": "journal-hero",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "17914f1",
+              "elType": "widget",
+              "widgetType": "dsb-posts-grid",
+              "settings": {
+                "eyebrow__en": "",
+                "eyebrow__ar": "",
+                "title__en": "All articles",
+                "title__ar": "كل المقالات",
+                "intro__en": "",
+                "intro__ar": "",
+                "cta__label__en": "",
+                "cta__label__ar": "",
+                "cta__href": "",
+                "show": "all",
+                "dsb_uid": "posts",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "5cf62c9",
+              "elType": "widget",
+              "widgetType": "dsb-cta-banner",
+              "settings": {
+                "title__en": "Know what your home is worth today",
+                "title__ar": "اعرف كم يساوي منزلك اليوم",
+                "text__en": "Free, in writing, and yours to keep.",
+                "text__ar": "مجاناً وكتابةً، ويبقى لك.",
+                "cta__label__en": "Get a valuation",
+                "cta__label__ar": "احصل على تقييم",
+                "cta__href": "/sell#valuation",
+                "secondaryCta__label__en": "",
+                "secondaryCta__label__ar": "",
+                "secondaryCta__href": "",
+                "image": {
+                  "id": "",
+                  "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-amber-pro/demo/media/worth.jpg"
+                },
+                "dsb_uid": "worth",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "b4d701f",
+              "elType": "widget",
+              "widgetType": "dsb-broker-footer",
+              "settings": {
+                "text__en": "Local experts in Riyadh, Dammam, Madinah and Abha. We value first and sell second.",
+                "text__ar": "خبراء محليون في الرياض والدمام والمدينة المنورة وأبها. نقيّم أولاً ثم نبيع.",
+                "firstTitle__en": "Properties",
+                "firstTitle__ar": "العقارات",
+                "first": [
+                  {
+                    "_id": "d26f87c",
+                    "link__label__en": "For sale",
+                    "link__label__ar": "للبيع",
+                    "link__href": "/properties?purpose=sale"
+                  },
+                  {
+                    "_id": "9d5d6b9",
+                    "link__label__en": "To rent",
+                    "link__label__ar": "للإيجار",
+                    "link__href": "/properties?purpose=rent"
+                  },
+                  {
+                    "_id": "43c75da",
+                    "link__label__en": "Projects",
+                    "link__label__ar": "المشاريع",
+                    "link__href": "/projects"
+                  },
+                  {
+                    "_id": "8460400",
+                    "link__label__en": "Offices and shops",
+                    "link__label__ar": "مكاتب ومحلات",
+                    "link__href": "/properties?city=Dammam"
+                  }
+                ],
+                "secondTitle__en": "Services",
+                "secondTitle__ar": "الخدمات",
+                "second": [
+                  {
+                    "_id": "d998c67",
+                    "link__label__en": "Home valuation",
+                    "link__label__ar": "تقييم المنازل",
+                    "link__href": "/sell"
+                  },
+                  {
+                    "_id": "dae41ff",
+                    "link__label__en": "Find an agent",
+                    "link__label__ar": "ابحث عن وكيل",
+                    "link__href": "/agents"
+                  },
+                  {
+                    "_id": "b540780",
+                    "link__label__en": "Blog",
+                    "link__label__ar": "المدونة",
+                    "link__href": "/journal"
+                  },
+                  {
+                    "_id": "6a8228b",
+                    "link__label__en": "Contact",
+                    "link__label__ar": "تواصل معنا",
+                    "link__href": "/contact"
+                  }
+                ],
+                "showContact": "yes",
+                "newsTitle__en": "Prices in your district",
+                "newsTitle__ar": "الأسعار في حيك",
+                "newsText__en": "A short monthly email with recent sales.",
+                "newsText__ar": "رسالة شهرية قصيرة بالصفقات الحديثة.",
+                "form": "newsletter",
+                "dsb_uid": "footer",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

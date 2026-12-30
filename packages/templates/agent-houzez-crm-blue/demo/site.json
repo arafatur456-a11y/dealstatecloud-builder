@@ -1,0 +1,3961 @@
+{
+  "config": {
+    "$schema": "../../../schema/json-schema/site-config.schema.json",
+    "schemaVersion": 1,
+    "site": {
+      "id": "cobalt-key-demo",
+      "category": "agent",
+      "template": {
+        "id": "agent-houzez-crm-blue",
+        "version": "1.0.0"
+      },
+      "languages": {
+        "default": "ar",
+        "enabled": ["ar", "en"],
+        "digits": "latn"
+      },
+      "domain": null
+    },
+    "brand": {
+      "name": {
+        "en": "Cobalt Key",
+        "ar": "مفتاح كوبالت"
+      },
+      "tagline": {
+        "en": "Homes, offices and shops across Saudi Arabia",
+        "ar": "منازل ومكاتب ومحلات في أنحاء السعودية"
+      },
+      "logo": {
+        "light": "media/logo-light.svg",
+        "dark": "media/logo-dark.svg"
+      },
+      "favicon": "media/favicon.svg",
+      "contact": {
+        "phone": "+966500000000",
+        "whatsapp": "+966500000000",
+        "email": "hello@cobaltkey.example",
+        "address": {
+          "en": "King Fahd Road, Al Olaya, Riyadh",
+          "ar": "طريق الملك فهد، العليا، الرياض"
+        },
+        "hours": {
+          "en": "Sat–Thu, 10am–10pm",
+          "ar": "السبت–الخميس، 10 ص – 10 م"
+        },
+        "social": {
+          "instagram": "https://instagram.com/cobalt-key-demo.example",
+          "x": "https://x.com/cobalt_key_demo_example"
+        }
+      },
+      "licenses": {
+        "fal": "1200000100",
+        "cr": "1010000100"
+      }
+    },
+    "seo": {
+      "title": {
+        "en": "Cobalt Key | Property in Riyadh, Jeddah and Khobar",
+        "ar": "مفتاح كوبالت | عقارات في الرياض وجدة والخبر"
+      },
+      "description": {
+        "en": "Homes, offices and shops for sale and rent, free home estimates and agents who call back the same day.",
+        "ar": "منازل ومكاتب ومحلات للبيع والإيجار، وتقدير مجاني لمنزلك، ووكلاء يعاودون الاتصال في اليوم نفسه."
+      },
+      "ogImage": "media/og.jpg"
+    },
+    "forms": {
+      "enquiry": {
+        "purpose": "contact",
+        "title": {
+          "en": "Get in touch",
+          "ar": "تواصل معنا"
+        },
+        "intro": {
+          "en": "We call back the same day.",
+          "ar": "نعاود الاتصال في اليوم نفسه."
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Full name",
+              "ar": "الاسم الكامل"
+            }
+          },
+          {
+            "name": "phone",
+            "kind": "phone",
+            "required": true,
+            "label": {
+              "en": "Mobile number",
+              "ar": "رقم الجوال"
+            }
+          },
+          {
+            "name": "email",
+            "kind": "email",
+            "label": {
+              "en": "Email",
+              "ar": "البريد الإلكتروني"
+            }
+          },
+          {
+            "name": "message",
+            "kind": "textarea",
+            "label": {
+              "en": "Message",
+              "ar": "الرسالة"
+            }
+          }
+        ],
+        "submitLabel": {
+          "en": "Send enquiry",
+          "ar": "أرسل الاستفسار"
+        },
+        "success": {
+          "en": "Thank you. An agent will call you today.",
+          "ar": "شكراً لك. سيتصل بك أحد وكلائنا اليوم."
+        },
+        "consent": {
+          "en": "I agree to be contacted about my request.",
+          "ar": "أوافق على التواصل معي بخصوص طلبي."
+        },
+        "erp": {
+          "category": "buyer",
+          "opportunity_stage": "new",
+          "tag": "contact"
+        }
+      },
+      "valuation": {
+        "purpose": "valuation",
+        "title": {
+          "en": "Request a home estimate",
+          "ar": "اطلب تقديراً لمنزلك"
+        },
+        "intro": {
+          "en": "A written estimate based on recent sales nearby, within two working days.",
+          "ar": "تقدير مكتوب يستند إلى الصفقات الحديثة القريبة، خلال يومي عمل."
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Full name",
+              "ar": "الاسم الكامل"
+            }
+          },
+          {
+            "name": "phone",
+            "kind": "phone",
+            "required": true,
+            "label": {
+              "en": "Mobile number",
+              "ar": "رقم الجوال"
+            }
+          },
+          {
+            "name": "type",
+            "kind": "select",
+            "optionsFrom": "properties.types",
+            "label": {
+              "en": "Property type",
+              "ar": "نوع العقار"
+            }
+          },
+          {
+            "name": "city",
+            "kind": "select",
+            "optionsFrom": "properties.cities",
+            "label": {
+              "en": "City",
+              "ar": "المدينة"
+            }
+          },
+          {
+            "name": "district",
+            "kind": "text",
+            "label": {
+              "en": "District",
+              "ar": "الحي"
+            }
+          },
+          {
+            "name": "goal",
+            "kind": "select",
+            "label": {
+              "en": "I would like to",
+              "ar": "أرغب في"
+            },
+            "options": [
+              {
+                "value": "sell",
+                "label": {
+                  "en": "Sell",
+                  "ar": "البيع"
+                }
+              },
+              {
+                "value": "let",
+                "label": {
+                  "en": "Let",
+                  "ar": "التأجير"
+                }
+              },
+              {
+                "value": "know",
+                "label": {
+                  "en": "Just know the value",
+                  "ar": "معرفة القيمة فقط"
+                }
+              }
+            ]
+          }
+        ],
+        "submitLabel": {
+          "en": "Get my estimate",
+          "ar": "احصل على التقدير"
+        },
+        "success": {
+          "en": "Thank you. We will call you about your home.",
+          "ar": "شكراً لك. سنتصل بك بخصوص منزلك."
+        },
+        "erp": {
+          "category": "owner",
+          "opportunity_stage": "new",
+          "tag": "valuation"
+        }
+      },
+      "viewing": {
+        "purpose": "viewing",
+        "title": {
+          "en": "Book a viewing",
+          "ar": "احجز معاينة"
+        },
+        "intro": {
+          "en": "Choose a day and we will call to agree the time.",
+          "ar": "اختر اليوم وسنتصل بك للاتفاق على الوقت."
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Full name",
+              "ar": "الاسم الكامل"
+            }
+          },
+          {
+            "name": "phone",
+            "kind": "phone",
+            "required": true,
+            "label": {
+              "en": "Mobile number",
+              "ar": "رقم الجوال"
+            }
+          },
+          {
+            "name": "date",
+            "kind": "date",
+            "label": {
+              "en": "Preferred day",
+              "ar": "اليوم المفضل"
+            }
+          }
+        ],
+        "submitLabel": {
+          "en": "Request viewing",
+          "ar": "اطلب المعاينة"
+        },
+        "success": {
+          "en": "Thank you. We will call you to confirm the viewing.",
+          "ar": "شكراً لك. سنتصل بك لتأكيد موعد المعاينة."
+        },
+        "erp": {
+          "category": "buyer",
+          "opportunity_stage": "hot",
+          "tag": "viewing"
+        }
+      },
+      "contact": {
+        "purpose": "contact",
+        "title": {
+          "en": "Send us a message",
+          "ar": "أرسل لنا رسالة"
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Full name",
+              "ar": "الاسم الكامل"
+            }
+          },
+          {
+            "name": "phone",
+            "kind": "phone",
+            "required": true,
+            "label": {
+              "en": "Mobile number",
+              "ar": "رقم الجوال"
+            }
+          },
+          {
+            "name": "email",
+            "kind": "email",
+            "label": {
+              "en": "Email",
+              "ar": "البريد الإلكتروني"
+            }
+          },
+          {
+            "name": "topic",
+            "kind": "select",
+            "label": {
+              "en": "What is it about?",
+              "ar": "ما موضوع رسالتك؟"
+            },
+            "options": [
+              {
+                "value": "buy",
+                "label": {
+                  "en": "Buying a home",
+                  "ar": "شراء منزل"
+                }
+              },
+              {
+                "value": "rent",
+                "label": {
+                  "en": "Renting a home",
+                  "ar": "استئجار منزل"
+                }
+              },
+              {
+                "value": "sell",
+                "label": {
+                  "en": "Selling or letting",
+                  "ar": "البيع أو التأجير"
+                }
+              },
+              {
+                "value": "other",
+                "label": {
+                  "en": "Something else",
+                  "ar": "موضوع آخر"
+                }
+              }
+            ]
+          },
+          {
+            "name": "message",
+            "kind": "textarea",
+            "label": {
+              "en": "Message",
+              "ar": "الرسالة"
+            }
+          }
+        ],
+        "submitLabel": {
+          "en": "Send message",
+          "ar": "أرسل الرسالة"
+        },
+        "success": {
+          "en": "Thank you. We will reply within one working day.",
+          "ar": "شكراً لك. سنرد عليك خلال يوم عمل."
+        },
+        "consent": {
+          "en": "I agree to be contacted about my request.",
+          "ar": "أوافق على التواصل معي بخصوص طلبي."
+        },
+        "erp": {
+          "category": "buyer",
+          "opportunity_stage": "new",
+          "tag": "contact"
+        }
+      },
+      "newsletter": {
+        "purpose": "contact",
+        "title": {
+          "en": "Newsletter",
+          "ar": "النشرة البريدية"
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Name",
+              "ar": "الاسم"
+            }
+          },
+          {
+            "name": "email",
+            "kind": "email",
+            "label": {
+              "en": "Email",
+              "ar": "البريد الإلكتروني"
+            },
+            "required": true
+          }
+        ],
+        "submitLabel": {
+          "en": "Subscribe",
+          "ar": "اشترك"
+        },
+        "success": {
+          "en": "Thank you. You are on the list.",
+          "ar": "شكراً لك. تم اشتراكك."
+        },
+        "erp": {
+          "category": "buyer",
+          "tag": "newsletter"
+        }
+      },
+      "register-interest": {
+        "purpose": "register-interest",
+        "title": {
+          "en": "Register your interest",
+          "ar": "سجّل اهتمامك"
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Full name",
+              "ar": "الاسم الكامل"
+            }
+          },
+          {
+            "name": "phone",
+            "kind": "phone",
+            "required": true,
+            "label": {
+              "en": "Mobile number",
+              "ar": "رقم الجوال"
+            }
+          },
+          {
+            "name": "unit_type",
+            "kind": "select",
+            "optionsFrom": "units.types",
+            "label": {
+              "en": "Home type",
+              "ar": "نوع الوحدة"
+            }
+          }
+        ],
+        "submitLabel": {
+          "en": "Register interest",
+          "ar": "سجّل اهتمامك"
+        },
+        "success": {
+          "en": "Thank you. We will send you prices and plans.",
+          "ar": "شكراً لك. سنرسل لك الأسعار والمخططات."
+        },
+        "erp": {
+          "category": "buyer",
+          "opportunity_stage": "new",
+          "tag": "project"
+        }
+      }
+    },
+    "pages": {
+      "home": {
+        "sections": [
+          {
+            "uid": "hero",
+            "type": "cb-hero",
+            "data": {
+              "title": {
+                "en": "Find the right home. Talk to a person today.",
+                "ar": "اعثر على المنزل المناسب، وتحدث إلى شخص اليوم."
+              },
+              "intro": {
+                "en": "Homes, offices and shops across Riyadh, Jeddah and the Eastern Province.",
+                "ar": "منازل ومكاتب ومحلات في الرياض وجدة والمنطقة الشرقية."
+              },
+              "cta": {
+                "label": {
+                  "en": "Browse properties",
+                  "ar": "تصفح العقارات"
+                },
+                "href": "/properties"
+              },
+              "image": "media/hero.jpg",
+              "imageAlt": {
+                "en": "Living room with two pale sofas in front of corner windows and city towers",
+                "ar": "غرفة معيشة بأريكتين فاتحتين أمام نوافذ زاوية وأبراج المدينة"
+              },
+              "form": "enquiry",
+              "search": true,
+              "searchTabs": true,
+              "searchKeyword": true,
+              "searchType": true,
+              "searchCity": true,
+              "searchBeds": true,
+              "searchBaths": true,
+              "searchPrice": true
+            }
+          },
+          {
+            "uid": "featured",
+            "type": "listings-grid",
+            "data": {
+              "title": {
+                "en": "Featured listings",
+                "ar": "عقارات مميزة"
+              },
+              "source": {
+                "sort": "featured",
+                "limit": 6
+              },
+              "layout": "grid",
+              "cta": {
+                "label": {
+                  "en": "All listings",
+                  "ar": "كل العقارات"
+                },
+                "href": "/properties"
+              }
+            }
+          },
+          {
+            "uid": "estimate",
+            "type": "cb-estimate",
+            "data": {
+              "title": {
+                "en": "Get your home estimation",
+                "ar": "احصل على تقدير لمنزلك"
+              },
+              "text": {
+                "en": "Tell us about the home. We compare it with recent sales nearby and send you a written figure.",
+                "ar": "أخبرنا عن المنزل، ونقارنه بالصفقات الحديثة القريبة ونرسل لك رقماً مكتوباً."
+              },
+              "points": [
+                {
+                  "text": {
+                    "en": "Based on real sales, not asking prices",
+                    "ar": "مبني على صفقات فعلية لا على أسعار الإعلانات"
+                  }
+                },
+                {
+                  "text": {
+                    "en": "In writing within two working days",
+                    "ar": "مكتوب خلال يومي عمل"
+                  }
+                },
+                {
+                  "text": {
+                    "en": "Free, with no obligation to sell",
+                    "ar": "مجاني ودون التزام بالبيع"
+                  }
+                }
+              ],
+              "image": "media/estimate.jpg",
+              "form": "valuation"
+            }
+          },
+          {
+            "uid": "why",
+            "type": "feature-cards",
+            "data": {
+              "title": {
+                "en": "Why clients choose Cobalt Key",
+                "ar": "لماذا يختارنا العملاء"
+              },
+              "layout": "plain",
+              "columns": "three",
+              "items": [
+                {
+                  "icon": "headset",
+                  "title": {
+                    "en": "Same-day answers",
+                    "ar": "رد في اليوم نفسه"
+                  },
+                  "text": {
+                    "en": "Every enquiry goes to a named agent, who calls you that day.",
+                    "ar": "يصل كل استفسار إلى وكيل محدد يتصل بك في اليوم نفسه."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Read more",
+                      "ar": "اقرأ المزيد"
+                    },
+                    "href": "/contact"
+                  }
+                },
+                {
+                  "icon": "chart",
+                  "title": {
+                    "en": "Prices from real sales",
+                    "ar": "أسعار من صفقات فعلية"
+                  },
+                  "text": {
+                    "en": "We show you what similar homes sold for, street by street.",
+                    "ar": "نعرض لك أسعار بيع المنازل المشابهة، شارعاً بشارع."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Read more",
+                      "ar": "اقرأ المزيد"
+                    },
+                    "href": "/about"
+                  }
+                },
+                {
+                  "icon": "shield",
+                  "title": {
+                    "en": "Licensed and checked",
+                    "ar": "مرخصون وموثقون"
+                  },
+                  "text": {
+                    "en": "Each agent holds a FAL licence, and we check every deed.",
+                    "ar": "كل وكيل يحمل رخصة فال، ونتحقق من كل صك."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Read more",
+                      "ar": "اقرأ المزيد"
+                    },
+                    "href": "/agents"
+                  }
+                },
+                {
+                  "icon": "money",
+                  "title": {
+                    "en": "Help with finance",
+                    "ar": "مساعدة في التمويل"
+                  },
+                  "text": {
+                    "en": "We compare offers from the banks before you make an offer on a home.",
+                    "ar": "نقارن عروض البنوك قبل أن تقدم عرضك على المنزل."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Read more",
+                      "ar": "اقرأ المزيد"
+                    },
+                    "href": "/contact"
+                  }
+                },
+                {
+                  "icon": "document",
+                  "title": {
+                    "en": "Paperwork handled",
+                    "ar": "إنجاز المعاملات"
+                  },
+                  "text": {
+                    "en": "Contracts, Ejar registration and transfer, with someone beside you.",
+                    "ar": "العقود وتوثيق إيجار والإفراغ، مع من يرافقك فيها."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Read more",
+                      "ar": "اقرأ المزيد"
+                    },
+                    "href": "/about"
+                  }
+                },
+                {
+                  "icon": "key",
+                  "title": {
+                    "en": "After the keys",
+                    "ar": "بعد استلام المفاتيح"
+                  },
+                  "text": {
+                    "en": "We help with movers, meters and the first month’s snags.",
+                    "ar": "نساعدك في النقل والعدادات وملاحظات الشهر الأول."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Read more",
+                      "ar": "اقرأ المزيد"
+                    },
+                    "href": "/contact"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "agents",
+            "type": "agents-grid",
+            "data": {
+              "title": {
+                "en": "Meet our agents",
+                "ar": "تعرّف على وكلائنا"
+              },
+              "intro": {
+                "en": "Call the person, not a switchboard.",
+                "ar": "اتصل بالشخص مباشرة لا بمركز اتصال."
+              },
+              "layout": "round",
+              "people": [
+                {
+                  "photo": "media/team-1.jpg",
+                  "name": {
+                    "en": "Faisal Al Harbi",
+                    "ar": "فيصل الحربي"
+                  },
+                  "role": {
+                    "en": "Head of sales, Riyadh",
+                    "ar": "مدير المبيعات، الرياض"
+                  },
+                  "verified": true,
+                  "phone": {
+                    "label": {
+                      "en": "Call",
+                      "ar": "اتصال"
+                    },
+                    "href": "tel:+966500000010"
+                  },
+                  "whatsapp": {
+                    "label": {
+                      "en": "WhatsApp",
+                      "ar": "واتساب"
+                    },
+                    "href": "https://wa.me/966500000010"
+                  },
+                  "email": {
+                    "label": {
+                      "en": "Email",
+                      "ar": "بريد"
+                    },
+                    "href": "mailto:faisal@cobaltkey.example"
+                  },
+                  "profile": {
+                    "label": {
+                      "en": "View profile",
+                      "ar": "عرض الملف"
+                    },
+                    "href": "/agents/faisal-harbi"
+                  }
+                },
+                {
+                  "photo": "media/team-2.jpg",
+                  "name": {
+                    "en": "Noura Al Qahtani",
+                    "ar": "نورة القحطاني"
+                  },
+                  "role": {
+                    "en": "Apartments and rentals",
+                    "ar": "الشقق والإيجارات"
+                  },
+                  "verified": true,
+                  "phone": {
+                    "label": {
+                      "en": "Call",
+                      "ar": "اتصال"
+                    },
+                    "href": "tel:+966500000011"
+                  },
+                  "whatsapp": {
+                    "label": {
+                      "en": "WhatsApp",
+                      "ar": "واتساب"
+                    },
+                    "href": "https://wa.me/966500000011"
+                  },
+                  "email": {
+                    "label": {
+                      "en": "Email",
+                      "ar": "بريد"
+                    },
+                    "href": "mailto:noura@cobaltkey.example"
+                  },
+                  "profile": {
+                    "label": {
+                      "en": "View profile",
+                      "ar": "عرض الملف"
+                    },
+                    "href": "/agents/noura-qahtani"
+                  }
+                },
+                {
+                  "photo": "media/team-3.jpg",
+                  "name": {
+                    "en": "Omar Al Ghamdi",
+                    "ar": "عمر الغامدي"
+                  },
+                  "role": {
+                    "en": "Offices and shops",
+                    "ar": "المكاتب والمحلات"
+                  },
+                  "verified": true,
+                  "phone": {
+                    "label": {
+                      "en": "Call",
+                      "ar": "اتصال"
+                    },
+                    "href": "tel:+966500000012"
+                  },
+                  "whatsapp": {
+                    "label": {
+                      "en": "WhatsApp",
+                      "ar": "واتساب"
+                    },
+                    "href": "https://wa.me/966500000012"
+                  },
+                  "email": {
+                    "label": {
+                      "en": "Email",
+                      "ar": "بريد"
+                    },
+                    "href": "mailto:omar@cobaltkey.example"
+                  },
+                  "profile": {
+                    "label": {
+                      "en": "View profile",
+                      "ar": "عرض الملف"
+                    },
+                    "href": "/agents/omar-ghamdi"
+                  }
+                },
+                {
+                  "photo": "media/team-4.jpg",
+                  "name": {
+                    "en": "Reem Al Shehri",
+                    "ar": "ريم الشهري"
+                  },
+                  "role": {
+                    "en": "Villas, Jeddah",
+                    "ar": "الفلل، جدة"
+                  },
+                  "verified": true,
+                  "phone": {
+                    "label": {
+                      "en": "Call",
+                      "ar": "اتصال"
+                    },
+                    "href": "tel:+966500000013"
+                  },
+                  "whatsapp": {
+                    "label": {
+                      "en": "WhatsApp",
+                      "ar": "واتساب"
+                    },
+                    "href": "https://wa.me/966500000013"
+                  },
+                  "email": {
+                    "label": {
+                      "en": "Email",
+                      "ar": "بريد"
+                    },
+                    "href": "mailto:reem@cobaltkey.example"
+                  },
+                  "profile": {
+                    "label": {
+                      "en": "View profile",
+                      "ar": "عرض الملف"
+                    },
+                    "href": "/agents/reem-shehri"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "areas",
+            "type": "photo-tiles",
+            "data": {
+              "title": {
+                "en": "Explore by lifestyle",
+                "ar": "اختر ما يناسب حياتك"
+              },
+              "layout": "overlay",
+              "items": [
+                {
+                  "image": "media/villa-white.jpg",
+                  "title": {
+                    "en": "Family villas",
+                    "ar": "فلل عائلية"
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Family villas",
+                      "ar": "فلل عائلية"
+                    },
+                    "href": "/properties?type=villa"
+                  }
+                },
+                {
+                  "image": "media/loft.jpg",
+                  "title": {
+                    "en": "City lofts",
+                    "ar": "لوفت في المدينة"
+                  },
+                  "link": {
+                    "label": {
+                      "en": "City lofts",
+                      "ar": "لوفت في المدينة"
+                    },
+                    "href": "/properties?type=apartment"
+                  }
+                },
+                {
+                  "image": "media/house-stone.jpg",
+                  "title": {
+                    "en": "Townhouses",
+                    "ar": "تاون هاوس"
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Townhouses",
+                      "ar": "تاون هاوس"
+                    },
+                    "href": "/properties?type=townhouse"
+                  }
+                },
+                {
+                  "image": "media/block-white.jpg",
+                  "title": {
+                    "en": "Yearly rentals",
+                    "ar": "إيجار سنوي"
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Yearly rentals",
+                      "ar": "إيجار سنوي"
+                    },
+                    "href": "/properties?purpose=rent"
+                  }
+                },
+                {
+                  "image": "media/office.jpg",
+                  "title": {
+                    "en": "Offices",
+                    "ar": "مكاتب"
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Offices",
+                      "ar": "مكاتب"
+                    },
+                    "href": "/properties?type=office"
+                  }
+                },
+                {
+                  "image": "media/shop.jpg",
+                  "title": {
+                    "en": "Shops",
+                    "ar": "محلات"
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Shops",
+                      "ar": "محلات"
+                    },
+                    "href": "/properties?type=shop"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "reviews",
+            "type": "review-cards",
+            "data": {
+              "title": {
+                "en": "What clients say",
+                "ar": "ماذا يقول عملاؤنا"
+              },
+              "layout": "cards",
+              "items": [
+                {
+                  "quote": {
+                    "en": "I filled in the form at nine in the evening and Faisal called at half past. We signed three weeks later.",
+                    "ar": "عبأت النموذج في التاسعة مساءً واتصل فيصل في التاسعة والنصف. وقّعنا بعد ثلاثة أسابيع."
+                  },
+                  "name": {
+                    "en": "Abdulaziz M.",
+                    "ar": "عبدالعزيز م."
+                  },
+                  "role": {
+                    "en": "Bought in Al Narjis",
+                    "ar": "اشترى في النرجس"
+                  },
+                  "rating": 5
+                },
+                {
+                  "quote": {
+                    "en": "Their estimate was lower than I hoped, and exactly what the villa sold for.",
+                    "ar": "كان تقديرهم أقل مما تمنيت، وهو بالضبط السعر الذي بيعت به الفيلا."
+                  },
+                  "name": {
+                    "en": "Hanan S.",
+                    "ar": "حنان س."
+                  },
+                  "role": {
+                    "en": "Sold in Al Muhammadiyah",
+                    "ar": "باعت في المحمدية"
+                  },
+                  "rating": 4.5
+                }
+              ]
+            }
+          },
+          {
+            "uid": "partners",
+            "type": "partners",
+            "data": {
+              "title": {
+                "en": "Partners we work with",
+                "ar": "شركاء نعمل معهم"
+              },
+              "items": [
+                {
+                  "name": {
+                    "en": "Rawasi Bank",
+                    "ar": "Rawasi Bank"
+                  },
+                  "logo": "media/partners/rawasi.svg"
+                },
+                {
+                  "name": {
+                    "en": "Sahl Finance",
+                    "ar": "Sahl Finance"
+                  },
+                  "logo": "media/partners/sahl.svg"
+                },
+                {
+                  "name": {
+                    "en": "Ittqan Survey",
+                    "ar": "Ittqan Survey"
+                  },
+                  "logo": "media/partners/ittqan.svg"
+                },
+                {
+                  "name": {
+                    "en": "Naqla Movers",
+                    "ar": "Naqla Movers"
+                  },
+                  "logo": "media/partners/naqla.svg"
+                },
+                {
+                  "name": {
+                    "en": "Dar Insure",
+                    "ar": "Dar Insure"
+                  },
+                  "logo": "media/partners/dar.svg"
+                }
+              ]
+            }
+          },
+          {
+            "uid": "footer",
+            "type": "broker-footer",
+            "data": {
+              "text": {
+                "en": "A licensed brokerage in Riyadh, Jeddah and the Eastern Province. Every enquiry gets a call back the same day.",
+                "ar": "شركة وساطة مرخصة في الرياض وجدة والمنطقة الشرقية. نعاود الاتصال بكل من يستفسر في اليوم نفسه."
+              },
+              "firstTitle": {
+                "en": "Discover",
+                "ar": "اكتشف"
+              },
+              "first": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "Homes for sale",
+                      "ar": "منازل للبيع"
+                    },
+                    "href": "/properties?purpose=sale"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Homes to rent",
+                      "ar": "منازل للإيجار"
+                    },
+                    "href": "/properties?purpose=rent"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "New projects",
+                      "ar": "مشاريع جديدة"
+                    },
+                    "href": "/projects"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Our agents",
+                      "ar": "وكلاؤنا"
+                    },
+                    "href": "/agents"
+                  }
+                }
+              ],
+              "secondTitle": {
+                "en": "Cities",
+                "ar": "المدن"
+              },
+              "second": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "Riyadh",
+                      "ar": "الرياض"
+                    },
+                    "href": "/properties?city=Riyadh"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Jeddah",
+                      "ar": "جدة"
+                    },
+                    "href": "/properties?city=Jeddah"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Al Khobar",
+                      "ar": "الخبر"
+                    },
+                    "href": "/properties?city=Al%20Khobar"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Dammam",
+                      "ar": "الدمام"
+                    },
+                    "href": "/properties?city=Dammam"
+                  }
+                }
+              ],
+              "showContact": true,
+              "newsTitle": {
+                "en": "New homes by email",
+                "ar": "منازل جديدة عبر البريد"
+              },
+              "newsText": {
+                "en": "One email a week, only with new listings.",
+                "ar": "رسالة واحدة أسبوعياً بالعقارات الجديدة فقط."
+              },
+              "form": "newsletter"
+            }
+          }
+        ]
+      },
+      "listings": {
+        "sections": [
+          {
+            "uid": "listings-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Properties",
+                "ar": "العقارات"
+              },
+              "title": {
+                "en": "Homes, offices and shops",
+                "ar": "منازل ومكاتب ومحلات"
+              },
+              "intro": {
+                "en": "Everything we have on the market today.",
+                "ar": "كل ما نعرضه في السوق اليوم."
+              },
+              "image": "media/city.jpg"
+            }
+          },
+          {
+            "uid": "results",
+            "type": "listings-grid",
+            "data": {
+              "title": {
+                "en": "Search and filter",
+                "ar": "ابحث وصفِّ النتائج"
+              },
+              "source": {},
+              "filters": true,
+              "layout": "grid"
+            }
+          },
+          {
+            "uid": "estimate",
+            "type": "cb-estimate",
+            "data": {
+              "title": {
+                "en": "Get your home estimation",
+                "ar": "احصل على تقدير لمنزلك"
+              },
+              "text": {
+                "en": "Tell us about the home. We compare it with recent sales nearby and send you a written figure.",
+                "ar": "أخبرنا عن المنزل، ونقارنه بالصفقات الحديثة القريبة ونرسل لك رقماً مكتوباً."
+              },
+              "points": [
+                {
+                  "text": {
+                    "en": "Based on real sales, not asking prices",
+                    "ar": "مبني على صفقات فعلية لا على أسعار الإعلانات"
+                  }
+                },
+                {
+                  "text": {
+                    "en": "In writing within two working days",
+                    "ar": "مكتوب خلال يومي عمل"
+                  }
+                },
+                {
+                  "text": {
+                    "en": "Free, with no obligation to sell",
+                    "ar": "مجاني ودون التزام بالبيع"
+                  }
+                }
+              ],
+              "image": "media/estimate.jpg",
+              "form": "valuation"
+            }
+          },
+          {
+            "uid": "footer",
+            "type": "broker-footer",
+            "data": {
+              "text": {
+                "en": "A licensed brokerage in Riyadh, Jeddah and the Eastern Province. Every enquiry gets a call back the same day.",
+                "ar": "شركة وساطة مرخصة في الرياض وجدة والمنطقة الشرقية. نعاود الاتصال بكل من يستفسر في اليوم نفسه."
+              },
+              "firstTitle": {
+                "en": "Discover",
+                "ar": "اكتشف"
+              },
+              "first": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "Homes for sale",
+                      "ar": "منازل للبيع"
+                    },
+                    "href": "/properties?purpose=sale"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Homes to rent",
+                      "ar": "منازل للإيجار"
+                    },
+                    "href": "/properties?purpose=rent"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "New projects",
+                      "ar": "مشاريع جديدة"
+                    },
+                    "href": "/projects"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Our agents",
+                      "ar": "وكلاؤنا"
+                    },
+                    "href": "/agents"
+                  }
+                }
+              ],
+              "secondTitle": {
+                "en": "Cities",
+                "ar": "المدن"
+              },
+              "second": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "Riyadh",
+                      "ar": "الرياض"
+                    },
+                    "href": "/properties?city=Riyadh"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Jeddah",
+                      "ar": "جدة"
+                    },
+                    "href": "/properties?city=Jeddah"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Al Khobar",
+                      "ar": "الخبر"
+                    },
+                    "href": "/properties?city=Al%20Khobar"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Dammam",
+                      "ar": "الدمام"
+                    },
+                    "href": "/properties?city=Dammam"
+                  }
+                }
+              ],
+              "showContact": true,
+              "newsTitle": {
+                "en": "New homes by email",
+                "ar": "منازل جديدة عبر البريد"
+              },
+              "newsText": {
+                "en": "One email a week, only with new listings.",
+                "ar": "رسالة واحدة أسبوعياً بالعقارات الجديدة فقط."
+              },
+              "form": "newsletter"
+            }
+          }
+        ]
+      },
+      "property": {
+        "sections": [
+          {
+            "uid": "property-hero",
+            "type": "property-hero",
+            "data": {}
+          },
+          {
+            "uid": "details",
+            "type": "property-details",
+            "data": {
+              "form": "viewing",
+              "showMap": true
+            }
+          },
+          {
+            "uid": "mortgage",
+            "type": "mortgage",
+            "data": {
+              "title": {
+                "en": "Estimate the monthly payment",
+                "ar": "احسب القسط الشهري"
+              },
+              "price": 2000000,
+              "down": 20,
+              "rate": 5.25,
+              "years": 25
+            }
+          },
+          {
+            "uid": "similar",
+            "type": "listings-grid",
+            "data": {
+              "title": {
+                "en": "Similar homes",
+                "ar": "منازل مشابهة"
+              },
+              "source": {
+                "filter": {
+                  "status": "available"
+                },
+                "sort": "featured",
+                "limit": 3
+              },
+              "layout": "grid"
+            }
+          },
+          {
+            "uid": "footer",
+            "type": "broker-footer",
+            "data": {
+              "text": {
+                "en": "A licensed brokerage in Riyadh, Jeddah and the Eastern Province. Every enquiry gets a call back the same day.",
+                "ar": "شركة وساطة مرخصة في الرياض وجدة والمنطقة الشرقية. نعاود الاتصال بكل من يستفسر في اليوم نفسه."
+              },
+              "firstTitle": {
+                "en": "Discover",
+                "ar": "اكتشف"
+              },
+              "first": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "Homes for sale",
+                      "ar": "منازل للبيع"
+                    },
+                    "href": "/properties?purpose=sale"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Homes to rent",
+                      "ar": "منازل للإيجار"
+                    },
+                    "href": "/properties?purpose=rent"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "New projects",
+                      "ar": "مشاريع جديدة"
+                    },
+                    "href": "/projects"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Our agents",
+                      "ar": "وكلاؤنا"
+                    },
+                    "href": "/agents"
+                  }
+                }
+              ],
+              "secondTitle": {
+                "en": "Cities",
+                "ar": "المدن"
+              },
+              "second": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "Riyadh",
+                      "ar": "الرياض"
+                    },
+                    "href": "/properties?city=Riyadh"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Jeddah",
+                      "ar": "جدة"
+                    },
+                    "href": "/properties?city=Jeddah"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Al Khobar",
+                      "ar": "الخبر"
+                    },
+                    "href": "/properties?city=Al%20Khobar"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Dammam",
+                      "ar": "الدمام"
+                    },
+                    "href": "/properties?city=Dammam"
+                  }
+                }
+              ],
+              "showContact": true,
+              "newsTitle": {
+                "en": "New homes by email",
+                "ar": "منازل جديدة عبر البريد"
+              },
+              "newsText": {
+                "en": "One email a week, only with new listings.",
+                "ar": "رسالة واحدة أسبوعياً بالعقارات الجديدة فقط."
+              },
+              "form": "newsletter"
+            }
+          }
+        ]
+      },
+      "projects": {
+        "sections": [
+          {
+            "uid": "projects-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Projects",
+                "ar": "المشاريع"
+              },
+              "title": {
+                "en": "New homes from developers we know",
+                "ar": "منازل جديدة من مطورين نعرفهم"
+              },
+              "image": "media/villa-white.jpg"
+            }
+          },
+          {
+            "uid": "projects",
+            "type": "projects-grid",
+            "data": {
+              "title": {
+                "en": "Now selling",
+                "ar": "معروضة للبيع الآن"
+              },
+              "source": {},
+              "layout": "grid"
+            }
+          },
+          {
+            "uid": "projects-faq",
+            "type": "faq",
+            "data": {
+              "eyebrow": {
+                "en": "Questions",
+                "ar": "أسئلة"
+              },
+              "title": {
+                "en": "Before you call",
+                "ar": "قبل أن تتصل"
+              },
+              "items": [
+                {
+                  "question": {
+                    "en": "Are you licensed?",
+                    "ar": "هل أنتم مرخصون؟"
+                  },
+                  "answer": {
+                    "en": "Yes. Our FAL licence number is shown at the foot of every page.",
+                    "ar": "نعم، رقم رخصة فال ظاهر في أسفل كل صفحة."
+                  }
+                },
+                {
+                  "question": {
+                    "en": "What does a valuation cost?",
+                    "ar": "كم تكلفة التقييم؟"
+                  },
+                  "answer": {
+                    "en": "Nothing. We visit, compare recent sales nearby and send a written estimate.",
+                    "ar": "لا شيء. نزور العقار ونقارن الصفقات القريبة ونرسل تقديراً مكتوباً."
+                  }
+                },
+                {
+                  "question": {
+                    "en": "Can I view in the evening?",
+                    "ar": "هل يمكن المعاينة مساءً؟"
+                  },
+                  "answer": {
+                    "en": "Yes, viewings run until 10pm, weekends included.",
+                    "ar": "نعم، المعاينات حتى العاشرة مساءً، بما في ذلك عطلة نهاية الأسبوع."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "footer",
+            "type": "broker-footer",
+            "data": {
+              "text": {
+                "en": "A licensed brokerage in Riyadh, Jeddah and the Eastern Province. Every enquiry gets a call back the same day.",
+                "ar": "شركة وساطة مرخصة في الرياض وجدة والمنطقة الشرقية. نعاود الاتصال بكل من يستفسر في اليوم نفسه."
+              },
+              "firstTitle": {
+                "en": "Discover",
+                "ar": "اكتشف"
+              },
+              "first": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "Homes for sale",
+                      "ar": "منازل للبيع"
+                    },
+                    "href": "/properties?purpose=sale"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Homes to rent",
+                      "ar": "منازل للإيجار"
+                    },
+                    "href": "/properties?purpose=rent"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "New projects",
+                      "ar": "مشاريع جديدة"
+                    },
+                    "href": "/projects"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Our agents",
+                      "ar": "وكلاؤنا"
+                    },
+                    "href": "/agents"
+                  }
+                }
+              ],
+              "secondTitle": {
+                "en": "Cities",
+                "ar": "المدن"
+              },
+              "second": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "Riyadh",
+                      "ar": "الرياض"
+                    },
+                    "href": "/properties?city=Riyadh"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Jeddah",
+                      "ar": "جدة"
+                    },
+                    "href": "/properties?city=Jeddah"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Al Khobar",
+                      "ar": "الخبر"
+                    },
+                    "href": "/properties?city=Al%20Khobar"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Dammam",
+                      "ar": "الدمام"
+                    },
+                    "href": "/properties?city=Dammam"
+                  }
+                }
+              ],
+              "showContact": true,
+              "newsTitle": {
+                "en": "New homes by email",
+                "ar": "منازل جديدة عبر البريد"
+              },
+              "newsText": {
+                "en": "One email a week, only with new listings.",
+                "ar": "رسالة واحدة أسبوعياً بالعقارات الجديدة فقط."
+              },
+              "form": "newsletter"
+            }
+          }
+        ]
+      },
+      "project": {
+        "sections": [
+          {
+            "uid": "project-hero",
+            "type": "project-hero",
+            "data": {
+              "cta": {
+                "label": {
+                  "en": "Register interest",
+                  "ar": "سجّل اهتمامك"
+                },
+                "href": "#register"
+              }
+            }
+          },
+          {
+            "uid": "overview",
+            "type": "project-overview",
+            "data": {
+              "title": {
+                "en": "About the project",
+                "ar": "عن المشروع"
+              },
+              "showAmenities": true
+            }
+          },
+          {
+            "uid": "gallery",
+            "type": "project-gallery",
+            "data": {
+              "title": {
+                "en": "Inside and around",
+                "ar": "من الداخل والمحيط"
+              }
+            }
+          },
+          {
+            "uid": "homes",
+            "type": "unit-types",
+            "data": {
+              "title": {
+                "en": "Homes and availability",
+                "ar": "الوحدات والتوفر"
+              },
+              "showUnitsTable": true
+            }
+          },
+          {
+            "uid": "payment",
+            "type": "payment-plan",
+            "data": {
+              "title": {
+                "en": "Payment plans",
+                "ar": "خطط الدفع"
+              }
+            }
+          },
+          {
+            "uid": "register",
+            "type": "lead-form",
+            "data": {
+              "title": {
+                "en": "Prices and plans, sent to you",
+                "ar": "الأسعار والمخططات تصلك"
+              },
+              "form": "register-interest",
+              "showContact": true
+            }
+          },
+          {
+            "uid": "footer",
+            "type": "broker-footer",
+            "data": {
+              "text": {
+                "en": "A licensed brokerage in Riyadh, Jeddah and the Eastern Province. Every enquiry gets a call back the same day.",
+                "ar": "شركة وساطة مرخصة في الرياض وجدة والمنطقة الشرقية. نعاود الاتصال بكل من يستفسر في اليوم نفسه."
+              },
+              "firstTitle": {
+                "en": "Discover",
+                "ar": "اكتشف"
+              },
+              "first": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "Homes for sale",
+                      "ar": "منازل للبيع"
+                    },
+                    "href": "/properties?purpose=sale"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Homes to rent",
+                      "ar": "منازل للإيجار"
+                    },
+                    "href": "/properties?purpose=rent"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "New projects",
+                      "ar": "مشاريع جديدة"
+                    },
+                    "href": "/projects"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Our agents",
+                      "ar": "وكلاؤنا"
+                    },
+                    "href": "/agents"
+                  }
+                }
+              ],
+              "secondTitle": {
+                "en": "Cities",
+                "ar": "المدن"
+              },
+              "second": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "Riyadh",
+                      "ar": "الرياض"
+                    },
+                    "href": "/properties?city=Riyadh"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Jeddah",
+                      "ar": "جدة"
+                    },
+                    "href": "/properties?city=Jeddah"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Al Khobar",
+                      "ar": "الخبر"
+                    },
+                    "href": "/properties?city=Al%20Khobar"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Dammam",
+                      "ar": "الدمام"
+                    },
+                    "href": "/properties?city=Dammam"
+                  }
+                }
+              ],
+              "showContact": true,
+              "newsTitle": {
+                "en": "New homes by email",
+                "ar": "منازل جديدة عبر البريد"
+              },
+              "newsText": {
+                "en": "One email a week, only with new listings.",
+                "ar": "رسالة واحدة أسبوعياً بالعقارات الجديدة فقط."
+              },
+              "form": "newsletter"
+            }
+          }
+        ]
+      },
+      "agent": {
+        "sections": [
+          {
+            "uid": "profile",
+            "type": "agent-profile",
+            "data": {
+              "form": "enquiry",
+              "listingsTitle": {
+                "en": "Homes on the market now",
+                "ar": "منازل معروضة الآن"
+              }
+            }
+          },
+          {
+            "uid": "footer",
+            "type": "broker-footer",
+            "data": {
+              "text": {
+                "en": "A licensed brokerage in Riyadh, Jeddah and the Eastern Province. Every enquiry gets a call back the same day.",
+                "ar": "شركة وساطة مرخصة في الرياض وجدة والمنطقة الشرقية. نعاود الاتصال بكل من يستفسر في اليوم نفسه."
+              },
+              "firstTitle": {
+                "en": "Discover",
+                "ar": "اكتشف"
+              },
+              "first": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "Homes for sale",
+                      "ar": "منازل للبيع"
+                    },
+                    "href": "/properties?purpose=sale"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Homes to rent",
+                      "ar": "منازل للإيجار"
+                    },
+                    "href": "/properties?purpose=rent"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "New projects",
+                      "ar": "مشاريع جديدة"
+                    },
+                    "href": "/projects"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Our agents",
+                      "ar": "وكلاؤنا"
+                    },
+                    "href": "/agents"
+                  }
+                }
+              ],
+              "secondTitle": {
+                "en": "Cities",
+                "ar": "المدن"
+              },
+              "second": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "Riyadh",
+                      "ar": "الرياض"
+                    },
+                    "href": "/properties?city=Riyadh"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Jeddah",
+                      "ar": "جدة"
+                    },
+                    "href": "/properties?city=Jeddah"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Al Khobar",
+                      "ar": "الخبر"
+                    },
+                    "href": "/properties?city=Al%20Khobar"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Dammam",
+                      "ar": "الدمام"
+                    },
+                    "href": "/properties?city=Dammam"
+                  }
+                }
+              ],
+              "showContact": true,
+              "newsTitle": {
+                "en": "New homes by email",
+                "ar": "منازل جديدة عبر البريد"
+              },
+              "newsText": {
+                "en": "One email a week, only with new listings.",
+                "ar": "رسالة واحدة أسبوعياً بالعقارات الجديدة فقط."
+              },
+              "form": "newsletter"
+            }
+          }
+        ]
+      },
+      "contact": {
+        "sections": [
+          {
+            "uid": "contact-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Contact",
+                "ar": "تواصل معنا"
+              },
+              "title": {
+                "en": "Tell us what you need",
+                "ar": "أخبرنا بما تحتاج"
+              },
+              "intro": {
+                "en": "Leave a message or call. We answer every day except Friday.",
+                "ar": "اترك رسالة أو اتصل بنا. نرد كل يوم عدا الجمعة."
+              },
+              "image": "media/office.jpg"
+            }
+          },
+          {
+            "uid": "contact-details",
+            "type": "contact-details",
+            "data": {
+              "title": {
+                "en": "Reach the team",
+                "ar": "تواصل مع الفريق"
+              }
+            }
+          },
+          {
+            "uid": "message",
+            "type": "lead-form",
+            "data": {
+              "eyebrow": {
+                "en": "Write to us",
+                "ar": "راسلنا"
+              },
+              "title": {
+                "en": "A question, a viewing or a home to sell",
+                "ar": "سؤال أو معاينة أو منزل للبيع"
+              },
+              "form": "contact",
+              "showContact": true
+            }
+          },
+          {
+            "uid": "estimate",
+            "type": "cb-estimate",
+            "data": {
+              "title": {
+                "en": "Get your home estimation",
+                "ar": "احصل على تقدير لمنزلك"
+              },
+              "text": {
+                "en": "Tell us about the home. We compare it with recent sales nearby and send you a written figure.",
+                "ar": "أخبرنا عن المنزل، ونقارنه بالصفقات الحديثة القريبة ونرسل لك رقماً مكتوباً."
+              },
+              "points": [
+                {
+                  "text": {
+                    "en": "Based on real sales, not asking prices",
+                    "ar": "مبني على صفقات فعلية لا على أسعار الإعلانات"
+                  }
+                },
+                {
+                  "text": {
+                    "en": "In writing within two working days",
+                    "ar": "مكتوب خلال يومي عمل"
+                  }
+                },
+                {
+                  "text": {
+                    "en": "Free, with no obligation to sell",
+                    "ar": "مجاني ودون التزام بالبيع"
+                  }
+                }
+              ],
+              "image": "media/estimate.jpg",
+              "form": "valuation"
+            }
+          },
+          {
+            "uid": "contact-faq",
+            "type": "faq",
+            "data": {
+              "eyebrow": {
+                "en": "Questions",
+                "ar": "أسئلة"
+              },
+              "title": {
+                "en": "Before you call",
+                "ar": "قبل أن تتصل"
+              },
+              "items": [
+                {
+                  "question": {
+                    "en": "Are you licensed?",
+                    "ar": "هل أنتم مرخصون؟"
+                  },
+                  "answer": {
+                    "en": "Yes. Our FAL licence number is shown at the foot of every page.",
+                    "ar": "نعم، رقم رخصة فال ظاهر في أسفل كل صفحة."
+                  }
+                },
+                {
+                  "question": {
+                    "en": "What does a valuation cost?",
+                    "ar": "كم تكلفة التقييم؟"
+                  },
+                  "answer": {
+                    "en": "Nothing. We visit, compare recent sales nearby and send a written estimate.",
+                    "ar": "لا شيء. نزور العقار ونقارن الصفقات القريبة ونرسل تقديراً مكتوباً."
+                  }
+                },
+                {
+                  "question": {
+                    "en": "Can I view in the evening?",
+                    "ar": "هل يمكن المعاينة مساءً؟"
+                  },
+                  "answer": {
+                    "en": "Yes, viewings run until 10pm, weekends included.",
+                    "ar": "نعم، المعاينات حتى العاشرة مساءً، بما في ذلك عطلة نهاية الأسبوع."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "footer",
+            "type": "broker-footer",
+            "data": {
+              "text": {
+                "en": "A licensed brokerage in Riyadh, Jeddah and the Eastern Province. Every enquiry gets a call back the same day.",
+                "ar": "شركة وساطة مرخصة في الرياض وجدة والمنطقة الشرقية. نعاود الاتصال بكل من يستفسر في اليوم نفسه."
+              },
+              "firstTitle": {
+                "en": "Discover",
+                "ar": "اكتشف"
+              },
+              "first": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "Homes for sale",
+                      "ar": "منازل للبيع"
+                    },
+                    "href": "/properties?purpose=sale"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Homes to rent",
+                      "ar": "منازل للإيجار"
+                    },
+                    "href": "/properties?purpose=rent"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "New projects",
+                      "ar": "مشاريع جديدة"
+                    },
+                    "href": "/projects"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Our agents",
+                      "ar": "وكلاؤنا"
+                    },
+                    "href": "/agents"
+                  }
+                }
+              ],
+              "secondTitle": {
+                "en": "Cities",
+                "ar": "المدن"
+              },
+              "second": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "Riyadh",
+                      "ar": "الرياض"
+                    },
+                    "href": "/properties?city=Riyadh"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Jeddah",
+                      "ar": "جدة"
+                    },
+                    "href": "/properties?city=Jeddah"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Al Khobar",
+                      "ar": "الخبر"
+                    },
+                    "href": "/properties?city=Al%20Khobar"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Dammam",
+                      "ar": "الدمام"
+                    },
+                    "href": "/properties?city=Dammam"
+                  }
+                }
+              ],
+              "showContact": true,
+              "newsTitle": {
+                "en": "New homes by email",
+                "ar": "منازل جديدة عبر البريد"
+              },
+              "newsText": {
+                "en": "One email a week, only with new listings.",
+                "ar": "رسالة واحدة أسبوعياً بالعقارات الجديدة فقط."
+              },
+              "form": "newsletter"
+            }
+          }
+        ]
+      },
+      "about": {
+        "sections": [
+          {
+            "uid": "about-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "About us",
+                "ar": "من نحن"
+              },
+              "title": {
+                "en": "A brokerage that calls back",
+                "ar": "شركة وساطة تعاود الاتصال"
+              },
+              "image": "media/city.jpg"
+            }
+          },
+          {
+            "uid": "story",
+            "type": "about-split",
+            "data": {
+              "eyebrow": {
+                "en": "Our story",
+                "ar": "قصتنا"
+              },
+              "title": {
+                "en": "Started with one phone, in 2011",
+                "ar": "بدأنا بهاتف واحد عام 2011"
+              },
+              "body": {
+                "en": "Our founders kept missing calls from agents when they looked for their own homes. So they opened an office with one rule: every enquiry is answered the same day.\n\nThe rule still holds, with four senior agents and a system that shows who has not yet been called.",
+                "ar": "كان المؤسسون يعانون من عدم رد الوسطاء حين بحثوا عن منازلهم، فافتتحوا مكتباً بقاعدة واحدة: الرد على كل استفسار في اليوم نفسه.\n\nوما زالت القاعدة قائمة، مع أربعة وكلاء خبراء ونظام يوضح من لم نتصل به بعد."
+              },
+              "image": "media/lounge.jpg",
+              "points": [
+                {
+                  "text": {
+                    "en": "Offices in Riyadh, Jeddah and Al Khobar",
+                    "ar": "مكاتب في الرياض وجدة والخبر"
+                  }
+                },
+                {
+                  "text": {
+                    "en": "Every agent licensed by the Real Estate Authority",
+                    "ar": "كل الوكلاء مرخصون من الهيئة العامة للعقار"
+                  }
+                }
+              ],
+              "cta": {
+                "label": {
+                  "en": "Talk to us",
+                  "ar": "تحدث إلينا"
+                },
+                "href": "/contact"
+              },
+              "imageSide": "end"
+            }
+          },
+          {
+            "uid": "numbers",
+            "type": "stats",
+            "data": {
+              "items": [
+                {
+                  "value": 15,
+                  "suffix": "",
+                  "label": {
+                    "en": "years in the market",
+                    "ar": "عاماً في السوق"
+                  }
+                },
+                {
+                  "value": 1240,
+                  "suffix": "+",
+                  "label": {
+                    "en": "homes sold and let",
+                    "ar": "منزل بيع وأُجّر"
+                  }
+                },
+                {
+                  "value": 18,
+                  "suffix": "",
+                  "label": {
+                    "en": "minutes, as a rule, to call back",
+                    "ar": "دقيقة في المعتاد لمعاودة الاتصال"
+                  }
+                },
+                {
+                  "value": 4,
+                  "suffix": "",
+                  "label": {
+                    "en": "cities",
+                    "ar": "مدن"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "why",
+            "type": "feature-cards",
+            "data": {
+              "title": {
+                "en": "Why clients choose Cobalt Key",
+                "ar": "لماذا يختارنا العملاء"
+              },
+              "layout": "plain",
+              "columns": "three",
+              "items": [
+                {
+                  "icon": "headset",
+                  "title": {
+                    "en": "Same-day answers",
+                    "ar": "رد في اليوم نفسه"
+                  },
+                  "text": {
+                    "en": "Every enquiry goes to a named agent, who calls you that day.",
+                    "ar": "يصل كل استفسار إلى وكيل محدد يتصل بك في اليوم نفسه."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Read more",
+                      "ar": "اقرأ المزيد"
+                    },
+                    "href": "/contact"
+                  }
+                },
+                {
+                  "icon": "chart",
+                  "title": {
+                    "en": "Prices from real sales",
+                    "ar": "أسعار من صفقات فعلية"
+                  },
+                  "text": {
+                    "en": "We show you what similar homes sold for, street by street.",
+                    "ar": "نعرض لك أسعار بيع المنازل المشابهة، شارعاً بشارع."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Read more",
+                      "ar": "اقرأ المزيد"
+                    },
+                    "href": "/about"
+                  }
+                },
+                {
+                  "icon": "shield",
+                  "title": {
+                    "en": "Licensed and checked",
+                    "ar": "مرخصون وموثقون"
+                  },
+                  "text": {
+                    "en": "Each agent holds a FAL licence, and we check every deed.",
+                    "ar": "كل وكيل يحمل رخصة فال، ونتحقق من كل صك."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Read more",
+                      "ar": "اقرأ المزيد"
+                    },
+                    "href": "/agents"
+                  }
+                },
+                {
+                  "icon": "money",
+                  "title": {
+                    "en": "Help with finance",
+                    "ar": "مساعدة في التمويل"
+                  },
+                  "text": {
+                    "en": "We compare offers from the banks before you make an offer on a home.",
+                    "ar": "نقارن عروض البنوك قبل أن تقدم عرضك على المنزل."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Read more",
+                      "ar": "اقرأ المزيد"
+                    },
+                    "href": "/contact"
+                  }
+                },
+                {
+                  "icon": "document",
+                  "title": {
+                    "en": "Paperwork handled",
+                    "ar": "إنجاز المعاملات"
+                  },
+                  "text": {
+                    "en": "Contracts, Ejar registration and transfer, with someone beside you.",
+                    "ar": "العقود وتوثيق إيجار والإفراغ، مع من يرافقك فيها."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Read more",
+                      "ar": "اقرأ المزيد"
+                    },
+                    "href": "/about"
+                  }
+                },
+                {
+                  "icon": "key",
+                  "title": {
+                    "en": "After the keys",
+                    "ar": "بعد استلام المفاتيح"
+                  },
+                  "text": {
+                    "en": "We help with movers, meters and the first month’s snags.",
+                    "ar": "نساعدك في النقل والعدادات وملاحظات الشهر الأول."
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Read more",
+                      "ar": "اقرأ المزيد"
+                    },
+                    "href": "/contact"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "reviews",
+            "type": "review-cards",
+            "data": {
+              "title": {
+                "en": "What clients say",
+                "ar": "ماذا يقول عملاؤنا"
+              },
+              "layout": "cards",
+              "items": [
+                {
+                  "quote": {
+                    "en": "I filled in the form at nine in the evening and Faisal called at half past. We signed three weeks later.",
+                    "ar": "عبأت النموذج في التاسعة مساءً واتصل فيصل في التاسعة والنصف. وقّعنا بعد ثلاثة أسابيع."
+                  },
+                  "name": {
+                    "en": "Abdulaziz M.",
+                    "ar": "عبدالعزيز م."
+                  },
+                  "role": {
+                    "en": "Bought in Al Narjis",
+                    "ar": "اشترى في النرجس"
+                  },
+                  "rating": 5
+                },
+                {
+                  "quote": {
+                    "en": "Their estimate was lower than I hoped, and exactly what the villa sold for.",
+                    "ar": "كان تقديرهم أقل مما تمنيت، وهو بالضبط السعر الذي بيعت به الفيلا."
+                  },
+                  "name": {
+                    "en": "Hanan S.",
+                    "ar": "حنان س."
+                  },
+                  "role": {
+                    "en": "Sold in Al Muhammadiyah",
+                    "ar": "باعت في المحمدية"
+                  },
+                  "rating": 4.5
+                }
+              ]
+            }
+          },
+          {
+            "uid": "footer",
+            "type": "broker-footer",
+            "data": {
+              "text": {
+                "en": "A licensed brokerage in Riyadh, Jeddah and the Eastern Province. Every enquiry gets a call back the same day.",
+                "ar": "شركة وساطة مرخصة في الرياض وجدة والمنطقة الشرقية. نعاود الاتصال بكل من يستفسر في اليوم نفسه."
+              },
+              "firstTitle": {
+                "en": "Discover",
+                "ar": "اكتشف"
+              },
+              "first": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "Homes for sale",
+                      "ar": "منازل للبيع"
+                    },
+                    "href": "/properties?purpose=sale"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Homes to rent",
+                      "ar": "منازل للإيجار"
+                    },
+                    "href": "/properties?purpose=rent"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "New projects",
+                      "ar": "مشاريع جديدة"
+                    },
+                    "href": "/projects"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Our agents",
+                      "ar": "وكلاؤنا"
+                    },
+                    "href": "/agents"
+                  }
+                }
+              ],
+              "secondTitle": {
+                "en": "Cities",
+                "ar": "المدن"
+              },
+              "second": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "Riyadh",
+                      "ar": "الرياض"
+                    },
+                    "href": "/properties?city=Riyadh"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Jeddah",
+                      "ar": "جدة"
+                    },
+                    "href": "/properties?city=Jeddah"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Al Khobar",
+                      "ar": "الخبر"
+                    },
+                    "href": "/properties?city=Al%20Khobar"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Dammam",
+                      "ar": "الدمام"
+                    },
+                    "href": "/properties?city=Dammam"
+                  }
+                }
+              ],
+              "showContact": true,
+              "newsTitle": {
+                "en": "New homes by email",
+                "ar": "منازل جديدة عبر البريد"
+              },
+              "newsText": {
+                "en": "One email a week, only with new listings.",
+                "ar": "رسالة واحدة أسبوعياً بالعقارات الجديدة فقط."
+              },
+              "form": "newsletter"
+            }
+          }
+        ]
+      },
+      "agents": {
+        "sections": [
+          {
+            "uid": "agents-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Agents",
+                "ar": "الوكلاء"
+              },
+              "title": {
+                "en": "The people who pick up",
+                "ar": "من يرد على اتصالك"
+              },
+              "image": "media/office.jpg"
+            }
+          },
+          {
+            "uid": "agents",
+            "type": "agents-grid",
+            "data": {
+              "title": {
+                "en": "Our team",
+                "ar": "فريقنا"
+              },
+              "intro": {
+                "en": "Call the person, not a switchboard.",
+                "ar": "اتصل بالشخص مباشرة لا بمركز اتصال."
+              },
+              "layout": "round",
+              "people": [
+                {
+                  "photo": "media/team-1.jpg",
+                  "name": {
+                    "en": "Faisal Al Harbi",
+                    "ar": "فيصل الحربي"
+                  },
+                  "role": {
+                    "en": "Head of sales, Riyadh",
+                    "ar": "مدير المبيعات، الرياض"
+                  },
+                  "verified": true,
+                  "phone": {
+                    "label": {
+                      "en": "Call",
+                      "ar": "اتصال"
+                    },
+                    "href": "tel:+966500000010"
+                  },
+                  "whatsapp": {
+                    "label": {
+                      "en": "WhatsApp",
+                      "ar": "واتساب"
+                    },
+                    "href": "https://wa.me/966500000010"
+                  },
+                  "email": {
+                    "label": {
+                      "en": "Email",
+                      "ar": "بريد"
+                    },
+                    "href": "mailto:faisal@cobaltkey.example"
+                  },
+                  "profile": {
+                    "label": {
+                      "en": "View profile",
+                      "ar": "عرض الملف"
+                    },
+                    "href": "/agents/faisal-harbi"
+                  }
+                },
+                {
+                  "photo": "media/team-2.jpg",
+                  "name": {
+                    "en": "Noura Al Qahtani",
+                    "ar": "نورة القحطاني"
+                  },
+                  "role": {
+                    "en": "Apartments and rentals",
+                    "ar": "الشقق والإيجارات"
+                  },
+                  "verified": true,
+                  "phone": {
+                    "label": {
+                      "en": "Call",
+                      "ar": "اتصال"
+                    },
+                    "href": "tel:+966500000011"
+                  },
+                  "whatsapp": {
+                    "label": {
+                      "en": "WhatsApp",
+                      "ar": "واتساب"
+                    },
+                    "href": "https://wa.me/966500000011"
+                  },
+                  "email": {
+                    "label": {
+                      "en": "Email",
+                      "ar": "بريد"
+                    },
+                    "href": "mailto:noura@cobaltkey.example"
+                  },
+                  "profile": {
+                    "label": {
+                      "en": "View profile",
+                      "ar": "عرض الملف"
+                    },
+                    "href": "/agents/noura-qahtani"
+                  }
+                },
+                {
+                  "photo": "media/team-3.jpg",
+                  "name": {
+                    "en": "Omar Al Ghamdi",
+                    "ar": "عمر الغامدي"
+                  },
+                  "role": {
+                    "en": "Offices and shops",
+                    "ar": "المكاتب والمحلات"
+                  },
+                  "verified": true,
+                  "phone": {
+                    "label": {
+                      "en": "Call",
+                      "ar": "اتصال"
+                    },
+                    "href": "tel:+966500000012"
+                  },
+                  "whatsapp": {
+                    "label": {
+                      "en": "WhatsApp",
+                      "ar": "واتساب"
+                    },
+                    "href": "https://wa.me/966500000012"
+                  },
+                  "email": {
+                    "label": {
+                      "en": "Email",
+                      "ar": "بريد"
+                    },
+                    "href": "mailto:omar@cobaltkey.example"
+                  },
+                  "profile": {
+                    "label": {
+                      "en": "View profile",
+                      "ar": "عرض الملف"
+                    },
+                    "href": "/agents/omar-ghamdi"
+                  }
+                },
+                {
+                  "photo": "media/team-4.jpg",
+                  "name": {
+                    "en": "Reem Al Shehri",
+                    "ar": "ريم الشهري"
+                  },
+                  "role": {
+                    "en": "Villas, Jeddah",
+                    "ar": "الفلل، جدة"
+                  },
+                  "verified": true,
+                  "phone": {
+                    "label": {
+                      "en": "Call",
+                      "ar": "اتصال"
+                    },
+                    "href": "tel:+966500000013"
+                  },
+                  "whatsapp": {
+                    "label": {
+                      "en": "WhatsApp",
+                      "ar": "واتساب"
+                    },
+                    "href": "https://wa.me/966500000013"
+                  },
+                  "email": {
+                    "label": {
+                      "en": "Email",
+                      "ar": "بريد"
+                    },
+                    "href": "mailto:reem@cobaltkey.example"
+                  },
+                  "profile": {
+                    "label": {
+                      "en": "View profile",
+                      "ar": "عرض الملف"
+                    },
+                    "href": "/agents/reem-shehri"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "estimate",
+            "type": "cb-estimate",
+            "data": {
+              "title": {
+                "en": "Get your home estimation",
+                "ar": "احصل على تقدير لمنزلك"
+              },
+              "text": {
+                "en": "Tell us about the home. We compare it with recent sales nearby and send you a written figure.",
+                "ar": "أخبرنا عن المنزل، ونقارنه بالصفقات الحديثة القريبة ونرسل لك رقماً مكتوباً."
+              },
+              "points": [
+                {
+                  "text": {
+                    "en": "Based on real sales, not asking prices",
+                    "ar": "مبني على صفقات فعلية لا على أسعار الإعلانات"
+                  }
+                },
+                {
+                  "text": {
+                    "en": "In writing within two working days",
+                    "ar": "مكتوب خلال يومي عمل"
+                  }
+                },
+                {
+                  "text": {
+                    "en": "Free, with no obligation to sell",
+                    "ar": "مجاني ودون التزام بالبيع"
+                  }
+                }
+              ],
+              "image": "media/estimate.jpg",
+              "form": "valuation"
+            }
+          },
+          {
+            "uid": "footer",
+            "type": "broker-footer",
+            "data": {
+              "text": {
+                "en": "A licensed brokerage in Riyadh, Jeddah and the Eastern Province. Every enquiry gets a call back the same day.",
+                "ar": "شركة وساطة مرخصة في الرياض وجدة والمنطقة الشرقية. نعاود الاتصال بكل من يستفسر في اليوم نفسه."
+              },
+              "firstTitle": {
+                "en": "Discover",
+                "ar": "اكتشف"
+              },
+              "first": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "Homes for sale",
+                      "ar": "منازل للبيع"
+                    },
+                    "href": "/properties?purpose=sale"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Homes to rent",
+                      "ar": "منازل للإيجار"
+                    },
+                    "href": "/properties?purpose=rent"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "New projects",
+                      "ar": "مشاريع جديدة"
+                    },
+                    "href": "/projects"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Our agents",
+                      "ar": "وكلاؤنا"
+                    },
+                    "href": "/agents"
+                  }
+                }
+              ],
+              "secondTitle": {
+                "en": "Cities",
+                "ar": "المدن"
+              },
+              "second": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "Riyadh",
+                      "ar": "الرياض"
+                    },
+                    "href": "/properties?city=Riyadh"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Jeddah",
+                      "ar": "جدة"
+                    },
+                    "href": "/properties?city=Jeddah"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Al Khobar",
+                      "ar": "الخبر"
+                    },
+                    "href": "/properties?city=Al%20Khobar"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Dammam",
+                      "ar": "الدمام"
+                    },
+                    "href": "/properties?city=Dammam"
+                  }
+                }
+              ],
+              "showContact": true,
+              "newsTitle": {
+                "en": "New homes by email",
+                "ar": "منازل جديدة عبر البريد"
+              },
+              "newsText": {
+                "en": "One email a week, only with new listings.",
+                "ar": "رسالة واحدة أسبوعياً بالعقارات الجديدة فقط."
+              },
+              "form": "newsletter"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "content": {
+    "properties": [
+      {
+        "property_id": 1,
+        "purpose": "sale",
+        "rent_period": null,
+        "status": "available",
+        "featured": true,
+        "slug": "narjis-white-villa",
+        "title": {
+          "en": "White villa in Al Narjis",
+          "ar": "فيلا بيضاء في النرجس"
+        },
+        "description": {
+          "en": "A two-storey villa on a corner plot, finished in 2024. Deep balconies shade the south side, and the kitchen opens to the garden.\n\nFive bedrooms are upstairs. The guest majlis has its own door and washroom.",
+          "ar": "فيلا من دورين على أرض زاوية، اكتملت في 2024. تظلل الشرفات العميقة الواجهة الجنوبية، وينفتح المطبخ على الحديقة.\n\nخمس غرف نوم في الدور العلوي، ولمجلس الضيوف باب ومغاسل مستقلة."
+        },
+        "price_sar": 4350000,
+        "type": "villa",
+        "city": {
+          "en": "Riyadh",
+          "ar": "الرياض"
+        },
+        "district": {
+          "en": "Al Narjis",
+          "ar": "النرجس"
+        },
+        "bedrooms": 5,
+        "bathrooms": 6,
+        "garage": 2,
+        "area_sqm": 465,
+        "land_area_sqm": 420,
+        "features": ["majlis", "garden", "maid_room", "smart_home", "central_ac"],
+        "geo": {
+          "lat": 24.8712,
+          "lng": 46.6724
+        },
+        "agent": "faisal-harbi",
+        "gallery": ["media/villa-white.jpg", "media/living-corner.jpg", "media/dining.jpg", "media/bedroom-grey.jpg"],
+        "floorplans": ["media/plans/villa.svg"]
+      },
+      {
+        "property_id": 2,
+        "purpose": "sale",
+        "rent_period": null,
+        "status": "available",
+        "featured": true,
+        "slug": "olaya-tower-apartment",
+        "title": {
+          "en": "Apartment above Olaya Street",
+          "ar": "شقة فوق شارع العليا"
+        },
+        "description": {
+          "en": "Three bedrooms on the 14th floor, with city views from the living room and the main bedroom.\n\nThe building has a gym, two parking spaces per home and a metro station four minutes away on foot.",
+          "ar": "ثلاث غرف نوم في الدور الرابع عشر، بإطلالة على المدينة من الصالة وغرفة النوم الرئيسية.\n\nفي المبنى نادٍ رياضي وموقفان لكل شقة، ومحطة المترو على بعد أربع دقائق سيراً."
+        },
+        "price_sar": 2150000,
+        "type": "apartment",
+        "city": {
+          "en": "Riyadh",
+          "ar": "الرياض"
+        },
+        "district": {
+          "en": "Al Olaya",
+          "ar": "العليا"
+        },
+        "bedrooms": 3,
+        "bathrooms": 3,
+        "garage": 2,
+        "area_sqm": 186,
+        "features": ["city_view", "elevator", "gym", "security", "parking"],
+        "geo": {
+          "lat": 24.6954,
+          "lng": 46.6851
+        },
+        "agent": "noura-qahtani",
+        "gallery": ["media/tower-glass.jpg", "media/lounge.jpg", "media/kitchen-white.jpg", "media/bedroom-white.jpg"],
+        "floorplans": ["media/plans/3br.svg"]
+      },
+      {
+        "property_id": 3,
+        "purpose": "sale",
+        "rent_period": null,
+        "status": "available",
+        "featured": true,
+        "slug": "muhammadiyah-glass-villa",
+        "title": {
+          "en": "Glass-stair villa in Al Muhammadiyah",
+          "ar": "فيلا الدرج الزجاجي في المحمدية"
+        },
+        "description": {
+          "en": "Built around a three-storey glass stair that brings daylight to the middle of the house.\n\nSix bedrooms, a family room on each floor and a roof terrace with an outdoor kitchen.",
+          "ar": "بُنيت حول درج زجاجي بارتفاع ثلاثة أدوار يوصل ضوء النهار إلى وسط المنزل.\n\nست غرف نوم وصالة عائلية في كل دور وسطح بمطبخ خارجي."
+        },
+        "price_sar": 6900000,
+        "type": "villa",
+        "city": {
+          "en": "Jeddah",
+          "ar": "جدة"
+        },
+        "district": {
+          "en": "Al Muhammadiyah",
+          "ar": "المحمدية"
+        },
+        "bedrooms": 6,
+        "bathrooms": 7,
+        "garage": 3,
+        "area_sqm": 610,
+        "land_area_sqm": 500,
+        "features": ["elevator", "roof", "majlis", "driver_room", "maid_room", "smart_home"],
+        "geo": {
+          "lat": 21.6531,
+          "lng": 39.1267
+        },
+        "agent": "reem-shehri",
+        "gallery": [
+          "media/villa-bronze.jpg",
+          "media/living-corner.jpg",
+          "media/kitchen-white.jpg",
+          "media/bedroom-white.jpg"
+        ],
+        "floorplans": ["media/plans/villa.svg"]
+      },
+      {
+        "property_id": 4,
+        "purpose": "sale",
+        "rent_period": null,
+        "status": "available",
+        "featured": true,
+        "slug": "yasmin-townhouse",
+        "title": {
+          "en": "Townhouse with a courtyard in Al Yasmin",
+          "ar": "تاون هاوس بفناء في الياسمين"
+        },
+        "description": {
+          "en": "Four bedrooms on a quiet inner street, with a planted court between the house and the garage.\n\nThe ground floor is one open room. A study beside the entrance works as a guest bedroom.",
+          "ar": "أربع غرف نوم في شارع داخلي هادئ، وفناء مزروع بين المنزل والمرآب.\n\nالدور الأرضي قاعة واحدة مفتوحة، ويصلح المكتب بجوار المدخل غرفة للضيوف."
+        },
+        "price_sar": 2680000,
+        "type": "townhouse",
+        "city": {
+          "en": "Riyadh",
+          "ar": "الرياض"
+        },
+        "district": {
+          "en": "Al Yasmin",
+          "ar": "الياسمين"
+        },
+        "bedrooms": 4,
+        "bathrooms": 4,
+        "garage": 1,
+        "area_sqm": 298,
+        "land_area_sqm": 220,
+        "features": ["garden", "central_ac", "kitchen", "parking"],
+        "geo": {
+          "lat": 24.8226,
+          "lng": 46.6452
+        },
+        "agent": "faisal-harbi",
+        "gallery": ["media/house-stone.jpg", "media/dining.jpg", "media/kitchen-tile.jpg", "media/bedroom-grey.jpg"],
+        "floorplans": ["media/plans/townhouse.svg"]
+      },
+      {
+        "property_id": 5,
+        "purpose": "sale",
+        "rent_period": null,
+        "status": "available",
+        "featured": true,
+        "slug": "khobar-loft",
+        "title": {
+          "en": "Loft with a wide window in Al Khobar",
+          "ar": "لوفت بنافذة عريضة في الخبر"
+        },
+        "description": {
+          "en": "A single large room with a raw concrete ceiling, a sleeping gallery and a separate study.\n\nTwo streets from the corniche. The price includes the fitted kitchen and air conditioning.",
+          "ar": "قاعة كبيرة واحدة بسقف خرساني ومساحة نوم علوية ومكتب منفصل.\n\nعلى بعد شارعين من الكورنيش. يشمل السعر المطبخ والتكييف."
+        },
+        "price_sar": 1240000,
+        "type": "apartment",
+        "city": {
+          "en": "Al Khobar",
+          "ar": "الخبر"
+        },
+        "district": {
+          "en": "Al Olaya",
+          "ar": "العليا"
+        },
+        "bedrooms": 1,
+        "bathrooms": 2,
+        "garage": 1,
+        "area_sqm": 128,
+        "features": ["elevator", "kitchen", "central_ac", "parking"],
+        "geo": {
+          "lat": 26.3021,
+          "lng": 50.1893
+        },
+        "agent": "omar-ghamdi",
+        "gallery": ["media/loft.jpg", "media/kitchen-tile.jpg", "media/bedroom-grey.jpg"],
+        "floorplans": ["media/plans/1br.svg"]
+      },
+      {
+        "property_id": 6,
+        "purpose": "sale",
+        "rent_period": null,
+        "status": "reserved",
+        "featured": true,
+        "slug": "rawdah-family-apartment",
+        "title": {
+          "en": "Family apartment in Al Rawdah",
+          "ar": "شقة عائلية في الروضة"
+        },
+        "description": {
+          "en": "Four bedrooms with corner windows on the third floor of a small building. There are only eight neighbours.\n\nThe kitchen was replaced last year. A primary school is across the road.",
+          "ar": "أربع غرف نوم بنوافذ زاوية في الدور الثالث من مبنى صغير لا يضم سوى ثمانية جيران.\n\nجُدد المطبخ العام الماضي، والمدرسة الابتدائية مقابل المبنى."
+        },
+        "price_sar": 1580000,
+        "type": "apartment",
+        "city": {
+          "en": "Jeddah",
+          "ar": "جدة"
+        },
+        "district": {
+          "en": "Al Rawdah",
+          "ar": "الروضة"
+        },
+        "bedrooms": 4,
+        "bathrooms": 4,
+        "garage": 1,
+        "area_sqm": 212,
+        "features": ["balcony", "elevator", "maid_room", "parking"],
+        "geo": {
+          "lat": 21.5647,
+          "lng": 39.1561
+        },
+        "agent": "reem-shehri",
+        "gallery": ["media/block-corner.jpg", "media/lounge.jpg", "media/dining.jpg", "media/bedroom-white.jpg"],
+        "floorplans": ["media/plans/3br.svg"]
+      },
+      {
+        "property_id": 7,
+        "purpose": "rent",
+        "rent_period": "yearly",
+        "status": "available",
+        "featured": true,
+        "slug": "malaz-rental",
+        "title": {
+          "en": "Two-bedroom rental in Al Malaz",
+          "ar": "شقة للإيجار بغرفتي نوم في الملز"
+        },
+        "description": {
+          "en": "Bright rooms, two balconies and a quiet side street close to King Abdullah Park.\n\nYearly contract through Ejar. Rent covers parking and building maintenance.",
+          "ar": "غرف مضيئة وشرفتان وشارع جانبي هادئ قرب حديقة الملك عبدالله.\n\nعقد سنوي عبر منصة إيجار، ويشمل الإيجار الموقف وصيانة المبنى."
+        },
+        "price_sar": 62000,
+        "type": "apartment",
+        "city": {
+          "en": "Riyadh",
+          "ar": "الرياض"
+        },
+        "district": {
+          "en": "Al Malaz",
+          "ar": "الملز"
+        },
+        "bedrooms": 2,
+        "bathrooms": 2,
+        "garage": 1,
+        "area_sqm": 118,
+        "features": ["balcony", "elevator", "parking"],
+        "geo": {
+          "lat": 24.6652,
+          "lng": 46.7381
+        },
+        "agent": "noura-qahtani",
+        "gallery": ["media/block-white.jpg", "media/lounge.jpg", "media/kitchen-tile.jpg", "media/bedroom-white.jpg"],
+        "floorplans": ["media/plans/2br.svg"]
+      },
+      {
+        "property_id": 8,
+        "purpose": "rent",
+        "rent_period": "yearly",
+        "status": "available",
+        "featured": true,
+        "slug": "king-fahd-road-office",
+        "title": {
+          "en": "Office floor on King Fahd Road",
+          "ar": "دور مكتبي على طريق الملك فهد"
+        },
+        "description": {
+          "en": "A fitted floor with four glass meeting rooms, a pantry and space for forty desks.\n\nReady to move into. Six basement parking spaces are included in the yearly rent.",
+          "ar": "دور مجهز بأربع غرف اجتماعات زجاجية ومطبخ تحضيري ومساحة لأربعين مكتباً.\n\nجاهز للانتقال، ويشمل الإيجار السنوي ستة مواقف في القبو."
+        },
+        "price_sar": 540000,
+        "type": "office",
+        "city": {
+          "en": "Riyadh",
+          "ar": "الرياض"
+        },
+        "district": {
+          "en": "Al Olaya",
+          "ar": "العليا"
+        },
+        "bedrooms": 0,
+        "bathrooms": 4,
+        "garage": 6,
+        "area_sqm": 420,
+        "features": ["elevator", "security", "parking", "central_ac"],
+        "geo": {
+          "lat": 24.7116,
+          "lng": 46.6746
+        },
+        "agent": "omar-ghamdi",
+        "gallery": ["media/office.jpg", "media/city.jpg"],
+        "floorplans": []
+      },
+      {
+        "property_id": 9,
+        "purpose": "rent",
+        "rent_period": "yearly",
+        "status": "available",
+        "featured": false,
+        "slug": "dammam-corner-shop",
+        "title": {
+          "en": "Corner shop in Al Faisaliyah",
+          "ar": "محل زاوية في الفيصلية"
+        },
+        "description": {
+          "en": "A shop unit on two busy streets, with a seven-metre glass front and a storeroom behind.\n\nFitted last year for a clothes shop. The fittings can stay.",
+          "ar": "محل على شارعين حيويين بواجهة زجاجية بطول سبعة أمتار ومستودع خلفي.\n\nجُهز العام الماضي لمتجر ملابس، ويمكن إبقاء التجهيزات."
+        },
+        "price_sar": 135000,
+        "type": "shop",
+        "city": {
+          "en": "Dammam",
+          "ar": "الدمام"
+        },
+        "district": {
+          "en": "Al Faisaliyah",
+          "ar": "الفيصلية"
+        },
+        "bedrooms": 0,
+        "bathrooms": 1,
+        "area_sqm": 96,
+        "features": ["central_ac", "parking"],
+        "geo": {
+          "lat": 26.4031,
+          "lng": 50.0712
+        },
+        "agent": "omar-ghamdi",
+        "gallery": ["media/shop.jpg"],
+        "floorplans": []
+      },
+      {
+        "property_id": 10,
+        "purpose": "rent",
+        "rent_period": "yearly",
+        "status": "available",
+        "featured": false,
+        "slug": "shati-furnished-apartment",
+        "title": {
+          "en": "Furnished apartment in Ash Shati",
+          "ar": "شقة مفروشة في الشاطئ"
+        },
+        "description": {
+          "en": "Two bedrooms, furnished down to the kettle, five minutes from the Jeddah corniche.\n\nSuits a family between homes or a company guest. Let by the year.",
+          "ar": "غرفتا نوم مفروشتان بكل التفاصيل، على بعد خمس دقائق من كورنيش جدة.\n\nتناسب عائلة بين منزلين أو ضيوف الشركات. التأجير سنوي."
+        },
+        "price_sar": 88000,
+        "type": "apartment",
+        "city": {
+          "en": "Jeddah",
+          "ar": "جدة"
+        },
+        "district": {
+          "en": "Ash Shati",
+          "ar": "الشاطئ"
+        },
+        "bedrooms": 2,
+        "bathrooms": 2,
+        "garage": 1,
+        "area_sqm": 134,
+        "features": ["furnished", "elevator", "security", "balcony"],
+        "geo": {
+          "lat": 21.6012,
+          "lng": 39.1105
+        },
+        "agent": "reem-shehri",
+        "gallery": ["media/kitchen-white.jpg", "media/living-corner.jpg", "media/bedroom-grey.jpg"],
+        "floorplans": ["media/plans/2br.svg"]
+      }
+    ],
+    "projects": [
+      {
+        "slug": "narjis-yards",
+        "name": {
+          "en": "Narjis Yards",
+          "ar": "أفنية النرجس"
+        },
+        "summary": {
+          "en": "Townhouses and villas around shared gardens.",
+          "ar": "تاون هاوس وفلل حول حدائق مشتركة."
+        },
+        "description": {
+          "en": "Three rows of homes face planted yards instead of the street, so children can play in sight of the kitchens.\n\nHanded over with air conditioning, kitchens and a ten-year structural warranty.",
+          "ar": "ثلاثة صفوف من المنازل تواجه أفنية مزروعة بدل الشارع، ليلعب الأطفال على مرأى من المطابخ.\n\nتُسلم المنازل مع التكييف والمطابخ وضمان هيكلي لعشر سنوات."
+        },
+        "status": "under-construction",
+        "city": {
+          "en": "Riyadh",
+          "ar": "الرياض"
+        },
+        "district": {
+          "en": "Al Narjis",
+          "ar": "النرجس"
+        },
+        "geo": {
+          "lat": 24.8751,
+          "lng": 46.6781
+        },
+        "handover": "2027-Q3",
+        "amenities": ["parking", "security", "mosque"],
+        "cover": "media/house-stone.jpg",
+        "gallery": ["media/villa-white.jpg", "media/kitchen-white.jpg", "media/dining.jpg", "media/bedroom-white.jpg"],
+        "unitTypes": [
+          {
+            "id": "townhouse",
+            "label": {
+              "en": "Townhouse",
+              "ar": "تاون هاوس"
+            },
+            "bedrooms": 4,
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "villa",
+            "label": {
+              "en": "Villa",
+              "ar": "فيلا"
+            },
+            "bedrooms": 5,
+            "floorplan": "media/plans/villa.svg"
+          }
+        ],
+        "units": [
+          {
+            "id": "NY-101",
+            "type": "townhouse",
+            "floor": 1,
+            "area_sqm": 279,
+            "price_sar": 2485000,
+            "status": "available",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "NY-102",
+            "type": "villa",
+            "floor": 1,
+            "area_sqm": 421,
+            "price_sar": 3745000,
+            "status": "available",
+            "floorplan": "media/plans/villa.svg"
+          },
+          {
+            "id": "NY-201",
+            "type": "townhouse",
+            "floor": 2,
+            "area_sqm": 280,
+            "price_sar": 2530000,
+            "status": "sold",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "NY-202",
+            "type": "villa",
+            "floor": 2,
+            "area_sqm": 428,
+            "price_sar": 3865000,
+            "status": "available",
+            "floorplan": "media/plans/villa.svg"
+          },
+          {
+            "id": "NY-301",
+            "type": "townhouse",
+            "floor": 3,
+            "area_sqm": 279,
+            "price_sar": 2560000,
+            "status": "sold",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "NY-302",
+            "type": "villa",
+            "floor": 3,
+            "area_sqm": 420,
+            "price_sar": 3850000,
+            "status": "available",
+            "floorplan": "media/plans/villa.svg"
+          },
+          {
+            "id": "NY-401",
+            "type": "townhouse",
+            "floor": 4,
+            "area_sqm": 281,
+            "price_sar": 2615000,
+            "status": "available",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "NY-402",
+            "type": "villa",
+            "floor": 4,
+            "area_sqm": 419,
+            "price_sar": 3895000,
+            "status": "sold",
+            "floorplan": "media/plans/villa.svg"
+          },
+          {
+            "id": "NY-501",
+            "type": "townhouse",
+            "floor": 5,
+            "area_sqm": 276,
+            "price_sar": 2605000,
+            "status": "reserved",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "NY-502",
+            "type": "villa",
+            "floor": 5,
+            "area_sqm": 428,
+            "price_sar": 4040000,
+            "status": "available",
+            "floorplan": "media/plans/villa.svg"
+          },
+          {
+            "id": "NY-601",
+            "type": "townhouse",
+            "floor": 6,
+            "area_sqm": 280,
+            "price_sar": 2680000,
+            "status": "available",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "NY-602",
+            "type": "villa",
+            "floor": 6,
+            "area_sqm": 425,
+            "price_sar": 4065000,
+            "status": "available",
+            "floorplan": "media/plans/villa.svg"
+          }
+        ],
+        "paymentPlans": [
+          {
+            "name": {
+              "en": "10 / 50 / 40",
+              "ar": "10 / 50 / 40"
+            },
+            "milestones": [
+              {
+                "label": {
+                  "en": "On booking",
+                  "ar": "عند الحجز"
+                },
+                "percent": 10
+              },
+              {
+                "label": {
+                  "en": "Structure complete",
+                  "ar": "اكتمال الهيكل"
+                },
+                "percent": 25
+              },
+              {
+                "label": {
+                  "en": "Facade complete",
+                  "ar": "اكتمال الواجهات"
+                },
+                "percent": 25
+              },
+              {
+                "label": {
+                  "en": "On handover",
+                  "ar": "عند التسليم"
+                },
+                "percent": 40
+              }
+            ]
+          },
+          {
+            "name": {
+              "en": "Post-handover 30 / 70",
+              "ar": "بعد التسليم 30 / 70"
+            },
+            "milestones": [
+              {
+                "label": {
+                  "en": "On booking",
+                  "ar": "عند الحجز"
+                },
+                "percent": 10
+              },
+              {
+                "label": {
+                  "en": "During construction",
+                  "ar": "أثناء البناء"
+                },
+                "percent": 20
+              },
+              {
+                "label": {
+                  "en": "On handover",
+                  "ar": "عند التسليم"
+                },
+                "percent": 30
+              },
+              {
+                "label": {
+                  "en": "12 months after handover",
+                  "ar": "بعد 12 شهراً من التسليم"
+                },
+                "percent": 40
+              }
+            ]
+          }
+        ],
+        "progress": []
+      },
+      {
+        "slug": "olaya-heights",
+        "name": {
+          "en": "Olaya Heights",
+          "ar": "مرتفعات العليا"
+        },
+        "summary": {
+          "en": "One- to three-bedroom apartments beside the metro.",
+          "ar": "شقق من غرفة إلى ثلاث غرف نوم بجوار المترو."
+        },
+        "description": {
+          "en": "A 16-storey building on a side street off Olaya, a short walk from the metro and the business district.\n\nEvery home has a balcony. The gym and lounge are on the top floor, where the view is.",
+          "ar": "مبنى من 16 دوراً في شارع جانبي متفرع من العليا، على مسافة قصيرة من المترو ومنطقة الأعمال.\n\nلكل شقة شرفة، والنادي والصالة في الدور الأخير حيث الإطلالة."
+        },
+        "status": "off-plan",
+        "city": {
+          "en": "Riyadh",
+          "ar": "الرياض"
+        },
+        "district": {
+          "en": "Al Olaya",
+          "ar": "العليا"
+        },
+        "geo": {
+          "lat": 24.6987,
+          "lng": 46.6823
+        },
+        "handover": "2028-Q2",
+        "amenities": ["gym", "parking", "security", "concierge"],
+        "cover": "media/tower-glass.jpg",
+        "gallery": ["media/city.jpg", "media/living-corner.jpg", "media/kitchen-tile.jpg", "media/bedroom-grey.jpg"],
+        "unitTypes": [
+          {
+            "id": "1br",
+            "label": {
+              "en": "One-bedroom apartment",
+              "ar": "شقة بغرفة نوم"
+            },
+            "bedrooms": 1,
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "2br",
+            "label": {
+              "en": "Two-bedroom apartment",
+              "ar": "شقة بغرفتي نوم"
+            },
+            "bedrooms": 2,
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "3br",
+            "label": {
+              "en": "Three-bedroom apartment",
+              "ar": "شقة بثلاث غرف نوم"
+            },
+            "bedrooms": 3,
+            "floorplan": "media/plans/3br.svg"
+          }
+        ],
+        "units": [
+          {
+            "id": "OH-101",
+            "type": "1br",
+            "floor": 1,
+            "area_sqm": 84,
+            "price_sar": 940000,
+            "status": "reserved",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "OH-102",
+            "type": "2br",
+            "floor": 1,
+            "area_sqm": 130,
+            "price_sar": 1455000,
+            "status": "reserved",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "OH-103",
+            "type": "3br",
+            "floor": 1,
+            "area_sqm": 185,
+            "price_sar": 2070000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "OH-201",
+            "type": "1br",
+            "floor": 2,
+            "area_sqm": 92,
+            "price_sar": 1045000,
+            "status": "available",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "OH-202",
+            "type": "2br",
+            "floor": 2,
+            "area_sqm": 132,
+            "price_sar": 1500000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "OH-203",
+            "type": "3br",
+            "floor": 2,
+            "area_sqm": 184,
+            "price_sar": 2090000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "OH-301",
+            "type": "1br",
+            "floor": 3,
+            "area_sqm": 89,
+            "price_sar": 1025000,
+            "status": "available",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "OH-302",
+            "type": "2br",
+            "floor": 3,
+            "area_sqm": 128,
+            "price_sar": 1475000,
+            "status": "sold",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "OH-303",
+            "type": "3br",
+            "floor": 3,
+            "area_sqm": 186,
+            "price_sar": 2145000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "OH-401",
+            "type": "1br",
+            "floor": 4,
+            "area_sqm": 84,
+            "price_sar": 985000,
+            "status": "available",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "OH-402",
+            "type": "2br",
+            "floor": 4,
+            "area_sqm": 133,
+            "price_sar": 1555000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "OH-403",
+            "type": "3br",
+            "floor": 4,
+            "area_sqm": 187,
+            "price_sar": 2190000,
+            "status": "sold",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "OH-501",
+            "type": "1br",
+            "floor": 5,
+            "area_sqm": 82,
+            "price_sar": 975000,
+            "status": "available",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "OH-502",
+            "type": "2br",
+            "floor": 5,
+            "area_sqm": 130,
+            "price_sar": 1545000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "OH-503",
+            "type": "3br",
+            "floor": 5,
+            "area_sqm": 182,
+            "price_sar": 2160000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "OH-601",
+            "type": "1br",
+            "floor": 6,
+            "area_sqm": 83,
+            "price_sar": 1000000,
+            "status": "sold",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "OH-602",
+            "type": "2br",
+            "floor": 6,
+            "area_sqm": 130,
+            "price_sar": 1565000,
+            "status": "reserved",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "OH-603",
+            "type": "3br",
+            "floor": 6,
+            "area_sqm": 189,
+            "price_sar": 2275000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          }
+        ],
+        "paymentPlans": [
+          {
+            "name": {
+              "en": "10 / 50 / 40",
+              "ar": "10 / 50 / 40"
+            },
+            "milestones": [
+              {
+                "label": {
+                  "en": "On booking",
+                  "ar": "عند الحجز"
+                },
+                "percent": 10
+              },
+              {
+                "label": {
+                  "en": "Structure complete",
+                  "ar": "اكتمال الهيكل"
+                },
+                "percent": 25
+              },
+              {
+                "label": {
+                  "en": "Facade complete",
+                  "ar": "اكتمال الواجهات"
+                },
+                "percent": 25
+              },
+              {
+                "label": {
+                  "en": "On handover",
+                  "ar": "عند التسليم"
+                },
+                "percent": 40
+              }
+            ]
+          },
+          {
+            "name": {
+              "en": "Post-handover 30 / 70",
+              "ar": "بعد التسليم 30 / 70"
+            },
+            "milestones": [
+              {
+                "label": {
+                  "en": "On booking",
+                  "ar": "عند الحجز"
+                },
+                "percent": 10
+              },
+              {
+                "label": {
+                  "en": "During construction",
+                  "ar": "أثناء البناء"
+                },
+                "percent": 20
+              },
+              {
+                "label": {
+                  "en": "On handover",
+                  "ar": "عند التسليم"
+                },
+                "percent": 30
+              },
+              {
+                "label": {
+                  "en": "12 months after handover",
+                  "ar": "بعد 12 شهراً من التسليم"
+                },
+                "percent": 40
+              }
+            ]
+          }
+        ],
+        "progress": []
+      }
+    ],
+    "agents": [
+      {
+        "slug": "faisal-harbi",
+        "name": {
+          "en": "Faisal Al Harbi",
+          "ar": "فيصل الحربي"
+        },
+        "role": {
+          "en": "Head of sales, Riyadh",
+          "ar": "مدير المبيعات، الرياض"
+        },
+        "region": {
+          "en": "Riyadh",
+          "ar": "الرياض"
+        },
+        "bio": {
+          "en": "Faisal has sold family homes in north Riyadh since 2011. He starts with your budget and school run, then shows no more than five homes.\n\nHe answers his own phone, and every offer is in writing the same day.",
+          "ar": "يبيع فيصل المنازل العائلية في شمال الرياض منذ 2011. يبدأ بميزانيتك وموقع المدارس، ثم يعرض عليك خمسة منازل على الأكثر.\n\nيرد على هاتفه بنفسه، ويكتب كل عرض في اليوم نفسه."
+        },
+        "fal": "1200000101",
+        "languages": {
+          "en": "Arabic, English",
+          "ar": "العربية والإنجليزية"
+        },
+        "email": "faisal@cobaltkey.example",
+        "years": 15,
+        "closed_sar": 420000000,
+        "response_minutes": 15,
+        "photo": "media/team-1.jpg",
+        "phone": "+966500000010",
+        "whatsapp": "+966500000010"
+      },
+      {
+        "slug": "noura-qahtani",
+        "name": {
+          "en": "Noura Al Qahtani",
+          "ar": "نورة القحطاني"
+        },
+        "role": {
+          "en": "Apartments and rentals",
+          "ar": "الشقق والإيجارات"
+        },
+        "region": {
+          "en": "Riyadh",
+          "ar": "الرياض"
+        },
+        "bio": {
+          "en": "Noura looks after apartments and yearly leases, from the first viewing to the Ejar contract.\n\nShe keeps a list of buildings with good maintenance and tells you which ones to avoid.",
+          "ar": "تتولى نورة الشقق وعقود الإيجار السنوية، من أول معاينة حتى عقد إيجار الموثق.\n\nتحتفظ بقائمة للمباني جيدة الصيانة، وتخبرك بما يجب تجنبه."
+        },
+        "fal": "1200000102",
+        "languages": {
+          "en": "Arabic, English, French",
+          "ar": "العربية والإنجليزية والفرنسية"
+        },
+        "email": "noura@cobaltkey.example",
+        "years": 8,
+        "closed_sar": 96000000,
+        "response_minutes": 20,
+        "photo": "media/team-2.jpg",
+        "phone": "+966500000011",
+        "whatsapp": "+966500000011"
+      },
+      {
+        "slug": "omar-ghamdi",
+        "name": {
+          "en": "Omar Al Ghamdi",
+          "ar": "عمر الغامدي"
+        },
+        "role": {
+          "en": "Offices and shops",
+          "ar": "المكاتب والمحلات"
+        },
+        "region": {
+          "en": "Al Khobar",
+          "ar": "الخبر"
+        },
+        "bio": {
+          "en": "Omar finds workspace for growing companies in Riyadh and the Eastern Province. He reads the service-charge clauses so you do not have to.\n\nBefore property he ran his father’s shops in Dammam.",
+          "ar": "يبحث عمر عن مقرات للشركات النامية في الرياض والمنطقة الشرقية، ويراجع بنود رسوم الخدمات نيابة عنك.\n\nقبل العقار أدار محلات والده في الدمام."
+        },
+        "fal": "1200000103",
+        "languages": {
+          "en": "Arabic, English",
+          "ar": "العربية والإنجليزية"
+        },
+        "email": "omar@cobaltkey.example",
+        "years": 12,
+        "closed_sar": 188000000,
+        "response_minutes": 30,
+        "photo": "media/team-3.jpg",
+        "phone": "+966500000012",
+        "whatsapp": "+966500000012"
+      },
+      {
+        "slug": "reem-shehri",
+        "name": {
+          "en": "Reem Al Shehri",
+          "ar": "ريم الشهري"
+        },
+        "role": {
+          "en": "Villas, Jeddah",
+          "ar": "الفلل، جدة"
+        },
+        "region": {
+          "en": "Jeddah",
+          "ar": "جدة"
+        },
+        "bio": {
+          "en": "Reem covers north Jeddah, where she grew up. She measures every room herself and publishes the floor plan with the listing.\n\nMost of her clients come from people she has already moved.",
+          "ar": "تغطي ريم شمال جدة حيث نشأت. تقيس كل غرفة بنفسها وتنشر المخطط مع الإعلان.\n\nمعظم عملائها جاؤوا بتوصية ممن ساعدتهم من قبل."
+        },
+        "fal": "1200000104",
+        "languages": {
+          "en": "Arabic, English",
+          "ar": "العربية والإنجليزية"
+        },
+        "email": "reem@cobaltkey.example",
+        "years": 10,
+        "closed_sar": 235000000,
+        "response_minutes": 25,
+        "photo": "media/team-4.jpg",
+        "phone": "+966500000013",
+        "whatsapp": "+966500000013"
+      }
+    ]
+  }
+}

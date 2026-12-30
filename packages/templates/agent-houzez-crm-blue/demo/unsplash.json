@@ -1,0 +1,290 @@
+{
+  "queries": {
+    "houses": {
+      "orientation": "landscape",
+      "query": "modern house exterior garden"
+    },
+    "cityview": {
+      "orientation": "landscape",
+      "query": "living room floor to ceiling windows skyline"
+    },
+    "bright": {
+      "orientation": "landscape",
+      "query": "bright apartment interior kitchen dining"
+    },
+    "bedroom": {
+      "orientation": "landscape",
+      "query": "modern bedroom interior design"
+    },
+    "shop": {
+      "orientation": "landscape",
+      "query": "empty retail store interior"
+    },
+    "office": {
+      "orientation": "landscape",
+      "query": "modern office interior workspace"
+    },
+    "men": {
+      "orientation": "portrait",
+      "query": "businessman portrait smiling office"
+    },
+    "women": {
+      "orientation": "portrait",
+      "query": "businesswoman portrait smiling office"
+    },
+    "riyadh": {
+      "orientation": "landscape",
+      "query": "Riyadh city"
+    },
+    "flats": {
+      "orientation": "landscape",
+      "query": "new residential apartment building facade"
+    },
+    "hijab": {
+      "orientation": "portrait",
+      "query": "professional woman hijab portrait"
+    }
+  },
+  "slots": {
+    "hero.jpg": {
+      "id": "jt2I98bh53A",
+      "width": 1920,
+      "height": 1200,
+      "quality": 70,
+      "alt": {
+        "en": "Living room with two pale sofas in front of corner windows and city towers",
+        "ar": "غرفة معيشة بأريكتين فاتحتين أمام نوافذ زاوية وأبراج المدينة"
+      }
+    },
+    "estimate.jpg": {
+      "id": "rvybzvSS96Y",
+      "width": 1920,
+      "height": 1200,
+      "quality": 70,
+      "alt": {
+        "en": "Bright living room with a fireplace, timber floor and blue armchairs",
+        "ar": "صالة مضيئة بمدفأة وأرضية خشبية ومقاعد زرقاء"
+      }
+    },
+    "villa-white.jpg": {
+      "id": "WZ3IMJ1DoeQ",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "White two-storey villa with deep balconies",
+        "ar": "فيلا بيضاء من دورين بشرفات عميقة"
+      }
+    },
+    "villa-bronze.jpg": {
+      "id": "iDq7J5bAa0I",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "Layered villa with a glass stair tower and bronze trim",
+        "ar": "فيلا متدرجة ببرج درج زجاجي وتفاصيل برونزية"
+      }
+    },
+    "house-stone.jpg": {
+      "id": "eWOgoFHlE8g",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "Townhouse facade with tall windows and a planted court",
+        "ar": "واجهة تاون هاوس بنوافذ عالية وفناء مزروع"
+      }
+    },
+    "tower-glass.jpg": {
+      "id": "koH7IVuwRLw",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "Dark glass apartment block seen from the street",
+        "ar": "مبنى شقق زجاجي داكن من مستوى الشارع"
+      }
+    },
+    "block-corner.jpg": {
+      "id": "89p1tAQlOkw",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "Stepped apartment building with corner windows",
+        "ar": "مبنى سكني متدرج بنوافذ زاوية"
+      }
+    },
+    "block-white.jpg": {
+      "id": "Tp7KpmZK_Rc",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "White apartment building with narrow balconies",
+        "ar": "مبنى سكني أبيض بشرفات ضيقة"
+      }
+    },
+    "loft.jpg": {
+      "id": "PldiKh_P3yg",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "Loft living room with a concrete ceiling and a wide window",
+        "ar": "صالة لوفت بسقف خرساني ونافذة عريضة"
+      }
+    },
+    "lounge.jpg": {
+      "id": "79NjpXDOJU8",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "Lounge with a grey sofa and a balcony door",
+        "ar": "صالة بأريكة رمادية وباب شرفة"
+      }
+    },
+    "living-corner.jpg": {
+      "id": "_32jnde6NoI",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "Corner living room wrapped in glass",
+        "ar": "صالة زاوية محاطة بالزجاج"
+      }
+    },
+    "kitchen-tile.jpg": {
+      "id": "LFwKmcz1X3A",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "Kitchen with patterned tiles and a timber bench",
+        "ar": "مطبخ ببلاط منقوش ومقعد خشبي"
+      }
+    },
+    "kitchen-white.jpg": {
+      "id": "XTJi3B2VQaU",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "White kitchen with a long oak dining table",
+        "ar": "مطبخ أبيض بطاولة طعام طويلة من البلوط"
+      }
+    },
+    "dining.jpg": {
+      "id": "F-gZOvgA4fM",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "Open dining area with blue chairs",
+        "ar": "ركن طعام مفتوح بكراسٍ زرقاء"
+      }
+    },
+    "bedroom-grey.jpg": {
+      "id": "sjMSp5YVf7s",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "Grey-blue bedroom with city light",
+        "ar": "غرفة نوم رمادية مزرقة بإضاءة المدينة"
+      }
+    },
+    "bedroom-white.jpg": {
+      "id": "bFfeA69crLc",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "White bedroom with a tufted bench",
+        "ar": "غرفة نوم بيضاء بمقعد مبطن"
+      }
+    },
+    "office.jpg": {
+      "id": "bEBLQQPhqi8",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "Office floor with glass partitions and shelving",
+        "ar": "دور مكتبي بقواطع زجاجية ورفوف"
+      }
+    },
+    "shop.jpg": {
+      "id": "IzIME1jwjCY",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "Clothes shop with timber frames",
+        "ar": "محل ملابس بإطارات خشبية"
+      }
+    },
+    "city.jpg": {
+      "id": "Uor3RZNHZ9E",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "Riyadh from the air, with its business towers",
+        "ar": "الرياض من الجو بأبراجها التجارية"
+      }
+    },
+    "team-1.jpg": {
+      "id": "RtKn1I85Nhw",
+      "width": 800,
+      "height": 1000,
+      "quality": 72,
+      "alt": {
+        "en": "Portrait of a smiling man in a light blue shirt",
+        "ar": "صورة رجل مبتسم بقميص أزرق فاتح"
+      }
+    },
+    "team-2.jpg": {
+      "id": "M9XHkCWaCPo",
+      "width": 800,
+      "height": 1000,
+      "quality": 72,
+      "alt": {
+        "en": "Portrait of a woman in a black jacket",
+        "ar": "صورة امرأة بسترة سوداء"
+      }
+    },
+    "team-3.jpg": {
+      "id": "P3i8MtIT1ug",
+      "width": 800,
+      "height": 1000,
+      "quality": 72,
+      "alt": {
+        "en": "Portrait of a man in a suit in a bright office",
+        "ar": "صورة رجل ببدلة في مكتب مضيء"
+      }
+    },
+    "team-4.jpg": {
+      "id": "RIt88XBR3G0",
+      "width": 800,
+      "height": 1000,
+      "quality": 72,
+      "alt": {
+        "en": "Portrait of a smiling woman in a black blazer",
+        "ar": "صورة امرأة مبتسمة بسترة رسمية سوداء"
+      }
+    },
+    "og.jpg": {
+      "id": "jt2I98bh53A",
+      "width": 1200,
+      "height": 630,
+      "quality": 70,
+      "alt": {
+        "en": "Living room with two pale sofas in front of corner windows and city towers",
+        "ar": "غرفة معيشة بأريكتين فاتحتين أمام نوافذ زاوية وأبراج المدينة"
+      }
+    }
+  }
+}

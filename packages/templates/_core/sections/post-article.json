@@ -1,0 +1,43 @@
+{
+  "type": "post-article",
+  "label": {
+    "en": "Blog article",
+    "ar": "مقال المدونة"
+  },
+  "description": {
+    "en": "One article: title, date, photo and text. It fills itself from the article.",
+    "ar": "مقال واحد: العنوان والتاريخ والصورة والنص. يتعبأ تلقائياً من المقال."
+  },
+  "pages": ["insight"],
+  "fields": {
+    "backLabel": {
+      "kind": "text",
+      "label": {
+        "en": "Back link",
+        "ar": "رابط العودة"
+      },
+      "max": 60
+    },
+    "ctaTitle": {
+      "kind": "text",
+      "label": {
+        "en": "Closing line",
+        "ar": "السطر الختامي"
+      },
+      "max": 160
+    },
+    "cta": {
+      "kind": "link",
+      "label": {
+        "en": "Button",
+        "ar": "الزر"
+      }
+    }
+  },
+  "defaults": {
+    "backLabel": {
+      "en": "All articles",
+      "ar": "كل المقالات"
+    }
+  }
+}

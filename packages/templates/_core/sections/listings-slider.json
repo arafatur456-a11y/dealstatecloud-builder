@@ -1,0 +1,79 @@
+{
+  "type": "listings-slider",
+  "label": {
+    "en": "Property slider",
+    "ar": "شريط العقارات"
+  },
+  "description": {
+    "en": "Your chosen properties in a row that scrolls, with arrows and dots.",
+    "ar": "عقارات تختارها في صف متحرك مع أسهم ونقاط."
+  },
+  "pages": [
+    "home",
+    "listings",
+    "property",
+    "projects",
+    "project",
+    "about",
+    "contact",
+    "sell",
+    "neighbourhoods",
+    "agents",
+    "agent",
+    "journal",
+    "insight",
+    "services",
+    "reviews",
+    "media"
+  ],
+  "repeatable": true,
+  "fields": {
+    "eyebrow": {
+      "kind": "text",
+      "label": {
+        "en": "Small heading",
+        "ar": "العنوان الصغير"
+      },
+      "max": 60
+    },
+    "title": {
+      "kind": "text",
+      "label": {
+        "en": "Title",
+        "ar": "العنوان"
+      },
+      "max": 140
+    },
+    "intro": {
+      "kind": "text",
+      "label": {
+        "en": "Introduction",
+        "ar": "المقدمة"
+      },
+      "max": 400,
+      "multiline": true
+    },
+    "source": {
+      "kind": "ref",
+      "label": {
+        "en": "Properties",
+        "ar": "العقارات"
+      },
+      "collection": "properties",
+      "maxItems": 12
+    },
+    "cta": {
+      "kind": "link",
+      "label": {
+        "en": "Button",
+        "ar": "الزر"
+      }
+    }
+  },
+  "defaults": {
+    "source": {
+      "sort": "featured",
+      "limit": 8
+    }
+  }
+}

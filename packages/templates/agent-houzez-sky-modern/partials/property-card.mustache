@@ -1,0 +1,15 @@
+<li class="c-listing"{{#hidden}} hidden{{/hidden}} data-item data-purpose="{{purpose}}" data-type="{{type}}" data-city="{{cityKey}}" data-beds="{{bedrooms}}" data-baths="{{bathroomsValue}}" data-price="{{priceValue}}" data-area="{{areaValue}}" data-features="{{featureKeys}}">
+  <article class="card bk-prop{{#closed}} is-closed{{/closed}}">
+    <div class="card__media">
+      <img src="{{cover}}" alt="" loading="lazy" width="1280" height="853">
+      <p class="bk-tags"><span class="bk-tag">{{purposeLabel}}</span>{{^statusIs.available}}<span class="bk-tag bk-tag--{{status}}">{{statusLabel}}</span>{{/statusIs.available}}</p>
+      {{> bk-heart}}
+      <p class="bk-prop__price">{{> bk-price}}</p>
+    </div>
+    <div class="card__body">
+      <h3 class="card__title"><a class="card__link" href="{{url}}">{{title}}</a></h3>
+      <p class="bk-prop__loc"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg>{{location}}</p>
+      {{> bk-specs}}
+    </div>
+  </article>
+</li>

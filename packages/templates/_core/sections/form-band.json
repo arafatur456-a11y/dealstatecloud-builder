@@ -1,0 +1,93 @@
+{
+  "type": "form-band",
+  "label": {
+    "en": "Form with text",
+    "ar": "نموذج مع نص"
+  },
+  "description": {
+    "en": "A heading, a few points and any of your forms in a card. Use it for valuations, call-backs or viewings.",
+    "ar": "عنوان وبعض النقاط وأي من نماذجك في بطاقة. استخدمه للتقييم أو طلب الاتصال أو المعاينة."
+  },
+  "pages": [
+    "home",
+    "listings",
+    "property",
+    "projects",
+    "project",
+    "about",
+    "contact",
+    "sell",
+    "neighbourhoods",
+    "agents",
+    "agent",
+    "journal",
+    "insight",
+    "services",
+    "reviews",
+    "media"
+  ],
+  "fields": {
+    "eyebrow": {
+      "kind": "text",
+      "label": {
+        "en": "Small heading",
+        "ar": "العنوان الصغير"
+      },
+      "max": 60
+    },
+    "title": {
+      "kind": "text",
+      "label": {
+        "en": "Title",
+        "ar": "العنوان"
+      },
+      "max": 140
+    },
+    "intro": {
+      "kind": "text",
+      "label": {
+        "en": "Introduction",
+        "ar": "المقدمة"
+      },
+      "max": 400,
+      "multiline": true
+    },
+    "points": {
+      "kind": "list",
+      "label": {
+        "en": "Points",
+        "ar": "النقاط"
+      },
+      "itemLabel": {
+        "en": "Point",
+        "ar": "نقطة"
+      },
+      "max": 6,
+      "item": {
+        "text": {
+          "kind": "text",
+          "label": {
+            "en": "Text",
+            "ar": "النص"
+          },
+          "max": 120,
+          "required": true
+        }
+      }
+    },
+    "form": {
+      "kind": "form",
+      "label": {
+        "en": "Form",
+        "ar": "النموذج"
+      },
+      "required": true
+    }
+  },
+  "defaults": {
+    "title": {
+      "en": "Request a valuation",
+      "ar": "اطلب تقييماً"
+    }
+  }
+}

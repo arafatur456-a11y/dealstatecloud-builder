@@ -1,0 +1,172 @@
+{
+  "version": "0.4",
+  "title": "Sky Modern - listings",
+  "type": "page",
+  "page_settings": [],
+  "content": [
+    {
+      "id": "18cb629",
+      "elType": "section",
+      "isInner": false,
+      "settings": {
+        "layout": "full_width",
+        "gap": "no"
+      },
+      "elements": [
+        {
+          "id": "5a45f54",
+          "elType": "column",
+          "isInner": false,
+          "settings": {
+            "_column_size": 100
+          },
+          "elements": [
+            {
+              "id": "6b7bd47",
+              "elType": "widget",
+              "widgetType": "dsb-page-hero",
+              "settings": {
+                "eyebrow__en": "Properties",
+                "eyebrow__ar": "العقارات",
+                "title__en": "Homes along the coast",
+                "title__ar": "منازل على امتداد الساحل",
+                "intro__en": "Villas, apartments and beach houses, from Umluj to Al Khobar.",
+                "intro__ar": "فلل وشقق ومنازل شاطئية من أملج إلى الخبر.",
+                "image": {
+                  "id": "",
+                  "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-sky-modern/demo/media/bay.jpg"
+                },
+                "dsb_uid": "listings-hero",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "2da86b5",
+              "elType": "widget",
+              "widgetType": "dsb-listings-grid",
+              "settings": {
+                "eyebrow__en": "",
+                "eyebrow__ar": "",
+                "title__en": "Search and filter",
+                "title__ar": "ابحث وصفِّ النتائج",
+                "intro__en": "",
+                "intro__ar": "",
+                "source__ids": [],
+                "source__filter": "",
+                "source__sort": "",
+                "source__limit": "",
+                "filters": "yes",
+                "layout": "grid",
+                "cta__label__en": "",
+                "cta__label__ar": "",
+                "cta__href": "",
+                "dsb_uid": "results",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "aa9262f",
+              "elType": "widget",
+              "widgetType": "dsb-cta-banner",
+              "settings": {
+                "title__en": "See three homes by the water this week",
+                "title__ar": "شاهد ثلاثة منازل قرب الماء هذا الأسبوع",
+                "text__en": "Tell us your budget and your day. We will plan the route.",
+                "text__ar": "أخبرنا بميزانيتك واليوم المناسب، وسنرتب الجولة.",
+                "cta__label__en": "Plan my visit",
+                "cta__label__ar": "رتّب زيارتي",
+                "cta__href": "/contact#message",
+                "secondaryCta__label__en": "Browse homes",
+                "secondaryCta__label__ar": "تصفح المنازل",
+                "secondaryCta__href": "/properties",
+                "image": {
+                  "id": "",
+                  "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-sky-modern/demo/media/cta.jpg"
+                },
+                "dsb_uid": "cta",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "596dd78",
+              "elType": "widget",
+              "widgetType": "dsb-broker-footer",
+              "settings": {
+                "text__en": "Homes on the Red Sea and the Gulf, with agents who live beside them.",
+                "text__ar": "منازل على البحر الأحمر والخليج مع وكلاء يسكنون بجوارها.",
+                "firstTitle__en": "Homes",
+                "firstTitle__ar": "المنازل",
+                "first": [
+                  {
+                    "_id": "d26f87c",
+                    "link__label__en": "For sale",
+                    "link__label__ar": "للبيع",
+                    "link__href": "/properties?purpose=sale"
+                  },
+                  {
+                    "_id": "9d5d6b9",
+                    "link__label__en": "To rent",
+                    "link__label__ar": "للإيجار",
+                    "link__href": "/properties?purpose=rent"
+                  },
+                  {
+                    "_id": "43c75da",
+                    "link__label__en": "With a sea view",
+                    "link__label__ar": "بإطلالة بحرية",
+                    "link__href": "/properties?feature=sea_view"
+                  },
+                  {
+                    "_id": "8460400",
+                    "link__label__en": "New projects",
+                    "link__label__ar": "مشاريع جديدة",
+                    "link__href": "/projects"
+                  }
+                ],
+                "secondTitle__en": "Coast",
+                "secondTitle__ar": "الساحل",
+                "second": [
+                  {
+                    "_id": "d998c67",
+                    "link__label__en": "Jeddah",
+                    "link__label__ar": "جدة",
+                    "link__href": "/properties?city=Jeddah"
+                  },
+                  {
+                    "_id": "dae41ff",
+                    "link__label__en": "Al Khobar",
+                    "link__label__ar": "الخبر",
+                    "link__href": "/properties?city=Al%20Khobar"
+                  },
+                  {
+                    "_id": "b540780",
+                    "link__label__en": "Yanbu",
+                    "link__label__ar": "ينبع",
+                    "link__href": "/properties?city=Yanbu"
+                  },
+                  {
+                    "_id": "6a8228b",
+                    "link__label__en": "Umluj",
+                    "link__label__ar": "أملج",
+                    "link__href": "/properties?city=Umluj"
+                  }
+                ],
+                "showContact": "yes",
+                "newsTitle__en": "Coast letter",
+                "newsTitle__ar": "رسالة الساحل",
+                "newsText__en": "New homes by the water, twice a month.",
+                "newsText__ar": "منازل جديدة قرب الماء، مرتين في الشهر.",
+                "form": "newsletter",
+                "dsb_uid": "footer",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

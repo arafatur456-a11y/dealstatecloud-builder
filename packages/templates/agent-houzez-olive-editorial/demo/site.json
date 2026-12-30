@@ -1,0 +1,4400 @@
+{
+  "config": {
+    "$schema": "../../../schema/json-schema/site-config.schema.json",
+    "schemaVersion": 1,
+    "site": {
+      "id": "olive-lane-demo",
+      "category": "agent",
+      "template": {
+        "id": "agent-houzez-olive-editorial",
+        "version": "1.0.0"
+      },
+      "languages": {
+        "default": "ar",
+        "enabled": ["ar", "en"],
+        "digits": "latn"
+      },
+      "domain": null
+    },
+    "brand": {
+      "name": {
+        "en": "Olive Lane",
+        "ar": "درب الزيتون"
+      },
+      "tagline": {
+        "en": "Exclusive homes and honest words",
+        "ar": "منازل حصرية وكلمات صادقة"
+      },
+      "logo": {
+        "light": "media/logo-light.svg",
+        "dark": "media/logo-dark.svg"
+      },
+      "favicon": "media/favicon.svg",
+      "contact": {
+        "phone": "+966500000000",
+        "whatsapp": "+966500000000",
+        "email": "hello@olivelane.example",
+        "address": {
+          "en": "Diplomatic Quarter, Riyadh",
+          "ar": "حي السفارات، الرياض"
+        },
+        "hours": {
+          "en": "Sat–Thu, 10am–10pm",
+          "ar": "السبت–الخميس، 10 ص – 10 م"
+        },
+        "social": {
+          "instagram": "https://instagram.com/olive-lane-demo.example",
+          "x": "https://x.com/olive_lane_demo_example"
+        }
+      },
+      "licenses": {
+        "fal": "1200000200",
+        "cr": "1010000200"
+      }
+    },
+    "seo": {
+      "title": {
+        "en": "Olive Lane | Exclusive homes in Riyadh and Jeddah",
+        "ar": "درب الزيتون | منازل حصرية في الرياض وجدة"
+      },
+      "description": {
+        "en": "Exclusive houses and apartments in Riyadh, Diriyah and Jeddah, with honest notes on six neighbourhoods.",
+        "ar": "منازل وشقق حصرية في الرياض والدرعية وجدة، مع ملاحظات صريحة عن ستة أحياء."
+      },
+      "ogImage": "media/og.jpg"
+    },
+    "forms": {
+      "enquiry": {
+        "purpose": "contact",
+        "title": {
+          "en": "Write to this agent",
+          "ar": "راسل هذا الوكيل"
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Full name",
+              "ar": "الاسم الكامل"
+            }
+          },
+          {
+            "name": "phone",
+            "kind": "phone",
+            "required": true,
+            "label": {
+              "en": "Mobile number",
+              "ar": "رقم الجوال"
+            }
+          },
+          {
+            "name": "email",
+            "kind": "email",
+            "label": {
+              "en": "Email",
+              "ar": "البريد الإلكتروني"
+            }
+          },
+          {
+            "name": "message",
+            "kind": "textarea",
+            "label": {
+              "en": "Message",
+              "ar": "الرسالة"
+            }
+          }
+        ],
+        "submitLabel": {
+          "en": "Send enquiry",
+          "ar": "أرسل الاستفسار"
+        },
+        "success": {
+          "en": "Thank you. An agent will call you today.",
+          "ar": "شكراً لك. سيتصل بك أحد وكلائنا اليوم."
+        },
+        "consent": {
+          "en": "I agree to be contacted about my request.",
+          "ar": "أوافق على التواصل معي بخصوص طلبي."
+        },
+        "erp": {
+          "category": "buyer",
+          "opportunity_stage": "new",
+          "tag": "contact"
+        }
+      },
+      "valuation": {
+        "purpose": "valuation",
+        "title": {
+          "en": "Request a home estimate",
+          "ar": "اطلب تقديراً لمنزلك"
+        },
+        "intro": {
+          "en": "A written estimate based on recent sales nearby, within two working days.",
+          "ar": "تقدير مكتوب يستند إلى الصفقات الحديثة القريبة، خلال يومي عمل."
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Full name",
+              "ar": "الاسم الكامل"
+            }
+          },
+          {
+            "name": "phone",
+            "kind": "phone",
+            "required": true,
+            "label": {
+              "en": "Mobile number",
+              "ar": "رقم الجوال"
+            }
+          },
+          {
+            "name": "type",
+            "kind": "select",
+            "optionsFrom": "properties.types",
+            "label": {
+              "en": "Property type",
+              "ar": "نوع العقار"
+            }
+          },
+          {
+            "name": "city",
+            "kind": "select",
+            "optionsFrom": "properties.cities",
+            "label": {
+              "en": "City",
+              "ar": "المدينة"
+            }
+          },
+          {
+            "name": "district",
+            "kind": "text",
+            "label": {
+              "en": "District",
+              "ar": "الحي"
+            }
+          },
+          {
+            "name": "goal",
+            "kind": "select",
+            "label": {
+              "en": "I would like to",
+              "ar": "أرغب في"
+            },
+            "options": [
+              {
+                "value": "sell",
+                "label": {
+                  "en": "Sell",
+                  "ar": "البيع"
+                }
+              },
+              {
+                "value": "let",
+                "label": {
+                  "en": "Let",
+                  "ar": "التأجير"
+                }
+              },
+              {
+                "value": "know",
+                "label": {
+                  "en": "Just know the value",
+                  "ar": "معرفة القيمة فقط"
+                }
+              }
+            ]
+          }
+        ],
+        "submitLabel": {
+          "en": "Get my estimate",
+          "ar": "احصل على التقدير"
+        },
+        "success": {
+          "en": "Thank you. We will call you about your home.",
+          "ar": "شكراً لك. سنتصل بك بخصوص منزلك."
+        },
+        "erp": {
+          "category": "owner",
+          "opportunity_stage": "new",
+          "tag": "valuation"
+        }
+      },
+      "viewing": {
+        "purpose": "viewing",
+        "title": {
+          "en": "Book a viewing",
+          "ar": "احجز معاينة"
+        },
+        "intro": {
+          "en": "Choose a day and we will call to agree the time.",
+          "ar": "اختر اليوم وسنتصل بك للاتفاق على الوقت."
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Full name",
+              "ar": "الاسم الكامل"
+            }
+          },
+          {
+            "name": "phone",
+            "kind": "phone",
+            "required": true,
+            "label": {
+              "en": "Mobile number",
+              "ar": "رقم الجوال"
+            }
+          },
+          {
+            "name": "date",
+            "kind": "date",
+            "label": {
+              "en": "Preferred day",
+              "ar": "اليوم المفضل"
+            }
+          }
+        ],
+        "submitLabel": {
+          "en": "Request viewing",
+          "ar": "اطلب المعاينة"
+        },
+        "success": {
+          "en": "Thank you. We will call you to confirm the viewing.",
+          "ar": "شكراً لك. سنتصل بك لتأكيد موعد المعاينة."
+        },
+        "erp": {
+          "category": "buyer",
+          "opportunity_stage": "hot",
+          "tag": "viewing"
+        }
+      },
+      "contact": {
+        "purpose": "contact",
+        "title": {
+          "en": "Send us a message",
+          "ar": "أرسل لنا رسالة"
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Full name",
+              "ar": "الاسم الكامل"
+            }
+          },
+          {
+            "name": "phone",
+            "kind": "phone",
+            "required": true,
+            "label": {
+              "en": "Mobile number",
+              "ar": "رقم الجوال"
+            }
+          },
+          {
+            "name": "email",
+            "kind": "email",
+            "label": {
+              "en": "Email",
+              "ar": "البريد الإلكتروني"
+            }
+          },
+          {
+            "name": "topic",
+            "kind": "select",
+            "label": {
+              "en": "What is it about?",
+              "ar": "ما موضوع رسالتك؟"
+            },
+            "options": [
+              {
+                "value": "buy",
+                "label": {
+                  "en": "Buying a home",
+                  "ar": "شراء منزل"
+                }
+              },
+              {
+                "value": "rent",
+                "label": {
+                  "en": "Renting a home",
+                  "ar": "استئجار منزل"
+                }
+              },
+              {
+                "value": "sell",
+                "label": {
+                  "en": "Selling or letting",
+                  "ar": "البيع أو التأجير"
+                }
+              },
+              {
+                "value": "other",
+                "label": {
+                  "en": "Something else",
+                  "ar": "موضوع آخر"
+                }
+              }
+            ]
+          },
+          {
+            "name": "message",
+            "kind": "textarea",
+            "label": {
+              "en": "Message",
+              "ar": "الرسالة"
+            }
+          }
+        ],
+        "submitLabel": {
+          "en": "Send message",
+          "ar": "أرسل الرسالة"
+        },
+        "success": {
+          "en": "Thank you. We will reply within one working day.",
+          "ar": "شكراً لك. سنرد عليك خلال يوم عمل."
+        },
+        "consent": {
+          "en": "I agree to be contacted about my request.",
+          "ar": "أوافق على التواصل معي بخصوص طلبي."
+        },
+        "erp": {
+          "category": "buyer",
+          "opportunity_stage": "new",
+          "tag": "contact"
+        }
+      },
+      "newsletter": {
+        "purpose": "contact",
+        "title": {
+          "en": "Newsletter",
+          "ar": "النشرة البريدية"
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Name",
+              "ar": "الاسم"
+            }
+          },
+          {
+            "name": "email",
+            "kind": "email",
+            "label": {
+              "en": "Email",
+              "ar": "البريد الإلكتروني"
+            },
+            "required": true
+          }
+        ],
+        "submitLabel": {
+          "en": "Subscribe",
+          "ar": "اشترك"
+        },
+        "success": {
+          "en": "Thank you. You are on the list.",
+          "ar": "شكراً لك. تم اشتراكك."
+        },
+        "erp": {
+          "category": "buyer",
+          "tag": "newsletter"
+        }
+      },
+      "register-interest": {
+        "purpose": "register-interest",
+        "title": {
+          "en": "Register your interest",
+          "ar": "سجّل اهتمامك"
+        },
+        "fields": [
+          {
+            "name": "name",
+            "kind": "text",
+            "required": true,
+            "label": {
+              "en": "Full name",
+              "ar": "الاسم الكامل"
+            }
+          },
+          {
+            "name": "phone",
+            "kind": "phone",
+            "required": true,
+            "label": {
+              "en": "Mobile number",
+              "ar": "رقم الجوال"
+            }
+          },
+          {
+            "name": "unit_type",
+            "kind": "select",
+            "optionsFrom": "units.types",
+            "label": {
+              "en": "Home type",
+              "ar": "نوع الوحدة"
+            }
+          }
+        ],
+        "submitLabel": {
+          "en": "Register interest",
+          "ar": "سجّل اهتمامك"
+        },
+        "success": {
+          "en": "Thank you. We will send you prices and plans.",
+          "ar": "شكراً لك. سنرسل لك الأسعار والمخططات."
+        },
+        "erp": {
+          "category": "buyer",
+          "opportunity_stage": "new",
+          "tag": "project"
+        }
+      }
+    },
+    "pages": {
+      "home": {
+        "sections": [
+          {
+            "uid": "hero",
+            "type": "oe-hero",
+            "data": {
+              "title": {
+                "en": "Homes with a story to tell",
+                "ar": "منازل لها حكاية"
+              },
+              "intro": {
+                "en": "Exclusive houses and apartments in Riyadh, Diriyah and Jeddah.",
+                "ar": "منازل وشقق حصرية في الرياض والدرعية وجدة."
+              },
+              "image": "media/hero.jpg",
+              "imageAlt": {
+                "en": "Glass-walled living room with a green chair above a hazy city",
+                "ar": "صالة بجدران زجاجية وكرسي أخضر تطل على مدينة ضبابية"
+              },
+              "search": true,
+              "searchTabs": true,
+              "searchKeyword": true,
+              "searchType": true,
+              "searchCity": true,
+              "searchBeds": true,
+              "searchBaths": false,
+              "searchPrice": false
+            }
+          },
+          {
+            "uid": "featured",
+            "type": "listings-grid",
+            "data": {
+              "title": {
+                "en": "Featured exclusives",
+                "ar": "عقارات حصرية مختارة"
+              },
+              "source": {
+                "sort": "featured",
+                "limit": 6
+              },
+              "layout": "grid",
+              "cta": {
+                "label": {
+                  "en": "All homes",
+                  "ar": "كل المنازل"
+                },
+                "href": "/properties"
+              }
+            }
+          },
+          {
+            "uid": "selection",
+            "type": "oe-split",
+            "data": {
+              "eyebrow": {
+                "en": "Exclusives",
+                "ar": "حصرياً"
+              },
+              "title": {
+                "en": "Discover our finest selection",
+                "ar": "اكتشف أرقى اختياراتنا"
+              },
+              "text": {
+                "en": "We take on few homes and spend time in each one before we write a word. You will not find most of them anywhere else.",
+                "ar": "نتولى عدداً قليلاً من المنازل، ونقضي وقتاً في كل منها قبل أن نكتب عنها كلمة. ومعظمها لن تجده في مكان آخر."
+              },
+              "cta": {
+                "label": {
+                  "en": "See the exclusives",
+                  "ar": "شاهد العقارات الحصرية"
+                },
+                "href": "/properties"
+              },
+              "image": "media/split.jpg",
+              "imageAlt": {
+                "en": "Round dining table and pale chairs beside a sunny balcony",
+                "ar": "طاولة طعام دائرية وكراسٍ فاتحة بجوار شرفة مشمسة"
+              }
+            }
+          },
+          {
+            "uid": "places",
+            "type": "photo-tiles",
+            "data": {
+              "title": {
+                "en": "Neighbourhoods we write about",
+                "ar": "أحياء نكتب عنها"
+              },
+              "layout": "mosaic",
+              "items": [
+                {
+                  "image": "media/riyadh-air.jpg",
+                  "title": {
+                    "en": "Hittin",
+                    "ar": "حطين"
+                  },
+                  "text": {
+                    "en": "Quiet streets above the escarpment",
+                    "ar": "شوارع هادئة فوق حافة الجبل"
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Hittin",
+                      "ar": "حطين"
+                    },
+                    "href": "/properties?q=Hittin"
+                  }
+                },
+                {
+                  "image": "media/house-green.jpg",
+                  "title": {
+                    "en": "Al Malqa",
+                    "ar": "الملقا"
+                  },
+                  "text": {
+                    "en": "Young families, new parks",
+                    "ar": "عائلات شابة وحدائق جديدة"
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Al Malqa",
+                      "ar": "الملقا"
+                    },
+                    "href": "/properties?q=Malqa"
+                  }
+                },
+                {
+                  "image": "media/palms-street.jpg",
+                  "title": {
+                    "en": "Al Nakheel",
+                    "ar": "النخيل"
+                  },
+                  "text": {
+                    "en": "Large plots, old palms",
+                    "ar": "أراضٍ واسعة ونخيل معمّر"
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Al Nakheel",
+                      "ar": "النخيل"
+                    },
+                    "href": "/properties?q=Nakheel"
+                  }
+                },
+                {
+                  "image": "media/jeddah-shore.jpg",
+                  "title": {
+                    "en": "Ash Shati",
+                    "ar": "الشاطئ"
+                  },
+                  "text": {
+                    "en": "The sea at the end of the road",
+                    "ar": "البحر في آخر الشارع"
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Ash Shati",
+                      "ar": "الشاطئ"
+                    },
+                    "href": "/properties?city=Jeddah"
+                  }
+                },
+                {
+                  "image": "media/riyadh-tower.jpg",
+                  "title": {
+                    "en": "Diplomatic Quarter",
+                    "ar": "حي السفارات"
+                  },
+                  "text": {
+                    "en": "Gardens and wadi paths",
+                    "ar": "حدائق وممرات الوادي"
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Diplomatic Quarter",
+                      "ar": "حي السفارات"
+                    },
+                    "href": "/properties?q=Diplomatic"
+                  }
+                },
+                {
+                  "image": "media/villa-screen.jpg",
+                  "title": {
+                    "en": "Al Bujairi",
+                    "ar": "البجيري"
+                  },
+                  "text": {
+                    "en": "Next to the old town",
+                    "ar": "بجوار البلدة القديمة"
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Al Bujairi",
+                      "ar": "البجيري"
+                    },
+                    "href": "/properties?city=Diriyah"
+                  }
+                }
+              ],
+              "cta": {
+                "label": {
+                  "en": "All neighbourhoods",
+                  "ar": "كل الأحياء"
+                },
+                "href": "/neighbourhoods"
+              }
+            }
+          },
+          {
+            "uid": "agents",
+            "type": "agents-grid",
+            "data": {
+              "title": {
+                "en": "Our agents",
+                "ar": "وكلاؤنا"
+              },
+              "intro": {
+                "en": "Licensed, verified and easy to reach.",
+                "ar": "مرخصون وموثقون ويسهل الوصول إليهم."
+              },
+              "layout": "round",
+              "people": [
+                {
+                  "photo": "media/team-1.jpg",
+                  "name": {
+                    "en": "Yousef Al Otaibi",
+                    "ar": "يوسف العتيبي"
+                  },
+                  "role": {
+                    "en": "Founder",
+                    "ar": "المؤسس"
+                  },
+                  "verified": true,
+                  "phone": {
+                    "label": {
+                      "en": "Call",
+                      "ar": "اتصال"
+                    },
+                    "href": "tel:+966500000010"
+                  },
+                  "whatsapp": {
+                    "label": {
+                      "en": "WhatsApp",
+                      "ar": "واتساب"
+                    },
+                    "href": "https://wa.me/966500000010"
+                  },
+                  "email": {
+                    "label": {
+                      "en": "Email",
+                      "ar": "بريد"
+                    },
+                    "href": "mailto:yousef@olivelane.example"
+                  },
+                  "profile": {
+                    "label": {
+                      "en": "View profile",
+                      "ar": "عرض الملف"
+                    },
+                    "href": "/agents/yousef-otaibi"
+                  }
+                },
+                {
+                  "photo": "media/team-2.jpg",
+                  "name": {
+                    "en": "Lama Al Dossari",
+                    "ar": "لمى الدوسري"
+                  },
+                  "role": {
+                    "en": "Gardens and villas",
+                    "ar": "الحدائق والفلل"
+                  },
+                  "verified": true,
+                  "phone": {
+                    "label": {
+                      "en": "Call",
+                      "ar": "اتصال"
+                    },
+                    "href": "tel:+966500000011"
+                  },
+                  "whatsapp": {
+                    "label": {
+                      "en": "WhatsApp",
+                      "ar": "واتساب"
+                    },
+                    "href": "https://wa.me/966500000011"
+                  },
+                  "email": {
+                    "label": {
+                      "en": "Email",
+                      "ar": "بريد"
+                    },
+                    "href": "mailto:lama@olivelane.example"
+                  },
+                  "profile": {
+                    "label": {
+                      "en": "View profile",
+                      "ar": "عرض الملف"
+                    },
+                    "href": "/agents/lama-dossari"
+                  }
+                },
+                {
+                  "photo": "media/team-3.jpg",
+                  "name": {
+                    "en": "Sami Al Rashed",
+                    "ar": "سامي الراشد"
+                  },
+                  "role": {
+                    "en": "Apartments",
+                    "ar": "الشقق"
+                  },
+                  "verified": true,
+                  "phone": {
+                    "label": {
+                      "en": "Call",
+                      "ar": "اتصال"
+                    },
+                    "href": "tel:+966500000012"
+                  },
+                  "whatsapp": {
+                    "label": {
+                      "en": "WhatsApp",
+                      "ar": "واتساب"
+                    },
+                    "href": "https://wa.me/966500000012"
+                  },
+                  "email": {
+                    "label": {
+                      "en": "Email",
+                      "ar": "بريد"
+                    },
+                    "href": "mailto:sami@olivelane.example"
+                  },
+                  "profile": {
+                    "label": {
+                      "en": "View profile",
+                      "ar": "عرض الملف"
+                    },
+                    "href": "/agents/sami-rashed"
+                  }
+                },
+                {
+                  "photo": "media/team-4.jpg",
+                  "name": {
+                    "en": "Huda Al Zahrani",
+                    "ar": "هدى الزهراني"
+                  },
+                  "role": {
+                    "en": "Jeddah",
+                    "ar": "جدة"
+                  },
+                  "verified": true,
+                  "phone": {
+                    "label": {
+                      "en": "Call",
+                      "ar": "اتصال"
+                    },
+                    "href": "tel:+966500000013"
+                  },
+                  "whatsapp": {
+                    "label": {
+                      "en": "WhatsApp",
+                      "ar": "واتساب"
+                    },
+                    "href": "https://wa.me/966500000013"
+                  },
+                  "email": {
+                    "label": {
+                      "en": "Email",
+                      "ar": "بريد"
+                    },
+                    "href": "mailto:huda@olivelane.example"
+                  },
+                  "profile": {
+                    "label": {
+                      "en": "View profile",
+                      "ar": "عرض الملف"
+                    },
+                    "href": "/agents/huda-zahrani"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "services",
+            "type": "feature-cards",
+            "data": {
+              "title": {
+                "en": "What we do",
+                "ar": "ماذا نقدم"
+              },
+              "layout": "plain",
+              "columns": "three",
+              "items": [
+                {
+                  "icon": "home",
+                  "title": {
+                    "en": "Selling your home",
+                    "ar": "بيع منزلك"
+                  },
+                  "text": {
+                    "en": "Photography, words and viewings, handled by one person.",
+                    "ar": "التصوير والكتابة والمعاينات يتولاها شخص واحد."
+                  }
+                },
+                {
+                  "icon": "search",
+                  "title": {
+                    "en": "Finding a home",
+                    "ar": "البحث عن منزل"
+                  },
+                  "text": {
+                    "en": "Tell us how you live and we will send you three homes.",
+                    "ar": "أخبرنا كيف تعيش وسنرسل لك ثلاثة منازل."
+                  }
+                },
+                {
+                  "icon": "key",
+                  "title": {
+                    "en": "Letting and care",
+                    "ar": "التأجير والعناية"
+                  },
+                  "text": {
+                    "en": "Tenants, rent and repairs while you are away.",
+                    "ar": "المستأجرون والإيجار والصيانة أثناء غيابك."
+                  }
+                },
+                {
+                  "icon": "calculator",
+                  "title": {
+                    "en": "Valuation",
+                    "ar": "التقييم"
+                  },
+                  "text": {
+                    "en": "A written figure, and the sales behind it.",
+                    "ar": "رقم مكتوب والصفقات التي بُني عليها."
+                  }
+                },
+                {
+                  "icon": "sofa",
+                  "title": {
+                    "en": "Interiors",
+                    "ar": "التصميم الداخلي"
+                  },
+                  "text": {
+                    "en": "Small changes that make a home easier to sell or live in.",
+                    "ar": "تعديلات بسيطة تسهّل بيع المنزل أو العيش فيه."
+                  }
+                },
+                {
+                  "icon": "document",
+                  "title": {
+                    "en": "Contracts",
+                    "ar": "العقود"
+                  },
+                  "text": {
+                    "en": "Clear papers, read to you line by line.",
+                    "ar": "أوراق واضحة نقرؤها معك سطراً سطراً."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "posts",
+            "type": "posts-grid",
+            "data": {
+              "title": {
+                "en": "From the blog",
+                "ar": "من المدونة"
+              },
+              "show": "four",
+              "cta": {
+                "label": {
+                  "en": "Read the blog",
+                  "ar": "اقرأ المدونة"
+                },
+                "href": "/journal"
+              }
+            }
+          },
+          {
+            "uid": "newsletter",
+            "type": "newsletter",
+            "data": {
+              "title": {
+                "en": "Newsletter sign-up",
+                "ar": "اشترك في نشرتنا"
+              },
+              "text": {
+                "en": "One home, one street and one opinion, every month.",
+                "ar": "منزل وشارع ورأي، كل شهر."
+              },
+              "form": "newsletter"
+            }
+          },
+          {
+            "uid": "footer",
+            "type": "broker-footer",
+            "data": {
+              "text": {
+                "en": "Exclusive homes and the neighbourhoods around them, written about honestly since 2008.",
+                "ar": "منازل حصرية والأحياء من حولها، نكتب عنها بصدق منذ 2008."
+              },
+              "firstTitle": {
+                "en": "Explore",
+                "ar": "تصفح"
+              },
+              "first": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "Exclusive homes",
+                      "ar": "منازل حصرية"
+                    },
+                    "href": "/properties"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Neighbourhoods",
+                      "ar": "الأحياء"
+                    },
+                    "href": "/neighbourhoods"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Projects",
+                      "ar": "المشاريع"
+                    },
+                    "href": "/projects"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "The blog",
+                      "ar": "المدونة"
+                    },
+                    "href": "/journal"
+                  }
+                }
+              ],
+              "secondTitle": {
+                "en": "Company",
+                "ar": "الشركة"
+              },
+              "second": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "About us",
+                      "ar": "من نحن"
+                    },
+                    "href": "/about"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Our agents",
+                      "ar": "وكلاؤنا"
+                    },
+                    "href": "/agents"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "List your home",
+                      "ar": "اعرض منزلك"
+                    },
+                    "href": "/contact#message"
+                  }
+                }
+              ],
+              "showContact": true
+            }
+          }
+        ]
+      },
+      "listings": {
+        "sections": [
+          {
+            "uid": "listings-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Properties",
+                "ar": "العقارات"
+              },
+              "title": {
+                "en": "Every home has a story",
+                "ar": "لكل منزل حكاية"
+              },
+              "intro": {
+                "en": "Our exclusives, for sale and to rent.",
+                "ar": "عقاراتنا الحصرية للبيع والإيجار."
+              },
+              "image": "media/terrace.jpg"
+            }
+          },
+          {
+            "uid": "results",
+            "type": "listings-grid",
+            "data": {
+              "title": {
+                "en": "Search and filter",
+                "ar": "ابحث وصفِّ النتائج"
+              },
+              "source": {},
+              "filters": true,
+              "layout": "grid"
+            }
+          },
+          {
+            "uid": "footer",
+            "type": "broker-footer",
+            "data": {
+              "text": {
+                "en": "Exclusive homes and the neighbourhoods around them, written about honestly since 2008.",
+                "ar": "منازل حصرية والأحياء من حولها، نكتب عنها بصدق منذ 2008."
+              },
+              "firstTitle": {
+                "en": "Explore",
+                "ar": "تصفح"
+              },
+              "first": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "Exclusive homes",
+                      "ar": "منازل حصرية"
+                    },
+                    "href": "/properties"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Neighbourhoods",
+                      "ar": "الأحياء"
+                    },
+                    "href": "/neighbourhoods"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Projects",
+                      "ar": "المشاريع"
+                    },
+                    "href": "/projects"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "The blog",
+                      "ar": "المدونة"
+                    },
+                    "href": "/journal"
+                  }
+                }
+              ],
+              "secondTitle": {
+                "en": "Company",
+                "ar": "الشركة"
+              },
+              "second": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "About us",
+                      "ar": "من نحن"
+                    },
+                    "href": "/about"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Our agents",
+                      "ar": "وكلاؤنا"
+                    },
+                    "href": "/agents"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "List your home",
+                      "ar": "اعرض منزلك"
+                    },
+                    "href": "/contact#message"
+                  }
+                }
+              ],
+              "showContact": true
+            }
+          }
+        ]
+      },
+      "property": {
+        "sections": [
+          {
+            "uid": "property-hero",
+            "type": "property-hero",
+            "data": {}
+          },
+          {
+            "uid": "details",
+            "type": "property-details",
+            "data": {
+              "form": "viewing",
+              "showMap": true
+            }
+          },
+          {
+            "uid": "mortgage",
+            "type": "mortgage",
+            "data": {
+              "title": {
+                "en": "Estimate the monthly payment",
+                "ar": "احسب القسط الشهري"
+              },
+              "price": 4000000,
+              "down": 20,
+              "rate": 5.25,
+              "years": 25
+            }
+          },
+          {
+            "uid": "similar",
+            "type": "listings-grid",
+            "data": {
+              "title": {
+                "en": "Similar homes",
+                "ar": "منازل مشابهة"
+              },
+              "source": {
+                "filter": {
+                  "status": "available"
+                },
+                "sort": "featured",
+                "limit": 3
+              },
+              "layout": "grid"
+            }
+          },
+          {
+            "uid": "footer",
+            "type": "broker-footer",
+            "data": {
+              "text": {
+                "en": "Exclusive homes and the neighbourhoods around them, written about honestly since 2008.",
+                "ar": "منازل حصرية والأحياء من حولها، نكتب عنها بصدق منذ 2008."
+              },
+              "firstTitle": {
+                "en": "Explore",
+                "ar": "تصفح"
+              },
+              "first": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "Exclusive homes",
+                      "ar": "منازل حصرية"
+                    },
+                    "href": "/properties"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Neighbourhoods",
+                      "ar": "الأحياء"
+                    },
+                    "href": "/neighbourhoods"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Projects",
+                      "ar": "المشاريع"
+                    },
+                    "href": "/projects"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "The blog",
+                      "ar": "المدونة"
+                    },
+                    "href": "/journal"
+                  }
+                }
+              ],
+              "secondTitle": {
+                "en": "Company",
+                "ar": "الشركة"
+              },
+              "second": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "About us",
+                      "ar": "من نحن"
+                    },
+                    "href": "/about"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Our agents",
+                      "ar": "وكلاؤنا"
+                    },
+                    "href": "/agents"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "List your home",
+                      "ar": "اعرض منزلك"
+                    },
+                    "href": "/contact#message"
+                  }
+                }
+              ],
+              "showContact": true
+            }
+          }
+        ]
+      },
+      "projects": {
+        "sections": [
+          {
+            "uid": "projects-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Off-plan",
+                "ar": "على الخارطة"
+              },
+              "title": {
+                "en": "Small projects, carefully drawn",
+                "ar": "مشاريع صغيرة مرسومة بعناية"
+              },
+              "image": "media/villa-timber.jpg"
+            }
+          },
+          {
+            "uid": "projects",
+            "type": "projects-grid",
+            "data": {
+              "title": {
+                "en": "Now selling",
+                "ar": "معروضة للبيع الآن"
+              },
+              "source": {},
+              "layout": "grid"
+            }
+          },
+          {
+            "uid": "projects-faq",
+            "type": "faq",
+            "data": {
+              "eyebrow": {
+                "en": "Questions",
+                "ar": "أسئلة"
+              },
+              "title": {
+                "en": "Before you call",
+                "ar": "قبل أن تتصل"
+              },
+              "items": [
+                {
+                  "question": {
+                    "en": "Are you licensed?",
+                    "ar": "هل أنتم مرخصون؟"
+                  },
+                  "answer": {
+                    "en": "Yes. Our FAL licence number is shown at the foot of every page.",
+                    "ar": "نعم، رقم رخصة فال ظاهر في أسفل كل صفحة."
+                  }
+                },
+                {
+                  "question": {
+                    "en": "What does a valuation cost?",
+                    "ar": "كم تكلفة التقييم؟"
+                  },
+                  "answer": {
+                    "en": "Nothing. We visit, compare recent sales nearby and send a written estimate.",
+                    "ar": "لا شيء. نزور العقار ونقارن الصفقات القريبة ونرسل تقديراً مكتوباً."
+                  }
+                },
+                {
+                  "question": {
+                    "en": "Can I view in the evening?",
+                    "ar": "هل يمكن المعاينة مساءً؟"
+                  },
+                  "answer": {
+                    "en": "Yes, viewings run until 10pm, weekends included.",
+                    "ar": "نعم، المعاينات حتى العاشرة مساءً، بما في ذلك عطلة نهاية الأسبوع."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "footer",
+            "type": "broker-footer",
+            "data": {
+              "text": {
+                "en": "Exclusive homes and the neighbourhoods around them, written about honestly since 2008.",
+                "ar": "منازل حصرية والأحياء من حولها، نكتب عنها بصدق منذ 2008."
+              },
+              "firstTitle": {
+                "en": "Explore",
+                "ar": "تصفح"
+              },
+              "first": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "Exclusive homes",
+                      "ar": "منازل حصرية"
+                    },
+                    "href": "/properties"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Neighbourhoods",
+                      "ar": "الأحياء"
+                    },
+                    "href": "/neighbourhoods"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Projects",
+                      "ar": "المشاريع"
+                    },
+                    "href": "/projects"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "The blog",
+                      "ar": "المدونة"
+                    },
+                    "href": "/journal"
+                  }
+                }
+              ],
+              "secondTitle": {
+                "en": "Company",
+                "ar": "الشركة"
+              },
+              "second": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "About us",
+                      "ar": "من نحن"
+                    },
+                    "href": "/about"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Our agents",
+                      "ar": "وكلاؤنا"
+                    },
+                    "href": "/agents"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "List your home",
+                      "ar": "اعرض منزلك"
+                    },
+                    "href": "/contact#message"
+                  }
+                }
+              ],
+              "showContact": true
+            }
+          }
+        ]
+      },
+      "project": {
+        "sections": [
+          {
+            "uid": "project-hero",
+            "type": "project-hero",
+            "data": {
+              "cta": {
+                "label": {
+                  "en": "Register interest",
+                  "ar": "سجّل اهتمامك"
+                },
+                "href": "#register"
+              }
+            }
+          },
+          {
+            "uid": "overview",
+            "type": "project-overview",
+            "data": {
+              "title": {
+                "en": "About the project",
+                "ar": "عن المشروع"
+              },
+              "showAmenities": true
+            }
+          },
+          {
+            "uid": "gallery",
+            "type": "project-gallery",
+            "data": {
+              "title": {
+                "en": "Inside and around",
+                "ar": "من الداخل والمحيط"
+              }
+            }
+          },
+          {
+            "uid": "homes",
+            "type": "unit-types",
+            "data": {
+              "title": {
+                "en": "Homes and availability",
+                "ar": "الوحدات والتوفر"
+              },
+              "showUnitsTable": true
+            }
+          },
+          {
+            "uid": "payment",
+            "type": "payment-plan",
+            "data": {
+              "title": {
+                "en": "Payment plans",
+                "ar": "خطط الدفع"
+              }
+            }
+          },
+          {
+            "uid": "register",
+            "type": "lead-form",
+            "data": {
+              "title": {
+                "en": "Prices and plans, sent to you",
+                "ar": "الأسعار والمخططات تصلك"
+              },
+              "form": "register-interest",
+              "showContact": true
+            }
+          },
+          {
+            "uid": "footer",
+            "type": "broker-footer",
+            "data": {
+              "text": {
+                "en": "Exclusive homes and the neighbourhoods around them, written about honestly since 2008.",
+                "ar": "منازل حصرية والأحياء من حولها، نكتب عنها بصدق منذ 2008."
+              },
+              "firstTitle": {
+                "en": "Explore",
+                "ar": "تصفح"
+              },
+              "first": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "Exclusive homes",
+                      "ar": "منازل حصرية"
+                    },
+                    "href": "/properties"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Neighbourhoods",
+                      "ar": "الأحياء"
+                    },
+                    "href": "/neighbourhoods"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Projects",
+                      "ar": "المشاريع"
+                    },
+                    "href": "/projects"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "The blog",
+                      "ar": "المدونة"
+                    },
+                    "href": "/journal"
+                  }
+                }
+              ],
+              "secondTitle": {
+                "en": "Company",
+                "ar": "الشركة"
+              },
+              "second": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "About us",
+                      "ar": "من نحن"
+                    },
+                    "href": "/about"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Our agents",
+                      "ar": "وكلاؤنا"
+                    },
+                    "href": "/agents"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "List your home",
+                      "ar": "اعرض منزلك"
+                    },
+                    "href": "/contact#message"
+                  }
+                }
+              ],
+              "showContact": true
+            }
+          }
+        ]
+      },
+      "agent": {
+        "sections": [
+          {
+            "uid": "profile",
+            "type": "agent-profile",
+            "data": {
+              "form": "enquiry",
+              "listingsTitle": {
+                "en": "Homes on the market now",
+                "ar": "منازل معروضة الآن"
+              }
+            }
+          },
+          {
+            "uid": "footer",
+            "type": "broker-footer",
+            "data": {
+              "text": {
+                "en": "Exclusive homes and the neighbourhoods around them, written about honestly since 2008.",
+                "ar": "منازل حصرية والأحياء من حولها، نكتب عنها بصدق منذ 2008."
+              },
+              "firstTitle": {
+                "en": "Explore",
+                "ar": "تصفح"
+              },
+              "first": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "Exclusive homes",
+                      "ar": "منازل حصرية"
+                    },
+                    "href": "/properties"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Neighbourhoods",
+                      "ar": "الأحياء"
+                    },
+                    "href": "/neighbourhoods"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Projects",
+                      "ar": "المشاريع"
+                    },
+                    "href": "/projects"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "The blog",
+                      "ar": "المدونة"
+                    },
+                    "href": "/journal"
+                  }
+                }
+              ],
+              "secondTitle": {
+                "en": "Company",
+                "ar": "الشركة"
+              },
+              "second": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "About us",
+                      "ar": "من نحن"
+                    },
+                    "href": "/about"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Our agents",
+                      "ar": "وكلاؤنا"
+                    },
+                    "href": "/agents"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "List your home",
+                      "ar": "اعرض منزلك"
+                    },
+                    "href": "/contact#message"
+                  }
+                }
+              ],
+              "showContact": true
+            }
+          }
+        ]
+      },
+      "contact": {
+        "sections": [
+          {
+            "uid": "contact-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Contact",
+                "ar": "تواصل معنا"
+              },
+              "title": {
+                "en": "Come in for coffee",
+                "ar": "تفضل لفنجان قهوة"
+              },
+              "intro": {
+                "en": "Or write to us. We read everything.",
+                "ar": "أو اكتب إلينا، فنحن نقرأ كل رسالة."
+              },
+              "image": "media/office-garden.jpg"
+            }
+          },
+          {
+            "uid": "contact-details",
+            "type": "contact-details",
+            "data": {
+              "title": {
+                "en": "Reach the team",
+                "ar": "تواصل مع الفريق"
+              }
+            }
+          },
+          {
+            "uid": "message",
+            "type": "lead-form",
+            "data": {
+              "eyebrow": {
+                "en": "Write to us",
+                "ar": "راسلنا"
+              },
+              "title": {
+                "en": "Tell us about your home, or the one you want",
+                "ar": "أخبرنا عن منزلك أو عن المنزل الذي تريده"
+              },
+              "form": "contact",
+              "showContact": true
+            }
+          },
+          {
+            "uid": "contact-faq",
+            "type": "faq",
+            "data": {
+              "eyebrow": {
+                "en": "Questions",
+                "ar": "أسئلة"
+              },
+              "title": {
+                "en": "Before you call",
+                "ar": "قبل أن تتصل"
+              },
+              "items": [
+                {
+                  "question": {
+                    "en": "Are you licensed?",
+                    "ar": "هل أنتم مرخصون؟"
+                  },
+                  "answer": {
+                    "en": "Yes. Our FAL licence number is shown at the foot of every page.",
+                    "ar": "نعم، رقم رخصة فال ظاهر في أسفل كل صفحة."
+                  }
+                },
+                {
+                  "question": {
+                    "en": "What does a valuation cost?",
+                    "ar": "كم تكلفة التقييم؟"
+                  },
+                  "answer": {
+                    "en": "Nothing. We visit, compare recent sales nearby and send a written estimate.",
+                    "ar": "لا شيء. نزور العقار ونقارن الصفقات القريبة ونرسل تقديراً مكتوباً."
+                  }
+                },
+                {
+                  "question": {
+                    "en": "Can I view in the evening?",
+                    "ar": "هل يمكن المعاينة مساءً؟"
+                  },
+                  "answer": {
+                    "en": "Yes, viewings run until 10pm, weekends included.",
+                    "ar": "نعم، المعاينات حتى العاشرة مساءً، بما في ذلك عطلة نهاية الأسبوع."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "valuation",
+            "type": "form-band",
+            "data": {
+              "eyebrow": {
+                "en": "Selling?",
+                "ar": "تفكر في البيع؟"
+              },
+              "title": {
+                "en": "Ask for a valuation",
+                "ar": "اطلب تقييماً"
+              },
+              "form": "valuation",
+              "points": [
+                {
+                  "text": {
+                    "en": "Based on registered sales nearby",
+                    "ar": "مبني على صفقات مسجلة قريبة"
+                  }
+                },
+                {
+                  "text": {
+                    "en": "In writing within two working days",
+                    "ar": "مكتوب خلال يومي عمل"
+                  }
+                },
+                {
+                  "text": {
+                    "en": "Free, with no obligation",
+                    "ar": "مجاني ودون التزام"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "footer",
+            "type": "broker-footer",
+            "data": {
+              "text": {
+                "en": "Exclusive homes and the neighbourhoods around them, written about honestly since 2008.",
+                "ar": "منازل حصرية والأحياء من حولها، نكتب عنها بصدق منذ 2008."
+              },
+              "firstTitle": {
+                "en": "Explore",
+                "ar": "تصفح"
+              },
+              "first": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "Exclusive homes",
+                      "ar": "منازل حصرية"
+                    },
+                    "href": "/properties"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Neighbourhoods",
+                      "ar": "الأحياء"
+                    },
+                    "href": "/neighbourhoods"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Projects",
+                      "ar": "المشاريع"
+                    },
+                    "href": "/projects"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "The blog",
+                      "ar": "المدونة"
+                    },
+                    "href": "/journal"
+                  }
+                }
+              ],
+              "secondTitle": {
+                "en": "Company",
+                "ar": "الشركة"
+              },
+              "second": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "About us",
+                      "ar": "من نحن"
+                    },
+                    "href": "/about"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Our agents",
+                      "ar": "وكلاؤنا"
+                    },
+                    "href": "/agents"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "List your home",
+                      "ar": "اعرض منزلك"
+                    },
+                    "href": "/contact#message"
+                  }
+                }
+              ],
+              "showContact": true
+            }
+          }
+        ]
+      },
+      "neighbourhoods": {
+        "sections": [
+          {
+            "uid": "places-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Neighbourhoods",
+                "ar": "الأحياء"
+              },
+              "title": {
+                "en": "Choose the street before the house",
+                "ar": "اختر الشارع قبل المنزل"
+              },
+              "intro": {
+                "en": "Six places we know well, and the homes on the market in each.",
+                "ar": "ستة أماكن نعرفها جيداً والمنازل المعروضة في كل منها."
+              },
+              "image": "media/riyadh-air.jpg"
+            }
+          },
+          {
+            "uid": "places",
+            "type": "photo-tiles",
+            "data": {
+              "title": {
+                "en": "Where to live",
+                "ar": "أين تسكن"
+              },
+              "layout": "mosaic",
+              "items": [
+                {
+                  "image": "media/riyadh-air.jpg",
+                  "title": {
+                    "en": "Hittin",
+                    "ar": "حطين"
+                  },
+                  "text": {
+                    "en": "Quiet streets above the escarpment",
+                    "ar": "شوارع هادئة فوق حافة الجبل"
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Hittin",
+                      "ar": "حطين"
+                    },
+                    "href": "/properties?q=Hittin"
+                  }
+                },
+                {
+                  "image": "media/house-green.jpg",
+                  "title": {
+                    "en": "Al Malqa",
+                    "ar": "الملقا"
+                  },
+                  "text": {
+                    "en": "Young families, new parks",
+                    "ar": "عائلات شابة وحدائق جديدة"
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Al Malqa",
+                      "ar": "الملقا"
+                    },
+                    "href": "/properties?q=Malqa"
+                  }
+                },
+                {
+                  "image": "media/palms-street.jpg",
+                  "title": {
+                    "en": "Al Nakheel",
+                    "ar": "النخيل"
+                  },
+                  "text": {
+                    "en": "Large plots, old palms",
+                    "ar": "أراضٍ واسعة ونخيل معمّر"
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Al Nakheel",
+                      "ar": "النخيل"
+                    },
+                    "href": "/properties?q=Nakheel"
+                  }
+                },
+                {
+                  "image": "media/jeddah-shore.jpg",
+                  "title": {
+                    "en": "Ash Shati",
+                    "ar": "الشاطئ"
+                  },
+                  "text": {
+                    "en": "The sea at the end of the road",
+                    "ar": "البحر في آخر الشارع"
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Ash Shati",
+                      "ar": "الشاطئ"
+                    },
+                    "href": "/properties?city=Jeddah"
+                  }
+                },
+                {
+                  "image": "media/riyadh-tower.jpg",
+                  "title": {
+                    "en": "Diplomatic Quarter",
+                    "ar": "حي السفارات"
+                  },
+                  "text": {
+                    "en": "Gardens and wadi paths",
+                    "ar": "حدائق وممرات الوادي"
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Diplomatic Quarter",
+                      "ar": "حي السفارات"
+                    },
+                    "href": "/properties?q=Diplomatic"
+                  }
+                },
+                {
+                  "image": "media/villa-screen.jpg",
+                  "title": {
+                    "en": "Al Bujairi",
+                    "ar": "البجيري"
+                  },
+                  "text": {
+                    "en": "Next to the old town",
+                    "ar": "بجوار البلدة القديمة"
+                  },
+                  "link": {
+                    "label": {
+                      "en": "Al Bujairi",
+                      "ar": "البجيري"
+                    },
+                    "href": "/properties?city=Diriyah"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "notes",
+            "type": "about-split",
+            "data": {
+              "eyebrow": {
+                "en": "Local notes",
+                "ar": "ملاحظات محلية"
+              },
+              "title": {
+                "en": "What the map does not show",
+                "ar": "ما لا تظهره الخريطة"
+              },
+              "body": {
+                "en": "We walk each neighbourhood in the morning, at school time and late in the evening. Then we note the shade, the traffic and the shops people really use.\n\nAsk any agent for the notes on a street. They are free, and they are frank.",
+                "ar": "نمشي في كل حي صباحاً ووقت المدارس وفي آخر المساء، ثم ندوّن الظل والحركة والمحلات التي يستخدمها الناس فعلاً.\n\nاطلب من أي وكيل ملاحظاتنا عن الشارع، فهي مجانية وصريحة."
+              },
+              "image": "media/palms-street.jpg",
+              "imageSide": "start",
+              "cta": {
+                "label": {
+                  "en": "Ask about a street",
+                  "ar": "اسأل عن شارع"
+                },
+                "href": "/contact"
+              }
+            }
+          },
+          {
+            "uid": "homes",
+            "type": "listings-grid",
+            "data": {
+              "title": {
+                "en": "On the market now",
+                "ar": "معروضة الآن"
+              },
+              "source": {
+                "filter": {
+                  "status": "available"
+                },
+                "sort": "newest",
+                "limit": 3
+              },
+              "layout": "grid",
+              "cta": {
+                "label": {
+                  "en": "All homes",
+                  "ar": "كل المنازل"
+                },
+                "href": "/properties"
+              }
+            }
+          },
+          {
+            "uid": "newsletter",
+            "type": "newsletter",
+            "data": {
+              "title": {
+                "en": "Newsletter sign-up",
+                "ar": "اشترك في نشرتنا"
+              },
+              "text": {
+                "en": "One home, one street and one opinion, every month.",
+                "ar": "منزل وشارع ورأي، كل شهر."
+              },
+              "form": "newsletter"
+            }
+          },
+          {
+            "uid": "footer",
+            "type": "broker-footer",
+            "data": {
+              "text": {
+                "en": "Exclusive homes and the neighbourhoods around them, written about honestly since 2008.",
+                "ar": "منازل حصرية والأحياء من حولها، نكتب عنها بصدق منذ 2008."
+              },
+              "firstTitle": {
+                "en": "Explore",
+                "ar": "تصفح"
+              },
+              "first": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "Exclusive homes",
+                      "ar": "منازل حصرية"
+                    },
+                    "href": "/properties"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Neighbourhoods",
+                      "ar": "الأحياء"
+                    },
+                    "href": "/neighbourhoods"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Projects",
+                      "ar": "المشاريع"
+                    },
+                    "href": "/projects"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "The blog",
+                      "ar": "المدونة"
+                    },
+                    "href": "/journal"
+                  }
+                }
+              ],
+              "secondTitle": {
+                "en": "Company",
+                "ar": "الشركة"
+              },
+              "second": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "About us",
+                      "ar": "من نحن"
+                    },
+                    "href": "/about"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Our agents",
+                      "ar": "وكلاؤنا"
+                    },
+                    "href": "/agents"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "List your home",
+                      "ar": "اعرض منزلك"
+                    },
+                    "href": "/contact#message"
+                  }
+                }
+              ],
+              "showContact": true
+            }
+          }
+        ]
+      },
+      "about": {
+        "sections": [
+          {
+            "uid": "about-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "About",
+                "ar": "من نحن"
+              },
+              "title": {
+                "en": "We write before we sell",
+                "ar": "نكتب قبل أن نبيع"
+              },
+              "image": "media/office-garden.jpg"
+            }
+          },
+          {
+            "uid": "story",
+            "type": "about-split",
+            "data": {
+              "eyebrow": {
+                "en": "Our story",
+                "ar": "قصتنا"
+              },
+              "title": {
+                "en": "A small office with a long memory",
+                "ar": "مكتب صغير بذاكرة طويلة"
+              },
+              "body": {
+                "en": "Olive Lane began as a column about houses. Readers kept asking whether the homes were for sale, so in 2008 the column became a brokerage.\n\nWe are still a small team. Each of us represents a dozen homes at most, and we say no more often than yes.",
+                "ar": "بدأنا بعمود صحفي عن المنازل. كان القراء يسألون دائماً هل هي للبيع، فتحول العمود في 2008 إلى شركة وساطة.\n\nما زلنا فريقاً صغيراً. يمثل كل منا اثني عشر منزلاً على الأكثر، ونقول لا أكثر مما نقول نعم."
+              },
+              "image": "media/meeting.jpg",
+              "imageSide": "end",
+              "points": [
+                {
+                  "text": {
+                    "en": "Exclusive listings only",
+                    "ar": "عقارات حصرية فقط"
+                  }
+                },
+                {
+                  "text": {
+                    "en": "One agent from the first call to the keys",
+                    "ar": "وكيل واحد من أول اتصال حتى المفاتيح"
+                  }
+                }
+              ],
+              "cta": {
+                "label": {
+                  "en": "Meet the agents",
+                  "ar": "تعرّف على الوكلاء"
+                },
+                "href": "/agents"
+              }
+            }
+          },
+          {
+            "uid": "numbers",
+            "type": "stats",
+            "data": {
+              "items": [
+                {
+                  "value": 18,
+                  "suffix": "",
+                  "label": {
+                    "en": "years of writing about homes",
+                    "ar": "عاماً من الكتابة عن المنازل"
+                  }
+                },
+                {
+                  "value": 48,
+                  "suffix": "",
+                  "label": {
+                    "en": "homes a year, at most",
+                    "ar": "منزلاً في السنة على الأكثر"
+                  }
+                },
+                {
+                  "value": 94,
+                  "suffix": "%",
+                  "label": {
+                    "en": "sold to our own readers",
+                    "ar": "بيعت لقرائنا"
+                  }
+                },
+                {
+                  "value": 6,
+                  "suffix": "",
+                  "label": {
+                    "en": "neighbourhoods",
+                    "ar": "أحياء"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "reviews",
+            "type": "review-cards",
+            "data": {
+              "title": {
+                "en": "Letters from clients",
+                "ar": "رسائل من عملائنا"
+              },
+              "layout": "cards",
+              "items": [
+                {
+                  "quote": {
+                    "en": "Lama told us not to buy the first house we loved. She was right about the garden wall.",
+                    "ar": "نصحتنا لمى بعدم شراء أول منزل أحببناه، وكانت محقة بشأن سور الحديقة."
+                  },
+                  "name": {
+                    "en": "Maha and Bader",
+                    "ar": "مها وبدر"
+                  },
+                  "role": {
+                    "en": "Bought in Al Nakheel",
+                    "ar": "اشتريا في النخيل"
+                  }
+                },
+                {
+                  "quote": {
+                    "en": "The text about our house was so true that my mother asked for a copy.",
+                    "ar": "كان النص المكتوب عن منزلنا صادقاً إلى حد أن والدتي طلبت نسخة منه."
+                  },
+                  "name": {
+                    "en": "Turki A.",
+                    "ar": "تركي ع."
+                  },
+                  "role": {
+                    "en": "Sold in Al Malqa",
+                    "ar": "باع في الملقا"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "services",
+            "type": "feature-cards",
+            "data": {
+              "title": {
+                "en": "What we do",
+                "ar": "ماذا نقدم"
+              },
+              "layout": "plain",
+              "columns": "three",
+              "items": [
+                {
+                  "icon": "home",
+                  "title": {
+                    "en": "Selling your home",
+                    "ar": "بيع منزلك"
+                  },
+                  "text": {
+                    "en": "Photography, words and viewings, handled by one person.",
+                    "ar": "التصوير والكتابة والمعاينات يتولاها شخص واحد."
+                  }
+                },
+                {
+                  "icon": "search",
+                  "title": {
+                    "en": "Finding a home",
+                    "ar": "البحث عن منزل"
+                  },
+                  "text": {
+                    "en": "Tell us how you live and we will send you three homes.",
+                    "ar": "أخبرنا كيف تعيش وسنرسل لك ثلاثة منازل."
+                  }
+                },
+                {
+                  "icon": "key",
+                  "title": {
+                    "en": "Letting and care",
+                    "ar": "التأجير والعناية"
+                  },
+                  "text": {
+                    "en": "Tenants, rent and repairs while you are away.",
+                    "ar": "المستأجرون والإيجار والصيانة أثناء غيابك."
+                  }
+                },
+                {
+                  "icon": "calculator",
+                  "title": {
+                    "en": "Valuation",
+                    "ar": "التقييم"
+                  },
+                  "text": {
+                    "en": "A written figure, and the sales behind it.",
+                    "ar": "رقم مكتوب والصفقات التي بُني عليها."
+                  }
+                },
+                {
+                  "icon": "sofa",
+                  "title": {
+                    "en": "Interiors",
+                    "ar": "التصميم الداخلي"
+                  },
+                  "text": {
+                    "en": "Small changes that make a home easier to sell or live in.",
+                    "ar": "تعديلات بسيطة تسهّل بيع المنزل أو العيش فيه."
+                  }
+                },
+                {
+                  "icon": "document",
+                  "title": {
+                    "en": "Contracts",
+                    "ar": "العقود"
+                  },
+                  "text": {
+                    "en": "Clear papers, read to you line by line.",
+                    "ar": "أوراق واضحة نقرؤها معك سطراً سطراً."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "newsletter",
+            "type": "newsletter",
+            "data": {
+              "title": {
+                "en": "Newsletter sign-up",
+                "ar": "اشترك في نشرتنا"
+              },
+              "text": {
+                "en": "One home, one street and one opinion, every month.",
+                "ar": "منزل وشارع ورأي، كل شهر."
+              },
+              "form": "newsletter"
+            }
+          },
+          {
+            "uid": "footer",
+            "type": "broker-footer",
+            "data": {
+              "text": {
+                "en": "Exclusive homes and the neighbourhoods around them, written about honestly since 2008.",
+                "ar": "منازل حصرية والأحياء من حولها، نكتب عنها بصدق منذ 2008."
+              },
+              "firstTitle": {
+                "en": "Explore",
+                "ar": "تصفح"
+              },
+              "first": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "Exclusive homes",
+                      "ar": "منازل حصرية"
+                    },
+                    "href": "/properties"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Neighbourhoods",
+                      "ar": "الأحياء"
+                    },
+                    "href": "/neighbourhoods"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Projects",
+                      "ar": "المشاريع"
+                    },
+                    "href": "/projects"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "The blog",
+                      "ar": "المدونة"
+                    },
+                    "href": "/journal"
+                  }
+                }
+              ],
+              "secondTitle": {
+                "en": "Company",
+                "ar": "الشركة"
+              },
+              "second": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "About us",
+                      "ar": "من نحن"
+                    },
+                    "href": "/about"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Our agents",
+                      "ar": "وكلاؤنا"
+                    },
+                    "href": "/agents"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "List your home",
+                      "ar": "اعرض منزلك"
+                    },
+                    "href": "/contact#message"
+                  }
+                }
+              ],
+              "showContact": true
+            }
+          }
+        ]
+      },
+      "agents": {
+        "sections": [
+          {
+            "uid": "agents-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Agents",
+                "ar": "الوكلاء"
+              },
+              "title": {
+                "en": "Four people, twelve homes each",
+                "ar": "أربعة أشخاص، ولكل منهم اثنا عشر منزلاً"
+              },
+              "image": "media/meeting.jpg"
+            }
+          },
+          {
+            "uid": "agents",
+            "type": "agents-grid",
+            "data": {
+              "title": {
+                "en": "Our agents",
+                "ar": "وكلاؤنا"
+              },
+              "intro": {
+                "en": "Licensed, verified and easy to reach.",
+                "ar": "مرخصون وموثقون ويسهل الوصول إليهم."
+              },
+              "layout": "round",
+              "people": [
+                {
+                  "photo": "media/team-1.jpg",
+                  "name": {
+                    "en": "Yousef Al Otaibi",
+                    "ar": "يوسف العتيبي"
+                  },
+                  "role": {
+                    "en": "Founder",
+                    "ar": "المؤسس"
+                  },
+                  "verified": true,
+                  "phone": {
+                    "label": {
+                      "en": "Call",
+                      "ar": "اتصال"
+                    },
+                    "href": "tel:+966500000010"
+                  },
+                  "whatsapp": {
+                    "label": {
+                      "en": "WhatsApp",
+                      "ar": "واتساب"
+                    },
+                    "href": "https://wa.me/966500000010"
+                  },
+                  "email": {
+                    "label": {
+                      "en": "Email",
+                      "ar": "بريد"
+                    },
+                    "href": "mailto:yousef@olivelane.example"
+                  },
+                  "profile": {
+                    "label": {
+                      "en": "View profile",
+                      "ar": "عرض الملف"
+                    },
+                    "href": "/agents/yousef-otaibi"
+                  }
+                },
+                {
+                  "photo": "media/team-2.jpg",
+                  "name": {
+                    "en": "Lama Al Dossari",
+                    "ar": "لمى الدوسري"
+                  },
+                  "role": {
+                    "en": "Gardens and villas",
+                    "ar": "الحدائق والفلل"
+                  },
+                  "verified": true,
+                  "phone": {
+                    "label": {
+                      "en": "Call",
+                      "ar": "اتصال"
+                    },
+                    "href": "tel:+966500000011"
+                  },
+                  "whatsapp": {
+                    "label": {
+                      "en": "WhatsApp",
+                      "ar": "واتساب"
+                    },
+                    "href": "https://wa.me/966500000011"
+                  },
+                  "email": {
+                    "label": {
+                      "en": "Email",
+                      "ar": "بريد"
+                    },
+                    "href": "mailto:lama@olivelane.example"
+                  },
+                  "profile": {
+                    "label": {
+                      "en": "View profile",
+                      "ar": "عرض الملف"
+                    },
+                    "href": "/agents/lama-dossari"
+                  }
+                },
+                {
+                  "photo": "media/team-3.jpg",
+                  "name": {
+                    "en": "Sami Al Rashed",
+                    "ar": "سامي الراشد"
+                  },
+                  "role": {
+                    "en": "Apartments",
+                    "ar": "الشقق"
+                  },
+                  "verified": true,
+                  "phone": {
+                    "label": {
+                      "en": "Call",
+                      "ar": "اتصال"
+                    },
+                    "href": "tel:+966500000012"
+                  },
+                  "whatsapp": {
+                    "label": {
+                      "en": "WhatsApp",
+                      "ar": "واتساب"
+                    },
+                    "href": "https://wa.me/966500000012"
+                  },
+                  "email": {
+                    "label": {
+                      "en": "Email",
+                      "ar": "بريد"
+                    },
+                    "href": "mailto:sami@olivelane.example"
+                  },
+                  "profile": {
+                    "label": {
+                      "en": "View profile",
+                      "ar": "عرض الملف"
+                    },
+                    "href": "/agents/sami-rashed"
+                  }
+                },
+                {
+                  "photo": "media/team-4.jpg",
+                  "name": {
+                    "en": "Huda Al Zahrani",
+                    "ar": "هدى الزهراني"
+                  },
+                  "role": {
+                    "en": "Jeddah",
+                    "ar": "جدة"
+                  },
+                  "verified": true,
+                  "phone": {
+                    "label": {
+                      "en": "Call",
+                      "ar": "اتصال"
+                    },
+                    "href": "tel:+966500000013"
+                  },
+                  "whatsapp": {
+                    "label": {
+                      "en": "WhatsApp",
+                      "ar": "واتساب"
+                    },
+                    "href": "https://wa.me/966500000013"
+                  },
+                  "email": {
+                    "label": {
+                      "en": "Email",
+                      "ar": "بريد"
+                    },
+                    "href": "mailto:huda@olivelane.example"
+                  },
+                  "profile": {
+                    "label": {
+                      "en": "View profile",
+                      "ar": "عرض الملف"
+                    },
+                    "href": "/agents/huda-zahrani"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "valuation",
+            "type": "form-band",
+            "data": {
+              "eyebrow": {
+                "en": "Selling?",
+                "ar": "تفكر في البيع؟"
+              },
+              "title": {
+                "en": "Ask for a valuation",
+                "ar": "اطلب تقييماً"
+              },
+              "form": "valuation",
+              "points": [
+                {
+                  "text": {
+                    "en": "Based on registered sales nearby",
+                    "ar": "مبني على صفقات مسجلة قريبة"
+                  }
+                },
+                {
+                  "text": {
+                    "en": "In writing within two working days",
+                    "ar": "مكتوب خلال يومي عمل"
+                  }
+                },
+                {
+                  "text": {
+                    "en": "Free, with no obligation",
+                    "ar": "مجاني ودون التزام"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "uid": "newsletter",
+            "type": "newsletter",
+            "data": {
+              "title": {
+                "en": "Newsletter sign-up",
+                "ar": "اشترك في نشرتنا"
+              },
+              "text": {
+                "en": "One home, one street and one opinion, every month.",
+                "ar": "منزل وشارع ورأي، كل شهر."
+              },
+              "form": "newsletter"
+            }
+          },
+          {
+            "uid": "footer",
+            "type": "broker-footer",
+            "data": {
+              "text": {
+                "en": "Exclusive homes and the neighbourhoods around them, written about honestly since 2008.",
+                "ar": "منازل حصرية والأحياء من حولها، نكتب عنها بصدق منذ 2008."
+              },
+              "firstTitle": {
+                "en": "Explore",
+                "ar": "تصفح"
+              },
+              "first": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "Exclusive homes",
+                      "ar": "منازل حصرية"
+                    },
+                    "href": "/properties"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Neighbourhoods",
+                      "ar": "الأحياء"
+                    },
+                    "href": "/neighbourhoods"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Projects",
+                      "ar": "المشاريع"
+                    },
+                    "href": "/projects"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "The blog",
+                      "ar": "المدونة"
+                    },
+                    "href": "/journal"
+                  }
+                }
+              ],
+              "secondTitle": {
+                "en": "Company",
+                "ar": "الشركة"
+              },
+              "second": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "About us",
+                      "ar": "من نحن"
+                    },
+                    "href": "/about"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Our agents",
+                      "ar": "وكلاؤنا"
+                    },
+                    "href": "/agents"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "List your home",
+                      "ar": "اعرض منزلك"
+                    },
+                    "href": "/contact#message"
+                  }
+                }
+              ],
+              "showContact": true
+            }
+          }
+        ]
+      },
+      "journal": {
+        "sections": [
+          {
+            "uid": "journal-hero",
+            "type": "page-hero",
+            "data": {
+              "eyebrow": {
+                "en": "Blog",
+                "ar": "المدونة"
+              },
+              "title": {
+                "en": "Notes on homes and streets",
+                "ar": "ملاحظات عن المنازل والشوارع"
+              },
+              "image": "media/studio.jpg"
+            }
+          },
+          {
+            "uid": "posts",
+            "type": "posts-grid",
+            "data": {
+              "title": {
+                "en": "All articles",
+                "ar": "كل المقالات"
+              },
+              "show": "all"
+            }
+          },
+          {
+            "uid": "newsletter",
+            "type": "newsletter",
+            "data": {
+              "title": {
+                "en": "Newsletter sign-up",
+                "ar": "اشترك في نشرتنا"
+              },
+              "text": {
+                "en": "One home, one street and one opinion, every month.",
+                "ar": "منزل وشارع ورأي، كل شهر."
+              },
+              "form": "newsletter"
+            }
+          },
+          {
+            "uid": "footer",
+            "type": "broker-footer",
+            "data": {
+              "text": {
+                "en": "Exclusive homes and the neighbourhoods around them, written about honestly since 2008.",
+                "ar": "منازل حصرية والأحياء من حولها، نكتب عنها بصدق منذ 2008."
+              },
+              "firstTitle": {
+                "en": "Explore",
+                "ar": "تصفح"
+              },
+              "first": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "Exclusive homes",
+                      "ar": "منازل حصرية"
+                    },
+                    "href": "/properties"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Neighbourhoods",
+                      "ar": "الأحياء"
+                    },
+                    "href": "/neighbourhoods"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Projects",
+                      "ar": "المشاريع"
+                    },
+                    "href": "/projects"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "The blog",
+                      "ar": "المدونة"
+                    },
+                    "href": "/journal"
+                  }
+                }
+              ],
+              "secondTitle": {
+                "en": "Company",
+                "ar": "الشركة"
+              },
+              "second": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "About us",
+                      "ar": "من نحن"
+                    },
+                    "href": "/about"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Our agents",
+                      "ar": "وكلاؤنا"
+                    },
+                    "href": "/agents"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "List your home",
+                      "ar": "اعرض منزلك"
+                    },
+                    "href": "/contact#message"
+                  }
+                }
+              ],
+              "showContact": true
+            }
+          }
+        ]
+      },
+      "insight": {
+        "sections": [
+          {
+            "uid": "article",
+            "type": "post-article",
+            "data": {
+              "backLabel": {
+                "en": "All articles",
+                "ar": "كل المقالات"
+              },
+              "ctaTitle": {
+                "en": "Thinking about a move? Ask the author.",
+                "ar": "تفكر في الانتقال؟ اسأل الكاتب."
+              },
+              "cta": {
+                "label": {
+                  "en": "Contact us",
+                  "ar": "تواصل معنا"
+                },
+                "href": "/contact"
+              }
+            }
+          },
+          {
+            "uid": "more",
+            "type": "posts-grid",
+            "data": {
+              "title": {
+                "en": "More to read",
+                "ar": "اقرأ أيضاً"
+              },
+              "show": "four"
+            }
+          },
+          {
+            "uid": "newsletter",
+            "type": "newsletter",
+            "data": {
+              "title": {
+                "en": "Newsletter sign-up",
+                "ar": "اشترك في نشرتنا"
+              },
+              "text": {
+                "en": "One home, one street and one opinion, every month.",
+                "ar": "منزل وشارع ورأي، كل شهر."
+              },
+              "form": "newsletter"
+            }
+          },
+          {
+            "uid": "footer",
+            "type": "broker-footer",
+            "data": {
+              "text": {
+                "en": "Exclusive homes and the neighbourhoods around them, written about honestly since 2008.",
+                "ar": "منازل حصرية والأحياء من حولها، نكتب عنها بصدق منذ 2008."
+              },
+              "firstTitle": {
+                "en": "Explore",
+                "ar": "تصفح"
+              },
+              "first": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "Exclusive homes",
+                      "ar": "منازل حصرية"
+                    },
+                    "href": "/properties"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Neighbourhoods",
+                      "ar": "الأحياء"
+                    },
+                    "href": "/neighbourhoods"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Projects",
+                      "ar": "المشاريع"
+                    },
+                    "href": "/projects"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "The blog",
+                      "ar": "المدونة"
+                    },
+                    "href": "/journal"
+                  }
+                }
+              ],
+              "secondTitle": {
+                "en": "Company",
+                "ar": "الشركة"
+              },
+              "second": [
+                {
+                  "link": {
+                    "label": {
+                      "en": "About us",
+                      "ar": "من نحن"
+                    },
+                    "href": "/about"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "Our agents",
+                      "ar": "وكلاؤنا"
+                    },
+                    "href": "/agents"
+                  }
+                },
+                {
+                  "link": {
+                    "label": {
+                      "en": "List your home",
+                      "ar": "اعرض منزلك"
+                    },
+                    "href": "/contact#message"
+                  }
+                }
+              ],
+              "showContact": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "content": {
+    "properties": [
+      {
+        "property_id": 1,
+        "purpose": "sale",
+        "rent_period": null,
+        "status": "available",
+        "featured": true,
+        "slug": "palm-screen-house",
+        "title": {
+          "en": "The Palm Screen House",
+          "ar": "منزل ستار النخيل"
+        },
+        "description": {
+          "en": "Timber slats and pale stone behind a row of palms planted in 1998. The house is one room deep, so every space has light from two sides.\n\nFive bedrooms, a library and a kitchen that opens to a gravel court.",
+          "ar": "شرائح خشبية وحجر فاتح خلف صف من النخيل زُرع عام 1998. عمق المنزل غرفة واحدة، فيدخل الضوء كل مساحة من جهتين.\n\nخمس غرف نوم ومكتبة ومطبخ ينفتح على فناء من الحصى."
+        },
+        "price_sar": 7850000,
+        "type": "villa",
+        "city": {
+          "en": "Riyadh",
+          "ar": "الرياض"
+        },
+        "district": {
+          "en": "Hittin",
+          "ar": "حطين"
+        },
+        "bedrooms": 5,
+        "bathrooms": 6,
+        "garage": 2,
+        "area_sqm": 540,
+        "land_area_sqm": 625,
+        "features": ["garden", "majlis", "maid_room", "central_ac", "kitchen"],
+        "geo": {
+          "lat": 24.7661,
+          "lng": 46.6021
+        },
+        "agent": "yousef-otaibi",
+        "gallery": [
+          "media/villa-timber.jpg",
+          "media/living-view.jpg",
+          "media/dining-long.jpg",
+          "media/bedroom-warm.jpg"
+        ],
+        "floorplans": ["media/plans/villa.svg"]
+      },
+      {
+        "property_id": 2,
+        "purpose": "sale",
+        "rent_period": null,
+        "status": "available",
+        "featured": true,
+        "slug": "carved-gable-house",
+        "title": {
+          "en": "The Carved House",
+          "ar": "المنزل المنقوش"
+        },
+        "description": {
+          "en": "The upper floor is wrapped in carved timber, a pattern the owner drew from his grandfather’s door.\n\nFour bedrooms, a roof terrace that faces the wadi, and a workshop beside the garage.",
+          "ar": "يلتف حول الدور العلوي خشب منقوش استوحى المالك رسمه من باب جده.\n\nأربع غرف نوم وسطح يواجه الوادي وورشة بجوار المرآب."
+        },
+        "price_sar": 6200000,
+        "type": "villa",
+        "city": {
+          "en": "Diriyah",
+          "ar": "الدرعية"
+        },
+        "district": {
+          "en": "Al Bujairi",
+          "ar": "البجيري"
+        },
+        "bedrooms": 4,
+        "bathrooms": 5,
+        "garage": 2,
+        "area_sqm": 430,
+        "land_area_sqm": 510,
+        "features": ["roof", "garden", "majlis", "annex"],
+        "geo": {
+          "lat": 24.7368,
+          "lng": 46.5744
+        },
+        "agent": "yousef-otaibi",
+        "gallery": [
+          "media/villa-screen.jpg",
+          "media/living-family.jpg",
+          "media/kitchen-oak.jpg",
+          "media/bedroom-plant.jpg"
+        ],
+        "floorplans": ["media/plans/villa.svg"]
+      },
+      {
+        "property_id": 3,
+        "purpose": "sale",
+        "rent_period": null,
+        "status": "available",
+        "featured": true,
+        "slug": "long-lawn-villa",
+        "title": {
+          "en": "Long Lawn Villa",
+          "ar": "فيلا المرج الطويل"
+        },
+        "description": {
+          "en": "A forty-metre lawn, a line of palms and a low white house at the end of it. Few plots in Al Nakheel are still this size.\n\nSix bedrooms, a separate guest wing and a pool hidden behind the hedge.",
+          "ar": "مسطح أخضر بطول أربعين متراً وصف من النخيل ومنزل أبيض منخفض في آخره. قليلة هي الأراضي بهذه المساحة في النخيل.\n\nست غرف نوم وجناح ضيوف مستقل ومسبح خلف السياج النباتي."
+        },
+        "price_sar": 12400000,
+        "type": "villa",
+        "city": {
+          "en": "Riyadh",
+          "ar": "الرياض"
+        },
+        "district": {
+          "en": "Al Nakheel",
+          "ar": "النخيل"
+        },
+        "bedrooms": 6,
+        "bathrooms": 8,
+        "garage": 4,
+        "area_sqm": 760,
+        "land_area_sqm": 1450,
+        "features": ["pool", "garden", "majlis", "annex", "driver_room", "maid_room"],
+        "geo": {
+          "lat": 24.7463,
+          "lng": 46.6512
+        },
+        "agent": "lama-dossari",
+        "gallery": [
+          "media/villa-palms.jpg",
+          "media/living-view.jpg",
+          "media/dining-long.jpg",
+          "media/bedroom-cream.jpg"
+        ],
+        "floorplans": ["media/plans/villa.svg"]
+      },
+      {
+        "property_id": 4,
+        "purpose": "sale",
+        "rent_period": null,
+        "status": "available",
+        "featured": true,
+        "slug": "hanging-garden-house",
+        "title": {
+          "en": "House with the Hanging Garden",
+          "ar": "منزل الحديقة المعلقة"
+        },
+        "description": {
+          "en": "Three floors on a narrow plot, with plants falling from the first-floor terrace to the street.\n\nThe ground floor can be a studio with its own entrance. The family lives above it.",
+          "ar": "ثلاثة أدوار على أرض ضيقة، تتدلى نباتات شرفتها الأولى حتى الشارع.\n\nيصلح الدور الأرضي مرسماً أو مكتباً بمدخل مستقل، وتسكن العائلة فوقه."
+        },
+        "price_sar": 3950000,
+        "type": "townhouse",
+        "city": {
+          "en": "Riyadh",
+          "ar": "الرياض"
+        },
+        "district": {
+          "en": "Al Malqa",
+          "ar": "الملقا"
+        },
+        "bedrooms": 4,
+        "bathrooms": 4,
+        "garage": 1,
+        "area_sqm": 320,
+        "land_area_sqm": 240,
+        "features": ["garden", "balcony", "parking", "central_ac"],
+        "geo": {
+          "lat": 24.8061,
+          "lng": 46.6142
+        },
+        "agent": "lama-dossari",
+        "gallery": [
+          "media/house-green.jpg",
+          "media/kitchen-oak.jpg",
+          "media/living-family.jpg",
+          "media/bedroom-plant.jpg"
+        ],
+        "floorplans": ["media/plans/townhouse.svg"]
+      },
+      {
+        "property_id": 5,
+        "purpose": "sale",
+        "rent_period": null,
+        "status": "available",
+        "featured": true,
+        "slug": "brick-curve-apartment",
+        "title": {
+          "en": "Apartment on the Brick Curve",
+          "ar": "شقة المنحنى الطوبي"
+        },
+        "description": {
+          "en": "A second-floor corner in a brick building with rounded balconies, five minutes on foot from the Jeddah shore.\n\nThree bedrooms, high ceilings and the original terrazzo in the hall.",
+          "ar": "زاوية في الدور الثاني من مبنى طوبي بشرفات مستديرة، على بعد خمس دقائق سيراً من شاطئ جدة.\n\nثلاث غرف نوم وأسقف مرتفعة وأرضية التيرازو الأصلية في البهو."
+        },
+        "price_sar": 2350000,
+        "type": "apartment",
+        "city": {
+          "en": "Jeddah",
+          "ar": "جدة"
+        },
+        "district": {
+          "en": "Ash Shati",
+          "ar": "الشاطئ"
+        },
+        "bedrooms": 3,
+        "bathrooms": 3,
+        "garage": 1,
+        "area_sqm": 194,
+        "features": ["balcony", "elevator", "parking", "kitchen"],
+        "geo": {
+          "lat": 21.5982,
+          "lng": 39.1112
+        },
+        "agent": "huda-zahrani",
+        "gallery": [
+          "media/block-brick.jpg",
+          "media/living-view.jpg",
+          "media/dining-long.jpg",
+          "media/bedroom-cream.jpg"
+        ],
+        "floorplans": ["media/plans/3br.svg"]
+      },
+      {
+        "property_id": 6,
+        "purpose": "sale",
+        "rent_period": null,
+        "status": "reserved",
+        "featured": true,
+        "slug": "garden-terrace-villa",
+        "title": {
+          "en": "Garden Terrace Villa",
+          "ar": "فيلا جلسة الحديقة"
+        },
+        "description": {
+          "en": "The table on the terrace seats twelve, and in winter it is the busiest room of the house.\n\nFive bedrooms and a kitchen garden in the Diplomatic Quarter, beside the wadi path.",
+          "ar": "تتسع طاولة الجلسة الخارجية لاثني عشر شخصاً، وهي في الشتاء أكثر أركان المنزل حياة.\n\nخمس غرف نوم وحديقة للمطبخ في حي السفارات، بجوار ممشى الوادي."
+        },
+        "price_sar": 8900000,
+        "type": "villa",
+        "city": {
+          "en": "Riyadh",
+          "ar": "الرياض"
+        },
+        "district": {
+          "en": "Diplomatic Quarter",
+          "ar": "حي السفارات"
+        },
+        "bedrooms": 5,
+        "bathrooms": 6,
+        "garage": 2,
+        "area_sqm": 580,
+        "land_area_sqm": 900,
+        "features": ["garden", "security", "maid_room", "majlis"],
+        "geo": {
+          "lat": 24.6812,
+          "lng": 46.6224
+        },
+        "agent": "lama-dossari",
+        "gallery": ["media/terrace.jpg", "media/living-family.jpg", "media/kitchen-oak.jpg", "media/bedroom-warm.jpg"],
+        "floorplans": ["media/plans/villa.svg"]
+      },
+      {
+        "property_id": 7,
+        "purpose": "sale",
+        "rent_period": null,
+        "status": "available",
+        "featured": true,
+        "slug": "wadi-timber-cabin",
+        "title": {
+          "en": "Timber House by the Wadi",
+          "ar": "منزل خشبي عند الوادي"
+        },
+        "description": {
+          "en": "A two-bedroom timber house on a green plot, built as a weekend place and now lived in all year.\n\nA well waters the garden. There is permission for a second building.",
+          "ar": "منزل خشبي بغرفتي نوم على أرض خضراء، بُني لعطلات نهاية الأسبوع ويُسكن اليوم طوال العام.\n\nتُسقى الحديقة من بئر، ويوجد تصريح لبناء ثانٍ."
+        },
+        "price_sar": 2900000,
+        "type": "farm",
+        "city": {
+          "en": "Diriyah",
+          "ar": "الدرعية"
+        },
+        "district": {
+          "en": "Wadi Hanifah",
+          "ar": "وادي حنيفة"
+        },
+        "bedrooms": 2,
+        "bathrooms": 2,
+        "garage": 1,
+        "area_sqm": 160,
+        "land_area_sqm": 1800,
+        "features": ["garden", "parking", "annex"],
+        "geo": {
+          "lat": 24.7291,
+          "lng": 46.5692
+        },
+        "agent": "yousef-otaibi",
+        "gallery": ["media/cabin.jpg", "media/terrace.jpg", "media/bedroom-plant.jpg"],
+        "floorplans": ["media/plans/2br.svg"]
+      },
+      {
+        "property_id": 8,
+        "purpose": "rent",
+        "rent_period": "yearly",
+        "status": "available",
+        "featured": true,
+        "slug": "valley-view-apartment",
+        "title": {
+          "en": "Valley View Apartment",
+          "ar": "شقة إطلالة الوادي"
+        },
+        "description": {
+          "en": "A fourth-floor apartment with one long window over Wadi Hanifah. The leather sofa stays with the home.\n\nLet by the year through Ejar, with parking and a storeroom.",
+          "ar": "شقة في الدور الرابع بنافذة طويلة تطل على وادي حنيفة، ويبقى الأثاث الجلدي مع المنزل.\n\nتؤجر سنوياً عبر منصة إيجار، مع موقف ومستودع."
+        },
+        "price_sar": 145000,
+        "type": "apartment",
+        "city": {
+          "en": "Riyadh",
+          "ar": "الرياض"
+        },
+        "district": {
+          "en": "Diplomatic Quarter",
+          "ar": "حي السفارات"
+        },
+        "bedrooms": 2,
+        "bathrooms": 3,
+        "garage": 1,
+        "area_sqm": 168,
+        "features": ["furnished", "elevator", "security", "parking"],
+        "geo": {
+          "lat": 24.6842,
+          "lng": 46.6191
+        },
+        "agent": "sami-rashed",
+        "gallery": ["media/living-view.jpg", "media/kitchen-oak.jpg", "media/bedroom-cream.jpg"],
+        "floorplans": ["media/plans/2br.svg"]
+      },
+      {
+        "property_id": 9,
+        "purpose": "rent",
+        "rent_period": "yearly",
+        "status": "available",
+        "featured": false,
+        "slug": "cream-kitchen-duplex",
+        "title": {
+          "en": "Duplex with a Cream Kitchen",
+          "ar": "دوبلكس المطبخ الكريمي"
+        },
+        "description": {
+          "en": "A family room and kitchen that work as one space, with three bedrooms upstairs and a study under the stairs.\n\nThe street ends at a park, so there is no through traffic.",
+          "ar": "غرفة عائلية ومطبخ يعملان كمساحة واحدة، وثلاث غرف نوم في الأعلى ومكتب تحت الدرج.\n\nينتهي الشارع عند حديقة، فلا تمر به سيارات عابرة."
+        },
+        "price_sar": 190000,
+        "type": "duplex",
+        "city": {
+          "en": "Riyadh",
+          "ar": "الرياض"
+        },
+        "district": {
+          "en": "Al Malqa",
+          "ar": "الملقا"
+        },
+        "bedrooms": 3,
+        "bathrooms": 4,
+        "garage": 2,
+        "area_sqm": 265,
+        "features": ["garden", "kitchen", "central_ac", "parking"],
+        "geo": {
+          "lat": 24.8107,
+          "lng": 46.6098
+        },
+        "agent": "sami-rashed",
+        "gallery": ["media/living-family.jpg", "media/dining-long.jpg", "media/bedroom-warm.jpg"],
+        "floorplans": ["media/plans/3br.svg"]
+      },
+      {
+        "property_id": 10,
+        "purpose": "sale",
+        "rent_period": null,
+        "status": "sold",
+        "featured": false,
+        "slug": "long-table-apartment",
+        "title": {
+          "en": "The Long Table Apartment",
+          "ar": "شقة المائدة الطويلة"
+        },
+        "description": {
+          "en": "Bought by a couple who cook, and planned around a four-metre table. Sold in November.\n\nTwo bedrooms and a balcony that gets the morning sun.",
+          "ar": "اشتراها زوجان يحبان الطبخ، وصُممت حول مائدة بطول أربعة أمتار. بيعت في نوفمبر.\n\nغرفتا نوم وشرفة تصلها شمس الصباح."
+        },
+        "price_sar": 1780000,
+        "type": "apartment",
+        "city": {
+          "en": "Jeddah",
+          "ar": "جدة"
+        },
+        "district": {
+          "en": "Al Rawdah",
+          "ar": "الروضة"
+        },
+        "bedrooms": 2,
+        "bathrooms": 2,
+        "garage": 1,
+        "area_sqm": 142,
+        "features": ["balcony", "elevator", "kitchen"],
+        "geo": {
+          "lat": 21.5642,
+          "lng": 39.1553
+        },
+        "agent": "huda-zahrani",
+        "gallery": ["media/dining-long.jpg", "media/kitchen-oak.jpg", "media/bedroom-plant.jpg"],
+        "floorplans": ["media/plans/2br.svg"]
+      }
+    ],
+    "projects": [
+      {
+        "slug": "the-olive-courts",
+        "name": {
+          "en": "The Olive Courts",
+          "ar": "أفنية الزيتون"
+        },
+        "summary": {
+          "en": "Villas and townhouses around three planted courts in Diriyah.",
+          "ar": "فلل وتاون هاوس حول ثلاثة أفنية مزروعة في الدرعية."
+        },
+        "description": {
+          "en": "Forty olive trees were moved here before the first wall went up. The homes stand around them in three courts, with cars kept at the edge.\n\nMud-coloured render, deep windows and roof terraces follow the old town nearby.",
+          "ar": "نُقلت أربعون شجرة زيتون إلى الموقع قبل بناء أول جدار، وتلتف المنازل حولها في ثلاثة أفنية وتبقى السيارات عند الأطراف.\n\nلون الطين والنوافذ العميقة والأسطح مستوحاة من البلدة القديمة المجاورة."
+        },
+        "status": "under-construction",
+        "city": {
+          "en": "Diriyah",
+          "ar": "الدرعية"
+        },
+        "district": {
+          "en": "Al Bujairi",
+          "ar": "البجيري"
+        },
+        "geo": {
+          "lat": 24.7382,
+          "lng": 46.5767
+        },
+        "handover": "2027-Q2",
+        "amenities": ["security", "mosque", "parking"],
+        "cover": "media/villa-screen.jpg",
+        "gallery": ["media/terrace.jpg", "media/living-family.jpg", "media/kitchen-oak.jpg", "media/bedroom-warm.jpg"],
+        "unitTypes": [
+          {
+            "id": "townhouse",
+            "label": {
+              "en": "Townhouse",
+              "ar": "تاون هاوس"
+            },
+            "bedrooms": 4,
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "villa",
+            "label": {
+              "en": "Villa",
+              "ar": "فيلا"
+            },
+            "bedrooms": 5,
+            "floorplan": "media/plans/villa.svg"
+          }
+        ],
+        "units": [
+          {
+            "id": "OC-101",
+            "type": "townhouse",
+            "floor": 1,
+            "area_sqm": 285,
+            "price_sar": 3565000,
+            "status": "available",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "OC-102",
+            "type": "villa",
+            "floor": 1,
+            "area_sqm": 421,
+            "price_sar": 5265000,
+            "status": "available",
+            "floorplan": "media/plans/villa.svg"
+          },
+          {
+            "id": "OC-201",
+            "type": "townhouse",
+            "floor": 2,
+            "area_sqm": 277,
+            "price_sar": 3515000,
+            "status": "available",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "OC-202",
+            "type": "villa",
+            "floor": 2,
+            "area_sqm": 419,
+            "price_sar": 5315000,
+            "status": "sold",
+            "floorplan": "media/plans/villa.svg"
+          },
+          {
+            "id": "OC-301",
+            "type": "townhouse",
+            "floor": 3,
+            "area_sqm": 281,
+            "price_sar": 3620000,
+            "status": "reserved",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "OC-302",
+            "type": "villa",
+            "floor": 3,
+            "area_sqm": 427,
+            "price_sar": 5500000,
+            "status": "available",
+            "floorplan": "media/plans/villa.svg"
+          },
+          {
+            "id": "OC-401",
+            "type": "townhouse",
+            "floor": 4,
+            "area_sqm": 283,
+            "price_sar": 3695000,
+            "status": "sold",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "OC-402",
+            "type": "villa",
+            "floor": 4,
+            "area_sqm": 424,
+            "price_sar": 5540000,
+            "status": "reserved",
+            "floorplan": "media/plans/villa.svg"
+          },
+          {
+            "id": "OC-501",
+            "type": "townhouse",
+            "floor": 5,
+            "area_sqm": 279,
+            "price_sar": 3695000,
+            "status": "available",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "OC-502",
+            "type": "villa",
+            "floor": 5,
+            "area_sqm": 427,
+            "price_sar": 5660000,
+            "status": "sold",
+            "floorplan": "media/plans/villa.svg"
+          },
+          {
+            "id": "OC-601",
+            "type": "townhouse",
+            "floor": 6,
+            "area_sqm": 286,
+            "price_sar": 3845000,
+            "status": "available",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "OC-602",
+            "type": "villa",
+            "floor": 6,
+            "area_sqm": 422,
+            "price_sar": 5670000,
+            "status": "sold",
+            "floorplan": "media/plans/villa.svg"
+          },
+          {
+            "id": "OC-701",
+            "type": "townhouse",
+            "floor": 7,
+            "area_sqm": 277,
+            "price_sar": 3775000,
+            "status": "sold",
+            "floorplan": "media/plans/townhouse.svg"
+          },
+          {
+            "id": "OC-702",
+            "type": "villa",
+            "floor": 7,
+            "area_sqm": 424,
+            "price_sar": 5775000,
+            "status": "available",
+            "floorplan": "media/plans/villa.svg"
+          }
+        ],
+        "paymentPlans": [
+          {
+            "name": {
+              "en": "10 / 50 / 40",
+              "ar": "10 / 50 / 40"
+            },
+            "milestones": [
+              {
+                "label": {
+                  "en": "On booking",
+                  "ar": "عند الحجز"
+                },
+                "percent": 10
+              },
+              {
+                "label": {
+                  "en": "Structure complete",
+                  "ar": "اكتمال الهيكل"
+                },
+                "percent": 25
+              },
+              {
+                "label": {
+                  "en": "Facade complete",
+                  "ar": "اكتمال الواجهات"
+                },
+                "percent": 25
+              },
+              {
+                "label": {
+                  "en": "On handover",
+                  "ar": "عند التسليم"
+                },
+                "percent": 40
+              }
+            ]
+          },
+          {
+            "name": {
+              "en": "Post-handover 30 / 70",
+              "ar": "بعد التسليم 30 / 70"
+            },
+            "milestones": [
+              {
+                "label": {
+                  "en": "On booking",
+                  "ar": "عند الحجز"
+                },
+                "percent": 10
+              },
+              {
+                "label": {
+                  "en": "During construction",
+                  "ar": "أثناء البناء"
+                },
+                "percent": 20
+              },
+              {
+                "label": {
+                  "en": "On handover",
+                  "ar": "عند التسليم"
+                },
+                "percent": 30
+              },
+              {
+                "label": {
+                  "en": "12 months after handover",
+                  "ar": "بعد 12 شهراً من التسليم"
+                },
+                "percent": 40
+              }
+            ]
+          }
+        ],
+        "progress": []
+      },
+      {
+        "slug": "brick-row",
+        "name": {
+          "en": "Brick Row",
+          "ar": "صف الطوب"
+        },
+        "summary": {
+          "en": "A small brick building of one- to three-bedroom homes by the sea.",
+          "ar": "مبنى طوبي صغير بشقق من غرفة إلى ثلاث غرف نوم قرب البحر."
+        },
+        "description": {
+          "en": "Eighteen apartments on six floors, a short walk from the Jeddah shore. The rounded balconies keep the sun off the glass.\n\nThe ground floor will hold a bakery and a small courtyard for residents.",
+          "ar": "ثماني عشرة شقة في ستة أدوار على مسافة قصيرة من شاطئ جدة. تحجب الشرفات المستديرة الشمس عن الزجاج.\n\nيضم الدور الأرضي مخبزاً وفناء صغيراً للسكان."
+        },
+        "status": "off-plan",
+        "city": {
+          "en": "Jeddah",
+          "ar": "جدة"
+        },
+        "district": {
+          "en": "Ash Shati",
+          "ar": "الشاطئ"
+        },
+        "geo": {
+          "lat": 21.5991,
+          "lng": 39.1124
+        },
+        "handover": "2028-Q1",
+        "amenities": ["parking", "security", "concierge"],
+        "cover": "media/block-brick.jpg",
+        "gallery": [
+          "media/jeddah-shore.jpg",
+          "media/dining-long.jpg",
+          "media/living-view.jpg",
+          "media/bedroom-cream.jpg"
+        ],
+        "unitTypes": [
+          {
+            "id": "1br",
+            "label": {
+              "en": "One-bedroom apartment",
+              "ar": "شقة بغرفة نوم"
+            },
+            "bedrooms": 1,
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "2br",
+            "label": {
+              "en": "Two-bedroom apartment",
+              "ar": "شقة بغرفتي نوم"
+            },
+            "bedrooms": 2,
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "3br",
+            "label": {
+              "en": "Three-bedroom apartment",
+              "ar": "شقة بثلاث غرف نوم"
+            },
+            "bedrooms": 3,
+            "floorplan": "media/plans/3br.svg"
+          }
+        ],
+        "units": [
+          {
+            "id": "BR-101",
+            "type": "1br",
+            "floor": 1,
+            "area_sqm": 89,
+            "price_sar": 1050000,
+            "status": "available",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "BR-102",
+            "type": "2br",
+            "floor": 1,
+            "area_sqm": 127,
+            "price_sar": 1500000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "BR-103",
+            "type": "3br",
+            "floor": 1,
+            "area_sqm": 178,
+            "price_sar": 2100000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "BR-201",
+            "type": "1br",
+            "floor": 2,
+            "area_sqm": 83,
+            "price_sar": 995000,
+            "status": "available",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "BR-202",
+            "type": "2br",
+            "floor": 2,
+            "area_sqm": 133,
+            "price_sar": 1595000,
+            "status": "sold",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "BR-203",
+            "type": "3br",
+            "floor": 2,
+            "area_sqm": 186,
+            "price_sar": 2230000,
+            "status": "sold",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "BR-301",
+            "type": "1br",
+            "floor": 3,
+            "area_sqm": 85,
+            "price_sar": 1035000,
+            "status": "available",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "BR-302",
+            "type": "2br",
+            "floor": 3,
+            "area_sqm": 133,
+            "price_sar": 1615000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "BR-303",
+            "type": "3br",
+            "floor": 3,
+            "area_sqm": 185,
+            "price_sar": 2250000,
+            "status": "reserved",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "BR-401",
+            "type": "1br",
+            "floor": 4,
+            "area_sqm": 83,
+            "price_sar": 1025000,
+            "status": "reserved",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "BR-402",
+            "type": "2br",
+            "floor": 4,
+            "area_sqm": 131,
+            "price_sar": 1615000,
+            "status": "reserved",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "BR-403",
+            "type": "3br",
+            "floor": 4,
+            "area_sqm": 182,
+            "price_sar": 2245000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "BR-501",
+            "type": "1br",
+            "floor": 5,
+            "area_sqm": 91,
+            "price_sar": 1140000,
+            "status": "available",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "BR-502",
+            "type": "2br",
+            "floor": 5,
+            "area_sqm": 127,
+            "price_sar": 1590000,
+            "status": "available",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "BR-503",
+            "type": "3br",
+            "floor": 5,
+            "area_sqm": 178,
+            "price_sar": 2225000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          },
+          {
+            "id": "BR-601",
+            "type": "1br",
+            "floor": 6,
+            "area_sqm": 85,
+            "price_sar": 1080000,
+            "status": "sold",
+            "floorplan": "media/plans/1br.svg"
+          },
+          {
+            "id": "BR-602",
+            "type": "2br",
+            "floor": 6,
+            "area_sqm": 130,
+            "price_sar": 1650000,
+            "status": "reserved",
+            "floorplan": "media/plans/2br.svg"
+          },
+          {
+            "id": "BR-603",
+            "type": "3br",
+            "floor": 6,
+            "area_sqm": 181,
+            "price_sar": 2295000,
+            "status": "available",
+            "floorplan": "media/plans/3br.svg"
+          }
+        ],
+        "paymentPlans": [
+          {
+            "name": {
+              "en": "10 / 50 / 40",
+              "ar": "10 / 50 / 40"
+            },
+            "milestones": [
+              {
+                "label": {
+                  "en": "On booking",
+                  "ar": "عند الحجز"
+                },
+                "percent": 10
+              },
+              {
+                "label": {
+                  "en": "Structure complete",
+                  "ar": "اكتمال الهيكل"
+                },
+                "percent": 25
+              },
+              {
+                "label": {
+                  "en": "Facade complete",
+                  "ar": "اكتمال الواجهات"
+                },
+                "percent": 25
+              },
+              {
+                "label": {
+                  "en": "On handover",
+                  "ar": "عند التسليم"
+                },
+                "percent": 40
+              }
+            ]
+          },
+          {
+            "name": {
+              "en": "Post-handover 30 / 70",
+              "ar": "بعد التسليم 30 / 70"
+            },
+            "milestones": [
+              {
+                "label": {
+                  "en": "On booking",
+                  "ar": "عند الحجز"
+                },
+                "percent": 10
+              },
+              {
+                "label": {
+                  "en": "During construction",
+                  "ar": "أثناء البناء"
+                },
+                "percent": 20
+              },
+              {
+                "label": {
+                  "en": "On handover",
+                  "ar": "عند التسليم"
+                },
+                "percent": 30
+              },
+              {
+                "label": {
+                  "en": "12 months after handover",
+                  "ar": "بعد 12 شهراً من التسليم"
+                },
+                "percent": 40
+              }
+            ]
+          }
+        ],
+        "progress": []
+      }
+    ],
+    "agents": [
+      {
+        "slug": "yousef-otaibi",
+        "name": {
+          "en": "Yousef Al Otaibi",
+          "ar": "يوسف العتيبي"
+        },
+        "role": {
+          "en": "Founder",
+          "ar": "المؤسس"
+        },
+        "region": {
+          "en": "Riyadh",
+          "ar": "الرياض"
+        },
+        "bio": {
+          "en": "Yousef edited an architecture magazine before he sold his first house. He still writes the text of every exclusive himself.\n\nHe takes on twelve homes a year, all in west Riyadh and Diriyah.",
+          "ar": "كان يوسف محرراً في مجلة معمارية قبل أن يبيع أول منزل، وما زال يكتب بنفسه نص كل عقار حصري.\n\nيتولى اثني عشر منزلاً في السنة، كلها في غرب الرياض والدرعية."
+        },
+        "fal": "1200000201",
+        "languages": {
+          "en": "Arabic, English",
+          "ar": "العربية والإنجليزية"
+        },
+        "email": "yousef@olivelane.example",
+        "years": 18,
+        "closed_sar": 640000000,
+        "response_minutes": 45,
+        "photo": "media/team-1.jpg",
+        "phone": "+966500000010",
+        "whatsapp": "+966500000010"
+      },
+      {
+        "slug": "lama-dossari",
+        "name": {
+          "en": "Lama Al Dossari",
+          "ar": "لمى الدوسري"
+        },
+        "role": {
+          "en": "Gardens and villas",
+          "ar": "الحدائق والفلل"
+        },
+        "region": {
+          "en": "Riyadh",
+          "ar": "الرياض"
+        },
+        "bio": {
+          "en": "Lama trained as a landscape architect. She can tell you which trees on a plot will survive the summer and what a new garden costs.\n\nShe works in Al Nakheel, Al Malqa and the Diplomatic Quarter.",
+          "ar": "درست لمى هندسة الحدائق، وتستطيع أن تخبرك أي أشجار الأرض ستصمد في الصيف وكم تكلف حديقة جديدة.\n\nتعمل في النخيل والملقا وحي السفارات."
+        },
+        "fal": "1200000202",
+        "languages": {
+          "en": "Arabic, English, Italian",
+          "ar": "العربية والإنجليزية والإيطالية"
+        },
+        "email": "lama@olivelane.example",
+        "years": 9,
+        "closed_sar": 210000000,
+        "response_minutes": 30,
+        "photo": "media/team-2.jpg",
+        "phone": "+966500000011",
+        "whatsapp": "+966500000011"
+      },
+      {
+        "slug": "sami-rashed",
+        "name": {
+          "en": "Sami Al Rashed",
+          "ar": "سامي الراشد"
+        },
+        "role": {
+          "en": "Apartments",
+          "ar": "الشقق"
+        },
+        "region": {
+          "en": "Riyadh",
+          "ar": "الرياض"
+        },
+        "bio": {
+          "en": "Sami knows the small apartment buildings that never appear on the portals. Owners call him first.\n\nHe also looks after yearly lets for clients who live abroad.",
+          "ar": "يعرف سامي المباني السكنية الصغيرة التي لا تظهر في المنصات، ويتصل به الملاك أولاً.\n\nويدير كذلك التأجير السنوي لعملاء يقيمون خارج المملكة."
+        },
+        "fal": "1200000203",
+        "languages": {
+          "en": "Arabic, English",
+          "ar": "العربية والإنجليزية"
+        },
+        "email": "sami@olivelane.example",
+        "years": 7,
+        "closed_sar": 120000000,
+        "response_minutes": 20,
+        "photo": "media/team-3.jpg",
+        "phone": "+966500000012",
+        "whatsapp": "+966500000012"
+      },
+      {
+        "slug": "huda-zahrani",
+        "name": {
+          "en": "Huda Al Zahrani",
+          "ar": "هدى الزهراني"
+        },
+        "role": {
+          "en": "Jeddah",
+          "ar": "جدة"
+        },
+        "region": {
+          "en": "Jeddah",
+          "ar": "جدة"
+        },
+        "bio": {
+          "en": "Huda sells homes along the Jeddah coast and in the older districts behind it.\n\nShe keeps a notebook on every street: the wind, the noise at school time, and who bakes the best bread.",
+          "ar": "تبيع هدى المنازل على ساحل جدة وفي الأحياء الأقدم خلفه.\n\nوتحتفظ بدفتر عن كل شارع: الهواء، والضجيج وقت المدارس، وأفضل مخبز فيه."
+        },
+        "fal": "1200000204",
+        "languages": {
+          "en": "Arabic, English",
+          "ar": "العربية والإنجليزية"
+        },
+        "email": "huda@olivelane.example",
+        "years": 11,
+        "closed_sar": 265000000,
+        "response_minutes": 30,
+        "photo": "media/team-4.jpg",
+        "phone": "+966500000013",
+        "whatsapp": "+966500000013"
+      }
+    ],
+    "insights": [
+      {
+        "slug": "reading-a-floor-plan",
+        "date": "2026-12-08",
+        "category": {
+          "en": "Buying",
+          "ar": "الشراء"
+        },
+        "image": "media/dining-long.jpg",
+        "author": {
+          "en": "Yousef Al Otaibi",
+          "ar": "يوسف العتيبي"
+        },
+        "title": {
+          "en": "How to read a floor plan in five minutes",
+          "ar": "كيف تقرأ مخطط المنزل في خمس دقائق"
+        },
+        "excerpt": {
+          "en": "Start with the front door, then follow the morning.",
+          "ar": "ابدأ من الباب الرئيسي ثم اتبع خطوات الصباح."
+        },
+        "body": {
+          "en": "Put a finger on the front door and walk in. Where do guests go, and what do they see on the way? In a good plan the majlis is close to the door and the family rooms are out of sight.\n\nNext, follow a school morning. Count the steps from the bedrooms to the bathrooms, then to the kitchen and the car. If two people must pass in a corridor less than a metre wide, you will notice it every day.\n\nLast, find north. West-facing glass without shade is the most expensive thing on a Riyadh plan. Ask what covers it.",
+          "ar": "ضع إصبعك على الباب الرئيسي وادخل. إلى أين يتجه الضيوف وماذا يرون في طريقهم؟ في المخطط الجيد يكون المجلس قريباً من الباب وتبقى غرف العائلة بعيدة عن النظر.\n\nثم اتبع صباح يوم دراسي. عُدّ الخطوات من غرف النوم إلى دورات المياه ثم المطبخ فالسيارة. إذا كان على شخصين المرور في ممر أضيق من متر، فستلاحظ ذلك كل يوم.\n\nوأخيراً حدد الشمال. الزجاج المواجه للغرب دون تظليل هو أغلى ما في مخطط بالرياض، فاسأل عما يظلله."
+        }
+      },
+      {
+        "slug": "palms-worth-keeping",
+        "date": "2026-11-21",
+        "category": {
+          "en": "Gardens",
+          "ar": "الحدائق"
+        },
+        "image": "media/villa-palms.jpg",
+        "author": {
+          "en": "Lama Al Dossari",
+          "ar": "لمى الدوسري"
+        },
+        "title": {
+          "en": "Old palms are worth keeping",
+          "ar": "النخيل المعمّر يستحق البقاء"
+        },
+        "excerpt": {
+          "en": "What a mature tree adds to a home, and what it costs to move one.",
+          "ar": "ماذا تضيف الشجرة المعمّرة إلى المنزل وكم يكلف نقلها."
+        },
+        "body": {
+          "en": "A palm of twenty years shades a west wall better than any film on the glass. It also takes a crane, a good contractor and two summers of care to replace.\n\nBefore you buy a plot with trees, ask who waters them and from where. A drip line on a timer is cheap. A dead row of palms is not.\n\nIf you plan to build, mark the trees on the first sketch. Architects who meet them late tend to remove them.",
+          "ar": "نخلة عمرها عشرون عاماً تظلل الجدار الغربي أفضل من أي عازل على الزجاج، واستبدالها يحتاج إلى رافعة ومقاول جيد وعناية صيفين.\n\nقبل شراء أرض فيها أشجار، اسأل من يسقيها ومن أين. الري بالتنقيط مع مؤقت رخيص، أما صف من النخيل الميت فليس كذلك.\n\nوإن كنت تنوي البناء فحدد الأشجار في أول رسم، فالمعماري الذي يعرف بها متأخراً يميل إلى إزالتها."
+        }
+      },
+      {
+        "slug": "a-day-in-the-quarter",
+        "date": "2026-11-02",
+        "category": {
+          "en": "Neighbourhoods",
+          "ar": "الأحياء"
+        },
+        "image": "media/terrace.jpg",
+        "author": {
+          "en": "Lama Al Dossari",
+          "ar": "لمى الدوسري"
+        },
+        "title": {
+          "en": "A day in the Diplomatic Quarter",
+          "ar": "يوم في حي السفارات"
+        },
+        "excerpt": {
+          "en": "Early runners, late dinners and the quietest streets in the city.",
+          "ar": "عدّاؤون مبكرون وعشاء متأخر وأهدأ شوارع المدينة."
+        },
+        "body": {
+          "en": "By six the wadi path already has its regulars. The gates mean a slower drive in, and also streets where children still cycle.\n\nHomes here change hands rarely. Most were built in the eighties, with thick walls and gardens larger than you expect. Budget for new pipes.\n\nIn the evening the cafés around the square fill up. If you like to hear your neighbours, live near it. If not, choose the edge that faces the valley.",
+          "ar": "في السادسة صباحاً يكون رواد ممشى الوادي قد بدؤوا. البوابات تبطئ الدخول، لكنها تبقي الشوارع آمنة لدراجات الأطفال.\n\nنادراً ما تتبدل ملكية المنازل هنا. بُني معظمها في الثمانينيات بجدران سميكة وحدائق أكبر مما تتوقع، فضع في ميزانيتك تجديد الأنابيب.\n\nوفي المساء تمتلئ المقاهي حول الساحة. إن كنت تحب سماع جيرانك فاسكن قربها، وإلا فاختر الجهة المطلة على الوادي."
+        }
+      },
+      {
+        "slug": "what-exclusive-means",
+        "date": "2026-10-15",
+        "category": {
+          "en": "Selling",
+          "ar": "البيع"
+        },
+        "image": "media/meeting.jpg",
+        "author": {
+          "en": "Yousef Al Otaibi",
+          "ar": "يوسف العتيبي"
+        },
+        "title": {
+          "en": "What “exclusive” should mean",
+          "ar": "ماذا يجب أن تعني كلمة «حصري»"
+        },
+        "excerpt": {
+          "en": "One agent, one price, and a report every Sunday.",
+          "ar": "وكيل واحد وسعر واحد وتقرير كل أحد."
+        },
+        "body": {
+          "en": "A home with five agents gets five prices. Buyers see that and wait. An exclusive only makes sense if the agent does more in return.\n\nAsk for three things in writing: who takes the photographs, how many viewings they expect in the first month, and when they will tell you the price is wrong.\n\nWe send owners a report every Sunday with the names, the dates and the honest remarks. Some weeks it is short.",
+          "ar": "المنزل الذي يعرضه خمسة وسطاء يصبح له خمسة أسعار، ويرى المشترون ذلك فينتظرون. لا معنى للحصرية إلا إذا قدم الوكيل المزيد مقابلها.\n\nاطلب ثلاثة أمور مكتوبة: من يصور المنزل، وكم معاينة يتوقع في الشهر الأول، ومتى سيخبرك بأن السعر غير مناسب.\n\nنرسل للملاك تقريراً كل أحد بالأسماء والمواعيد والملاحظات الصريحة، ويكون قصيراً في بعض الأسابيع."
+        }
+      },
+      {
+        "slug": "renting-out-from-abroad",
+        "date": "2026-09-28",
+        "category": {
+          "en": "Renting",
+          "ar": "الإيجار"
+        },
+        "image": "media/studio.jpg",
+        "author": {
+          "en": "Sami Al Rashed",
+          "ar": "سامي الراشد"
+        },
+        "title": {
+          "en": "Letting your home while you live abroad",
+          "ar": "تأجير منزلك وأنت خارج المملكة"
+        },
+        "excerpt": {
+          "en": "The paperwork, the keys and the call at midnight.",
+          "ar": "المعاملات والمفاتيح والاتصال في منتصف الليل."
+        },
+        "body": {
+          "en": "Register the lease on Ejar and the rent becomes simple to collect and simple to prove. Your representative can do it with a power of attorney.\n\nLeave two sets of keys and a folder: meters, warranties, and the name of a plumber who answers.\n\nAgree in advance how much your agent may spend on a repair without asking. A small limit prevents most of the calls at midnight.",
+          "ar": "وثّق العقد في منصة إيجار ليصبح تحصيل الإيجار وإثباته سهلين، ويستطيع وكيلك الشرعي إتمام ذلك.\n\nاترك نسختين من المفاتيح وملفاً يضم العدادات والضمانات ورقم سباك يرد على الهاتف.\n\nاتفق مسبقاً على المبلغ الذي يحق لوكيلك صرفه على الإصلاح دون الرجوع إليك، فحد بسيط يغنيك عن معظم اتصالات منتصف الليل."
+        }
+      }
+    ]
+  }
+}

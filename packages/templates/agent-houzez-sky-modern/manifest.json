@@ -1,0 +1,321 @@
+{
+  "$schema": "../../schema/json-schema/template-manifest.schema.json",
+  "id": "agent-houzez-sky-modern",
+  "version": "1.0.0",
+  "category": "agent",
+  "name": {
+    "en": "Sky Modern",
+    "ar": "سكاي مودرن"
+  },
+  "description": {
+    "en": "Coastal living for a modern brokerage: a seaside hero with a floating tabbed search, trust badges, a property carousel, a floating performance card and counters, in cyan, sky blue and ocean navy. EN/AR.",
+    "ar": "حياة ساحلية لشركة وساطة عصرية: واجهة بحرية مع بحث عائم بتبويبات، وشارات ثقة، وشريط عقارات، وبطاقة أداء عائمة وعدادات، بالسماوي والأزرق والكحلي البحري. عربي وإنجليزي."
+  },
+  "tokens": {
+    "colors": {
+      "primary": "#006E9C",
+      "surface": "#FFFFFF",
+      "text": "#0A192F",
+      "accent": "#00A4E4",
+      "navy": "#0E243A",
+      "cyan": "#00B4D8"
+    },
+    "fonts": {
+      "en": {
+        "heading": "DM Sans",
+        "body": "DM Sans"
+      },
+      "ar": {
+        "heading": "Tajawal",
+        "body": "Tajawal"
+      }
+    },
+    "radius": "lg",
+    "motion": "full"
+  },
+  "pages": ["home", "listings", "property", "projects", "project", "agents", "agent", "about", "contact"],
+  "use": [
+    "page-hero",
+    "listings-grid",
+    "property-hero",
+    "property-details",
+    "mortgage",
+    "projects-grid",
+    "project-hero",
+    "project-overview",
+    "project-gallery",
+    "unit-types",
+    "payment-plan",
+    "lead-form",
+    "contact-details",
+    "cta-banner",
+    "stats",
+    "faq",
+    "about-split",
+    "agents-grid",
+    "agent-profile",
+    "feature-cards",
+    "form-band",
+    "photo-tiles",
+    "listings-slider",
+    "review-cards",
+    "broker-footer"
+  ],
+  "sections": [
+    {
+      "type": "sm-hero",
+      "label": {
+        "en": "Coastal hero",
+        "ar": "واجهة ساحلية"
+      },
+      "description": {
+        "en": "A seaside photo with a bold headline, one phrase of it in cyan, and a floating search with tabs.",
+        "ar": "صورة بحرية مع عنوان عريض وعبارة منه بالسماوي وبحث عائم بتبويبات."
+      },
+      "pages": ["home"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Pill",
+            "ar": "الشارة"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 100,
+          "required": true
+        },
+        "highlight": {
+          "kind": "text",
+          "label": {
+            "en": "Coloured phrase",
+            "ar": "العبارة الملونة"
+          },
+          "max": 60
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "max": 300,
+          "multiline": true
+        },
+        "image": {
+          "kind": "image",
+          "label": {
+            "en": "Photo",
+            "ar": "الصورة"
+          },
+          "required": true
+        },
+        "imageAlt": {
+          "kind": "text",
+          "label": {
+            "en": "Photo description (for screen readers)",
+            "ar": "وصف الصورة (لقارئات الشاشة)"
+          },
+          "max": 160
+        },
+        "search": {
+          "kind": "toggle",
+          "label": {
+            "en": "Show the search",
+            "ar": "إظهار البحث"
+          }
+        },
+        "searchTabs": {
+          "kind": "toggle",
+          "label": {
+            "en": "Search: buy / rent tabs",
+            "ar": "البحث: تبويبات الشراء والإيجار"
+          }
+        },
+        "searchKeyword": {
+          "kind": "toggle",
+          "label": {
+            "en": "Search: keyword",
+            "ar": "البحث: كلمة مفتاحية"
+          }
+        },
+        "searchType": {
+          "kind": "toggle",
+          "label": {
+            "en": "Search: property type",
+            "ar": "البحث: نوع العقار"
+          }
+        },
+        "searchCity": {
+          "kind": "toggle",
+          "label": {
+            "en": "Search: city",
+            "ar": "البحث: المدينة"
+          }
+        },
+        "searchBeds": {
+          "kind": "toggle",
+          "label": {
+            "en": "Search: bedrooms",
+            "ar": "البحث: غرف النوم"
+          }
+        },
+        "searchBaths": {
+          "kind": "toggle",
+          "label": {
+            "en": "Search: bathrooms",
+            "ar": "البحث: دورات المياه"
+          }
+        },
+        "searchPrice": {
+          "kind": "toggle",
+          "label": {
+            "en": "Search: maximum price",
+            "ar": "البحث: الحد الأعلى للسعر"
+          }
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "Live where the city",
+          "ar": "عِش حيث تلتقي المدينة"
+        },
+        "highlight": {
+          "en": "meets the sea",
+          "ar": "بالبحر"
+        },
+        "search": true,
+        "searchTabs": true,
+        "searchKeyword": true,
+        "searchType": true,
+        "searchCity": true,
+        "searchBeds": true,
+        "searchBaths": false,
+        "searchPrice": true
+      }
+    },
+    {
+      "type": "sm-about",
+      "label": {
+        "en": "About with a figure card",
+        "ar": "نبذة مع بطاقة رقم"
+      },
+      "description": {
+        "en": "Text with a checklist beside a photo; a small card with one key figure floats over the photo.",
+        "ar": "نص مع قائمة نقاط بجانب صورة، وبطاقة صغيرة برقم رئيسي تطفو فوقها."
+      },
+      "pages": ["home", "about", "agents"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Pill",
+            "ar": "الشارة"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 120,
+          "required": true
+        },
+        "text": {
+          "kind": "text",
+          "label": {
+            "en": "Text",
+            "ar": "النص"
+          },
+          "max": 500,
+          "multiline": true
+        },
+        "points": {
+          "kind": "list",
+          "label": {
+            "en": "Points",
+            "ar": "النقاط"
+          },
+          "itemLabel": {
+            "en": "Point",
+            "ar": "نقطة"
+          },
+          "max": 6,
+          "item": {
+            "text": {
+              "kind": "text",
+              "label": {
+                "en": "Text",
+                "ar": "النص"
+              },
+              "max": 120,
+              "required": true
+            }
+          }
+        },
+        "cta": {
+          "kind": "link",
+          "label": {
+            "en": "Button",
+            "ar": "الزر"
+          }
+        },
+        "image": {
+          "kind": "image",
+          "label": {
+            "en": "Photo",
+            "ar": "الصورة"
+          },
+          "required": true
+        },
+        "imageAlt": {
+          "kind": "text",
+          "label": {
+            "en": "Photo description (for screen readers)",
+            "ar": "وصف الصورة (لقارئات الشاشة)"
+          },
+          "max": 160
+        },
+        "figure": {
+          "kind": "number",
+          "label": {
+            "en": "Figure",
+            "ar": "الرقم"
+          },
+          "min": 0
+        },
+        "figureSuffix": {
+          "kind": "text",
+          "label": {
+            "en": "After the figure",
+            "ar": "بعد الرقم"
+          },
+          "max": 4,
+          "localized": false
+        },
+        "figureLabel": {
+          "kind": "text",
+          "label": {
+            "en": "What it counts",
+            "ar": "ما يعنيه الرقم"
+          },
+          "max": 80
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "Local people, coast to coast",
+          "ar": "أهل المكان، من ساحل إلى ساحل"
+        }
+      }
+    }
+  ]
+}

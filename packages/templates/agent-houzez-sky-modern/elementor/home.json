@@ -1,0 +1,637 @@
+{
+  "version": "0.4",
+  "title": "Sky Modern - home",
+  "type": "page",
+  "page_settings": [],
+  "content": [
+    {
+      "id": "dbcaded",
+      "elType": "section",
+      "isInner": false,
+      "settings": {
+        "layout": "full_width",
+        "gap": "no"
+      },
+      "elements": [
+        {
+          "id": "580134d",
+          "elType": "column",
+          "isInner": false,
+          "settings": {
+            "_column_size": 100
+          },
+          "elements": [
+            {
+              "id": "25dba3d",
+              "elType": "widget",
+              "widgetType": "dsb-sm-hero",
+              "settings": {
+                "eyebrow__en": "Homes on the Red Sea and the Gulf",
+                "eyebrow__ar": "منازل على البحر الأحمر والخليج",
+                "title__en": "Live where the city",
+                "title__ar": "عِش حيث تلتقي المدينة",
+                "highlight__en": "meets the sea",
+                "highlight__ar": "بالبحر",
+                "intro__en": "Villas, apartments and beach houses, chosen by agents who live on the same coast.",
+                "intro__ar": "فلل وشقق ومنازل شاطئية يختارها وكلاء يسكنون الساحل نفسه.",
+                "image": {
+                  "id": "",
+                  "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-sky-modern/demo/media/hero.jpg"
+                },
+                "imageAlt__en": "Long pool and white pavilion facing a turquoise sea",
+                "imageAlt__ar": "مسبح طويل وجناح أبيض أمام بحر فيروزي",
+                "search": "yes",
+                "searchTabs": "yes",
+                "searchKeyword": "yes",
+                "searchType": "yes",
+                "searchCity": "yes",
+                "searchBeds": "yes",
+                "searchBaths": "",
+                "searchPrice": "yes",
+                "dsb_uid": "hero",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "e3fb8c9",
+              "elType": "widget",
+              "widgetType": "dsb-feature-cards",
+              "settings": {
+                "eyebrow__en": "",
+                "eyebrow__ar": "",
+                "title__en": "",
+                "title__ar": "",
+                "intro__en": "",
+                "intro__ar": "",
+                "layout": "strip",
+                "columns": "four",
+                "cta__label__en": "",
+                "cta__label__ar": "",
+                "cta__href": "",
+                "items": [
+                  {
+                    "_id": "02a9904",
+                    "icon": "shield",
+                    "title__en": "Licensed by REGA",
+                    "title__ar": "مرخصون من الهيئة",
+                    "text__en": "Every agent, every listing",
+                    "text__ar": "كل وكيل وكل إعلان",
+                    "link__label__en": "",
+                    "link__label__ar": "",
+                    "link__href": ""
+                  },
+                  {
+                    "_id": "ccca8ca",
+                    "icon": "handshake",
+                    "title__en": "No hidden fees",
+                    "title__ar": "دون رسوم خفية",
+                    "text__en": "Agreed in writing first",
+                    "text__ar": "نتفق كتابةً أولاً",
+                    "link__label__en": "",
+                    "link__label__ar": "",
+                    "link__href": ""
+                  },
+                  {
+                    "_id": "c1e8633",
+                    "icon": "award",
+                    "title__en": "Sixteen years by the sea",
+                    "title__ar": "ستة عشر عاماً بجوار البحر",
+                    "text__en": "The same team, the same coast",
+                    "text__ar": "الفريق نفسه والساحل نفسه",
+                    "link__label__en": "",
+                    "link__label__ar": "",
+                    "link__href": ""
+                  },
+                  {
+                    "_id": "543c212",
+                    "icon": "headset",
+                    "title__en": "Here every day",
+                    "title__ar": "معك كل يوم",
+                    "text__en": "Until ten in the evening",
+                    "text__ar": "حتى العاشرة مساءً",
+                    "link__label__en": "",
+                    "link__label__ar": "",
+                    "link__href": ""
+                  }
+                ],
+                "dsb_uid": "trust",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "d8e834d",
+              "elType": "widget",
+              "widgetType": "dsb-listings-slider",
+              "settings": {
+                "eyebrow__en": "Handpicked",
+                "eyebrow__ar": "مختارة بعناية",
+                "title__en": "Homes worth the drive",
+                "title__ar": "منازل تستحق المشوار",
+                "intro__en": "",
+                "intro__ar": "",
+                "source__ids": [],
+                "source__filter": "",
+                "source__sort": "featured",
+                "source__limit": 8,
+                "cta__label__en": "All homes",
+                "cta__label__ar": "كل المنازل",
+                "cta__href": "/properties",
+                "dsb_uid": "featured",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "cc818c6",
+              "elType": "widget",
+              "widgetType": "dsb-sm-about",
+              "settings": {
+                "eyebrow__en": "About us",
+                "eyebrow__ar": "من نحن",
+                "title__en": "Local people, coast to coast",
+                "title__ar": "أهل المكان، من ساحل إلى ساحل",
+                "text__en": "Our agents grew up beside the homes they sell. They know when the wind turns, where the current is gentle and which building fixes its lifts.",
+                "text__ar": "نشأ وكلاؤنا بجوار المنازل التي يبيعونها، ويعرفون متى تتغير الريح وأين يهدأ التيار وأي مبنى يصلح مصاعده.",
+                "points": [
+                  {
+                    "_id": "125bdbc",
+                    "text__en": "Surveyed before we list it",
+                    "text__ar": "نفحص العقار قبل عرضه"
+                  },
+                  {
+                    "_id": "99645a6",
+                    "text__en": "Service charges shown up front",
+                    "text__ar": "نوضح رسوم الخدمات من البداية"
+                  },
+                  {
+                    "_id": "c10747b",
+                    "text__en": "Help with moving, boats and schools",
+                    "text__ar": "مساعدة في الانتقال والقوارب والمدارس"
+                  }
+                ],
+                "cta__label__en": "More about us",
+                "cta__label__ar": "المزيد عنا",
+                "cta__href": "/about",
+                "image": {
+                  "id": "",
+                  "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-sky-modern/demo/media/about.jpg"
+                },
+                "imageAlt__en": "Covered terrace with a pool above the sea",
+                "imageAlt__ar": "شرفة مغطاة بمسبح فوق البحر",
+                "figure": 98,
+                "figureSuffix": "%",
+                "figureLabel__en": "of our clients would send a friend",
+                "figureLabel__ar": "من عملائنا يوصون بنا أصدقاءهم",
+                "dsb_uid": "about",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "fea6ab3",
+              "elType": "widget",
+              "widgetType": "dsb-stats",
+              "settings": {
+                "eyebrow__en": "Track record",
+                "eyebrow__ar": "سجل الإنجازات",
+                "title__en": "",
+                "title__ar": "",
+                "items": [
+                  {
+                    "_id": "02a9904",
+                    "value": 1850,
+                    "suffix": "+",
+                    "label__en": "homes sold and let",
+                    "label__ar": "منزل بيع وأُجّر"
+                  },
+                  {
+                    "_id": "ccca8ca",
+                    "value": 16,
+                    "suffix": "",
+                    "label__en": "years on the coast",
+                    "label__ar": "عاماً على الساحل"
+                  },
+                  {
+                    "_id": "c1e8633",
+                    "value": 4,
+                    "suffix": "",
+                    "label__en": "coastal cities",
+                    "label__ar": "مدن ساحلية"
+                  },
+                  {
+                    "_id": "543c212",
+                    "value": 24,
+                    "suffix": "",
+                    "label__en": "days on average to an offer",
+                    "label__ar": "يوماً في المتوسط حتى العرض"
+                  }
+                ],
+                "dsb_uid": "numbers",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "c20cbef",
+              "elType": "widget",
+              "widgetType": "dsb-review-cards",
+              "settings": {
+                "eyebrow__en": "Reviews",
+                "eyebrow__ar": "الآراء",
+                "title__en": "What our clients say",
+                "title__ar": "ماذا يقول عملاؤنا",
+                "intro__en": "",
+                "intro__ar": "",
+                "layout": "cards",
+                "items": [
+                  {
+                    "_id": "02a9904",
+                    "quote__en": "Majed took us to see the house at high tide and again at low. No one else thought of that.",
+                    "quote__ar": "أخذنا ماجد لرؤية المنزل وقت المد ثم وقت الجزر، ولم يفكر أحد غيره في ذلك.",
+                    "name__en": "Rakan F.",
+                    "name__ar": "راكان ف.",
+                    "role__en": "Bought in Obhur",
+                    "role__ar": "اشترى في أبحر",
+                    "rating": 5,
+                    "photo": {
+                      "id": "",
+                      "url": ""
+                    }
+                  },
+                  {
+                    "_id": "ccca8ca",
+                    "quote__en": "Amal sent the service charges before I asked. That is why I bought from her.",
+                    "quote__ar": "أرسلت أمل رسوم الخدمات قبل أن أسأل، ولهذا اشتريت عن طريقها.",
+                    "name__en": "Sara K.",
+                    "name__ar": "سارة ك.",
+                    "role__en": "Bought on the corniche",
+                    "role__ar": "اشترت على الكورنيش",
+                    "rating": 5,
+                    "photo": {
+                      "id": "",
+                      "url": ""
+                    }
+                  },
+                  {
+                    "_id": "c1e8633",
+                    "quote__en": "Our beach house was let for eleven weeks last summer. Dina did all of it.",
+                    "quote__ar": "أُجّر منزلنا الشاطئي أحد عشر أسبوعاً الصيف الماضي، وتولت دينا كل شيء.",
+                    "name__en": "Hatem B.",
+                    "name__ar": "حاتم ب.",
+                    "role__en": "Owner in Umluj",
+                    "role__ar": "مالك في أملج",
+                    "rating": 4.5,
+                    "photo": {
+                      "id": "",
+                      "url": ""
+                    }
+                  }
+                ],
+                "dsb_uid": "reviews",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "e16e9e5",
+              "elType": "widget",
+              "widgetType": "dsb-photo-tiles",
+              "settings": {
+                "eyebrow__en": "",
+                "eyebrow__ar": "",
+                "title__en": "Pick your kind of coast",
+                "title__ar": "اختر ساحلك",
+                "intro__en": "",
+                "intro__ar": "",
+                "cta__label__en": "",
+                "cta__label__ar": "",
+                "cta__href": "",
+                "layout": "carousel",
+                "items": [
+                  {
+                    "_id": "02a9904",
+                    "image": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-sky-modern/demo/media/pool-sea.jpg"
+                    },
+                    "title__en": "On the water",
+                    "title__ar": "على الماء",
+                    "text__en": "Decks, jetties and creek views",
+                    "text__ar": "منصات ومراسٍ وإطلالات",
+                    "link__label__en": "On the water",
+                    "link__label__ar": "على الماء",
+                    "link__href": "/properties?feature=sea_view"
+                  },
+                  {
+                    "_id": "ccca8ca",
+                    "image": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-sky-modern/demo/media/block-steps.jpg"
+                    },
+                    "title__en": "Corniche living",
+                    "title__ar": "حياة الكورنيش",
+                    "text__en": "Apartments with a terrace",
+                    "text__ar": "شقق بشرفات",
+                    "link__label__en": "Corniche living",
+                    "link__label__ar": "حياة الكورنيش",
+                    "link__href": "/properties?type=apartment"
+                  },
+                  {
+                    "_id": "c1e8633",
+                    "image": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-sky-modern/demo/media/pool-pergola.jpg"
+                    },
+                    "title__en": "Homes with a pool",
+                    "title__ar": "منازل بمسبح",
+                    "text__en": "For long summers",
+                    "text__ar": "لصيف طويل",
+                    "link__label__en": "Homes with a pool",
+                    "link__label__ar": "منازل بمسبح",
+                    "link__href": "/properties?feature=pool"
+                  },
+                  {
+                    "_id": "543c212",
+                    "image": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-sky-modern/demo/media/villa-curve.jpg"
+                    },
+                    "title__en": "Weekend houses",
+                    "title__ar": "منازل نهاية الأسبوع",
+                    "text__en": "Chalets near the islands",
+                    "text__ar": "شاليهات قرب الجزر",
+                    "link__label__en": "Weekend houses",
+                    "link__label__ar": "منازل نهاية الأسبوع",
+                    "link__href": "/properties?type=chalet"
+                  },
+                  {
+                    "_id": "1e22ca8",
+                    "image": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-sky-modern/demo/media/villa-sand.jpg"
+                    },
+                    "title__en": "Room for the family",
+                    "title__ar": "مساحة للعائلة",
+                    "text__en": "Villas with gardens",
+                    "text__ar": "فلل بحدائق",
+                    "link__label__en": "Room for the family",
+                    "link__label__ar": "مساحة للعائلة",
+                    "link__href": "/properties?type=villa"
+                  }
+                ],
+                "dsb_uid": "lifestyles",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "93c7a7c",
+              "elType": "widget",
+              "widgetType": "dsb-feature-cards",
+              "settings": {
+                "eyebrow__en": "Why Marsa Homes",
+                "eyebrow__ar": "لماذا نحن",
+                "title__en": "Buying by the sea is different",
+                "title__ar": "الشراء قرب البحر مختلف",
+                "intro__en": "Salt, wind and title deeds need someone who has seen them before.",
+                "intro__ar": "الملوحة والريح والصكوك تحتاج إلى من تعامل معها من قبل.",
+                "layout": "aside",
+                "columns": "two",
+                "cta__label__en": "Ask an agent",
+                "cta__label__ar": "اسأل وكيلاً",
+                "cta__href": "/contact",
+                "items": [
+                  {
+                    "_id": "02a9904",
+                    "icon": "tools",
+                    "title__en": "Salt and structure check",
+                    "title__ar": "فحص الملوحة والهيكل",
+                    "text__en": "An engineer looks at steel, glass and pumps before you sign.",
+                    "text__ar": "يفحص مهندس الحديد والزجاج والمضخات قبل توقيعك.",
+                    "link__label__en": "",
+                    "link__label__ar": "",
+                    "link__href": ""
+                  },
+                  {
+                    "_id": "ccca8ca",
+                    "icon": "document",
+                    "title__en": "Shoreline papers",
+                    "title__ar": "أوراق الواجهة البحرية",
+                    "text__en": "We confirm what belongs to the plot and what belongs to the beach.",
+                    "text__ar": "نتأكد مما يتبع الأرض وما يتبع الشاطئ.",
+                    "link__label__en": "",
+                    "link__label__ar": "",
+                    "link__href": ""
+                  },
+                  {
+                    "_id": "c1e8633",
+                    "icon": "chart",
+                    "title__en": "Honest rental figures",
+                    "title__ar": "أرقام إيجار صادقة",
+                    "text__en": "Real income from last season, not a forecast.",
+                    "text__ar": "دخل فعلي من الموسم الماضي وليس توقعات.",
+                    "link__label__en": "",
+                    "link__label__ar": "",
+                    "link__href": ""
+                  },
+                  {
+                    "_id": "543c212",
+                    "icon": "key",
+                    "title__en": "Care while you are away",
+                    "title__ar": "عناية أثناء غيابك",
+                    "text__en": "We air the house, run the taps and check the pool.",
+                    "text__ar": "نهوّي المنزل ونشغّل المياه ونتفقد المسبح.",
+                    "link__label__en": "",
+                    "link__label__ar": "",
+                    "link__href": ""
+                  }
+                ],
+                "dsb_uid": "features",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "ba42575",
+              "elType": "widget",
+              "widgetType": "dsb-photo-tiles",
+              "settings": {
+                "eyebrow__en": "",
+                "eyebrow__ar": "",
+                "title__en": "Top locations",
+                "title__ar": "أبرز المواقع",
+                "intro__en": "",
+                "intro__ar": "",
+                "cta__label__en": "",
+                "cta__label__ar": "",
+                "cta__href": "",
+                "layout": "card",
+                "items": [
+                  {
+                    "_id": "02a9904",
+                    "image": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-sky-modern/demo/media/jeddah.jpg"
+                    },
+                    "title__en": "Jeddah",
+                    "title__ar": "جدة",
+                    "text__en": "Corniche towers and creek villas",
+                    "text__ar": "أبراج الكورنيش وفلل الخليج",
+                    "link__label__en": "Jeddah",
+                    "link__label__ar": "جدة",
+                    "link__href": "/properties?city=Jeddah"
+                  },
+                  {
+                    "_id": "ccca8ca",
+                    "image": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-sky-modern/demo/media/towers-bay.jpg"
+                    },
+                    "title__en": "Al Khobar",
+                    "title__ar": "الخبر",
+                    "text__en": "Gulf breeze, short commutes",
+                    "text__ar": "نسيم الخليج ومشاوير قصيرة",
+                    "link__label__en": "Al Khobar",
+                    "link__label__ar": "الخبر",
+                    "link__href": "/properties?city=Al%20Khobar"
+                  },
+                  {
+                    "_id": "c1e8633",
+                    "image": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-sky-modern/demo/media/beach-road.jpg"
+                    },
+                    "title__en": "Yanbu",
+                    "title__ar": "ينبع",
+                    "text__en": "Diving, palms and quiet roads",
+                    "text__ar": "غوص ونخيل وطرق هادئة",
+                    "link__label__en": "Yanbu",
+                    "link__label__ar": "ينبع",
+                    "link__href": "/properties?city=Yanbu"
+                  },
+                  {
+                    "_id": "543c212",
+                    "image": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-sky-modern/demo/media/beach-hotel.jpg"
+                    },
+                    "title__en": "Umluj",
+                    "title__ar": "أملج",
+                    "text__en": "Islands an hour from the door",
+                    "text__ar": "جزر على بعد ساعة من بابك",
+                    "link__label__en": "Umluj",
+                    "link__label__ar": "أملج",
+                    "link__href": "/properties?city=Umluj"
+                  }
+                ],
+                "dsb_uid": "locations",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "9ab4aba",
+              "elType": "widget",
+              "widgetType": "dsb-cta-banner",
+              "settings": {
+                "title__en": "See three homes by the water this week",
+                "title__ar": "شاهد ثلاثة منازل قرب الماء هذا الأسبوع",
+                "text__en": "Tell us your budget and your day. We will plan the route.",
+                "text__ar": "أخبرنا بميزانيتك واليوم المناسب، وسنرتب الجولة.",
+                "cta__label__en": "Plan my visit",
+                "cta__label__ar": "رتّب زيارتي",
+                "cta__href": "/contact#message",
+                "secondaryCta__label__en": "Browse homes",
+                "secondaryCta__label__ar": "تصفح المنازل",
+                "secondaryCta__href": "/properties",
+                "image": {
+                  "id": "",
+                  "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-sky-modern/demo/media/cta.jpg"
+                },
+                "dsb_uid": "cta",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "4292e1f",
+              "elType": "widget",
+              "widgetType": "dsb-broker-footer",
+              "settings": {
+                "text__en": "Homes on the Red Sea and the Gulf, with agents who live beside them.",
+                "text__ar": "منازل على البحر الأحمر والخليج مع وكلاء يسكنون بجوارها.",
+                "firstTitle__en": "Homes",
+                "firstTitle__ar": "المنازل",
+                "first": [
+                  {
+                    "_id": "d26f87c",
+                    "link__label__en": "For sale",
+                    "link__label__ar": "للبيع",
+                    "link__href": "/properties?purpose=sale"
+                  },
+                  {
+                    "_id": "9d5d6b9",
+                    "link__label__en": "To rent",
+                    "link__label__ar": "للإيجار",
+                    "link__href": "/properties?purpose=rent"
+                  },
+                  {
+                    "_id": "43c75da",
+                    "link__label__en": "With a sea view",
+                    "link__label__ar": "بإطلالة بحرية",
+                    "link__href": "/properties?feature=sea_view"
+                  },
+                  {
+                    "_id": "8460400",
+                    "link__label__en": "New projects",
+                    "link__label__ar": "مشاريع جديدة",
+                    "link__href": "/projects"
+                  }
+                ],
+                "secondTitle__en": "Coast",
+                "secondTitle__ar": "الساحل",
+                "second": [
+                  {
+                    "_id": "d998c67",
+                    "link__label__en": "Jeddah",
+                    "link__label__ar": "جدة",
+                    "link__href": "/properties?city=Jeddah"
+                  },
+                  {
+                    "_id": "dae41ff",
+                    "link__label__en": "Al Khobar",
+                    "link__label__ar": "الخبر",
+                    "link__href": "/properties?city=Al%20Khobar"
+                  },
+                  {
+                    "_id": "b540780",
+                    "link__label__en": "Yanbu",
+                    "link__label__ar": "ينبع",
+                    "link__href": "/properties?city=Yanbu"
+                  },
+                  {
+                    "_id": "6a8228b",
+                    "link__label__en": "Umluj",
+                    "link__label__ar": "أملج",
+                    "link__href": "/properties?city=Umluj"
+                  }
+                ],
+                "showContact": "yes",
+                "newsTitle__en": "Coast letter",
+                "newsTitle__ar": "رسالة الساحل",
+                "newsText__en": "New homes by the water, twice a month.",
+                "newsText__ar": "منازل جديدة قرب الماء، مرتين في الشهر.",
+                "form": "newsletter",
+                "dsb_uid": "footer",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

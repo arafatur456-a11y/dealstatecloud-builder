@@ -1,0 +1,142 @@
+{
+  "type": "review-cards",
+  "label": {
+    "en": "Client reviews",
+    "ar": "آراء العملاء"
+  },
+  "description": {
+    "en": "Quotes with a rating, a name and an optional photo: cards side by side or one at a time.",
+    "ar": "اقتباسات مع تقييم واسم وصورة اختيارية: بطاقات متجاورة أو واحدة تلو الأخرى."
+  },
+  "pages": [
+    "home",
+    "listings",
+    "property",
+    "projects",
+    "project",
+    "about",
+    "contact",
+    "sell",
+    "neighbourhoods",
+    "agents",
+    "agent",
+    "journal",
+    "insight",
+    "services",
+    "reviews",
+    "media"
+  ],
+  "fields": {
+    "eyebrow": {
+      "kind": "text",
+      "label": {
+        "en": "Small heading",
+        "ar": "العنوان الصغير"
+      },
+      "max": 60
+    },
+    "title": {
+      "kind": "text",
+      "label": {
+        "en": "Title",
+        "ar": "العنوان"
+      },
+      "max": 140
+    },
+    "intro": {
+      "kind": "text",
+      "label": {
+        "en": "Introduction",
+        "ar": "المقدمة"
+      },
+      "max": 400,
+      "multiline": true
+    },
+    "layout": {
+      "kind": "select",
+      "label": {
+        "en": "Layout",
+        "ar": "التخطيط"
+      },
+      "required": true,
+      "options": [
+        {
+          "value": "cards",
+          "label": {
+            "en": "Cards",
+            "ar": "بطاقات"
+          }
+        },
+        {
+          "value": "slider",
+          "label": {
+            "en": "One at a time",
+            "ar": "واحدة تلو الأخرى"
+          }
+        }
+      ]
+    },
+    "items": {
+      "kind": "list",
+      "label": {
+        "en": "Reviews",
+        "ar": "الآراء"
+      },
+      "itemLabel": {
+        "en": "Review",
+        "ar": "رأي"
+      },
+      "min": 1,
+      "max": 12,
+      "item": {
+        "quote": {
+          "kind": "text",
+          "label": {
+            "en": "Quote",
+            "ar": "الاقتباس"
+          },
+          "max": 400,
+          "multiline": true,
+          "required": true
+        },
+        "name": {
+          "kind": "text",
+          "label": {
+            "en": "Name",
+            "ar": "الاسم"
+          },
+          "max": 80,
+          "required": true
+        },
+        "role": {
+          "kind": "text",
+          "label": {
+            "en": "Detail",
+            "ar": "تفصيل"
+          },
+          "max": 80
+        },
+        "rating": {
+          "kind": "number",
+          "label": {
+            "en": "Rating (0 to 5)",
+            "ar": "التقييم (0 إلى 5)"
+          },
+          "min": 0,
+          "max": 5,
+          "step": 0.5
+        },
+        "photo": {
+          "kind": "image",
+          "label": {
+            "en": "Photo",
+            "ar": "الصورة"
+          }
+        }
+      }
+    }
+  },
+  "defaults": {
+    "layout": "cards"
+  }
+}

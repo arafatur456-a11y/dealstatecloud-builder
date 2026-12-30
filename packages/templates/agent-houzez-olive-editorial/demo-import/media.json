@@ -1,0 +1,254 @@
+[
+  {
+    "file": "media/logo-light.svg",
+    "type": "image/svg+xml",
+    "filesize": 638,
+    "width": 250,
+    "height": 64
+  },
+  {
+    "file": "media/logo-dark.svg",
+    "type": "image/svg+xml",
+    "filesize": 638,
+    "width": 250,
+    "height": 64
+  },
+  {
+    "file": "media/favicon.svg",
+    "type": "image/svg+xml",
+    "filesize": 523,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "file": "media/og.jpg",
+    "type": "image/jpeg",
+    "filesize": 47013,
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "file": "media/hero.jpg",
+    "type": "image/jpeg",
+    "filesize": 102260,
+    "width": 1920,
+    "height": 1200
+  },
+  {
+    "file": "media/split.jpg",
+    "type": "image/jpeg",
+    "filesize": 92607,
+    "width": 1920,
+    "height": 1200
+  },
+  {
+    "file": "media/riyadh-air.jpg",
+    "type": "image/jpeg",
+    "filesize": 94255,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/house-green.jpg",
+    "type": "image/jpeg",
+    "filesize": 57727,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/palms-street.jpg",
+    "type": "image/jpeg",
+    "filesize": 89512,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/jeddah-shore.jpg",
+    "type": "image/jpeg",
+    "filesize": 70111,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/riyadh-tower.jpg",
+    "type": "image/jpeg",
+    "filesize": 80413,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/villa-screen.jpg",
+    "type": "image/jpeg",
+    "filesize": 48568,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/team-1.jpg",
+    "type": "image/jpeg",
+    "filesize": 61064,
+    "width": 800,
+    "height": 1000
+  },
+  {
+    "file": "media/team-2.jpg",
+    "type": "image/jpeg",
+    "filesize": 59425,
+    "width": 800,
+    "height": 1000
+  },
+  {
+    "file": "media/team-3.jpg",
+    "type": "image/jpeg",
+    "filesize": 39516,
+    "width": 800,
+    "height": 1000
+  },
+  {
+    "file": "media/team-4.jpg",
+    "type": "image/jpeg",
+    "filesize": 64930,
+    "width": 800,
+    "height": 1000
+  },
+  {
+    "file": "media/terrace.jpg",
+    "type": "image/jpeg",
+    "filesize": 92745,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/villa-timber.jpg",
+    "type": "image/jpeg",
+    "filesize": 63996,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/office-garden.jpg",
+    "type": "image/jpeg",
+    "filesize": 84358,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/meeting.jpg",
+    "type": "image/jpeg",
+    "filesize": 45959,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/studio.jpg",
+    "type": "image/jpeg",
+    "filesize": 59469,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/living-view.jpg",
+    "type": "image/jpeg",
+    "filesize": 72724,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/dining-long.jpg",
+    "type": "image/jpeg",
+    "filesize": 65139,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/bedroom-warm.jpg",
+    "type": "image/jpeg",
+    "filesize": 48720,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/plans/villa.svg",
+    "type": "image/svg+xml",
+    "filesize": 902,
+    "width": 1200,
+    "height": 900
+  },
+  {
+    "file": "media/living-family.jpg",
+    "type": "image/jpeg",
+    "filesize": 66627,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/kitchen-oak.jpg",
+    "type": "image/jpeg",
+    "filesize": 61631,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/bedroom-plant.jpg",
+    "type": "image/jpeg",
+    "filesize": 52125,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/villa-palms.jpg",
+    "type": "image/jpeg",
+    "filesize": 59247,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/bedroom-cream.jpg",
+    "type": "image/jpeg",
+    "filesize": 48944,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/plans/townhouse.svg",
+    "type": "image/svg+xml",
+    "filesize": 854,
+    "width": 1200,
+    "height": 900
+  },
+  {
+    "file": "media/block-brick.jpg",
+    "type": "image/jpeg",
+    "filesize": 92576,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/plans/3br.svg",
+    "type": "image/svg+xml",
+    "filesize": 902,
+    "width": 1200,
+    "height": 900
+  },
+  {
+    "file": "media/cabin.jpg",
+    "type": "image/jpeg",
+    "filesize": 117211,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/plans/2br.svg",
+    "type": "image/svg+xml",
+    "filesize": 861,
+    "width": 1200,
+    "height": 900
+  },
+  {
+    "file": "media/plans/1br.svg",
+    "type": "image/svg+xml",
+    "filesize": 643,
+    "width": 1200,
+    "height": 900
+  }
+]

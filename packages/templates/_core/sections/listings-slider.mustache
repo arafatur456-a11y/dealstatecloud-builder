@@ -1,0 +1,10 @@
+{{#data.sourceCount}}
+<section class="section bk-slider" id="{{uid}}" data-carousel>
+  <div class="container">
+    {{> bk-head}}
+    <div class="bk-arrows"><button class="bk-round bk-round--prev" type="button" data-carousel-prev aria-label="{{t.bkPrev}}"><svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></button><button class="bk-round" type="button" data-carousel-next aria-label="{{t.bkNext}}"><svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></button></div>
+    <ul class="bk-slider__track" role="list" data-carousel-track>{{#data.source}}{{> property-card}}{{/data.source}}</ul>
+    <div class="bk-dots" data-carousel-dots data-label="{{t.bkSlide}}"></div>
+  </div>
+</section>
+{{/data.sourceCount}}

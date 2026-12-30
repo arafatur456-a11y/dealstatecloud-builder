@@ -1,0 +1,519 @@
+{
+  "$schema": "../../schema/json-schema/template-manifest.schema.json",
+  "id": "agent-houzez-amber-pro",
+  "version": "1.0.0",
+  "category": "agent",
+  "name": {
+    "en": "Amber Pro",
+    "ar": "عنبر برو"
+  },
+  "description": {
+    "en": "Local experts and home valuation: a night-time hero with search and a strip of property categories, compact listings, a dark expert band with figures, agents to call and a valuation page, in amber gold and obsidian. EN/AR.",
+    "ar": "خبراء محليون وتقييم للمنازل: واجهة ليلية مع بحث وشريط لفئات العقار، وعقارات ببطاقات مدمجة، وقسم داكن للخبير بالأرقام، ووكلاء للاتصال المباشر، وصفحة تقييم، بالذهبي العنبري والأسود. عربي وإنجليزي."
+  },
+  "tokens": {
+    "colors": {
+      "primary": "#835400",
+      "surface": "#FFFFFF",
+      "text": "#161A23",
+      "accent": "#FFB800",
+      "obsidian": "#0F1218",
+      "amber_deep": "#F5A623"
+    },
+    "fonts": {
+      "en": {
+        "heading": "Manrope",
+        "body": "Manrope"
+      },
+      "ar": {
+        "heading": "Cairo",
+        "body": "Cairo"
+      }
+    },
+    "radius": "sm",
+    "motion": "full"
+  },
+  "pages": [
+    "home",
+    "listings",
+    "property",
+    "projects",
+    "project",
+    "sell",
+    "agents",
+    "agent",
+    "about",
+    "journal",
+    "insight",
+    "contact"
+  ],
+  "use": [
+    "page-hero",
+    "listings-grid",
+    "property-hero",
+    "property-details",
+    "mortgage",
+    "projects-grid",
+    "project-hero",
+    "project-overview",
+    "project-gallery",
+    "unit-types",
+    "payment-plan",
+    "lead-form",
+    "contact-details",
+    "cta-banner",
+    "stats",
+    "faq",
+    "about-split",
+    "agents-grid",
+    "agent-profile",
+    "feature-cards",
+    "form-band",
+    "photo-tiles",
+    "listings-slider",
+    "review-cards",
+    "posts-grid",
+    "post-article",
+    "broker-footer"
+  ],
+  "sections": [
+    {
+      "type": "ap-hero",
+      "label": {
+        "en": "Hero with categories",
+        "ar": "واجهة مع فئات العقار"
+      },
+      "description": {
+        "en": "A dark photo with a headline, a search with tabs and a strip of six linked property categories.",
+        "ar": "صورة داكنة مع عنوان وبحث بتبويبات وشريط من ست فئات عقارية بروابط."
+      },
+      "pages": ["home"],
+      "fields": {
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 100,
+          "required": true
+        },
+        "highlight": {
+          "kind": "text",
+          "label": {
+            "en": "Underlined phrase",
+            "ar": "العبارة المسطرة"
+          },
+          "max": 60
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "max": 300,
+          "multiline": true
+        },
+        "image": {
+          "kind": "image",
+          "label": {
+            "en": "Photo",
+            "ar": "الصورة"
+          },
+          "required": true
+        },
+        "imageAlt": {
+          "kind": "text",
+          "label": {
+            "en": "Photo description (for screen readers)",
+            "ar": "وصف الصورة (لقارئات الشاشة)"
+          },
+          "max": 160
+        },
+        "search": {
+          "kind": "toggle",
+          "label": {
+            "en": "Show the search",
+            "ar": "إظهار البحث"
+          }
+        },
+        "searchTabs": {
+          "kind": "toggle",
+          "label": {
+            "en": "Search: buy / rent tabs",
+            "ar": "البحث: تبويبات الشراء والإيجار"
+          }
+        },
+        "searchKeyword": {
+          "kind": "toggle",
+          "label": {
+            "en": "Search: keyword",
+            "ar": "البحث: كلمة مفتاحية"
+          }
+        },
+        "searchType": {
+          "kind": "toggle",
+          "label": {
+            "en": "Search: property type",
+            "ar": "البحث: نوع العقار"
+          }
+        },
+        "searchCity": {
+          "kind": "toggle",
+          "label": {
+            "en": "Search: city",
+            "ar": "البحث: المدينة"
+          }
+        },
+        "searchBeds": {
+          "kind": "toggle",
+          "label": {
+            "en": "Search: bedrooms",
+            "ar": "البحث: غرف النوم"
+          }
+        },
+        "searchBaths": {
+          "kind": "toggle",
+          "label": {
+            "en": "Search: bathrooms",
+            "ar": "البحث: دورات المياه"
+          }
+        },
+        "searchPrice": {
+          "kind": "toggle",
+          "label": {
+            "en": "Search: maximum price",
+            "ar": "البحث: الحد الأعلى للسعر"
+          }
+        },
+        "categories": {
+          "kind": "list",
+          "label": {
+            "en": "Categories",
+            "ar": "الفئات"
+          },
+          "itemLabel": {
+            "en": "Category",
+            "ar": "فئة"
+          },
+          "max": 8,
+          "item": {
+            "icon": {
+              "kind": "select",
+              "label": {
+                "en": "Icon",
+                "ar": "الأيقونة"
+              },
+              "required": true,
+              "options": [
+                {
+                  "value": "home",
+                  "label": {
+                    "en": "House",
+                    "ar": "منزل"
+                  }
+                },
+                {
+                  "value": "building",
+                  "label": {
+                    "en": "Building",
+                    "ar": "مبنى"
+                  }
+                },
+                {
+                  "value": "villa",
+                  "label": {
+                    "en": "Villa",
+                    "ar": "فيلا"
+                  }
+                },
+                {
+                  "value": "key",
+                  "label": {
+                    "en": "Key",
+                    "ar": "مفتاح"
+                  }
+                },
+                {
+                  "value": "pin",
+                  "label": {
+                    "en": "Map pin",
+                    "ar": "موقع"
+                  }
+                },
+                {
+                  "value": "search",
+                  "label": {
+                    "en": "Search",
+                    "ar": "بحث"
+                  }
+                },
+                {
+                  "value": "shield",
+                  "label": {
+                    "en": "Shield",
+                    "ar": "درع"
+                  }
+                },
+                {
+                  "value": "handshake",
+                  "label": {
+                    "en": "Handshake",
+                    "ar": "مصافحة"
+                  }
+                },
+                {
+                  "value": "headset",
+                  "label": {
+                    "en": "Headset",
+                    "ar": "دعم"
+                  }
+                },
+                {
+                  "value": "chart",
+                  "label": {
+                    "en": "Chart",
+                    "ar": "رسم بياني"
+                  }
+                },
+                {
+                  "value": "money",
+                  "label": {
+                    "en": "Money",
+                    "ar": "مال"
+                  }
+                },
+                {
+                  "value": "calculator",
+                  "label": {
+                    "en": "Calculator",
+                    "ar": "حاسبة"
+                  }
+                },
+                {
+                  "value": "tools",
+                  "label": {
+                    "en": "Tools",
+                    "ar": "أدوات"
+                  }
+                },
+                {
+                  "value": "rocket",
+                  "label": {
+                    "en": "Rocket",
+                    "ar": "صاروخ"
+                  }
+                },
+                {
+                  "value": "document",
+                  "label": {
+                    "en": "Document",
+                    "ar": "مستند"
+                  }
+                },
+                {
+                  "value": "people",
+                  "label": {
+                    "en": "People",
+                    "ar": "أشخاص"
+                  }
+                },
+                {
+                  "value": "award",
+                  "label": {
+                    "en": "Award",
+                    "ar": "جائزة"
+                  }
+                },
+                {
+                  "value": "calendar",
+                  "label": {
+                    "en": "Calendar",
+                    "ar": "تقويم"
+                  }
+                },
+                {
+                  "value": "chat",
+                  "label": {
+                    "en": "Chat",
+                    "ar": "محادثة"
+                  }
+                },
+                {
+                  "value": "store",
+                  "label": {
+                    "en": "Shop",
+                    "ar": "متجر"
+                  }
+                },
+                {
+                  "value": "sofa",
+                  "label": {
+                    "en": "Sofa",
+                    "ar": "أريكة"
+                  }
+                },
+                {
+                  "value": "briefcase",
+                  "label": {
+                    "en": "Briefcase",
+                    "ar": "حقيبة عمل"
+                  }
+                }
+              ]
+            },
+            "link": {
+              "kind": "link",
+              "label": {
+                "en": "Link",
+                "ar": "الرابط"
+              },
+              "required": true
+            }
+          }
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "Let’s find a home",
+          "ar": "لنبحث عن منزل"
+        },
+        "highlight": {
+          "en": "that fits you",
+          "ar": "يناسبك"
+        },
+        "search": true,
+        "searchTabs": true,
+        "searchKeyword": true,
+        "searchType": true,
+        "searchCity": true,
+        "searchBeds": false,
+        "searchBaths": false,
+        "searchPrice": false
+      }
+    },
+    {
+      "type": "ap-experts",
+      "label": {
+        "en": "Expert band with figures",
+        "ar": "قسم الخبير مع الأرقام"
+      },
+      "description": {
+        "en": "A dark band: an agent’s portrait with a badge, a headline, a valuation button and four figures.",
+        "ar": "قسم داكن: صورة وكيل مع شارة وعنوان وزر للتقييم وأربعة أرقام."
+      },
+      "pages": ["home", "about", "agents", "sell"],
+      "fields": {
+        "badge": {
+          "kind": "text",
+          "label": {
+            "en": "Badge",
+            "ar": "الشارة"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 120,
+          "required": true
+        },
+        "highlight": {
+          "kind": "text",
+          "label": {
+            "en": "Amber phrase",
+            "ar": "العبارة العنبرية"
+          },
+          "max": 60
+        },
+        "text": {
+          "kind": "text",
+          "label": {
+            "en": "Text",
+            "ar": "النص"
+          },
+          "max": 400,
+          "multiline": true
+        },
+        "cta": {
+          "kind": "link",
+          "label": {
+            "en": "Button",
+            "ar": "الزر"
+          }
+        },
+        "photo": {
+          "kind": "image",
+          "label": {
+            "en": "Portrait",
+            "ar": "الصورة الشخصية"
+          },
+          "required": true
+        },
+        "photoAlt": {
+          "kind": "text",
+          "label": {
+            "en": "Photo description (for screen readers)",
+            "ar": "وصف الصورة (لقارئات الشاشة)"
+          },
+          "max": 160
+        },
+        "items": {
+          "kind": "list",
+          "label": {
+            "en": "Figures",
+            "ar": "الأرقام"
+          },
+          "itemLabel": {
+            "en": "Figure",
+            "ar": "رقم"
+          },
+          "max": 4,
+          "item": {
+            "value": {
+              "kind": "number",
+              "label": {
+                "en": "Value",
+                "ar": "القيمة"
+              },
+              "min": 0,
+              "required": true
+            },
+            "suffix": {
+              "kind": "text",
+              "label": {
+                "en": "Suffix",
+                "ar": "اللاحقة"
+              },
+              "max": 4,
+              "localized": false
+            },
+            "label": {
+              "kind": "text",
+              "label": {
+                "en": "Label",
+                "ar": "الوصف"
+              },
+              "max": 60,
+              "required": true
+            }
+          }
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "Find out what your home",
+          "ar": "اعرف كم"
+        },
+        "highlight": {
+          "en": "is worth today",
+          "ar": "يساوي منزلك اليوم"
+        }
+      }
+    }
+  ]
+}

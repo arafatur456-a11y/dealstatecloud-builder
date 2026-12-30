@@ -1,0 +1,203 @@
+{
+  "version": "0.4",
+  "title": "Sky Modern - project",
+  "type": "page",
+  "page_settings": [],
+  "content": [
+    {
+      "id": "7bffb71",
+      "elType": "section",
+      "isInner": false,
+      "settings": {
+        "layout": "full_width",
+        "gap": "no"
+      },
+      "elements": [
+        {
+          "id": "8ed9b56",
+          "elType": "column",
+          "isInner": false,
+          "settings": {
+            "_column_size": 100
+          },
+          "elements": [
+            {
+              "id": "2f402fc",
+              "elType": "widget",
+              "widgetType": "dsb-project-hero",
+              "settings": {
+                "cta__label__en": "Register interest",
+                "cta__label__ar": "سجّل اهتمامك",
+                "cta__href": "#register",
+                "showBrochure": "yes",
+                "dsb_uid": "project-hero",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "c3733f3",
+              "elType": "widget",
+              "widgetType": "dsb-project-overview",
+              "settings": {
+                "eyebrow__en": "Overview",
+                "eyebrow__ar": "نظرة عامة",
+                "title__en": "About the project",
+                "title__ar": "عن المشروع",
+                "showAmenities": "yes",
+                "dsb_uid": "overview",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "9cc93e8",
+              "elType": "widget",
+              "widgetType": "dsb-project-gallery",
+              "settings": {
+                "eyebrow__en": "Gallery",
+                "eyebrow__ar": "المعرض",
+                "title__en": "Inside and around",
+                "title__ar": "من الداخل والمحيط",
+                "dsb_uid": "gallery",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "86971a3",
+              "elType": "widget",
+              "widgetType": "dsb-unit-types",
+              "settings": {
+                "eyebrow__en": "Residences",
+                "eyebrow__ar": "الوحدات",
+                "title__en": "Homes and availability",
+                "title__ar": "الوحدات والتوفر",
+                "intro__en": "",
+                "intro__ar": "",
+                "showUnitsTable": "yes",
+                "dsb_uid": "homes",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "2f43dd4",
+              "elType": "widget",
+              "widgetType": "dsb-payment-plan",
+              "settings": {
+                "eyebrow__en": "Payment plan",
+                "eyebrow__ar": "خطة الدفع",
+                "title__en": "Payment plans",
+                "title__ar": "خطط الدفع",
+                "intro__en": "Choose a residence and a plan to see what is due at each stage.",
+                "intro__ar": "اختر الوحدة والخطة لمعرفة المبلغ المستحق في كل مرحلة.",
+                "note__en": "Indicative amounts. Final prices are confirmed on booking.",
+                "note__ar": "المبالغ استرشادية، ويتم تأكيد الأسعار النهائية عند الحجز.",
+                "dsb_uid": "payment",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "604e85c",
+              "elType": "widget",
+              "widgetType": "dsb-lead-form",
+              "settings": {
+                "eyebrow__en": "Register interest",
+                "eyebrow__ar": "سجّل اهتمامك",
+                "title__en": "Prices and plans, sent to you",
+                "title__ar": "الأسعار والمخططات تصلك",
+                "intro__en": "",
+                "intro__ar": "",
+                "form": "register-interest",
+                "image": {
+                  "id": "",
+                  "url": ""
+                },
+                "showContact": "yes",
+                "dsb_uid": "register",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "3a7e16f",
+              "elType": "widget",
+              "widgetType": "dsb-broker-footer",
+              "settings": {
+                "text__en": "Homes on the Red Sea and the Gulf, with agents who live beside them.",
+                "text__ar": "منازل على البحر الأحمر والخليج مع وكلاء يسكنون بجوارها.",
+                "firstTitle__en": "Homes",
+                "firstTitle__ar": "المنازل",
+                "first": [
+                  {
+                    "_id": "d26f87c",
+                    "link__label__en": "For sale",
+                    "link__label__ar": "للبيع",
+                    "link__href": "/properties?purpose=sale"
+                  },
+                  {
+                    "_id": "9d5d6b9",
+                    "link__label__en": "To rent",
+                    "link__label__ar": "للإيجار",
+                    "link__href": "/properties?purpose=rent"
+                  },
+                  {
+                    "_id": "43c75da",
+                    "link__label__en": "With a sea view",
+                    "link__label__ar": "بإطلالة بحرية",
+                    "link__href": "/properties?feature=sea_view"
+                  },
+                  {
+                    "_id": "8460400",
+                    "link__label__en": "New projects",
+                    "link__label__ar": "مشاريع جديدة",
+                    "link__href": "/projects"
+                  }
+                ],
+                "secondTitle__en": "Coast",
+                "secondTitle__ar": "الساحل",
+                "second": [
+                  {
+                    "_id": "d998c67",
+                    "link__label__en": "Jeddah",
+                    "link__label__ar": "جدة",
+                    "link__href": "/properties?city=Jeddah"
+                  },
+                  {
+                    "_id": "dae41ff",
+                    "link__label__en": "Al Khobar",
+                    "link__label__ar": "الخبر",
+                    "link__href": "/properties?city=Al%20Khobar"
+                  },
+                  {
+                    "_id": "b540780",
+                    "link__label__en": "Yanbu",
+                    "link__label__ar": "ينبع",
+                    "link__href": "/properties?city=Yanbu"
+                  },
+                  {
+                    "_id": "6a8228b",
+                    "link__label__en": "Umluj",
+                    "link__label__ar": "أملج",
+                    "link__href": "/properties?city=Umluj"
+                  }
+                ],
+                "showContact": "yes",
+                "newsTitle__en": "Coast letter",
+                "newsTitle__ar": "رسالة الساحل",
+                "newsText__en": "New homes by the water, twice a month.",
+                "newsText__ar": "منازل جديدة قرب الماء، مرتين في الشهر.",
+                "form": "newsletter",
+                "dsb_uid": "footer",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+<section class="section c-lead bk-band" id="{{uid}}">
+  <div class="container c-lead__grid">
+    <div>
+      {{#data.eyebrow}}<p class="eyebrow" data-reveal>{{data.eyebrow}}</p>{{/data.eyebrow}}
+      <h2 data-reveal>{{data.title}}</h2>
+      {{#data.intro}}<p class="lead" data-reveal>{{data.intro}}</p>{{/data.intro}}
+      <ul class="c-points" data-reveal>{{#data.points}}<li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>{{text}}</li>{{/data.points}}</ul>
+    </div>
+    {{#data.form}}
+    <div class="c-panel c-lead__card" data-keep-clear>
+      <h3 class="c-lead__form-title">{{title}}</h3>
+      {{#intro}}<p class="c-lead__form-intro">{{intro}}</p>{{/intro}}
+      {{> lead-form}}
+    </div>
+    {{/data.form}}
+  </div>
+</section>

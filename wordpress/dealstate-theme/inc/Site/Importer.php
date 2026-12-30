@@ -39,6 +39,9 @@ final class Importer {
 	/** On imported attachments: "<design>:<ref>". */
 	const META_MEDIA = '_dsb_demo_media';
 
+	/** On posts that came from a demo package's content.xml (DemoPackages): which of the demo's items they are. */
+	const META_ITEM = '_dsb_demo_item';
+
 	const STEPS = array( 'media', 'content', 'pages', 'settings' );
 
 	/** Files per media step. */
@@ -109,14 +112,18 @@ final class Importer {
 	 * Starts an import: checks the design, removes the earlier demo content and lists the media.
 	 *
 	 * @param string $design Design id.
+	 * @param bool   $keep   Whether this design's posts are already here from its content.xml (DemoPackages): they
+	 *                       are then completed in place.
 	 * @return array Progress (see step()).
 	 * @throws \InvalidArgumentException For an unknown design.
 	 */
-	public static function start( string $design ): array {
+	public static function start( string $design, bool $keep = false ): array {
 		if ( ! in_array( $design, Theme::designs(), true ) ) {
 			throw new \InvalidArgumentException( "Unknown design $design" ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- plain text: shown with textContent in the importer and by WP-CLI, never as HTML.
 		}
-		self::remove_demo_content();
+		if ( ! $keep ) {
+			self::remove_demo_content();
+		}
 		$demo = Settings::demo( $design );
 		$refs = array_values(
 			array_filter(
@@ -291,6 +298,30 @@ final class Importer {
 	}
 
 	/**
+	 * The post an item of the demo already has, from the design's content.xml (0 in every other import).
+	 *
+	 * @param string $design Design id.
+	 * @param string $type   Post type.
+	 * @param array  $item   Listing, project, agent…
+	 * @return int Post id or 0.
+	 */
+	private static function imported( string $design, string $type, array $item ): int {
+		$found = get_posts(
+			array(
+				'post_type'        => $type,
+				'post_status'      => 'any',
+				'posts_per_page'   => 1,
+				'fields'           => 'ids',
+				'no_found_rows'    => true,
+				'suppress_filters' => true,
+				'meta_key'         => self::META_ITEM, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_query_meta_key
+				'meta_value'       => $design . ':' . $type . ':' . ( $item['slug'] ?? '' ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_query_meta_value
+			)
+		);
+		return $found ? (int) $found[0] : 0;
+	}
+
+	/**
 	 * The demo's projects (with units), listings and agents.
 	 *
 	 * @param string $design Design id.
@@ -299,24 +330,24 @@ final class Importer {
 	private static function content( string $design, array $map ): void {
 		$content = self::rewrite( Settings::demo( $design )['content'], $map );
 		foreach ( $content['projects'] as $i => $project ) {
-			$id = Store::save_project( $project + array( '_order' => $i ) );
+			$id = Store::save_project( $project + array( '_order' => $i ), self::imported( $design, Model::PROJECT, $project ) );
 			update_post_meta( $id, self::META_DEMO, $design );
 			foreach ( Store::unit_posts( $id ) as $unit ) {
 				update_post_meta( $unit->ID, self::META_DEMO, $design );
 			}
 		}
 		foreach ( $content['properties'] as $i => $property ) {
-			update_post_meta( Store::save_property( $property + array( '_order' => $i ) ), self::META_DEMO, $design );
+			update_post_meta( Store::save_property( $property + array( '_order' => $i ), self::imported( $design, Model::PROPERTY, $property ) ), self::META_DEMO, $design );
 		}
 		foreach ( $content['agents'] ?? array() as $i => $agent ) {
-			update_post_meta( Store::save_agent( $agent + array( '_order' => $i ) ), self::META_DEMO, $design );
+			update_post_meta( Store::save_agent( $agent + array( '_order' => $i ), self::imported( $design, Model::AGENT, $agent ) ), self::META_DEMO, $design );
 		}
 		foreach ( $content['countries'] ?? array() as $i => $country ) {
-			update_post_meta( Store::save_country( $country + array( '_order' => $i ) ), self::META_DEMO, $design );
+			update_post_meta( Store::save_country( $country + array( '_order' => $i ), self::imported( $design, Model::COUNTRY, $country ) ), self::META_DEMO, $design );
 		}
 		foreach ( Model::ENTRIES as $type => $spec ) {
 			foreach ( $content[ $spec['collection'] ] ?? array() as $i => $entry ) {
-				update_post_meta( Store::save_entry( $type, $entry + array( '_order' => $i ) ), self::META_DEMO, $design );
+				update_post_meta( Store::save_entry( $type, $entry + array( '_order' => $i ), self::imported( $design, $type, $entry ) ), self::META_DEMO, $design );
 			}
 		}
 	}

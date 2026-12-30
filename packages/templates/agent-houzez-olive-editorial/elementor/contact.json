@@ -1,0 +1,226 @@
+{
+  "version": "0.4",
+  "title": "Olive Editorial - contact",
+  "type": "page",
+  "page_settings": [],
+  "content": [
+    {
+      "id": "8aa85ae",
+      "elType": "section",
+      "isInner": false,
+      "settings": {
+        "layout": "full_width",
+        "gap": "no"
+      },
+      "elements": [
+        {
+          "id": "c7e2f2e",
+          "elType": "column",
+          "isInner": false,
+          "settings": {
+            "_column_size": 100
+          },
+          "elements": [
+            {
+              "id": "64282c4",
+              "elType": "widget",
+              "widgetType": "dsb-page-hero",
+              "settings": {
+                "eyebrow__en": "Contact",
+                "eyebrow__ar": "تواصل معنا",
+                "title__en": "Come in for coffee",
+                "title__ar": "تفضل لفنجان قهوة",
+                "intro__en": "Or write to us. We read everything.",
+                "intro__ar": "أو اكتب إلينا، فنحن نقرأ كل رسالة.",
+                "image": {
+                  "id": "",
+                  "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-olive-editorial/demo/media/office-garden.jpg"
+                },
+                "dsb_uid": "contact-hero",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "e262084",
+              "elType": "widget",
+              "widgetType": "dsb-contact-details",
+              "settings": {
+                "eyebrow__en": "Visit us",
+                "eyebrow__ar": "زورونا",
+                "title__en": "Reach the team",
+                "title__ar": "تواصل مع الفريق",
+                "intro__en": "",
+                "intro__ar": "",
+                "dsb_uid": "contact-details",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "5300f57",
+              "elType": "widget",
+              "widgetType": "dsb-lead-form",
+              "settings": {
+                "eyebrow__en": "Write to us",
+                "eyebrow__ar": "راسلنا",
+                "title__en": "Tell us about your home, or the one you want",
+                "title__ar": "أخبرنا عن منزلك أو عن المنزل الذي تريده",
+                "intro__en": "",
+                "intro__ar": "",
+                "form": "contact",
+                "image": {
+                  "id": "",
+                  "url": ""
+                },
+                "showContact": "yes",
+                "dsb_uid": "message",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "4756106",
+              "elType": "widget",
+              "widgetType": "dsb-faq",
+              "settings": {
+                "eyebrow__en": "Questions",
+                "eyebrow__ar": "أسئلة",
+                "title__en": "Before you call",
+                "title__ar": "قبل أن تتصل",
+                "items": [
+                  {
+                    "_id": "02a9904",
+                    "question__en": "Are you licensed?",
+                    "question__ar": "هل أنتم مرخصون؟",
+                    "answer__en": "Yes. Our FAL licence number is shown at the foot of every page.",
+                    "answer__ar": "نعم، رقم رخصة فال ظاهر في أسفل كل صفحة."
+                  },
+                  {
+                    "_id": "ccca8ca",
+                    "question__en": "What does a valuation cost?",
+                    "question__ar": "كم تكلفة التقييم؟",
+                    "answer__en": "Nothing. We visit, compare recent sales nearby and send a written estimate.",
+                    "answer__ar": "لا شيء. نزور العقار ونقارن الصفقات القريبة ونرسل تقديراً مكتوباً."
+                  },
+                  {
+                    "_id": "c1e8633",
+                    "question__en": "Can I view in the evening?",
+                    "question__ar": "هل يمكن المعاينة مساءً؟",
+                    "answer__en": "Yes, viewings run until 10pm, weekends included.",
+                    "answer__ar": "نعم، المعاينات حتى العاشرة مساءً، بما في ذلك عطلة نهاية الأسبوع."
+                  }
+                ],
+                "dsb_uid": "contact-faq",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "2571de1",
+              "elType": "widget",
+              "widgetType": "dsb-form-band",
+              "settings": {
+                "eyebrow__en": "Selling?",
+                "eyebrow__ar": "تفكر في البيع؟",
+                "title__en": "Ask for a valuation",
+                "title__ar": "اطلب تقييماً",
+                "intro__en": "",
+                "intro__ar": "",
+                "points": [
+                  {
+                    "_id": "125bdbc",
+                    "text__en": "Based on registered sales nearby",
+                    "text__ar": "مبني على صفقات مسجلة قريبة"
+                  },
+                  {
+                    "_id": "99645a6",
+                    "text__en": "In writing within two working days",
+                    "text__ar": "مكتوب خلال يومي عمل"
+                  },
+                  {
+                    "_id": "c10747b",
+                    "text__en": "Free, with no obligation",
+                    "text__ar": "مجاني ودون التزام"
+                  }
+                ],
+                "form": "valuation",
+                "dsb_uid": "valuation",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "f23f31c",
+              "elType": "widget",
+              "widgetType": "dsb-broker-footer",
+              "settings": {
+                "text__en": "Exclusive homes and the neighbourhoods around them, written about honestly since 2008.",
+                "text__ar": "منازل حصرية والأحياء من حولها، نكتب عنها بصدق منذ 2008.",
+                "firstTitle__en": "Explore",
+                "firstTitle__ar": "تصفح",
+                "first": [
+                  {
+                    "_id": "d26f87c",
+                    "link__label__en": "Exclusive homes",
+                    "link__label__ar": "منازل حصرية",
+                    "link__href": "/properties"
+                  },
+                  {
+                    "_id": "9d5d6b9",
+                    "link__label__en": "Neighbourhoods",
+                    "link__label__ar": "الأحياء",
+                    "link__href": "/neighbourhoods"
+                  },
+                  {
+                    "_id": "43c75da",
+                    "link__label__en": "Projects",
+                    "link__label__ar": "المشاريع",
+                    "link__href": "/projects"
+                  },
+                  {
+                    "_id": "8460400",
+                    "link__label__en": "The blog",
+                    "link__label__ar": "المدونة",
+                    "link__href": "/journal"
+                  }
+                ],
+                "secondTitle__en": "Company",
+                "secondTitle__ar": "الشركة",
+                "second": [
+                  {
+                    "_id": "d998c67",
+                    "link__label__en": "About us",
+                    "link__label__ar": "من نحن",
+                    "link__href": "/about"
+                  },
+                  {
+                    "_id": "dae41ff",
+                    "link__label__en": "Our agents",
+                    "link__label__ar": "وكلاؤنا",
+                    "link__href": "/agents"
+                  },
+                  {
+                    "_id": "b540780",
+                    "link__label__en": "List your home",
+                    "link__label__ar": "اعرض منزلك",
+                    "link__href": "/contact#message"
+                  }
+                ],
+                "showContact": "yes",
+                "newsTitle__en": "",
+                "newsTitle__ar": "",
+                "newsText__en": "",
+                "newsText__ar": "",
+                "form": "",
+                "dsb_uid": "footer",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

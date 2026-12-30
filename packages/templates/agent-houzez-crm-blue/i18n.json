@@ -1,0 +1,9 @@
+{
+  "$comment": "agent-houzez-crm-blue UI strings, merged over _core/i18n.json (the shared ones start with \"bk\").",
+  "en": {
+    "bkCta": "Get an estimate"
+  },
+  "ar": {
+    "bkCta": "اطلب تقديراً"
+  }
+}

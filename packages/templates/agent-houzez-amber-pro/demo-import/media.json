@@ -1,0 +1,254 @@
+[
+  {
+    "file": "media/logo-light.svg",
+    "type": "image/svg+xml",
+    "filesize": 550,
+    "width": 270,
+    "height": 64
+  },
+  {
+    "file": "media/logo-dark.svg",
+    "type": "image/svg+xml",
+    "filesize": 550,
+    "width": 270,
+    "height": 64
+  },
+  {
+    "file": "media/favicon.svg",
+    "type": "image/svg+xml",
+    "filesize": 399,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "file": "media/og.jpg",
+    "type": "image/jpeg",
+    "filesize": 45574,
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "file": "media/hero.jpg",
+    "type": "image/jpeg",
+    "filesize": 92186,
+    "width": 1920,
+    "height": 1200
+  },
+  {
+    "file": "media/expert.jpg",
+    "type": "image/jpeg",
+    "filesize": 27286,
+    "width": 800,
+    "height": 1000
+  },
+  {
+    "file": "media/villa-fins.jpg",
+    "type": "image/jpeg",
+    "filesize": 64012,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/block-brick.jpg",
+    "type": "image/jpeg",
+    "filesize": 41200,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/house-gable.jpg",
+    "type": "image/jpeg",
+    "filesize": 81549,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/office.jpg",
+    "type": "image/jpeg",
+    "filesize": 71347,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/shop.jpg",
+    "type": "image/jpeg",
+    "filesize": 57594,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/team-1.jpg",
+    "type": "image/jpeg",
+    "filesize": 41858,
+    "width": 800,
+    "height": 1000
+  },
+  {
+    "file": "media/team-2.jpg",
+    "type": "image/jpeg",
+    "filesize": 29939,
+    "width": 800,
+    "height": 1000
+  },
+  {
+    "file": "media/team-3.jpg",
+    "type": "image/jpeg",
+    "filesize": 47321,
+    "width": 800,
+    "height": 1000
+  },
+  {
+    "file": "media/team-4.jpg",
+    "type": "image/jpeg",
+    "filesize": 34992,
+    "width": 800,
+    "height": 1000
+  },
+  {
+    "file": "media/worth.jpg",
+    "type": "image/jpeg",
+    "filesize": 93800,
+    "width": 1920,
+    "height": 1200
+  },
+  {
+    "file": "media/house-dusk.jpg",
+    "type": "image/jpeg",
+    "filesize": 43740,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/house-pond.jpg",
+    "type": "image/jpeg",
+    "filesize": 99582,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/handover.jpg",
+    "type": "image/jpeg",
+    "filesize": 63748,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/riyadh.jpg",
+    "type": "image/jpeg",
+    "filesize": 16118,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/viewing.jpg",
+    "type": "image/jpeg",
+    "filesize": 63756,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/kitchen-stone.jpg",
+    "type": "image/jpeg",
+    "filesize": 62472,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/villa-gable.jpg",
+    "type": "image/jpeg",
+    "filesize": 58796,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/living-ring.jpg",
+    "type": "image/jpeg",
+    "filesize": 57386,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/bedroom-oak.jpg",
+    "type": "image/jpeg",
+    "filesize": 52083,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/plans/villa.svg",
+    "type": "image/svg+xml",
+    "filesize": 902,
+    "width": 1200,
+    "height": 900
+  },
+  {
+    "file": "media/kitchen-dark.jpg",
+    "type": "image/jpeg",
+    "filesize": 60847,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/dining-round.jpg",
+    "type": "image/jpeg",
+    "filesize": 39380,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/bedroom-gold.jpg",
+    "type": "image/jpeg",
+    "filesize": 56020,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/villa-garden.jpg",
+    "type": "image/jpeg",
+    "filesize": 92108,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/plans/townhouse.svg",
+    "type": "image/svg+xml",
+    "filesize": 854,
+    "width": 1200,
+    "height": 900
+  },
+  {
+    "file": "media/villa-balcony.jpg",
+    "type": "image/jpeg",
+    "filesize": 86201,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/block-white.jpg",
+    "type": "image/jpeg",
+    "filesize": 59577,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/plans/3br.svg",
+    "type": "image/svg+xml",
+    "filesize": 902,
+    "width": 1200,
+    "height": 900
+  },
+  {
+    "file": "media/plans/2br.svg",
+    "type": "image/svg+xml",
+    "filesize": 861,
+    "width": 1200,
+    "height": 900
+  },
+  {
+    "file": "media/sums.jpg",
+    "type": "image/jpeg",
+    "filesize": 55616,
+    "width": 1280,
+    "height": 853
+  }
+]

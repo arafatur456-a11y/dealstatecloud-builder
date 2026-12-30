@@ -1,0 +1,101 @@
+{
+  "type": "posts-grid",
+  "label": {
+    "en": "Blog posts",
+    "ar": "مقالات المدونة"
+  },
+  "description": {
+    "en": "The newest articles, or all of them on the blog page. They come from your Insights.",
+    "ar": "أحدث المقالات، أو جميعها في صفحة المدونة. تأتي من مقالاتك."
+  },
+  "pages": [
+    "home",
+    "listings",
+    "property",
+    "projects",
+    "project",
+    "about",
+    "contact",
+    "sell",
+    "neighbourhoods",
+    "agents",
+    "agent",
+    "journal",
+    "insight",
+    "services",
+    "reviews",
+    "media"
+  ],
+  "fields": {
+    "eyebrow": {
+      "kind": "text",
+      "label": {
+        "en": "Small heading",
+        "ar": "العنوان الصغير"
+      },
+      "max": 60
+    },
+    "title": {
+      "kind": "text",
+      "label": {
+        "en": "Title",
+        "ar": "العنوان"
+      },
+      "max": 140
+    },
+    "intro": {
+      "kind": "text",
+      "label": {
+        "en": "Introduction",
+        "ar": "المقدمة"
+      },
+      "max": 400,
+      "multiline": true
+    },
+    "cta": {
+      "kind": "link",
+      "label": {
+        "en": "Button",
+        "ar": "الزر"
+      }
+    },
+    "show": {
+      "kind": "select",
+      "label": {
+        "en": "How many",
+        "ar": "العدد"
+      },
+      "required": true,
+      "options": [
+        {
+          "value": "four",
+          "label": {
+            "en": "The newest four",
+            "ar": "أحدث أربعة"
+          }
+        },
+        {
+          "value": "three",
+          "label": {
+            "en": "The newest three",
+            "ar": "أحدث ثلاثة"
+          }
+        },
+        {
+          "value": "all",
+          "label": {
+            "en": "All",
+            "ar": "الكل"
+          }
+        }
+      ]
+    }
+  },
+  "defaults": {
+    "title": {
+      "en": "From the blog",
+      "ar": "من المدونة"
+    },
+    "show": "four"
+  }
+}

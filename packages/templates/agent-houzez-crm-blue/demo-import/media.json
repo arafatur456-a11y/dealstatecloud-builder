@@ -1,0 +1,477 @@
+[
+  {
+    "file": "media/logo-light.svg",
+    "type": "image/svg+xml",
+    "filesize": 539,
+    "width": 270,
+    "height": 64
+  },
+  {
+    "file": "media/logo-dark.svg",
+    "type": "image/svg+xml",
+    "filesize": 539,
+    "width": 270,
+    "height": 64
+  },
+  {
+    "file": "media/favicon.svg",
+    "type": "image/svg+xml",
+    "filesize": 406,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "file": "media/og.jpg",
+    "type": "image/jpeg",
+    "filesize": 102176,
+    "width": 1200,
+    "height": 630,
+    "alt": {
+      "en": "Living room with two pale sofas in front of corner windows and city towers",
+      "ar": "غرفة معيشة بأريكتين فاتحتين أمام نوافذ زاوية وأبراج المدينة"
+    },
+    "credit": {
+      "photographer": "Lotus Design N Print",
+      "source": "Unsplash",
+      "id": "jt2I98bh53A"
+    }
+  },
+  {
+    "file": "media/hero.jpg",
+    "type": "image/jpeg",
+    "filesize": 243447,
+    "width": 1920,
+    "height": 1200,
+    "alt": {
+      "en": "Living room with two pale sofas in front of corner windows and city towers",
+      "ar": "غرفة معيشة بأريكتين فاتحتين أمام نوافذ زاوية وأبراج المدينة"
+    },
+    "credit": {
+      "photographer": "Lotus Design N Print",
+      "source": "Unsplash",
+      "id": "jt2I98bh53A"
+    }
+  },
+  {
+    "file": "media/estimate.jpg",
+    "type": "image/jpeg",
+    "filesize": 131178,
+    "width": 1920,
+    "height": 1200,
+    "alt": {
+      "en": "Bright living room with a fireplace, timber floor and blue armchairs",
+      "ar": "صالة مضيئة بمدفأة وأرضية خشبية ومقاعد زرقاء"
+    },
+    "credit": {
+      "photographer": "Lisa Anna",
+      "source": "Unsplash",
+      "id": "rvybzvSS96Y"
+    }
+  },
+  {
+    "file": "media/team-1.jpg",
+    "type": "image/jpeg",
+    "filesize": 40212,
+    "width": 800,
+    "height": 1000,
+    "alt": {
+      "en": "Portrait of a smiling man in a light blue shirt",
+      "ar": "صورة رجل مبتسم بقميص أزرق فاتح"
+    },
+    "credit": {
+      "photographer": "Ernest Flowers",
+      "source": "Unsplash",
+      "id": "RtKn1I85Nhw"
+    }
+  },
+  {
+    "file": "media/team-2.jpg",
+    "type": "image/jpeg",
+    "filesize": 58195,
+    "width": 800,
+    "height": 1000,
+    "alt": {
+      "en": "Portrait of a woman in a black jacket",
+      "ar": "صورة امرأة بسترة سوداء"
+    },
+    "credit": {
+      "photographer": "Zulfugar Karimov",
+      "source": "Unsplash",
+      "id": "M9XHkCWaCPo"
+    }
+  },
+  {
+    "file": "media/team-3.jpg",
+    "type": "image/jpeg",
+    "filesize": 39131,
+    "width": 800,
+    "height": 1000,
+    "alt": {
+      "en": "Portrait of a man in a suit in a bright office",
+      "ar": "صورة رجل ببدلة في مكتب مضيء"
+    },
+    "credit": {
+      "photographer": "Skytech Aviation",
+      "source": "Unsplash",
+      "id": "P3i8MtIT1ug"
+    }
+  },
+  {
+    "file": "media/team-4.jpg",
+    "type": "image/jpeg",
+    "filesize": 37021,
+    "width": 800,
+    "height": 1000,
+    "alt": {
+      "en": "Portrait of a smiling woman in a black blazer",
+      "ar": "صورة امرأة مبتسمة بسترة رسمية سوداء"
+    },
+    "credit": {
+      "photographer": "Annika Palmari",
+      "source": "Unsplash",
+      "id": "RIt88XBR3G0"
+    }
+  },
+  {
+    "file": "media/villa-white.jpg",
+    "type": "image/jpeg",
+    "filesize": 97608,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "White two-storey villa with deep balconies",
+      "ar": "فيلا بيضاء من دورين بشرفات عميقة"
+    },
+    "credit": {
+      "photographer": "WILLIAN REIS",
+      "source": "Unsplash",
+      "id": "WZ3IMJ1DoeQ"
+    }
+  },
+  {
+    "file": "media/loft.jpg",
+    "type": "image/jpeg",
+    "filesize": 107214,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Loft living room with a concrete ceiling and a wide window",
+      "ar": "صالة لوفت بسقف خرساني ونافذة عريضة"
+    },
+    "credit": {
+      "photographer": "Leo_Visions",
+      "source": "Unsplash",
+      "id": "PldiKh_P3yg"
+    }
+  },
+  {
+    "file": "media/house-stone.jpg",
+    "type": "image/jpeg",
+    "filesize": 159717,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Townhouse facade with tall windows and a planted court",
+      "ar": "واجهة تاون هاوس بنوافذ عالية وفناء مزروع"
+    },
+    "credit": {
+      "photographer": "Aalo Lens",
+      "source": "Unsplash",
+      "id": "eWOgoFHlE8g"
+    }
+  },
+  {
+    "file": "media/block-white.jpg",
+    "type": "image/jpeg",
+    "filesize": 54777,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "White apartment building with narrow balconies",
+      "ar": "مبنى سكني أبيض بشرفات ضيقة"
+    },
+    "credit": {
+      "photographer": "Behnam Norouzi",
+      "source": "Unsplash",
+      "id": "Tp7KpmZK_Rc"
+    }
+  },
+  {
+    "file": "media/office.jpg",
+    "type": "image/jpeg",
+    "filesize": 111438,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Office floor with glass partitions and shelving",
+      "ar": "دور مكتبي بقواطع زجاجية ورفوف"
+    },
+    "credit": {
+      "photographer": "Hammer Group",
+      "source": "Unsplash",
+      "id": "bEBLQQPhqi8"
+    }
+  },
+  {
+    "file": "media/shop.jpg",
+    "type": "image/jpeg",
+    "filesize": 95820,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Clothes shop with timber frames",
+      "ar": "محل ملابس بإطارات خشبية"
+    },
+    "credit": {
+      "photographer": "Korie Cull",
+      "source": "Unsplash",
+      "id": "IzIME1jwjCY"
+    }
+  },
+  {
+    "file": "media/partners/rawasi.svg",
+    "type": "image/svg+xml",
+    "filesize": 262,
+    "width": 180,
+    "height": 48
+  },
+  {
+    "file": "media/partners/sahl.svg",
+    "type": "image/svg+xml",
+    "filesize": 265,
+    "width": 180,
+    "height": 48
+  },
+  {
+    "file": "media/partners/ittqan.svg",
+    "type": "image/svg+xml",
+    "filesize": 296,
+    "width": 180,
+    "height": 48
+  },
+  {
+    "file": "media/partners/naqla.svg",
+    "type": "image/svg+xml",
+    "filesize": 277,
+    "width": 180,
+    "height": 48
+  },
+  {
+    "file": "media/partners/dar.svg",
+    "type": "image/svg+xml",
+    "filesize": 291,
+    "width": 180,
+    "height": 48
+  },
+  {
+    "file": "media/city.jpg",
+    "type": "image/jpeg",
+    "filesize": 170690,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Riyadh from the air, with its business towers",
+      "ar": "الرياض من الجو بأبراجها التجارية"
+    },
+    "credit": {
+      "photographer": "ekrem osmanoglu",
+      "source": "Unsplash",
+      "id": "Uor3RZNHZ9E"
+    }
+  },
+  {
+    "file": "media/lounge.jpg",
+    "type": "image/jpeg",
+    "filesize": 95598,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Lounge with a grey sofa and a balcony door",
+      "ar": "صالة بأريكة رمادية وباب شرفة"
+    },
+    "credit": {
+      "photographer": "Infinite Views",
+      "source": "Unsplash",
+      "id": "79NjpXDOJU8"
+    }
+  },
+  {
+    "file": "media/living-corner.jpg",
+    "type": "image/jpeg",
+    "filesize": 105167,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Corner living room wrapped in glass",
+      "ar": "صالة زاوية محاطة بالزجاج"
+    },
+    "credit": {
+      "photographer": "William Koh",
+      "source": "Unsplash",
+      "id": "_32jnde6NoI"
+    }
+  },
+  {
+    "file": "media/dining.jpg",
+    "type": "image/jpeg",
+    "filesize": 71337,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Open dining area with blue chairs",
+      "ar": "ركن طعام مفتوح بكراسٍ زرقاء"
+    },
+    "credit": {
+      "photographer": "Point3D Commercial Imaging Ltd.",
+      "source": "Unsplash",
+      "id": "F-gZOvgA4fM"
+    }
+  },
+  {
+    "file": "media/bedroom-grey.jpg",
+    "type": "image/jpeg",
+    "filesize": 78901,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Grey-blue bedroom with city light",
+      "ar": "غرفة نوم رمادية مزرقة بإضاءة المدينة"
+    },
+    "credit": {
+      "photographer": "Lotus Design N Print",
+      "source": "Unsplash",
+      "id": "sjMSp5YVf7s"
+    }
+  },
+  {
+    "file": "media/plans/villa.svg",
+    "type": "image/svg+xml",
+    "filesize": 902,
+    "width": 1200,
+    "height": 900
+  },
+  {
+    "file": "media/tower-glass.jpg",
+    "type": "image/jpeg",
+    "filesize": 67749,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Dark glass apartment block seen from the street",
+      "ar": "مبنى شقق زجاجي داكن من مستوى الشارع"
+    },
+    "credit": {
+      "photographer": "Luke van Zyl",
+      "source": "Unsplash",
+      "id": "koH7IVuwRLw"
+    }
+  },
+  {
+    "file": "media/kitchen-white.jpg",
+    "type": "image/jpeg",
+    "filesize": 68572,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "White kitchen with a long oak dining table",
+      "ar": "مطبخ أبيض بطاولة طعام طويلة من البلوط"
+    },
+    "credit": {
+      "photographer": "Point3D Commercial Imaging Ltd.",
+      "source": "Unsplash",
+      "id": "XTJi3B2VQaU"
+    }
+  },
+  {
+    "file": "media/bedroom-white.jpg",
+    "type": "image/jpeg",
+    "filesize": 73293,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "White bedroom with a tufted bench",
+      "ar": "غرفة نوم بيضاء بمقعد مبطن"
+    },
+    "credit": {
+      "photographer": "sarah birasa",
+      "source": "Unsplash",
+      "id": "bFfeA69crLc"
+    }
+  },
+  {
+    "file": "media/plans/3br.svg",
+    "type": "image/svg+xml",
+    "filesize": 902,
+    "width": 1200,
+    "height": 900
+  },
+  {
+    "file": "media/villa-bronze.jpg",
+    "type": "image/jpeg",
+    "filesize": 133780,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Layered villa with a glass stair tower and bronze trim",
+      "ar": "فيلا متدرجة ببرج درج زجاجي وتفاصيل برونزية"
+    },
+    "credit": {
+      "photographer": "Ibrahim Design",
+      "source": "Unsplash",
+      "id": "iDq7J5bAa0I"
+    }
+  },
+  {
+    "file": "media/kitchen-tile.jpg",
+    "type": "image/jpeg",
+    "filesize": 74057,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Kitchen with patterned tiles and a timber bench",
+      "ar": "مطبخ ببلاط منقوش ومقعد خشبي"
+    },
+    "credit": {
+      "photographer": "Huy Phan",
+      "source": "Unsplash",
+      "id": "LFwKmcz1X3A"
+    }
+  },
+  {
+    "file": "media/plans/townhouse.svg",
+    "type": "image/svg+xml",
+    "filesize": 854,
+    "width": 1200,
+    "height": 900
+  },
+  {
+    "file": "media/plans/1br.svg",
+    "type": "image/svg+xml",
+    "filesize": 643,
+    "width": 1200,
+    "height": 900
+  },
+  {
+    "file": "media/block-corner.jpg",
+    "type": "image/jpeg",
+    "filesize": 44760,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Stepped apartment building with corner windows",
+      "ar": "مبنى سكني متدرج بنوافذ زاوية"
+    },
+    "credit": {
+      "photographer": "Timo Mäkeläinen",
+      "source": "Unsplash",
+      "id": "89p1tAQlOkw"
+    }
+  },
+  {
+    "file": "media/plans/2br.svg",
+    "type": "image/svg+xml",
+    "filesize": 861,
+    "width": 1200,
+    "height": 900
+  }
+]

@@ -1,0 +1,8 @@
+{{#hasInsights}}
+<section class="section bk-posts" id="{{uid}}">
+  <div class="container">
+    {{> bk-head}}
+    <ul class="bk-posts__grid bk-posts__grid--{{data.show}}" role="list">{{#otherInsights}}{{> bk-post}}{{/otherInsights}}</ul>
+  </div>
+</section>
+{{/hasInsights}}

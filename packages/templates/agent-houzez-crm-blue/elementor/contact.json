@@ -1,0 +1,236 @@
+{
+  "version": "0.4",
+  "title": "CRM Blue - contact",
+  "type": "page",
+  "page_settings": [],
+  "content": [
+    {
+      "id": "e7be966",
+      "elType": "section",
+      "isInner": false,
+      "settings": {
+        "layout": "full_width",
+        "gap": "no"
+      },
+      "elements": [
+        {
+          "id": "606361b",
+          "elType": "column",
+          "isInner": false,
+          "settings": {
+            "_column_size": 100
+          },
+          "elements": [
+            {
+              "id": "2c47533",
+              "elType": "widget",
+              "widgetType": "dsb-page-hero",
+              "settings": {
+                "eyebrow__en": "Contact",
+                "eyebrow__ar": "تواصل معنا",
+                "title__en": "Tell us what you need",
+                "title__ar": "أخبرنا بما تحتاج",
+                "intro__en": "Leave a message or call. We answer every day except Friday.",
+                "intro__ar": "اترك رسالة أو اتصل بنا. نرد كل يوم عدا الجمعة.",
+                "image": {
+                  "id": "",
+                  "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-crm-blue/demo/media/office.jpg"
+                },
+                "dsb_uid": "contact-hero",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "899a71a",
+              "elType": "widget",
+              "widgetType": "dsb-contact-details",
+              "settings": {
+                "eyebrow__en": "Visit us",
+                "eyebrow__ar": "زورونا",
+                "title__en": "Reach the team",
+                "title__ar": "تواصل مع الفريق",
+                "intro__en": "",
+                "intro__ar": "",
+                "dsb_uid": "contact-details",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "51f1da2",
+              "elType": "widget",
+              "widgetType": "dsb-lead-form",
+              "settings": {
+                "eyebrow__en": "Write to us",
+                "eyebrow__ar": "راسلنا",
+                "title__en": "A question, a viewing or a home to sell",
+                "title__ar": "سؤال أو معاينة أو منزل للبيع",
+                "intro__en": "",
+                "intro__ar": "",
+                "form": "contact",
+                "image": {
+                  "id": "",
+                  "url": ""
+                },
+                "showContact": "yes",
+                "dsb_uid": "message",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "1be4130",
+              "elType": "widget",
+              "widgetType": "dsb-cb-estimate",
+              "settings": {
+                "eyebrow__en": "",
+                "eyebrow__ar": "",
+                "title__en": "Get your home estimation",
+                "title__ar": "احصل على تقدير لمنزلك",
+                "text__en": "Tell us about the home. We compare it with recent sales nearby and send you a written figure.",
+                "text__ar": "أخبرنا عن المنزل، ونقارنه بالصفقات الحديثة القريبة ونرسل لك رقماً مكتوباً.",
+                "points": [
+                  {
+                    "_id": "125bdbc",
+                    "text__en": "Based on real sales, not asking prices",
+                    "text__ar": "مبني على صفقات فعلية لا على أسعار الإعلانات"
+                  },
+                  {
+                    "_id": "99645a6",
+                    "text__en": "In writing within two working days",
+                    "text__ar": "مكتوب خلال يومي عمل"
+                  },
+                  {
+                    "_id": "c10747b",
+                    "text__en": "Free, with no obligation to sell",
+                    "text__ar": "مجاني ودون التزام بالبيع"
+                  }
+                ],
+                "image": {
+                  "id": "",
+                  "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-crm-blue/demo/media/estimate.jpg"
+                },
+                "form": "valuation",
+                "dsb_uid": "estimate",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "7251b0d",
+              "elType": "widget",
+              "widgetType": "dsb-faq",
+              "settings": {
+                "eyebrow__en": "Questions",
+                "eyebrow__ar": "أسئلة",
+                "title__en": "Before you call",
+                "title__ar": "قبل أن تتصل",
+                "items": [
+                  {
+                    "_id": "02a9904",
+                    "question__en": "Are you licensed?",
+                    "question__ar": "هل أنتم مرخصون؟",
+                    "answer__en": "Yes. Our FAL licence number is shown at the foot of every page.",
+                    "answer__ar": "نعم، رقم رخصة فال ظاهر في أسفل كل صفحة."
+                  },
+                  {
+                    "_id": "ccca8ca",
+                    "question__en": "What does a valuation cost?",
+                    "question__ar": "كم تكلفة التقييم؟",
+                    "answer__en": "Nothing. We visit, compare recent sales nearby and send a written estimate.",
+                    "answer__ar": "لا شيء. نزور العقار ونقارن الصفقات القريبة ونرسل تقديراً مكتوباً."
+                  },
+                  {
+                    "_id": "c1e8633",
+                    "question__en": "Can I view in the evening?",
+                    "question__ar": "هل يمكن المعاينة مساءً؟",
+                    "answer__en": "Yes, viewings run until 10pm, weekends included.",
+                    "answer__ar": "نعم، المعاينات حتى العاشرة مساءً، بما في ذلك عطلة نهاية الأسبوع."
+                  }
+                ],
+                "dsb_uid": "contact-faq",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "e682ac5",
+              "elType": "widget",
+              "widgetType": "dsb-broker-footer",
+              "settings": {
+                "text__en": "A licensed brokerage in Riyadh, Jeddah and the Eastern Province. Every enquiry gets a call back the same day.",
+                "text__ar": "شركة وساطة مرخصة في الرياض وجدة والمنطقة الشرقية. نعاود الاتصال بكل من يستفسر في اليوم نفسه.",
+                "firstTitle__en": "Discover",
+                "firstTitle__ar": "اكتشف",
+                "first": [
+                  {
+                    "_id": "d26f87c",
+                    "link__label__en": "Homes for sale",
+                    "link__label__ar": "منازل للبيع",
+                    "link__href": "/properties?purpose=sale"
+                  },
+                  {
+                    "_id": "9d5d6b9",
+                    "link__label__en": "Homes to rent",
+                    "link__label__ar": "منازل للإيجار",
+                    "link__href": "/properties?purpose=rent"
+                  },
+                  {
+                    "_id": "43c75da",
+                    "link__label__en": "New projects",
+                    "link__label__ar": "مشاريع جديدة",
+                    "link__href": "/projects"
+                  },
+                  {
+                    "_id": "8460400",
+                    "link__label__en": "Our agents",
+                    "link__label__ar": "وكلاؤنا",
+                    "link__href": "/agents"
+                  }
+                ],
+                "secondTitle__en": "Cities",
+                "secondTitle__ar": "المدن",
+                "second": [
+                  {
+                    "_id": "d998c67",
+                    "link__label__en": "Riyadh",
+                    "link__label__ar": "الرياض",
+                    "link__href": "/properties?city=Riyadh"
+                  },
+                  {
+                    "_id": "dae41ff",
+                    "link__label__en": "Jeddah",
+                    "link__label__ar": "جدة",
+                    "link__href": "/properties?city=Jeddah"
+                  },
+                  {
+                    "_id": "b540780",
+                    "link__label__en": "Al Khobar",
+                    "link__label__ar": "الخبر",
+                    "link__href": "/properties?city=Al%20Khobar"
+                  },
+                  {
+                    "_id": "6a8228b",
+                    "link__label__en": "Dammam",
+                    "link__label__ar": "الدمام",
+                    "link__href": "/properties?city=Dammam"
+                  }
+                ],
+                "showContact": "yes",
+                "newsTitle__en": "New homes by email",
+                "newsTitle__ar": "منازل جديدة عبر البريد",
+                "newsText__en": "One email a week, only with new listings.",
+                "newsText__ar": "رسالة واحدة أسبوعياً بالعقارات الجديدة فقط.",
+                "form": "newsletter",
+                "dsb_uid": "footer",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

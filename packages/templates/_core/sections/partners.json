@@ -1,0 +1,72 @@
+{
+  "type": "partners",
+  "label": {
+    "en": "Partner logos",
+    "ar": "شعارات الشركاء"
+  },
+  "description": {
+    "en": "A row of partner logos.",
+    "ar": "صف من شعارات الشركاء."
+  },
+  "pages": [
+    "home",
+    "listings",
+    "property",
+    "projects",
+    "project",
+    "about",
+    "contact",
+    "sell",
+    "neighbourhoods",
+    "agents",
+    "agent",
+    "journal",
+    "insight",
+    "services",
+    "reviews",
+    "media"
+  ],
+  "fields": {
+    "title": {
+      "kind": "text",
+      "label": {
+        "en": "Title",
+        "ar": "العنوان"
+      },
+      "max": 120
+    },
+    "items": {
+      "kind": "list",
+      "label": {
+        "en": "Partners",
+        "ar": "الشركاء"
+      },
+      "itemLabel": {
+        "en": "Partner",
+        "ar": "شريك"
+      },
+      "min": 1,
+      "max": 10,
+      "item": {
+        "logo": {
+          "kind": "image",
+          "label": {
+            "en": "Logo",
+            "ar": "الشعار"
+          },
+          "required": true
+        },
+        "name": {
+          "kind": "text",
+          "label": {
+            "en": "Name",
+            "ar": "الاسم"
+          },
+          "max": 80,
+          "required": true
+        }
+      }
+    }
+  },
+  "defaults": {}
+}

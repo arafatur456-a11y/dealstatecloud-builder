@@ -1,0 +1,18 @@
+<form class="bk-search" action="{{site.listingsUrl}}" method="get" role="search" aria-label="{{t.filterTitle}}">
+  {{#data.searchTabs}}{{#facets.hasPurposes}}
+  <fieldset class="bk-tabs">
+    <legend class="visually-hidden">{{t.filterPurpose}}</legend>
+    <label><input type="radio" name="purpose" value="" checked><span>{{t.bkAll}}</span></label>
+    {{#facets.purposes}}<label><input type="radio" name="purpose" value="{{value}}"><span>{{label}}</span></label>{{/facets.purposes}}
+  </fieldset>
+  {{/facets.hasPurposes}}{{/data.searchTabs}}
+  <div class="bk-search__bar">
+    {{#data.searchKeyword}}<div class="field"><label for="{{uid}}-q">{{t.filterQ}}</label><input id="{{uid}}-q" name="q" type="search" placeholder="{{t.filterQPlaceholder}}" autocomplete="off"></div>{{/data.searchKeyword}}
+    {{#data.searchType}}<div class="field"><label for="{{uid}}-type">{{t.filterType}}</label><select id="{{uid}}-type" name="type"><option value="">{{t.filterAny}}</option>{{#facets.types}}<option value="{{value}}">{{label}}</option>{{/facets.types}}</select></div>{{/data.searchType}}
+    {{#data.searchCity}}<div class="field"><label for="{{uid}}-city">{{t.filterCity}}</label><select id="{{uid}}-city" name="city"><option value="">{{t.filterAny}}</option>{{#facets.cities}}<option value="{{value}}">{{label}}</option>{{/facets.cities}}</select></div>{{/data.searchCity}}
+    {{#data.searchBeds}}<div class="field"><label for="{{uid}}-beds">{{t.filterBeds}}</label><select id="{{uid}}-beds" name="beds"><option value="">{{t.filterAny}}</option>{{#facets.beds}}<option value="{{value}}">{{label}}</option>{{/facets.beds}}</select></div>{{/data.searchBeds}}
+    {{#data.searchBaths}}<div class="field"><label for="{{uid}}-baths">{{t.bkBaths}}</label><select id="{{uid}}-baths" name="baths"><option value="">{{t.filterAny}}</option>{{#facets.baths}}<option value="{{value}}">{{value}}+</option>{{/facets.baths}}</select></div>{{/data.searchBaths}}
+    {{#data.searchPrice}}<div class="field"><label for="{{uid}}-price">{{t.filterPrice}}</label><select id="{{uid}}-price" name="price"><option value="">{{t.filterAny}}</option>{{#facets.prices}}<option value="{{value}}">{{label}}</option>{{/facets.prices}}</select></div>{{/data.searchPrice}}
+    <button class="btn" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg> {{t.filterSearch}}</button>
+  </div>
+</form>

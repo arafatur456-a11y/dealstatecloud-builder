@@ -1,0 +1,10 @@
+<footer class="bk-legal">
+  <div class="container bk-legal__inner">
+    <p>© <bdi class="num">{{site.year}}</bdi> {{site.name}}. {{t.rights}}</p>
+    {{#site.licenses}}<p>{{#fal}}{{t.falLicense}} <bdi class="num">{{fal}}</bdi>{{/fal}}{{#cr}} · {{t.crNumber}} <bdi class="num">{{cr}}</bdi>{{/cr}}</p>{{/site.licenses}}
+    <p>{{t.bkCurrencyNote}}</p>
+  </div>
+</footer>
+{{#site.contact.whatsappHref}}
+<a class="bk-fab" href="{{site.contact.whatsappHref}}" target="_blank" rel="noopener" aria-label="{{t.whatsapp}}" data-avoid="form, [data-keep-clear]"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg></a>
+{{/site.contact.whatsappHref}}

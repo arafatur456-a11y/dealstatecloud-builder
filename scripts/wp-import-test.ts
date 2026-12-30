@@ -48,6 +48,10 @@ const designs = args.length
       'agent-compass-door',
       'dev-emarat-floors',
       'dev-heritage-estates',
+      'agent-houzez-crm-blue',
+      'agent-houzez-olive-editorial',
+      'agent-houzez-sky-modern',
+      'agent-houzez-amber-pro',
     ];
 const fixtures = join(root, 'out/theme-fixtures');
 const STATIC = 'https://www.example.com';
@@ -257,7 +261,7 @@ try {
   await page.click('#wp-submit');
   await page.waitForURL(/wp-admin/);
   await page.goto(`${BASE}/wp-admin/themes.php?page=dealstate-import`);
-  check((await page.locator('[data-import]').count()) === 14, 'the fourteen designs are offered');
+  check((await page.locator('[data-import]').count()) === 18, 'the eighteen designs are offered');
   for (const design of ['agent-noir', 'dev-oasis']) {
     page.once('dialog', (d) => d.accept());
     await page.click(`[data-import="${design}"]`);

@@ -1,0 +1,368 @@
+{
+  "version": "0.4",
+  "title": "Amber Pro - sell",
+  "type": "page",
+  "page_settings": [],
+  "content": [
+    {
+      "id": "500fbe2",
+      "elType": "section",
+      "isInner": false,
+      "settings": {
+        "layout": "full_width",
+        "gap": "no"
+      },
+      "elements": [
+        {
+          "id": "df753b5",
+          "elType": "column",
+          "isInner": false,
+          "settings": {
+            "_column_size": 100
+          },
+          "elements": [
+            {
+              "id": "bd4665d",
+              "elType": "widget",
+              "widgetType": "dsb-page-hero",
+              "settings": {
+                "eyebrow__en": "Valuation",
+                "eyebrow__ar": "التقييم",
+                "title__en": "What is your home worth?",
+                "title__ar": "كم يساوي منزلك؟",
+                "intro__en": "Ask a valuer who works in your district.",
+                "intro__ar": "اسأل مقيّماً يعمل في حيك.",
+                "image": {
+                  "id": "",
+                  "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-amber-pro/demo/media/worth.jpg"
+                },
+                "dsb_uid": "sell-hero",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "fd9a536",
+              "elType": "widget",
+              "widgetType": "dsb-form-band",
+              "settings": {
+                "eyebrow__en": "Free and written",
+                "eyebrow__ar": "مجاني ومكتوب",
+                "title__en": "Request your valuation",
+                "title__ar": "اطلب تقييم منزلك",
+                "intro__en": "Six short fields. We call you to arrange the visit.",
+                "intro__ar": "ستة حقول قصيرة، ثم نتصل بك لترتيب الزيارة.",
+                "points": [
+                  {
+                    "_id": "125bdbc",
+                    "text__en": "A visit from a valuer who works nearby",
+                    "text__ar": "زيارة من مقيّم يعمل بالقرب منك"
+                  },
+                  {
+                    "_id": "99645a6",
+                    "text__en": "Compared with registered sales, not adverts",
+                    "text__ar": "مقارنة بالصفقات المسجلة لا بالإعلانات"
+                  },
+                  {
+                    "_id": "c10747b",
+                    "text__en": "In writing within two working days",
+                    "text__ar": "مكتوب خلال يومي عمل"
+                  }
+                ],
+                "form": "valuation",
+                "dsb_uid": "valuation",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "fb282b8",
+              "elType": "widget",
+              "widgetType": "dsb-feature-cards",
+              "settings": {
+                "eyebrow__en": "",
+                "eyebrow__ar": "",
+                "title__en": "How it works",
+                "title__ar": "كيف يتم ذلك",
+                "intro__en": "",
+                "intro__ar": "",
+                "layout": "plain",
+                "columns": "three",
+                "cta__label__en": "",
+                "cta__label__ar": "",
+                "cta__href": "",
+                "items": [
+                  {
+                    "_id": "02a9904",
+                    "icon": "calendar",
+                    "title__en": "1. We visit",
+                    "title__ar": "1. نزورك",
+                    "text__en": "Half an hour to measure and take notes.",
+                    "text__ar": "نصف ساعة للقياس وتدوين الملاحظات.",
+                    "link__label__en": "",
+                    "link__label__ar": "",
+                    "link__href": ""
+                  },
+                  {
+                    "_id": "ccca8ca",
+                    "icon": "chart",
+                    "title__en": "2. We compare",
+                    "title__ar": "2. نقارن",
+                    "text__en": "With registered sales nearby, adjusted line by line.",
+                    "text__ar": "مع الصفقات المسجلة القريبة، مع تعديل كل بند.",
+                    "link__label__en": "",
+                    "link__label__ar": "",
+                    "link__href": ""
+                  },
+                  {
+                    "_id": "c1e8633",
+                    "icon": "document",
+                    "title__en": "3. You decide",
+                    "title__ar": "3. تقرر أنت",
+                    "text__en": "You keep the report, whether you sell or not.",
+                    "text__ar": "يبقى التقرير لك سواء بعت أم لا.",
+                    "link__label__en": "",
+                    "link__label__ar": "",
+                    "link__href": ""
+                  }
+                ],
+                "dsb_uid": "steps",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "a3c0baf",
+              "elType": "widget",
+              "widgetType": "dsb-ap-experts",
+              "settings": {
+                "badge__en": "Trusted by 1,500+ clients",
+                "badge__ar": "موثوقون لدى أكثر من 1,500 عميل",
+                "title__en": "Find out what your home",
+                "title__ar": "اعرف كم",
+                "highlight__en": "is worth today",
+                "highlight__ar": "يساوي منزلك اليوم",
+                "text__en": "A valuer who works in your district visits, measures and compares. You get a figure in writing and the reasons behind it.",
+                "text__ar": "يزورك مقيّم يعمل في حيك، فيقيس ويقارن، ثم تحصل على رقم مكتوب مع أسبابه.",
+                "cta__label__en": "Request a valuation",
+                "cta__label__ar": "اطلب تقييماً",
+                "cta__href": "/sell#valuation",
+                "photo": {
+                  "id": "",
+                  "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-amber-pro/demo/media/expert.jpg"
+                },
+                "photoAlt__en": "Portrait of a smiling man in a dark suit with folded arms",
+                "photoAlt__ar": "صورة رجل مبتسم ببدلة داكنة وذراعين متشابكتين",
+                "items": [
+                  {
+                    "_id": "02a9904",
+                    "value": 20,
+                    "suffix": "+",
+                    "label__en": "years of experience",
+                    "label__ar": "عاماً من الخبرة"
+                  },
+                  {
+                    "_id": "ccca8ca",
+                    "value": 100,
+                    "suffix": "+",
+                    "label__en": "homes on the market",
+                    "label__ar": "منزل معروض"
+                  },
+                  {
+                    "_id": "c1e8633",
+                    "value": 15,
+                    "suffix": "+",
+                    "label__en": "districts covered",
+                    "label__ar": "حياً نغطيه"
+                  },
+                  {
+                    "_id": "543c212",
+                    "value": 750,
+                    "suffix": "+",
+                    "label__en": "valuations a year",
+                    "label__ar": "تقييم في السنة"
+                  }
+                ],
+                "dsb_uid": "experts",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "48854e1",
+              "elType": "widget",
+              "widgetType": "dsb-review-cards",
+              "settings": {
+                "eyebrow__en": "",
+                "eyebrow__ar": "",
+                "title__en": "Five stars, in their words",
+                "title__ar": "خمس نجوم بكلماتهم",
+                "intro__en": "",
+                "intro__ar": "",
+                "layout": "slider",
+                "items": [
+                  {
+                    "_id": "02a9904",
+                    "quote__en": "Nasser explained every line of the valuation. We sold at that figure in five days.",
+                    "quote__ar": "شرح لنا ناصر كل سطر في التقييم، وبعنا بالسعر نفسه خلال خمسة أيام.",
+                    "name__en": "Mansour H.",
+                    "name__ar": "منصور ح.",
+                    "role__en": "Sold in Al Arid",
+                    "role__ar": "باع في العارض",
+                    "rating": 5,
+                    "photo": {
+                      "id": "",
+                      "url": ""
+                    }
+                  },
+                  {
+                    "_id": "ccca8ca",
+                    "quote__en": "Joud answered at eleven at night, and had the keys ready at eight the next morning.",
+                    "quote__ar": "ردت جود في الحادية عشرة ليلاً، وكانت المفاتيح جاهزة في الثامنة صباحاً.",
+                    "name__en": "Rana D.",
+                    "name__ar": "رنا د.",
+                    "role__en": "Renting in Al Malqa",
+                    "role__ar": "مستأجرة في الملقا",
+                    "rating": 5,
+                    "photo": {
+                      "id": "",
+                      "url": ""
+                    }
+                  },
+                  {
+                    "_id": "c1e8633",
+                    "quote__en": "Salma told us what the roof would cost before we made an offer. She was off by very little.",
+                    "quote__ar": "أخبرتنا سلمى بتكلفة السقف قبل أن نقدم عرضاً، وكان تقديرها قريباً جداً.",
+                    "name__en": "Ibrahim Q.",
+                    "name__ar": "إبراهيم ق.",
+                    "role__en": "Bought in Abha",
+                    "role__ar": "اشترى في أبها",
+                    "rating": 5,
+                    "photo": {
+                      "id": "",
+                      "url": ""
+                    }
+                  }
+                ],
+                "dsb_uid": "reviews",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "fe4ce89",
+              "elType": "widget",
+              "widgetType": "dsb-faq",
+              "settings": {
+                "eyebrow__en": "",
+                "eyebrow__ar": "",
+                "title__en": "About valuations",
+                "title__ar": "عن التقييم",
+                "items": [
+                  {
+                    "_id": "02a9904",
+                    "question__en": "Is it a certified valuation?",
+                    "question__ar": "هل هو تقييم معتمد؟",
+                    "answer__en": "No. It is a market estimate to help you set a price. Banks and courts need a report from a licensed Taqeem valuer, and we can refer you to one.",
+                    "answer__ar": "لا، هو تقدير للسوق يساعدك على تحديد السعر. تحتاج البنوك والمحاكم إلى تقرير من مقيّم معتمد من «تقييم»، ويمكننا إرشادك إلى أحدهم."
+                  },
+                  {
+                    "_id": "ccca8ca",
+                    "question__en": "Do I have to sell with you?",
+                    "question__ar": "هل يجب أن أبيع عن طريقكم؟",
+                    "answer__en": "No. About a third of the people we visit decide to stay.",
+                    "answer__ar": "لا، فنحو ثلث من نزورهم يقررون البقاء في منازلهم."
+                  },
+                  {
+                    "_id": "c1e8633",
+                    "question__en": "How long is the figure good for?",
+                    "question__ar": "إلى متى يبقى الرقم صالحاً؟",
+                    "answer__en": "About three months. After that we update it for free.",
+                    "answer__ar": "نحو ثلاثة أشهر، وبعدها نحدّثه مجاناً."
+                  }
+                ],
+                "dsb_uid": "questions",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "c24ce9f",
+              "elType": "widget",
+              "widgetType": "dsb-broker-footer",
+              "settings": {
+                "text__en": "Local experts in Riyadh, Dammam, Madinah and Abha. We value first and sell second.",
+                "text__ar": "خبراء محليون في الرياض والدمام والمدينة المنورة وأبها. نقيّم أولاً ثم نبيع.",
+                "firstTitle__en": "Properties",
+                "firstTitle__ar": "العقارات",
+                "first": [
+                  {
+                    "_id": "d26f87c",
+                    "link__label__en": "For sale",
+                    "link__label__ar": "للبيع",
+                    "link__href": "/properties?purpose=sale"
+                  },
+                  {
+                    "_id": "9d5d6b9",
+                    "link__label__en": "To rent",
+                    "link__label__ar": "للإيجار",
+                    "link__href": "/properties?purpose=rent"
+                  },
+                  {
+                    "_id": "43c75da",
+                    "link__label__en": "Projects",
+                    "link__label__ar": "المشاريع",
+                    "link__href": "/projects"
+                  },
+                  {
+                    "_id": "8460400",
+                    "link__label__en": "Offices and shops",
+                    "link__label__ar": "مكاتب ومحلات",
+                    "link__href": "/properties?city=Dammam"
+                  }
+                ],
+                "secondTitle__en": "Services",
+                "secondTitle__ar": "الخدمات",
+                "second": [
+                  {
+                    "_id": "d998c67",
+                    "link__label__en": "Home valuation",
+                    "link__label__ar": "تقييم المنازل",
+                    "link__href": "/sell"
+                  },
+                  {
+                    "_id": "dae41ff",
+                    "link__label__en": "Find an agent",
+                    "link__label__ar": "ابحث عن وكيل",
+                    "link__href": "/agents"
+                  },
+                  {
+                    "_id": "b540780",
+                    "link__label__en": "Blog",
+                    "link__label__ar": "المدونة",
+                    "link__href": "/journal"
+                  },
+                  {
+                    "_id": "6a8228b",
+                    "link__label__en": "Contact",
+                    "link__label__ar": "تواصل معنا",
+                    "link__href": "/contact"
+                  }
+                ],
+                "showContact": "yes",
+                "newsTitle__en": "Prices in your district",
+                "newsTitle__ar": "الأسعار في حيك",
+                "newsText__en": "A short monthly email with recent sales.",
+                "newsText__ar": "رسالة شهرية قصيرة بالصفقات الحديثة.",
+                "form": "newsletter",
+                "dsb_uid": "footer",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

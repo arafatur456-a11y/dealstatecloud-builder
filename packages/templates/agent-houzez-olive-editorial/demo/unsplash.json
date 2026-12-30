@@ -1,0 +1,334 @@
+{
+  "queries": {
+    "houses": {
+      "orientation": "landscape",
+      "query": "modern house exterior garden"
+    },
+    "cityview": {
+      "orientation": "landscape",
+      "query": "living room floor to ceiling windows skyline"
+    },
+    "bright": {
+      "orientation": "landscape",
+      "query": "bright apartment interior kitchen dining"
+    },
+    "bedroom": {
+      "orientation": "landscape",
+      "query": "modern bedroom interior design"
+    },
+    "office": {
+      "orientation": "landscape",
+      "query": "modern office interior workspace"
+    },
+    "men": {
+      "orientation": "portrait",
+      "query": "businessman portrait smiling office"
+    },
+    "women": {
+      "orientation": "portrait",
+      "query": "businesswoman portrait smiling office"
+    },
+    "riyadh": {
+      "orientation": "landscape",
+      "query": "Riyadh city"
+    },
+    "jeddah": {
+      "orientation": "landscape",
+      "query": "Jeddah corniche"
+    },
+    "keys": {
+      "orientation": "landscape",
+      "query": "real estate agent handing keys clients"
+    },
+    "flats": {
+      "orientation": "landscape",
+      "query": "new residential apartment building facade"
+    },
+    "hijab": {
+      "orientation": "portrait",
+      "query": "professional woman hijab portrait"
+    }
+  },
+  "slots": {
+    "hero.jpg": {
+      "id": "Bc_uN5PeErA",
+      "width": 1920,
+      "height": 1200,
+      "quality": 70,
+      "alt": {
+        "en": "Glass-walled living room with a green chair above a hazy city",
+        "ar": "صالة بجدران زجاجية وكرسي أخضر تطل على مدينة ضبابية"
+      }
+    },
+    "split.jpg": {
+      "id": "8ytgY7410-k",
+      "width": 1920,
+      "height": 1200,
+      "quality": 70,
+      "alt": {
+        "en": "Round dining table and pale chairs beside a sunny balcony",
+        "ar": "طاولة طعام دائرية وكراسٍ فاتحة بجوار شرفة مشمسة"
+      }
+    },
+    "villa-timber.jpg": {
+      "id": "hPu2n_SfV7Q",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "Timber and stone villa behind palms",
+        "ar": "فيلا من الخشب والحجر خلف النخيل"
+      }
+    },
+    "villa-screen.jpg": {
+      "id": "emnfe1YR6io",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "House with a carved timber upper floor",
+        "ar": "منزل بدور علوي من الخشب المشغول"
+      }
+    },
+    "villa-palms.jpg": {
+      "id": "BnRBFRv2WZA",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "Villa corner, lawn and a row of palms",
+        "ar": "زاوية فيلا ومسطح أخضر وصف من النخيل"
+      }
+    },
+    "cabin.jpg": {
+      "id": "h2gurxojhL0",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "Timber house in a green garden",
+        "ar": "منزل خشبي وسط حديقة خضراء"
+      }
+    },
+    "house-green.jpg": {
+      "id": "Va9wnpmSFmw",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "Street house with hanging plants on its terrace",
+        "ar": "منزل على الشارع بنباتات متدلية من شرفته"
+      }
+    },
+    "terrace.jpg": {
+      "id": "yP02OVtq-Ig",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "Garden terrace with a dining table and steps",
+        "ar": "جلسة حديقة بطاولة طعام ودرج"
+      }
+    },
+    "block-brick.jpg": {
+      "id": "urYCLa2G4Lg",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "Brick apartment building with rounded balconies",
+        "ar": "مبنى شقق من الطوب بشرفات مستديرة"
+      }
+    },
+    "living-view.jpg": {
+      "id": "2DVdZhvwnuM",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "Living room with a leather sofa and a valley view",
+        "ar": "صالة بأريكة جلدية وإطلالة على الوادي"
+      }
+    },
+    "living-family.jpg": {
+      "id": "p_9w69xML7o",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "Family room open to a cream kitchen",
+        "ar": "غرفة عائلية مفتوحة على مطبخ كريمي"
+      }
+    },
+    "dining-long.jpg": {
+      "id": "DqGYRl0LVQc",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "White kitchen with a long table and cane chairs",
+        "ar": "مطبخ أبيض بطاولة طويلة وكراسي خيزران"
+      }
+    },
+    "kitchen-oak.jpg": {
+      "id": "vOKpwgfQLmU",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "Kitchen corner with oak shelves and pampas grass",
+        "ar": "ركن مطبخ برفوف بلوط ونبات البامبا"
+      }
+    },
+    "bedroom-plant.jpg": {
+      "id": "OihXclRy8n0",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "Low bed, round mirror and a tall plant",
+        "ar": "سرير منخفض ومرآة دائرية ونبتة طويلة"
+      }
+    },
+    "bedroom-cream.jpg": {
+      "id": "n9CzpBTNElo",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "Cream bedroom with an armchair",
+        "ar": "غرفة نوم كريمية بمقعد مريح"
+      }
+    },
+    "bedroom-warm.jpg": {
+      "id": "OZZOEgwxyfQ",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "Warm bedroom with patterned cushions",
+        "ar": "غرفة نوم دافئة بوسائد منقوشة"
+      }
+    },
+    "riyadh-tower.jpg": {
+      "id": "Ek5MReMr-Mk",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "Riyadh water tower between palms",
+        "ar": "برج مياه الرياض بين النخيل"
+      }
+    },
+    "riyadh-air.jpg": {
+      "id": "NCD37SPA2wk",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "Riyadh towers above low neighbourhoods",
+        "ar": "أبراج الرياض فوق أحياء منخفضة"
+      }
+    },
+    "palms-street.jpg": {
+      "id": "AWsV20qAAtU",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "Palms along a Riyadh street after rain",
+        "ar": "نخيل على شارع في الرياض بعد المطر"
+      }
+    },
+    "jeddah-shore.jpg": {
+      "id": "Zfk19D5hmGc",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "Jeddah waterfront seen across the sea",
+        "ar": "واجهة جدة البحرية من جهة البحر"
+      }
+    },
+    "meeting.jpg": {
+      "id": "CjP2TAGUlGY",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "Three people talking at a table by a window",
+        "ar": "ثلاثة أشخاص يتحدثون حول طاولة بجوار نافذة"
+      }
+    },
+    "office-garden.jpg": {
+      "id": "_ruJH-BVPbo",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "Office lounge with a planted wall",
+        "ar": "صالة مكتب بجدار مزروع"
+      }
+    },
+    "studio.jpg": {
+      "id": "fxIcYymZHJg",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "Glass meeting room in a concrete office",
+        "ar": "غرفة اجتماعات زجاجية في مكتب خرساني"
+      }
+    },
+    "team-1.jpg": {
+      "id": "gsxSEDbyzsE",
+      "width": 800,
+      "height": 1000,
+      "quality": 72,
+      "alt": {
+        "en": "Portrait of a man in a grey suit beside bamboo",
+        "ar": "صورة رجل ببدلة رمادية بجوار نبات الخيزران"
+      }
+    },
+    "team-2.jpg": {
+      "id": "niyAwrzx8jc",
+      "width": 800,
+      "height": 1000,
+      "quality": 72,
+      "alt": {
+        "en": "Portrait of a woman in glasses and a dark blazer",
+        "ar": "صورة امرأة بنظارة وسترة داكنة"
+      }
+    },
+    "team-3.jpg": {
+      "id": "BjnXKceifJA",
+      "width": 800,
+      "height": 1000,
+      "quality": 72,
+      "alt": {
+        "en": "Portrait of a man in a black shirt",
+        "ar": "صورة رجل بقميص أسود"
+      }
+    },
+    "team-4.jpg": {
+      "id": "R8If-1Wxl3w",
+      "width": 800,
+      "height": 1000,
+      "quality": 72,
+      "alt": {
+        "en": "Portrait of a woman in a beige hijab among trees",
+        "ar": "صورة امرأة بحجاب بيج بين الأشجار"
+      }
+    },
+    "og.jpg": {
+      "id": "Bc_uN5PeErA",
+      "width": 1200,
+      "height": 630,
+      "quality": 70,
+      "alt": {
+        "en": "Glass-walled living room with a green chair above a hazy city",
+        "ar": "صالة بجدران زجاجية وكرسي أخضر تطل على مدينة ضبابية"
+      }
+    }
+  }
+}

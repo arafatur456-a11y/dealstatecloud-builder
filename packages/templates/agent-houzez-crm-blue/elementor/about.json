@@ -1,0 +1,339 @@
+{
+  "version": "0.4",
+  "title": "CRM Blue - about",
+  "type": "page",
+  "page_settings": [],
+  "content": [
+    {
+      "id": "9a79391",
+      "elType": "section",
+      "isInner": false,
+      "settings": {
+        "layout": "full_width",
+        "gap": "no"
+      },
+      "elements": [
+        {
+          "id": "7f11875",
+          "elType": "column",
+          "isInner": false,
+          "settings": {
+            "_column_size": 100
+          },
+          "elements": [
+            {
+              "id": "d758677",
+              "elType": "widget",
+              "widgetType": "dsb-page-hero",
+              "settings": {
+                "eyebrow__en": "About us",
+                "eyebrow__ar": "من نحن",
+                "title__en": "A brokerage that calls back",
+                "title__ar": "شركة وساطة تعاود الاتصال",
+                "intro__en": "",
+                "intro__ar": "",
+                "image": {
+                  "id": "",
+                  "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-crm-blue/demo/media/city.jpg"
+                },
+                "dsb_uid": "about-hero",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "00a91ad",
+              "elType": "widget",
+              "widgetType": "dsb-about-split",
+              "settings": {
+                "eyebrow__en": "Our story",
+                "eyebrow__ar": "قصتنا",
+                "title__en": "Started with one phone, in 2011",
+                "title__ar": "بدأنا بهاتف واحد عام 2011",
+                "body__en": "Our founders kept missing calls from agents when they looked for their own homes. So they opened an office with one rule: every enquiry is answered the same day.\n\nThe rule still holds, with four senior agents and a system that shows who has not yet been called.",
+                "body__ar": "كان المؤسسون يعانون من عدم رد الوسطاء حين بحثوا عن منازلهم، فافتتحوا مكتباً بقاعدة واحدة: الرد على كل استفسار في اليوم نفسه.\n\nوما زالت القاعدة قائمة، مع أربعة وكلاء خبراء ونظام يوضح من لم نتصل به بعد.",
+                "image": {
+                  "id": "",
+                  "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-crm-blue/demo/media/lounge.jpg"
+                },
+                "points": [
+                  {
+                    "_id": "125bdbc",
+                    "text__en": "Offices in Riyadh, Jeddah and Al Khobar",
+                    "text__ar": "مكاتب في الرياض وجدة والخبر"
+                  },
+                  {
+                    "_id": "99645a6",
+                    "text__en": "Every agent licensed by the Real Estate Authority",
+                    "text__ar": "كل الوكلاء مرخصون من الهيئة العامة للعقار"
+                  }
+                ],
+                "cta__label__en": "Talk to us",
+                "cta__label__ar": "تحدث إلينا",
+                "cta__href": "/contact",
+                "imageSide": "end",
+                "dsb_uid": "story",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "9414499",
+              "elType": "widget",
+              "widgetType": "dsb-stats",
+              "settings": {
+                "eyebrow__en": "Track record",
+                "eyebrow__ar": "سجل الإنجازات",
+                "title__en": "",
+                "title__ar": "",
+                "items": [
+                  {
+                    "_id": "02a9904",
+                    "value": 15,
+                    "suffix": "",
+                    "label__en": "years in the market",
+                    "label__ar": "عاماً في السوق"
+                  },
+                  {
+                    "_id": "ccca8ca",
+                    "value": 1240,
+                    "suffix": "+",
+                    "label__en": "homes sold and let",
+                    "label__ar": "منزل بيع وأُجّر"
+                  },
+                  {
+                    "_id": "c1e8633",
+                    "value": 18,
+                    "suffix": "",
+                    "label__en": "minutes, as a rule, to call back",
+                    "label__ar": "دقيقة في المعتاد لمعاودة الاتصال"
+                  },
+                  {
+                    "_id": "543c212",
+                    "value": 4,
+                    "suffix": "",
+                    "label__en": "cities",
+                    "label__ar": "مدن"
+                  }
+                ],
+                "dsb_uid": "numbers",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "bec92bf",
+              "elType": "widget",
+              "widgetType": "dsb-feature-cards",
+              "settings": {
+                "eyebrow__en": "",
+                "eyebrow__ar": "",
+                "title__en": "Why clients choose Cobalt Key",
+                "title__ar": "لماذا يختارنا العملاء",
+                "intro__en": "",
+                "intro__ar": "",
+                "layout": "plain",
+                "columns": "three",
+                "cta__label__en": "",
+                "cta__label__ar": "",
+                "cta__href": "",
+                "items": [
+                  {
+                    "_id": "02a9904",
+                    "icon": "headset",
+                    "title__en": "Same-day answers",
+                    "title__ar": "رد في اليوم نفسه",
+                    "text__en": "Every enquiry goes to a named agent, who calls you that day.",
+                    "text__ar": "يصل كل استفسار إلى وكيل محدد يتصل بك في اليوم نفسه.",
+                    "link__label__en": "Read more",
+                    "link__label__ar": "اقرأ المزيد",
+                    "link__href": "/contact"
+                  },
+                  {
+                    "_id": "ccca8ca",
+                    "icon": "chart",
+                    "title__en": "Prices from real sales",
+                    "title__ar": "أسعار من صفقات فعلية",
+                    "text__en": "We show you what similar homes sold for, street by street.",
+                    "text__ar": "نعرض لك أسعار بيع المنازل المشابهة، شارعاً بشارع.",
+                    "link__label__en": "Read more",
+                    "link__label__ar": "اقرأ المزيد",
+                    "link__href": "/about"
+                  },
+                  {
+                    "_id": "c1e8633",
+                    "icon": "shield",
+                    "title__en": "Licensed and checked",
+                    "title__ar": "مرخصون وموثقون",
+                    "text__en": "Each agent holds a FAL licence, and we check every deed.",
+                    "text__ar": "كل وكيل يحمل رخصة فال، ونتحقق من كل صك.",
+                    "link__label__en": "Read more",
+                    "link__label__ar": "اقرأ المزيد",
+                    "link__href": "/agents"
+                  },
+                  {
+                    "_id": "543c212",
+                    "icon": "money",
+                    "title__en": "Help with finance",
+                    "title__ar": "مساعدة في التمويل",
+                    "text__en": "We compare offers from the banks before you make an offer on a home.",
+                    "text__ar": "نقارن عروض البنوك قبل أن تقدم عرضك على المنزل.",
+                    "link__label__en": "Read more",
+                    "link__label__ar": "اقرأ المزيد",
+                    "link__href": "/contact"
+                  },
+                  {
+                    "_id": "1e22ca8",
+                    "icon": "document",
+                    "title__en": "Paperwork handled",
+                    "title__ar": "إنجاز المعاملات",
+                    "text__en": "Contracts, Ejar registration and transfer, with someone beside you.",
+                    "text__ar": "العقود وتوثيق إيجار والإفراغ، مع من يرافقك فيها.",
+                    "link__label__en": "Read more",
+                    "link__label__ar": "اقرأ المزيد",
+                    "link__href": "/about"
+                  },
+                  {
+                    "_id": "1f130b5",
+                    "icon": "key",
+                    "title__en": "After the keys",
+                    "title__ar": "بعد استلام المفاتيح",
+                    "text__en": "We help with movers, meters and the first month’s snags.",
+                    "text__ar": "نساعدك في النقل والعدادات وملاحظات الشهر الأول.",
+                    "link__label__en": "Read more",
+                    "link__label__ar": "اقرأ المزيد",
+                    "link__href": "/contact"
+                  }
+                ],
+                "dsb_uid": "why",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "c074a77",
+              "elType": "widget",
+              "widgetType": "dsb-review-cards",
+              "settings": {
+                "eyebrow__en": "",
+                "eyebrow__ar": "",
+                "title__en": "What clients say",
+                "title__ar": "ماذا يقول عملاؤنا",
+                "intro__en": "",
+                "intro__ar": "",
+                "layout": "cards",
+                "items": [
+                  {
+                    "_id": "02a9904",
+                    "quote__en": "I filled in the form at nine in the evening and Faisal called at half past. We signed three weeks later.",
+                    "quote__ar": "عبأت النموذج في التاسعة مساءً واتصل فيصل في التاسعة والنصف. وقّعنا بعد ثلاثة أسابيع.",
+                    "name__en": "Abdulaziz M.",
+                    "name__ar": "عبدالعزيز م.",
+                    "role__en": "Bought in Al Narjis",
+                    "role__ar": "اشترى في النرجس",
+                    "rating": 5,
+                    "photo": {
+                      "id": "",
+                      "url": ""
+                    }
+                  },
+                  {
+                    "_id": "ccca8ca",
+                    "quote__en": "Their estimate was lower than I hoped, and exactly what the villa sold for.",
+                    "quote__ar": "كان تقديرهم أقل مما تمنيت، وهو بالضبط السعر الذي بيعت به الفيلا.",
+                    "name__en": "Hanan S.",
+                    "name__ar": "حنان س.",
+                    "role__en": "Sold in Al Muhammadiyah",
+                    "role__ar": "باعت في المحمدية",
+                    "rating": 4.5,
+                    "photo": {
+                      "id": "",
+                      "url": ""
+                    }
+                  }
+                ],
+                "dsb_uid": "reviews",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "b93dc48",
+              "elType": "widget",
+              "widgetType": "dsb-broker-footer",
+              "settings": {
+                "text__en": "A licensed brokerage in Riyadh, Jeddah and the Eastern Province. Every enquiry gets a call back the same day.",
+                "text__ar": "شركة وساطة مرخصة في الرياض وجدة والمنطقة الشرقية. نعاود الاتصال بكل من يستفسر في اليوم نفسه.",
+                "firstTitle__en": "Discover",
+                "firstTitle__ar": "اكتشف",
+                "first": [
+                  {
+                    "_id": "d26f87c",
+                    "link__label__en": "Homes for sale",
+                    "link__label__ar": "منازل للبيع",
+                    "link__href": "/properties?purpose=sale"
+                  },
+                  {
+                    "_id": "9d5d6b9",
+                    "link__label__en": "Homes to rent",
+                    "link__label__ar": "منازل للإيجار",
+                    "link__href": "/properties?purpose=rent"
+                  },
+                  {
+                    "_id": "43c75da",
+                    "link__label__en": "New projects",
+                    "link__label__ar": "مشاريع جديدة",
+                    "link__href": "/projects"
+                  },
+                  {
+                    "_id": "8460400",
+                    "link__label__en": "Our agents",
+                    "link__label__ar": "وكلاؤنا",
+                    "link__href": "/agents"
+                  }
+                ],
+                "secondTitle__en": "Cities",
+                "secondTitle__ar": "المدن",
+                "second": [
+                  {
+                    "_id": "d998c67",
+                    "link__label__en": "Riyadh",
+                    "link__label__ar": "الرياض",
+                    "link__href": "/properties?city=Riyadh"
+                  },
+                  {
+                    "_id": "dae41ff",
+                    "link__label__en": "Jeddah",
+                    "link__label__ar": "جدة",
+                    "link__href": "/properties?city=Jeddah"
+                  },
+                  {
+                    "_id": "b540780",
+                    "link__label__en": "Al Khobar",
+                    "link__label__ar": "الخبر",
+                    "link__href": "/properties?city=Al%20Khobar"
+                  },
+                  {
+                    "_id": "6a8228b",
+                    "link__label__en": "Dammam",
+                    "link__label__ar": "الدمام",
+                    "link__href": "/properties?city=Dammam"
+                  }
+                ],
+                "showContact": "yes",
+                "newsTitle__en": "New homes by email",
+                "newsTitle__ar": "منازل جديدة عبر البريد",
+                "newsText__en": "One email a week, only with new listings.",
+                "newsText__ar": "رسالة واحدة أسبوعياً بالعقارات الجديدة فقط.",
+                "form": "newsletter",
+                "dsb_uid": "footer",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

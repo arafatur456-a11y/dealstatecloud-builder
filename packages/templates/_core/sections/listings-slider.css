@@ -1,0 +1,49 @@
+.bk-slider__track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(84%, 290px);
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0.25rem 0.25rem var(--space-4);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  list-style: none;
+}
+
+.bk-slider__track > li {
+  scroll-snap-align: start;
+}
+
+.bk-slider .bk-arrows {
+  margin-block-end: var(--space-4);
+}
+
+.bk-dots {
+  display: flex;
+  justify-content: center;
+}
+
+.bk-dots .carousel-dot {
+  display: grid;
+  place-items: center;
+  inline-size: 28px;
+  block-size: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.bk-dots .carousel-dot::before {
+  content: '';
+  inline-size: 9px;
+  block-size: 9px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--c-text) 45%, transparent);
+}
+
+.bk-dots .carousel-dot[aria-current='true']::before {
+  inline-size: 22px;
+  background: var(--c-accent);
+}

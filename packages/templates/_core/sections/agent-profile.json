@@ -1,0 +1,35 @@
+{
+  "type": "agent-profile",
+  "label": {
+    "en": "Agent profile",
+    "ar": "ملف الوكيل"
+  },
+  "description": {
+    "en": "The page of one agent: photo, licence, figures, contact buttons and a form. It fills itself from the agent.",
+    "ar": "صفحة وكيل واحد: الصورة والرخصة والأرقام وأزرار التواصل ونموذج. تتعبأ تلقائياً من بيانات الوكيل."
+  },
+  "pages": ["agent"],
+  "fields": {
+    "form": {
+      "kind": "form",
+      "label": {
+        "en": "Form",
+        "ar": "النموذج"
+      }
+    },
+    "listingsTitle": {
+      "kind": "text",
+      "label": {
+        "en": "Title above the listings",
+        "ar": "العنوان فوق العقارات"
+      },
+      "max": 120
+    }
+  },
+  "defaults": {
+    "listingsTitle": {
+      "en": "Homes I represent",
+      "ar": "عقارات أسوّقها"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+<section class="section bk-reviews bk-reviews--{{data.layout}}" id="{{uid}}"{{#data.layoutIs.slider}} data-carousel{{/data.layoutIs.slider}}>
+  <div class="container"><div class="bk-reviews__panel">
+    {{> bk-head}}
+    <ul class="bk-reviews__list" role="list"{{#data.layoutIs.slider}} data-carousel-track{{/data.layoutIs.slider}}>
+      {{#data.items}}
+      <li class="bk-review" data-slide>
+        <figure>
+          {{#rating}}<p class="c-review__stars" style="--stars: {{rating}}" role="img" aria-label="{{ratingFmt}} / 5"><span aria-hidden="true">★★★★★</span></p>{{/rating}}
+          <blockquote><p>{{quote}}</p></blockquote>
+          <figcaption>{{#photo}}<img src="{{photo}}" alt="" loading="lazy" width="96" height="96">{{/photo}}<span><strong>{{name}}</strong>{{#role}}<small>{{role}}</small>{{/role}}</span></figcaption>
+        </figure>
+      </li>
+      {{/data.items}}
+    </ul>
+    {{#data.layoutIs.slider}}<div class="bk-arrows"><button class="bk-round bk-round--prev" type="button" data-carousel-prev aria-label="{{t.bkPrev}}"><svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></button><button class="bk-round" type="button" data-carousel-next aria-label="{{t.bkNext}}"><svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></button></div>{{/data.layoutIs.slider}}
+  </div></div>
+</section>

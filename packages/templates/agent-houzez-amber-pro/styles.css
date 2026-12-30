@@ -1,0 +1,336 @@
+/*
+ * Amber Pro: energetic and high contrast. Obsidian bands, amber fills with dark text, compact cards. Amber words
+ * appear only on dark grounds; on white the text colour is the deep amber (--c-primary).
+ * The shared parts are in _core/sections/broker-footer.css.
+ */
+:root {
+  --header-h: 76px;
+  --bk-dark: var(--c-obsidian, #0f1218);
+  --bk-tint: #f6f5f2;
+  --card-bg: #fff;
+  --card-line: #e6e4de;
+  --card-radius: 8px;
+  --panel-bg: #fff;
+  --panel-line: #e6e4de;
+  --panel-shadow: 0 20px 40px -28px rgb(15 18 24 / 0.5);
+  --c-muted: #565b66;
+  --c-line: #dddad2;
+}
+
+h1,
+h2 {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.site-nav__list {
+  gap: var(--space-4);
+}
+
+.bk-over .bk-cta {
+  --bk-btn: transparent;
+  --bk-btn-ink: currentColor;
+  border-color: var(--c-accent);
+  border-width: 2px;
+}
+
+.bk-over .bk-cta:hover {
+  --bk-btn: var(--c-accent);
+  --bk-btn-ink: var(--c-text);
+}
+
+/* ---------- Hero ---------- */
+
+.ap-hero {
+  position: relative;
+  isolation: isolate;
+  padding-block: calc(var(--header-h) + clamp(3rem, 9vw, 7.5rem)) 0;
+  color: #fff;
+  text-align: center;
+}
+
+.ap-hero__media {
+  position: absolute;
+  inset: 0 0 4rem;
+  z-index: -1;
+  background: var(--bk-dark);
+}
+
+.ap-hero__media img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  opacity: 0.48;
+}
+
+.ap-hero h1 {
+  margin-inline: auto;
+  max-inline-size: 18ch;
+  font-size: clamp(2.6rem, 1.6rem + 4vw, 5rem);
+}
+
+.ap-hero em {
+  font-style: normal;
+  background: linear-gradient(var(--c-accent), var(--c-accent)) 0 100% / 100% 0.12em no-repeat;
+}
+
+.ap-hero__inner > p {
+  margin-block-start: var(--space-5);
+  margin-block-end: var(--space-6);
+  font-size: var(--fs-lg);
+}
+
+.ap-hero .bk-search {
+  max-inline-size: 960px;
+  margin-inline: auto;
+}
+
+.bk-tabs {
+  justify-content: center;
+  margin-block-end: var(--space-3);
+}
+
+.bk-tabs span {
+  border-radius: var(--radius);
+  color: #fff;
+  background: rgb(15 18 24 / 0.6);
+}
+
+.bk-tabs input:checked + span {
+  background: #fff;
+  color: var(--c-text);
+}
+
+.ap-cats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: clamp(2.5rem, 6vw, 5rem) 0 0;
+  padding: var(--space-3);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--c-text);
+  box-shadow: var(--panel-shadow);
+  list-style: none;
+}
+
+.ap-cats a {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-2);
+  border-radius: var(--radius);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ap-cats a:hover {
+  background: var(--c-accent);
+}
+
+.ap-cats .icon {
+  font-size: 2rem;
+  color: var(--c-primary);
+}
+
+.ap-cats a:hover .icon {
+  color: inherit;
+}
+
+@media (min-width: 800px) {
+  .ap-cats {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+/* ---------- Property card: compact, centred, amber price chip ---------- */
+
+.bk-prop {
+  text-align: center;
+}
+
+.bk-prop .card__body {
+  align-items: center;
+  gap: 0.6rem;
+  padding: var(--space-4);
+}
+
+.bk-prop .card__title {
+  font-size: 1.05rem;
+}
+
+.bk-prop__loc {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0;
+  font-size: var(--fs-xs);
+  color: var(--c-muted);
+}
+
+.bk-specs {
+  justify-content: center;
+}
+
+.bk-prop__price {
+  margin: auto 0 0;
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius);
+  background: var(--c-accent);
+  color: var(--c-text);
+  font-weight: 800;
+}
+
+@media (min-width: 1100px) {
+  .bk-slider__track {
+    grid-auto-columns: calc((100% - 4 * var(--space-4)) / 5);
+    gap: var(--space-4);
+  }
+}
+
+/* ---------- Expert band ---------- */
+
+.ap-experts {
+  padding-block: clamp(3rem, 6vw, 5rem);
+  background: var(--bk-dark);
+  color: #fff;
+}
+
+.ap-experts__grid {
+  display: grid;
+  gap: var(--space-6) var(--space-7);
+  align-items: center;
+}
+
+.ap-experts__photo {
+  position: relative;
+  max-inline-size: 420px;
+}
+
+.ap-experts__photo img {
+  inline-size: 100%;
+  aspect-ratio: 4 / 4.6;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.ap-experts__photo p {
+  position: absolute;
+  inset-block-end: var(--space-4);
+  inset-inline: var(--space-4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--c-text);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+.ap-experts em {
+  font-style: normal;
+  color: var(--c-accent);
+}
+
+.ap-experts__text p {
+  color: rgb(255 255 255 / 0.8);
+}
+
+.ap-experts .btn--ghost {
+  --btn-fg: #fff;
+  --btn-line: var(--c-accent);
+}
+
+.ap-experts .btn--ghost:hover {
+  --btn-bg: var(--c-accent);
+  --btn-fg: var(--c-text);
+}
+
+.ap-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.ap-kpis > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  padding: var(--space-5) var(--space-4);
+  border-radius: 10px;
+  background: #1d222d;
+}
+
+.ap-kpis dt {
+  font-size: var(--fs-sm);
+  color: rgb(255 255 255 / 0.78);
+}
+
+.ap-kpis dd {
+  margin: 0;
+  font-size: 2.3rem;
+  font-weight: 800;
+  color: var(--c-accent);
+}
+
+@media (min-width: 760px) {
+  .ap-experts__grid {
+    grid-template-columns: 0.8fr 1.2fr;
+  }
+
+  .ap-kpis {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (min-width: 1100px) {
+  .ap-experts__grid {
+    grid-template-columns: 0.85fr 1.1fr 0.95fr;
+  }
+
+  .ap-kpis {
+    grid-column: auto;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ---------- Other sections ---------- */
+
+.bk-features--cards {
+  background: var(--bk-tint);
+}
+
+.bk-act:nth-child(-n + 2) {
+  border-color: var(--c-accent);
+  background: var(--c-accent);
+  color: var(--c-text);
+}
+
+.bk-reviews {
+  background: var(--bk-dark);
+  color: #fff;
+  --c-text: #fff;
+  --c-line: rgb(255 255 255 / 0.25);
+  --c-muted: rgb(255 255 255 / 0.75);
+  --c-surface: #1d222d;
+  --bk-stars: var(--c-accent);
+}
+
+.bk-reviews .bk-round:hover {
+  color: var(--c-obsidian, #0f1218);
+}
+
+.bk-reviews .bk-head {
+  justify-content: center;
+  text-align: center;
+}
+
+.bk-reviews--slider .bk-head {
+  margin-block-end: var(--space-3);
+}

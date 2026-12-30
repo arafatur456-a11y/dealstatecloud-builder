@@ -1,0 +1,412 @@
+{
+  "version": "0.4",
+  "title": "Sky Modern - agents",
+  "type": "page",
+  "page_settings": [],
+  "content": [
+    {
+      "id": "28e084e",
+      "elType": "section",
+      "isInner": false,
+      "settings": {
+        "layout": "full_width",
+        "gap": "no"
+      },
+      "elements": [
+        {
+          "id": "303474c",
+          "elType": "column",
+          "isInner": false,
+          "settings": {
+            "_column_size": 100
+          },
+          "elements": [
+            {
+              "id": "44e398f",
+              "elType": "widget",
+              "widgetType": "dsb-page-hero",
+              "settings": {
+                "eyebrow__en": "Agents",
+                "eyebrow__ar": "الوكلاء",
+                "title__en": "A person for every stretch of coast",
+                "title__ar": "وكيل لكل جزء من الساحل",
+                "intro__en": "",
+                "intro__ar": "",
+                "image": {
+                  "id": "",
+                  "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-sky-modern/demo/media/jeddah.jpg"
+                },
+                "dsb_uid": "agents-hero",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "2e0dcd5",
+              "elType": "widget",
+              "widgetType": "dsb-agents-grid",
+              "settings": {
+                "eyebrow__en": "",
+                "eyebrow__ar": "",
+                "title__en": "Meet the team",
+                "title__ar": "تعرّف على الفريق",
+                "intro__en": "",
+                "intro__ar": "",
+                "cta__label__en": "",
+                "cta__label__ar": "",
+                "cta__href": "",
+                "layout": "portrait",
+                "people": [
+                  {
+                    "_id": "675bcec",
+                    "photo": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-sky-modern/demo/media/team-1.jpg"
+                    },
+                    "name__en": "Majed Al Saedi",
+                    "name__ar": "ماجد الصاعدي",
+                    "role__en": "Managing partner",
+                    "role__ar": "الشريك المدير",
+                    "text__en": "",
+                    "text__ar": "",
+                    "verified": "yes",
+                    "phone__label__en": "Call",
+                    "phone__label__ar": "اتصال",
+                    "phone__href": "tel:+966500000010",
+                    "whatsapp__label__en": "WhatsApp",
+                    "whatsapp__label__ar": "واتساب",
+                    "whatsapp__href": "https://wa.me/966500000010",
+                    "email__label__en": "Email",
+                    "email__label__ar": "بريد",
+                    "email__href": "mailto:majed@marsahomes.example",
+                    "profile__label__en": "View profile",
+                    "profile__label__ar": "عرض الملف",
+                    "profile__href": "/agents/majed-saedi"
+                  },
+                  {
+                    "_id": "41266a9",
+                    "photo": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-sky-modern/demo/media/team-2.jpg"
+                    },
+                    "name__en": "Amal Bakri",
+                    "name__ar": "أمل بكري",
+                    "role__en": "Waterfront apartments",
+                    "role__ar": "الشقق البحرية",
+                    "text__en": "",
+                    "text__ar": "",
+                    "verified": "yes",
+                    "phone__label__en": "Call",
+                    "phone__label__ar": "اتصال",
+                    "phone__href": "tel:+966500000011",
+                    "whatsapp__label__en": "WhatsApp",
+                    "whatsapp__label__ar": "واتساب",
+                    "whatsapp__href": "https://wa.me/966500000011",
+                    "email__label__en": "Email",
+                    "email__label__ar": "بريد",
+                    "email__href": "mailto:amal@marsahomes.example",
+                    "profile__label__en": "View profile",
+                    "profile__label__ar": "عرض الملف",
+                    "profile__href": "/agents/amal-bakri"
+                  },
+                  {
+                    "_id": "f8dca59",
+                    "photo": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-sky-modern/demo/media/team-3.jpg"
+                    },
+                    "name__en": "Khalid Al Dosari",
+                    "name__ar": "خالد الدوسري",
+                    "role__en": "Eastern Province",
+                    "role__ar": "المنطقة الشرقية",
+                    "text__en": "",
+                    "text__ar": "",
+                    "verified": "yes",
+                    "phone__label__en": "Call",
+                    "phone__label__ar": "اتصال",
+                    "phone__href": "tel:+966500000012",
+                    "whatsapp__label__en": "WhatsApp",
+                    "whatsapp__label__ar": "واتساب",
+                    "whatsapp__href": "https://wa.me/966500000012",
+                    "email__label__en": "Email",
+                    "email__label__ar": "بريد",
+                    "email__href": "mailto:khalid@marsahomes.example",
+                    "profile__label__en": "View profile",
+                    "profile__label__ar": "عرض الملف",
+                    "profile__href": "/agents/khalid-dosari"
+                  },
+                  {
+                    "_id": "8f56ecc",
+                    "photo": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-sky-modern/demo/media/team-4.jpg"
+                    },
+                    "name__en": "Dina Hashem",
+                    "name__ar": "دينا هاشم",
+                    "role__en": "Holiday homes and rentals",
+                    "role__ar": "منازل العطلات والإيجار",
+                    "text__en": "",
+                    "text__ar": "",
+                    "verified": "yes",
+                    "phone__label__en": "Call",
+                    "phone__label__ar": "اتصال",
+                    "phone__href": "tel:+966500000013",
+                    "whatsapp__label__en": "WhatsApp",
+                    "whatsapp__label__ar": "واتساب",
+                    "whatsapp__href": "https://wa.me/966500000013",
+                    "email__label__en": "Email",
+                    "email__label__ar": "بريد",
+                    "email__href": "mailto:dina@marsahomes.example",
+                    "profile__label__en": "View profile",
+                    "profile__label__ar": "عرض الملف",
+                    "profile__href": "/agents/dina-hashem"
+                  }
+                ],
+                "dsb_uid": "agents",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "425b237",
+              "elType": "widget",
+              "widgetType": "dsb-stats",
+              "settings": {
+                "eyebrow__en": "Track record",
+                "eyebrow__ar": "سجل الإنجازات",
+                "title__en": "",
+                "title__ar": "",
+                "items": [
+                  {
+                    "_id": "02a9904",
+                    "value": 1850,
+                    "suffix": "+",
+                    "label__en": "homes sold and let",
+                    "label__ar": "منزل بيع وأُجّر"
+                  },
+                  {
+                    "_id": "ccca8ca",
+                    "value": 16,
+                    "suffix": "",
+                    "label__en": "years on the coast",
+                    "label__ar": "عاماً على الساحل"
+                  },
+                  {
+                    "_id": "c1e8633",
+                    "value": 4,
+                    "suffix": "",
+                    "label__en": "coastal cities",
+                    "label__ar": "مدن ساحلية"
+                  },
+                  {
+                    "_id": "543c212",
+                    "value": 24,
+                    "suffix": "",
+                    "label__en": "days on average to an offer",
+                    "label__ar": "يوماً في المتوسط حتى العرض"
+                  }
+                ],
+                "dsb_uid": "numbers",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "936e7c3",
+              "elType": "widget",
+              "widgetType": "dsb-form-band",
+              "settings": {
+                "eyebrow__en": "Selling or letting?",
+                "eyebrow__ar": "تبيع أو تؤجر؟",
+                "title__en": "What is your home worth?",
+                "title__ar": "كم يساوي منزلك؟",
+                "intro__en": "",
+                "intro__ar": "",
+                "points": [
+                  {
+                    "_id": "125bdbc",
+                    "text__en": "Based on registered sales nearby",
+                    "text__ar": "مبني على صفقات مسجلة قريبة"
+                  },
+                  {
+                    "_id": "99645a6",
+                    "text__en": "In writing within two working days",
+                    "text__ar": "مكتوب خلال يومي عمل"
+                  },
+                  {
+                    "_id": "c10747b",
+                    "text__en": "Free, with no obligation",
+                    "text__ar": "مجاني ودون التزام"
+                  }
+                ],
+                "form": "valuation",
+                "dsb_uid": "valuation",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "a55494a",
+              "elType": "widget",
+              "widgetType": "dsb-review-cards",
+              "settings": {
+                "eyebrow__en": "Reviews",
+                "eyebrow__ar": "الآراء",
+                "title__en": "What our clients say",
+                "title__ar": "ماذا يقول عملاؤنا",
+                "intro__en": "",
+                "intro__ar": "",
+                "layout": "cards",
+                "items": [
+                  {
+                    "_id": "02a9904",
+                    "quote__en": "Majed took us to see the house at high tide and again at low. No one else thought of that.",
+                    "quote__ar": "أخذنا ماجد لرؤية المنزل وقت المد ثم وقت الجزر، ولم يفكر أحد غيره في ذلك.",
+                    "name__en": "Rakan F.",
+                    "name__ar": "راكان ف.",
+                    "role__en": "Bought in Obhur",
+                    "role__ar": "اشترى في أبحر",
+                    "rating": 5,
+                    "photo": {
+                      "id": "",
+                      "url": ""
+                    }
+                  },
+                  {
+                    "_id": "ccca8ca",
+                    "quote__en": "Amal sent the service charges before I asked. That is why I bought from her.",
+                    "quote__ar": "أرسلت أمل رسوم الخدمات قبل أن أسأل، ولهذا اشتريت عن طريقها.",
+                    "name__en": "Sara K.",
+                    "name__ar": "سارة ك.",
+                    "role__en": "Bought on the corniche",
+                    "role__ar": "اشترت على الكورنيش",
+                    "rating": 5,
+                    "photo": {
+                      "id": "",
+                      "url": ""
+                    }
+                  },
+                  {
+                    "_id": "c1e8633",
+                    "quote__en": "Our beach house was let for eleven weeks last summer. Dina did all of it.",
+                    "quote__ar": "أُجّر منزلنا الشاطئي أحد عشر أسبوعاً الصيف الماضي، وتولت دينا كل شيء.",
+                    "name__en": "Hatem B.",
+                    "name__ar": "حاتم ب.",
+                    "role__en": "Owner in Umluj",
+                    "role__ar": "مالك في أملج",
+                    "rating": 4.5,
+                    "photo": {
+                      "id": "",
+                      "url": ""
+                    }
+                  }
+                ],
+                "dsb_uid": "reviews",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "3bbb47f",
+              "elType": "widget",
+              "widgetType": "dsb-cta-banner",
+              "settings": {
+                "title__en": "See three homes by the water this week",
+                "title__ar": "شاهد ثلاثة منازل قرب الماء هذا الأسبوع",
+                "text__en": "Tell us your budget and your day. We will plan the route.",
+                "text__ar": "أخبرنا بميزانيتك واليوم المناسب، وسنرتب الجولة.",
+                "cta__label__en": "Plan my visit",
+                "cta__label__ar": "رتّب زيارتي",
+                "cta__href": "/contact#message",
+                "secondaryCta__label__en": "Browse homes",
+                "secondaryCta__label__ar": "تصفح المنازل",
+                "secondaryCta__href": "/properties",
+                "image": {
+                  "id": "",
+                  "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-sky-modern/demo/media/cta.jpg"
+                },
+                "dsb_uid": "cta",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "dcb6085",
+              "elType": "widget",
+              "widgetType": "dsb-broker-footer",
+              "settings": {
+                "text__en": "Homes on the Red Sea and the Gulf, with agents who live beside them.",
+                "text__ar": "منازل على البحر الأحمر والخليج مع وكلاء يسكنون بجوارها.",
+                "firstTitle__en": "Homes",
+                "firstTitle__ar": "المنازل",
+                "first": [
+                  {
+                    "_id": "d26f87c",
+                    "link__label__en": "For sale",
+                    "link__label__ar": "للبيع",
+                    "link__href": "/properties?purpose=sale"
+                  },
+                  {
+                    "_id": "9d5d6b9",
+                    "link__label__en": "To rent",
+                    "link__label__ar": "للإيجار",
+                    "link__href": "/properties?purpose=rent"
+                  },
+                  {
+                    "_id": "43c75da",
+                    "link__label__en": "With a sea view",
+                    "link__label__ar": "بإطلالة بحرية",
+                    "link__href": "/properties?feature=sea_view"
+                  },
+                  {
+                    "_id": "8460400",
+                    "link__label__en": "New projects",
+                    "link__label__ar": "مشاريع جديدة",
+                    "link__href": "/projects"
+                  }
+                ],
+                "secondTitle__en": "Coast",
+                "secondTitle__ar": "الساحل",
+                "second": [
+                  {
+                    "_id": "d998c67",
+                    "link__label__en": "Jeddah",
+                    "link__label__ar": "جدة",
+                    "link__href": "/properties?city=Jeddah"
+                  },
+                  {
+                    "_id": "dae41ff",
+                    "link__label__en": "Al Khobar",
+                    "link__label__ar": "الخبر",
+                    "link__href": "/properties?city=Al%20Khobar"
+                  },
+                  {
+                    "_id": "b540780",
+                    "link__label__en": "Yanbu",
+                    "link__label__ar": "ينبع",
+                    "link__href": "/properties?city=Yanbu"
+                  },
+                  {
+                    "_id": "6a8228b",
+                    "link__label__en": "Umluj",
+                    "link__label__ar": "أملج",
+                    "link__href": "/properties?city=Umluj"
+                  }
+                ],
+                "showContact": "yes",
+                "newsTitle__en": "Coast letter",
+                "newsTitle__ar": "رسالة الساحل",
+                "newsText__en": "New homes by the water, twice a month.",
+                "newsText__ar": "منازل جديدة قرب الماء، مرتين في الشهر.",
+                "form": "newsletter",
+                "dsb_uid": "footer",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

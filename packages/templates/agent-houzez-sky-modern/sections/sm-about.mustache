@@ -1,0 +1,15 @@
+<section class="section sm-about" id="{{uid}}">
+  <div class="container sm-about__grid">
+    <div class="sm-about__media" data-reveal>
+      <img src="{{data.image}}" alt="{{data.imageAlt}}" width="1280" height="853" loading="lazy">
+      {{#data.figureLabel}}<p class="sm-about__card"><strong><bdi><span data-count-to="{{data.figure}}">{{data.figureFmt}}</span>{{data.figureSuffix}}</bdi></strong><span>{{data.figureLabel}}</span></p>{{/data.figureLabel}}
+    </div>
+    <div>
+      {{#data.eyebrow}}<p class="sm-pill" data-reveal>{{data.eyebrow}}</p>{{/data.eyebrow}}
+      <h2 data-reveal>{{data.title}}</h2>
+      {{#data.text}}<p class="lead" data-reveal>{{data.text}}</p>{{/data.text}}
+      <ul class="c-points" data-reveal>{{#data.points}}<li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>{{text}}</li>{{/data.points}}</ul>
+      {{#data.cta}}<a class="btn" href="{{href}}">{{label}} <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{{/data.cta}}
+    </div>
+  </div>
+</section>

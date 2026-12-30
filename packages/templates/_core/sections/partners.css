@@ -1,0 +1,24 @@
+.bk-partners {
+  padding-block: var(--space-6);
+}
+
+.bk-partners__title {
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+.bk-partners ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-around;
+  gap: var(--space-5) var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bk-partners img {
+  block-size: 44px;
+  inline-size: auto;
+}

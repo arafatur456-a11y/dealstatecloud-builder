@@ -1,0 +1,134 @@
+{
+  "type": "broker-footer",
+  "label": {
+    "en": "Footer columns",
+    "ar": "أعمدة التذييل"
+  },
+  "description": {
+    "en": "Logo, short text, two lists of links, contact details and a newsletter form. Place it last on each page.",
+    "ar": "الشعار ونص قصير وقائمتا روابط وبيانات التواصل ونموذج النشرة. ضعه أخيراً في كل صفحة."
+  },
+  "pages": [
+    "home",
+    "listings",
+    "property",
+    "projects",
+    "project",
+    "about",
+    "contact",
+    "sell",
+    "neighbourhoods",
+    "agents",
+    "agent",
+    "journal",
+    "insight",
+    "services",
+    "reviews",
+    "media"
+  ],
+  "fields": {
+    "text": {
+      "kind": "text",
+      "label": {
+        "en": "Short text",
+        "ar": "نص قصير"
+      },
+      "max": 300,
+      "multiline": true
+    },
+    "firstTitle": {
+      "kind": "text",
+      "label": {
+        "en": "First list: title",
+        "ar": "القائمة الأولى: العنوان"
+      },
+      "max": 60
+    },
+    "first": {
+      "kind": "list",
+      "label": {
+        "en": "First list",
+        "ar": "القائمة الأولى"
+      },
+      "itemLabel": {
+        "en": "Link",
+        "ar": "رابط"
+      },
+      "max": 8,
+      "item": {
+        "link": {
+          "kind": "link",
+          "label": {
+            "en": "Link",
+            "ar": "الرابط"
+          },
+          "required": true
+        }
+      }
+    },
+    "secondTitle": {
+      "kind": "text",
+      "label": {
+        "en": "Second list: title",
+        "ar": "القائمة الثانية: العنوان"
+      },
+      "max": 60
+    },
+    "second": {
+      "kind": "list",
+      "label": {
+        "en": "Second list",
+        "ar": "القائمة الثانية"
+      },
+      "itemLabel": {
+        "en": "Link",
+        "ar": "رابط"
+      },
+      "max": 8,
+      "item": {
+        "link": {
+          "kind": "link",
+          "label": {
+            "en": "Link",
+            "ar": "الرابط"
+          },
+          "required": true
+        }
+      }
+    },
+    "showContact": {
+      "kind": "toggle",
+      "label": {
+        "en": "Show contact details",
+        "ar": "إظهار بيانات التواصل"
+      }
+    },
+    "newsTitle": {
+      "kind": "text",
+      "label": {
+        "en": "Newsletter title",
+        "ar": "عنوان النشرة"
+      },
+      "max": 80
+    },
+    "newsText": {
+      "kind": "text",
+      "label": {
+        "en": "Newsletter text",
+        "ar": "نص النشرة"
+      },
+      "max": 200,
+      "multiline": true
+    },
+    "form": {
+      "kind": "form",
+      "label": {
+        "en": "Form",
+        "ar": "النموذج"
+      }
+    }
+  },
+  "defaults": {
+    "showContact": true
+  }
+}

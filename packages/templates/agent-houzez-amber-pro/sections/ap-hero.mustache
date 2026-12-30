@@ -1,0 +1,9 @@
+<section class="ap-hero" id="{{uid}}">
+  <div class="ap-hero__media"><img src="{{data.image}}" alt="{{data.imageAlt}}" width="1920" height="1200" fetchpriority="high"></div>
+  <div class="container ap-hero__inner">
+    <h1 data-intro>{{data.title}}{{#data.highlight}} <em>{{data.highlight}}</em>{{/data.highlight}}</h1>
+    {{#data.intro}}<p data-intro style="--i: 1">{{data.intro}}</p>{{/data.intro}}
+    {{#data.search}}{{> bk-search}}{{/data.search}}
+  </div>
+  <div class="container"><ul class="ap-cats" role="list">{{#data.categories}}<li>{{#link}}<a href="{{href}}">{{/link}}{{> bk-icon}}{{#link}}<span>{{label}}</span></a>{{/link}}</li>{{/data.categories}}</ul></div>
+</section>

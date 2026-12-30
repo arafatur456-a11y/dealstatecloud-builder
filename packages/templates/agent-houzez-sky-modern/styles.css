@@ -1,0 +1,289 @@
+/*
+ * Sky Modern: coastal and bright. Rounded cards, pills, soft shadows, ocean navy bands. Cyan is for fills (with navy
+ * text on it) and for large words on dark photos; small text on white uses the deeper blue (--c-primary).
+ * The shared parts are in _core/sections/broker-footer.css.
+ */
+:root {
+  --header-h: 76px;
+  --bk-dark: var(--c-navy, #0e243a);
+  --bk-tint: #eff5f8;
+  --card-bg: #fff;
+  --card-line: #e1eaf0;
+  --card-radius: 20px;
+  --card-shadow: 0 16px 36px -26px rgb(10 25 47 / 0.45);
+  --panel-bg: #fff;
+  --panel-line: #e1eaf0;
+  --panel-shadow: 0 22px 50px -30px rgb(10 25 47 / 0.5);
+  --c-muted: #4a5a6b;
+  --c-line: #d8e3ea;
+}
+
+.btn {
+  border-radius: 999px;
+}
+
+h1,
+h2 {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.sm-pill,
+.bk-head .eyebrow,
+.c-lead .eyebrow,
+.c-page-hero .eyebrow {
+  display: inline-block;
+  inline-size: fit-content;
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--c-accent) 14%, transparent);
+  color: var(--c-primary);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.c-page-hero .eyebrow,
+.sm-hero .sm-pill {
+  background: rgb(255 255 255 / 0.92);
+  color: var(--c-navy, #0e243a);
+}
+
+/* ---------- Hero ---------- */
+
+.sm-hero {
+  position: relative;
+  isolation: isolate;
+  padding-block: calc(var(--header-h) + clamp(3rem, 9vw, 7rem)) 0;
+  color: #fff;
+}
+
+.sm-hero__media {
+  position: absolute;
+  inset: 0 0 4.5rem;
+  z-index: -1;
+  background: var(--bk-dark);
+}
+
+.sm-hero__media img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.sm-hero__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to var(--sm-side, right),
+    rgb(10 25 47 / 0.86),
+    rgb(10 25 47 / 0.62) 55%,
+    rgb(10 25 47 / 0.2)
+  );
+}
+
+[dir='rtl'] {
+  --sm-side: left;
+}
+
+.sm-hero h1 {
+  max-inline-size: 13ch;
+  font-size: clamp(2.7rem, 1.6rem + 4.2vw, 5.2rem);
+}
+
+.sm-hero em {
+  font-style: normal;
+  color: #4fd0ff;
+}
+
+.sm-hero__intro {
+  max-inline-size: 40ch;
+  font-size: var(--fs-lg);
+}
+
+.sm-hero__search {
+  margin-block-start: clamp(2.5rem, 7vw, 5.5rem);
+}
+
+.bk-tabs {
+  gap: 0;
+}
+
+.bk-tabs span {
+  background: var(--bk-dark);
+  color: #fff;
+}
+
+.bk-tabs label:first-of-type span {
+  border-start-start-radius: 16px;
+}
+
+.bk-tabs label:last-of-type span {
+  border-start-end-radius: 16px;
+}
+
+.bk-tabs input:checked + span {
+  background: #fff;
+  color: var(--c-text);
+}
+
+.sm-hero .bk-search__bar {
+  padding: var(--space-5);
+  border-radius: 0 20px 20px;
+  box-shadow: 0 26px 60px -30px rgb(10 25 47 / 0.55);
+}
+
+[dir='rtl'] .sm-hero .bk-search__bar {
+  border-radius: 20px 0 20px 20px;
+}
+
+@media (min-width: 1000px) {
+  .sm-hero .bk-search__bar {
+    grid-template-columns: 1.3fr repeat(4, 1fr) auto;
+  }
+}
+
+/* ---------- Property card: price on the photo ---------- */
+
+.bk-prop .bk-prop__price {
+  position: absolute;
+  inset-block-end: var(--space-3);
+  inset-inline-start: var(--space-3);
+  z-index: 2;
+  margin: 0;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: var(--bk-dark);
+  color: #fff;
+  font-weight: 700;
+}
+
+.bk-tag {
+  border-radius: 999px;
+  background: #fff;
+  color: var(--c-text);
+}
+
+.bk-tag--reserved {
+  background: #ffe2a8;
+}
+
+.bk-prop .card__title {
+  font-size: 1.15rem;
+}
+
+.bk-prop__loc {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  color: var(--c-muted);
+  font-size: var(--fs-sm);
+}
+
+.bk-prop .bk-specs {
+  margin-block-start: auto;
+  padding-block-start: var(--space-3);
+  border-block-start: 1px solid var(--card-line);
+}
+
+/* ---------- About with a floating figure ---------- */
+
+.sm-about__grid {
+  display: grid;
+  gap: var(--space-8) var(--space-7);
+  align-items: center;
+}
+
+.sm-about__media {
+  position: relative;
+  padding-block-end: 2.5rem;
+}
+
+.sm-about__media img {
+  inline-size: 100%;
+  aspect-ratio: 5 / 4.4;
+  object-fit: cover;
+  border-radius: 28px;
+}
+
+.sm-about__card {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: var(--space-5);
+  max-inline-size: 240px;
+  margin: 0;
+  padding: var(--space-5);
+  border-radius: 20px;
+  background: var(--bk-dark);
+  color: #fff;
+  font-size: var(--fs-sm);
+}
+
+.sm-about__card strong {
+  display: block;
+  font-size: 2.8rem;
+  line-height: 1.1;
+  color: #4fd0ff;
+}
+
+@media (min-width: 900px) {
+  .sm-about__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------- Other sections ---------- */
+
+.bk-features--strip {
+  padding-block: var(--space-7) 0;
+}
+
+.bk-feature__icon {
+  border-radius: 16px;
+}
+
+.c-stats {
+  --c-text: #fff;
+  --c-muted: rgb(255 255 255 / 0.82);
+  --c-primary: #4fd0ff;
+  background: var(--bk-dark);
+  color: #fff;
+}
+
+.c-stats .section-head {
+  display: none;
+}
+
+.c-stat {
+  border: 0;
+  text-align: center;
+}
+
+.c-stat dd {
+  font-weight: 700;
+}
+
+.bk-reviews {
+  background: var(--bk-tint);
+}
+
+.bk-features--aside {
+  background: var(--bk-tint);
+}
+
+.bk-agent__photo img {
+  border-radius: 0;
+}
+
+.c-cta {
+  max-inline-size: min(var(--container), 100% - 2 * var(--gutter));
+  margin: 0 auto clamp(3.5rem, 6vw, 5.5rem);
+  border-radius: 28px;
+}
+
+.c-page-hero {
+  min-block-size: 380px;
+}

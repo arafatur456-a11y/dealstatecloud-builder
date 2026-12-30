@@ -1,6 +1,6 @@
 <?php
 /**
- * Appearance → Import a demo: the fourteen designs, each imported with one click (Importer, in short steps over
+ * Appearance → Import a demo: the eighteen designs, each imported with one click (Importer, in short steps over
  * admin-ajax so that no request runs long), and removing the demo's listings and projects before going live.
  * Also the WP-CLI command `wp dealstate import <design>`.
  *
@@ -100,6 +100,10 @@ final class ImporterAdmin {
 			$colors   = array_slice( array_values( (array) $manifest['tokens']['colors'] ), 0, 5 );
 			$category = 'developer' === ( $manifest['category'] ?? '' ) ? self::t( 'Developer', 'مطوّر' ) : self::t( 'Agent', 'وسيط' );
 			echo '<li class="card" data-design="' . esc_attr( $design ) . '" style="margin:0;padding:16px;max-width:none">';
+			$preview = 'dist/designs/' . $design . '/preview.jpg';
+			if ( is_file( DEALSTATE_DIR . '/' . $preview ) ) {
+				echo '<img src="' . esc_url( get_theme_file_uri( $preview ) ) . '" alt="" width="720" height="450" loading="lazy" style="display:block;width:100%;height:auto;border-radius:4px;margin-bottom:8px">';
+			}
 			echo '<div aria-hidden="true" style="display:flex;height:28px;border-radius:4px;overflow:hidden;margin-bottom:12px">';
 			foreach ( $colors as $color ) {
 				echo '<span style="flex:1;background:' . esc_attr( (string) $color ) . '"></span>';

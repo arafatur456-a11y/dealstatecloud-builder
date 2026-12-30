@@ -1,0 +1,310 @@
+[
+  {
+    "file": "media/logo-light.svg",
+    "type": "image/svg+xml",
+    "filesize": 526,
+    "width": 270,
+    "height": 64
+  },
+  {
+    "file": "media/logo-dark.svg",
+    "type": "image/svg+xml",
+    "filesize": 526,
+    "width": 270,
+    "height": 64
+  },
+  {
+    "file": "media/favicon.svg",
+    "type": "image/svg+xml",
+    "filesize": 392,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "file": "media/og.jpg",
+    "type": "image/jpeg",
+    "filesize": 41394,
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "file": "media/hero.jpg",
+    "type": "image/jpeg",
+    "filesize": 163921,
+    "width": 1920,
+    "height": 1200,
+    "alt": {
+      "en": "Long pool and white pavilion facing a turquoise sea",
+      "ar": "مسبح طويل وجناح أبيض أمام بحر فيروزي"
+    },
+    "credit": {
+      "photographer": "Rosemary Media",
+      "source": "Unsplash",
+      "id": "OY5hB_hqOrU"
+    }
+  },
+  {
+    "file": "media/about.jpg",
+    "type": "image/jpeg",
+    "filesize": 99903,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Covered terrace with a pool above the sea",
+      "ar": "شرفة مغطاة بمسبح فوق البحر"
+    },
+    "credit": {
+      "photographer": "Meg von Haartman",
+      "source": "Unsplash",
+      "id": "vWR0vGKFdis"
+    }
+  },
+  {
+    "file": "media/pool-sea.jpg",
+    "type": "image/jpeg",
+    "filesize": 139517,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Pool deck directly above the sea",
+      "ar": "منصة مسبح فوق البحر مباشرة"
+    },
+    "credit": {
+      "photographer": "Meg von Haartman",
+      "source": "Unsplash",
+      "id": "L6XwCOFpom4"
+    }
+  },
+  {
+    "file": "media/block-steps.jpg",
+    "type": "image/jpeg",
+    "filesize": 48003,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/pool-pergola.jpg",
+    "type": "image/jpeg",
+    "filesize": 63632,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/villa-curve.jpg",
+    "type": "image/jpeg",
+    "filesize": 148595,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Round white house on a lawn with cacti",
+      "ar": "منزل أبيض دائري على مسطح أخضر مع صبار"
+    },
+    "credit": {
+      "photographer": "VJ Von Art",
+      "source": "Unsplash",
+      "id": "BP1Ze0qcp-c"
+    }
+  },
+  {
+    "file": "media/villa-sand.jpg",
+    "type": "image/jpeg",
+    "filesize": 90035,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Sand-coloured villa among palms",
+      "ar": "فيلا بلون الرمل بين النخيل"
+    },
+    "credit": {
+      "photographer": "backtest indonesia",
+      "source": "Unsplash",
+      "id": "QXWOE5BtIGg"
+    }
+  },
+  {
+    "file": "media/jeddah.jpg",
+    "type": "image/jpeg",
+    "filesize": 72271,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/towers-bay.jpg",
+    "type": "image/jpeg",
+    "filesize": 54001,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/beach-road.jpg",
+    "type": "image/jpeg",
+    "filesize": 85923,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/beach-hotel.jpg",
+    "type": "image/jpeg",
+    "filesize": 87115,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/cta.jpg",
+    "type": "image/jpeg",
+    "filesize": 198608,
+    "width": 1920,
+    "height": 1200,
+    "alt": {
+      "en": "Pool beside the sea at sunset",
+      "ar": "مسبح بجوار البحر وقت الغروب"
+    },
+    "credit": {
+      "photographer": "Alix Greenman",
+      "source": "Unsplash",
+      "id": "wzQT16mnMlM"
+    }
+  },
+  {
+    "file": "media/bay.jpg",
+    "type": "image/jpeg",
+    "filesize": 61654,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/team-1.jpg",
+    "type": "image/jpeg",
+    "filesize": 33688,
+    "width": 800,
+    "height": 1000
+  },
+  {
+    "file": "media/team-2.jpg",
+    "type": "image/jpeg",
+    "filesize": 48003,
+    "width": 800,
+    "height": 1000
+  },
+  {
+    "file": "media/team-3.jpg",
+    "type": "image/jpeg",
+    "filesize": 43859,
+    "width": 800,
+    "height": 1000
+  },
+  {
+    "file": "media/team-4.jpg",
+    "type": "image/jpeg",
+    "filesize": 45790,
+    "width": 800,
+    "height": 1000
+  },
+  {
+    "file": "media/villa-white.jpg",
+    "type": "image/jpeg",
+    "filesize": 88290,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "White cubic villa above a planted wall",
+      "ar": "فيلا بيضاء مكعبة فوق سور مزروع"
+    },
+    "credit": {
+      "photographer": "Valentin Lacoste",
+      "source": "Unsplash",
+      "id": "x1qsBPj-bII"
+    }
+  },
+  {
+    "file": "media/kitchen-yellow.jpg",
+    "type": "image/jpeg",
+    "filesize": 50364,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/bedroom-navy.jpg",
+    "type": "image/jpeg",
+    "filesize": 34915,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/plans/villa.svg",
+    "type": "image/svg+xml",
+    "filesize": 902,
+    "width": 1200,
+    "height": 900
+  },
+  {
+    "file": "media/kitchen-blue.jpg",
+    "type": "image/jpeg",
+    "filesize": 46479,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/bedroom-sand.jpg",
+    "type": "image/jpeg",
+    "filesize": 40932,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/studio-sea.jpg",
+    "type": "image/jpeg",
+    "filesize": 64442,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/plans/3br.svg",
+    "type": "image/svg+xml",
+    "filesize": 902,
+    "width": 1200,
+    "height": 900
+  },
+  {
+    "file": "media/block-cream.jpg",
+    "type": "image/jpeg",
+    "filesize": 58901,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/plans/2br.svg",
+    "type": "image/svg+xml",
+    "filesize": 861,
+    "width": 1200,
+    "height": 900
+  },
+  {
+    "file": "media/block-marina.jpg",
+    "type": "image/jpeg",
+    "filesize": 65725,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/block-terraces.jpg",
+    "type": "image/jpeg",
+    "filesize": 56318,
+    "width": 1280,
+    "height": 853
+  },
+  {
+    "file": "media/plans/1br.svg",
+    "type": "image/svg+xml",
+    "filesize": 643,
+    "width": 1200,
+    "height": 900
+  },
+  {
+    "file": "media/plans/townhouse.svg",
+    "type": "image/svg+xml",
+    "filesize": 854,
+    "width": 1200,
+    "height": 900
+  }
+]
