@@ -317,7 +317,8 @@ export function Canvas(props: Props) {
     <div
       ref={area}
       data-preview
-      data-version={current ? saved.version : lastVersion.current}
+      // Not ready (-1) while another page opens.
+      data-version={current ? saved.version : shown?.at === address ? lastVersion.current : -1}
       data-at={shown?.at ?? ''}
       className="relative size-full overflow-hidden"
     >
