@@ -1,0 +1,184 @@
+{
+  "version": "0.4",
+  "title": "Amber Pro - projects",
+  "type": "page",
+  "page_settings": [],
+  "content": [
+    {
+      "id": "369b958",
+      "elType": "section",
+      "isInner": false,
+      "settings": {
+        "layout": "full_width",
+        "gap": "no"
+      },
+      "elements": [
+        {
+          "id": "5dfeef1",
+          "elType": "column",
+          "isInner": false,
+          "settings": {
+            "_column_size": 100
+          },
+          "elements": [
+            {
+              "id": "cd9ef2c",
+              "elType": "widget",
+              "widgetType": "dsb-page-hero",
+              "settings": {
+                "eyebrow__en": "Projects",
+                "eyebrow__ar": "المشاريع",
+                "title__en": "New homes we have walked through",
+                "title__ar": "منازل جديدة زرناها بأنفسنا",
+                "intro__en": "",
+                "intro__ar": "",
+                "image": {
+                  "id": "",
+                  "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-amber-pro/demo/media/house-pond.jpg"
+                },
+                "dsb_uid": "projects-hero",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "06fc5d0",
+              "elType": "widget",
+              "widgetType": "dsb-projects-grid",
+              "settings": {
+                "eyebrow__en": "Portfolio",
+                "eyebrow__ar": "أعمالنا",
+                "title__en": "Now selling",
+                "title__ar": "معروضة للبيع الآن",
+                "intro__en": "",
+                "intro__ar": "",
+                "source__ids": [],
+                "source__filter": "",
+                "source__sort": "",
+                "source__limit": "",
+                "layout": "grid",
+                "cta__label__en": "",
+                "cta__label__ar": "",
+                "cta__href": "",
+                "dsb_uid": "projects",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "a7695a3",
+              "elType": "widget",
+              "widgetType": "dsb-faq",
+              "settings": {
+                "eyebrow__en": "Questions",
+                "eyebrow__ar": "أسئلة",
+                "title__en": "Before you call",
+                "title__ar": "قبل أن تتصل",
+                "items": [
+                  {
+                    "_id": "02a9904",
+                    "question__en": "Are you licensed?",
+                    "question__ar": "هل أنتم مرخصون؟",
+                    "answer__en": "Yes. Our FAL licence number is shown at the foot of every page.",
+                    "answer__ar": "نعم، رقم رخصة فال ظاهر في أسفل كل صفحة."
+                  },
+                  {
+                    "_id": "ccca8ca",
+                    "question__en": "What does a valuation cost?",
+                    "question__ar": "كم تكلفة التقييم؟",
+                    "answer__en": "Nothing. We visit, compare recent sales nearby and send a written estimate.",
+                    "answer__ar": "لا شيء. نزور العقار ونقارن الصفقات القريبة ونرسل تقديراً مكتوباً."
+                  },
+                  {
+                    "_id": "c1e8633",
+                    "question__en": "Can I view in the evening?",
+                    "question__ar": "هل يمكن المعاينة مساءً؟",
+                    "answer__en": "Yes, viewings run until 10pm, weekends included.",
+                    "answer__ar": "نعم، المعاينات حتى العاشرة مساءً، بما في ذلك عطلة نهاية الأسبوع."
+                  }
+                ],
+                "dsb_uid": "projects-faq",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "146c0e9",
+              "elType": "widget",
+              "widgetType": "dsb-broker-footer",
+              "settings": {
+                "text__en": "Local experts in Riyadh, Dammam, Madinah and Abha. We value first and sell second.",
+                "text__ar": "خبراء محليون في الرياض والدمام والمدينة المنورة وأبها. نقيّم أولاً ثم نبيع.",
+                "firstTitle__en": "Properties",
+                "firstTitle__ar": "العقارات",
+                "first": [
+                  {
+                    "_id": "d26f87c",
+                    "link__label__en": "For sale",
+                    "link__label__ar": "للبيع",
+                    "link__href": "/properties?purpose=sale"
+                  },
+                  {
+                    "_id": "9d5d6b9",
+                    "link__label__en": "To rent",
+                    "link__label__ar": "للإيجار",
+                    "link__href": "/properties?purpose=rent"
+                  },
+                  {
+                    "_id": "43c75da",
+                    "link__label__en": "Projects",
+                    "link__label__ar": "المشاريع",
+                    "link__href": "/projects"
+                  },
+                  {
+                    "_id": "8460400",
+                    "link__label__en": "Offices and shops",
+                    "link__label__ar": "مكاتب ومحلات",
+                    "link__href": "/properties?city=Dammam"
+                  }
+                ],
+                "secondTitle__en": "Services",
+                "secondTitle__ar": "الخدمات",
+                "second": [
+                  {
+                    "_id": "d998c67",
+                    "link__label__en": "Home valuation",
+                    "link__label__ar": "تقييم المنازل",
+                    "link__href": "/sell"
+                  },
+                  {
+                    "_id": "dae41ff",
+                    "link__label__en": "Find an agent",
+                    "link__label__ar": "ابحث عن وكيل",
+                    "link__href": "/agents"
+                  },
+                  {
+                    "_id": "b540780",
+                    "link__label__en": "Blog",
+                    "link__label__ar": "المدونة",
+                    "link__href": "/journal"
+                  },
+                  {
+                    "_id": "6a8228b",
+                    "link__label__en": "Contact",
+                    "link__label__ar": "تواصل معنا",
+                    "link__href": "/contact"
+                  }
+                ],
+                "showContact": "yes",
+                "newsTitle__en": "Prices in your district",
+                "newsTitle__ar": "الأسعار في حيك",
+                "newsText__en": "A short monthly email with recent sales.",
+                "newsText__ar": "رسالة شهرية قصيرة بالصفقات الحديثة.",
+                "form": "newsletter",
+                "dsb_uid": "footer",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,344 @@
+{
+  "queries": {
+    "houses": {
+      "orientation": "landscape",
+      "query": "modern house exterior garden"
+    },
+    "facade": {
+      "orientation": "landscape",
+      "query": "contemporary villa architecture facade dusk"
+    },
+    "bright": {
+      "orientation": "landscape",
+      "query": "bright apartment interior kitchen dining"
+    },
+    "bedroom": {
+      "orientation": "landscape",
+      "query": "modern bedroom interior design"
+    },
+    "shop": {
+      "orientation": "landscape",
+      "query": "empty retail store interior"
+    },
+    "office": {
+      "orientation": "landscape",
+      "query": "modern office interior workspace"
+    },
+    "men": {
+      "orientation": "portrait",
+      "query": "businessman portrait smiling office"
+    },
+    "women": {
+      "orientation": "portrait",
+      "query": "businesswoman portrait smiling office"
+    },
+    "riyadh": {
+      "orientation": "landscape",
+      "query": "Riyadh city"
+    },
+    "keys": {
+      "orientation": "landscape",
+      "query": "real estate agent handing keys clients"
+    },
+    "flats": {
+      "orientation": "landscape",
+      "query": "new residential apartment building facade"
+    },
+    "hijab": {
+      "orientation": "portrait",
+      "query": "professional woman hijab portrait"
+    }
+  },
+  "slots": {
+    "hero.jpg": {
+      "id": "ePC_72F8kGU",
+      "width": 1920,
+      "height": 1200,
+      "quality": 70,
+      "alt": {
+        "en": "Modern house lit from inside on a rainy evening",
+        "ar": "منزل عصري مضاء من الداخل في مساء ممطر"
+      }
+    },
+    "worth.jpg": {
+      "id": "Ry_dKc5mLuQ",
+      "width": 1920,
+      "height": 1200,
+      "quality": 70,
+      "alt": {
+        "en": "Single-storey house with a lit porch under a violet sky",
+        "ar": "منزل من دور واحد بمدخل مضاء تحت سماء بنفسجية"
+      }
+    },
+    "expert.jpg": {
+      "id": "wUNKdvUkXAU",
+      "width": 800,
+      "height": 1000,
+      "quality": 72,
+      "alt": {
+        "en": "Portrait of a smiling man in a dark suit with folded arms",
+        "ar": "صورة رجل مبتسم ببدلة داكنة وذراعين متشابكتين"
+      }
+    },
+    "villa-gable.jpg": {
+      "id": "_UwO7vkWkE0",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "House with a tall glazed gable and a carport",
+        "ar": "منزل بواجهة زجاجية عالية ومظلة سيارة"
+      }
+    },
+    "villa-fins.jpg": {
+      "id": "exkiZqMG_vU",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "Villa with vertical fins glowing at sunset",
+        "ar": "فيلا بشرائح عمودية مضيئة عند الغروب"
+      }
+    },
+    "villa-garden.jpg": {
+      "id": "eLG6MsOeupk",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "White house at the end of a garden path at dusk",
+        "ar": "منزل أبيض في نهاية ممر حديقة وقت الغسق"
+      }
+    },
+    "villa-balcony.jpg": {
+      "id": "437AHpU_Iqs",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "White villa with a planted balcony and a yellow car",
+        "ar": "فيلا بيضاء بشرفة مزروعة وسيارة صفراء"
+      }
+    },
+    "house-gable.jpg": {
+      "id": "nI2UDdnuVrc",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "Stone house with a wide timber gable",
+        "ar": "منزل حجري بواجهة خشبية عريضة"
+      }
+    },
+    "house-pond.jpg": {
+      "id": "SN0mu2M_Va0",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "Glass pavilion house beside a pond at night",
+        "ar": "منزل زجاجي بجوار بركة ليلاً"
+      }
+    },
+    "house-dusk.jpg": {
+      "id": "nUETZNMjOuo",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "Two-storey glass house on a wet street",
+        "ar": "منزل زجاجي من دورين على شارع مبلل"
+      }
+    },
+    "block-white.jpg": {
+      "id": "Dt3y3dQR6Qk",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "White apartment buildings with dark balconies",
+        "ar": "مبانٍ سكنية بيضاء بشرفات داكنة"
+      }
+    },
+    "block-brick.jpg": {
+      "id": "LCLOu3ON8F4",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "Apartment building with brick panels",
+        "ar": "مبنى سكني بألواح من الطوب"
+      }
+    },
+    "kitchen-dark.jpg": {
+      "id": "cmuuvD2osWs",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "Dark kitchen with cane chairs and a pendant lamp",
+        "ar": "مطبخ داكن بكراسي خيزران ومصباح معلق"
+      }
+    },
+    "kitchen-stone.jpg": {
+      "id": "8TuQa6evtog",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "Kitchen with a stone island and a glass wall",
+        "ar": "مطبخ بجزيرة حجرية وجدار زجاجي"
+      }
+    },
+    "dining-round.jpg": {
+      "id": "E7yGIdzNE3k",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "Round table in a grey kitchen",
+        "ar": "طاولة دائرية في مطبخ رمادي"
+      }
+    },
+    "living-ring.jpg": {
+      "id": "Uv2llANteFI",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "Dining bar with navy stools and a ring light",
+        "ar": "ركن طعام بكراسٍ كحلية وإضاءة حلقية"
+      }
+    },
+    "bedroom-oak.jpg": {
+      "id": "ErDrzSvSNv4",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "Bedroom with an oak wall and a plant",
+        "ar": "غرفة نوم بجدار من البلوط ونبتة"
+      }
+    },
+    "bedroom-gold.jpg": {
+      "id": "tN2PUhQQWgc",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "Bedroom with lit timber panels",
+        "ar": "غرفة نوم بألواح خشبية مضيئة"
+      }
+    },
+    "office.jpg": {
+      "id": "srTPWPbK0Dg",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "Private office with timber slats and a corner desk",
+        "ar": "مكتب خاص بشرائح خشبية وطاولة زاوية"
+      }
+    },
+    "shop.jpg": {
+      "id": "A1bMeaftZi4",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "Empty shop unit with timber counters",
+        "ar": "محل فارغ بطاولات خشبية"
+      }
+    },
+    "riyadh.jpg": {
+      "id": "f5ZB0LHwi0s",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "Kingdom Centre tower against a pink Riyadh sky",
+        "ar": "برج المملكة أمام سماء وردية في الرياض"
+      }
+    },
+    "handover.jpg": {
+      "id": "69K2AGQc_Yw",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "Handshake over a model house and a contract",
+        "ar": "مصافحة فوق مجسم منزل وعقد"
+      }
+    },
+    "viewing.jpg": {
+      "id": "TTSJEt92D0A",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "An adviser showing a couple around a home",
+        "ar": "مستشارة تعرض منزلاً على زوجين"
+      }
+    },
+    "sums.jpg": {
+      "id": "GQn9GnMkVQg",
+      "width": 1280,
+      "height": 853,
+      "quality": 68,
+      "alt": {
+        "en": "House key, a small model house and a calculator",
+        "ar": "مفتاح منزل ومجسم صغير وآلة حاسبة"
+      }
+    },
+    "team-1.jpg": {
+      "id": "JtwF1Kyi7ao",
+      "width": 800,
+      "height": 1000,
+      "quality": 72,
+      "alt": {
+        "en": "Portrait of a man in glasses and a blue suit",
+        "ar": "صورة رجل بنظارة وبدلة زرقاء"
+      }
+    },
+    "team-2.jpg": {
+      "id": "PK_t0Lrh7MM",
+      "width": 800,
+      "height": 1000,
+      "quality": 72,
+      "alt": {
+        "en": "Portrait of a smiling woman in a yellow blazer",
+        "ar": "صورة امرأة مبتسمة بسترة صفراء"
+      }
+    },
+    "team-3.jpg": {
+      "id": "cub821w6Z0s",
+      "width": 800,
+      "height": 1000,
+      "quality": 72,
+      "alt": {
+        "en": "Portrait of a man in a quilted waistcoat",
+        "ar": "صورة رجل بصدرية مبطنة"
+      }
+    },
+    "team-4.jpg": {
+      "id": "mQtcrK22CN8",
+      "width": 800,
+      "height": 1000,
+      "quality": 72,
+      "alt": {
+        "en": "Portrait of a smiling woman in a white shirt",
+        "ar": "صورة امرأة مبتسمة بقميص أبيض"
+      }
+    },
+    "og.jpg": {
+      "id": "ePC_72F8kGU",
+      "width": 1200,
+      "height": 630,
+      "quality": 70,
+      "alt": {
+        "en": "Modern house lit from inside on a rainy evening",
+        "ar": "منزل عصري مضاء من الداخل في مساء ممطر"
+      }
+    }
+  }
+}

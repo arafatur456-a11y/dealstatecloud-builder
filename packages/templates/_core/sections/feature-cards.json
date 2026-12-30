@@ -1,0 +1,341 @@
+{
+  "type": "feature-cards",
+  "label": {
+    "en": "Icon features",
+    "ar": "مزايا بأيقونات"
+  },
+  "description": {
+    "en": "Services, reasons or steps: an icon, a title, a text and an optional link each.",
+    "ar": "خدمات أو أسباب أو خطوات: لكل منها أيقونة وعنوان ونص ورابط اختياري."
+  },
+  "pages": [
+    "home",
+    "listings",
+    "property",
+    "projects",
+    "project",
+    "about",
+    "contact",
+    "sell",
+    "neighbourhoods",
+    "agents",
+    "agent",
+    "journal",
+    "insight",
+    "services",
+    "reviews",
+    "media"
+  ],
+  "repeatable": true,
+  "fields": {
+    "eyebrow": {
+      "kind": "text",
+      "label": {
+        "en": "Small heading",
+        "ar": "العنوان الصغير"
+      },
+      "max": 60
+    },
+    "title": {
+      "kind": "text",
+      "label": {
+        "en": "Title",
+        "ar": "العنوان"
+      },
+      "max": 140
+    },
+    "intro": {
+      "kind": "text",
+      "label": {
+        "en": "Introduction",
+        "ar": "المقدمة"
+      },
+      "max": 400,
+      "multiline": true
+    },
+    "layout": {
+      "kind": "select",
+      "label": {
+        "en": "Layout",
+        "ar": "التخطيط"
+      },
+      "required": true,
+      "options": [
+        {
+          "value": "cards",
+          "label": {
+            "en": "Cards",
+            "ar": "بطاقات"
+          }
+        },
+        {
+          "value": "plain",
+          "label": {
+            "en": "Plain",
+            "ar": "بدون إطار"
+          }
+        },
+        {
+          "value": "strip",
+          "label": {
+            "en": "Slim strip",
+            "ar": "شريط رفيع"
+          }
+        },
+        {
+          "value": "aside",
+          "label": {
+            "en": "Heading beside the cards",
+            "ar": "العنوان بجانب البطاقات"
+          }
+        }
+      ]
+    },
+    "columns": {
+      "kind": "select",
+      "label": {
+        "en": "Columns on wide screens",
+        "ar": "الأعمدة على الشاشات العريضة"
+      },
+      "required": true,
+      "options": [
+        {
+          "value": "two",
+          "label": {
+            "en": "2",
+            "ar": "2"
+          }
+        },
+        {
+          "value": "three",
+          "label": {
+            "en": "3",
+            "ar": "3"
+          }
+        },
+        {
+          "value": "four",
+          "label": {
+            "en": "4",
+            "ar": "4"
+          }
+        }
+      ]
+    },
+    "cta": {
+      "kind": "link",
+      "label": {
+        "en": "Button",
+        "ar": "الزر"
+      }
+    },
+    "items": {
+      "kind": "list",
+      "label": {
+        "en": "Items",
+        "ar": "العناصر"
+      },
+      "itemLabel": {
+        "en": "Item",
+        "ar": "عنصر"
+      },
+      "min": 1,
+      "max": 12,
+      "item": {
+        "icon": {
+          "kind": "select",
+          "label": {
+            "en": "Icon",
+            "ar": "الأيقونة"
+          },
+          "required": true,
+          "options": [
+            {
+              "value": "home",
+              "label": {
+                "en": "House",
+                "ar": "منزل"
+              }
+            },
+            {
+              "value": "building",
+              "label": {
+                "en": "Building",
+                "ar": "مبنى"
+              }
+            },
+            {
+              "value": "villa",
+              "label": {
+                "en": "Villa",
+                "ar": "فيلا"
+              }
+            },
+            {
+              "value": "key",
+              "label": {
+                "en": "Key",
+                "ar": "مفتاح"
+              }
+            },
+            {
+              "value": "pin",
+              "label": {
+                "en": "Map pin",
+                "ar": "موقع"
+              }
+            },
+            {
+              "value": "search",
+              "label": {
+                "en": "Search",
+                "ar": "بحث"
+              }
+            },
+            {
+              "value": "shield",
+              "label": {
+                "en": "Shield",
+                "ar": "درع"
+              }
+            },
+            {
+              "value": "handshake",
+              "label": {
+                "en": "Handshake",
+                "ar": "مصافحة"
+              }
+            },
+            {
+              "value": "headset",
+              "label": {
+                "en": "Headset",
+                "ar": "دعم"
+              }
+            },
+            {
+              "value": "chart",
+              "label": {
+                "en": "Chart",
+                "ar": "رسم بياني"
+              }
+            },
+            {
+              "value": "money",
+              "label": {
+                "en": "Money",
+                "ar": "مال"
+              }
+            },
+            {
+              "value": "calculator",
+              "label": {
+                "en": "Calculator",
+                "ar": "حاسبة"
+              }
+            },
+            {
+              "value": "tools",
+              "label": {
+                "en": "Tools",
+                "ar": "أدوات"
+              }
+            },
+            {
+              "value": "rocket",
+              "label": {
+                "en": "Rocket",
+                "ar": "صاروخ"
+              }
+            },
+            {
+              "value": "document",
+              "label": {
+                "en": "Document",
+                "ar": "مستند"
+              }
+            },
+            {
+              "value": "people",
+              "label": {
+                "en": "People",
+                "ar": "أشخاص"
+              }
+            },
+            {
+              "value": "award",
+              "label": {
+                "en": "Award",
+                "ar": "جائزة"
+              }
+            },
+            {
+              "value": "calendar",
+              "label": {
+                "en": "Calendar",
+                "ar": "تقويم"
+              }
+            },
+            {
+              "value": "chat",
+              "label": {
+                "en": "Chat",
+                "ar": "محادثة"
+              }
+            },
+            {
+              "value": "store",
+              "label": {
+                "en": "Shop",
+                "ar": "متجر"
+              }
+            },
+            {
+              "value": "sofa",
+              "label": {
+                "en": "Sofa",
+                "ar": "أريكة"
+              }
+            },
+            {
+              "value": "briefcase",
+              "label": {
+                "en": "Briefcase",
+                "ar": "حقيبة عمل"
+              }
+            }
+          ]
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 80,
+          "required": true
+        },
+        "text": {
+          "kind": "text",
+          "label": {
+            "en": "Text",
+            "ar": "النص"
+          },
+          "max": 260,
+          "multiline": true
+        },
+        "link": {
+          "kind": "link",
+          "label": {
+            "en": "Link",
+            "ar": "الرابط"
+          }
+        }
+      }
+    }
+  },
+  "defaults": {
+    "layout": "cards",
+    "columns": "three"
+  }
+}

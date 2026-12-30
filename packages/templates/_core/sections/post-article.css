@@ -1,0 +1,60 @@
+.bk-article {
+  padding-block-start: calc(var(--header-h) + var(--space-6));
+}
+
+.bk-article__head,
+.bk-article__body {
+  max-inline-size: 860px;
+}
+
+.bk-article h1 {
+  font-size: clamp(2rem, 1.4rem + 2.6vw, 3.4rem);
+}
+
+.bk-article__back {
+  margin-block-end: var(--space-5);
+}
+
+.bk-article__back .icon {
+  transform: scaleX(-1);
+}
+
+[dir='rtl'] .bk-article__back .icon {
+  transform: none;
+}
+
+.bk-article .bk-post__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+  font-size: var(--fs-sm);
+  color: var(--c-muted);
+}
+
+.bk-article__photo {
+  inline-size: 100%;
+  max-block-size: 560px;
+  margin-block: var(--space-5) var(--space-6);
+  border-radius: var(--card-radius);
+  object-fit: cover;
+}
+
+.bk-article .prose {
+  max-inline-size: none;
+  font-size: 1.125rem;
+}
+
+.bk-article__cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-block-start: var(--space-7);
+  padding: var(--space-5);
+}
+
+.bk-article__cta p {
+  margin: 0;
+  font-weight: 600;
+}

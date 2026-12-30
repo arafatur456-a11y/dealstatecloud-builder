@@ -1,0 +1,284 @@
+{
+  "$schema": "../../schema/json-schema/template-manifest.schema.json",
+  "id": "agent-houzez-crm-blue",
+  "version": "1.0.0",
+  "category": "agent",
+  "name": {
+    "en": "CRM Blue",
+    "ar": "بلو سي آر إم"
+  },
+  "description": {
+    "en": "Lead capture for a brokerage: a hero with an enquiry form and property search, a home-estimation form band, agents, areas and partners, in cobalt, sky blue and ivory. Every form feeds the CRM. EN/AR.",
+    "ar": "واجهة لجمع العملاء المحتملين لشركات الوساطة: نموذج استفسار وبحث في الواجهة، ونموذج لتقدير قيمة المنزل، ووكلاء ومناطق وشركاء، بالأزرق الكوبالتي والسماوي والعاجي. كل نموذج يصل إلى نظام العملاء. عربي وإنجليزي."
+  },
+  "tokens": {
+    "colors": {
+      "primary": "#0B2545",
+      "surface": "#FFFFFF",
+      "text": "#05162E",
+      "accent": "#0096FF",
+      "ivory": "#FBF8F1",
+      "slate": "#64748B"
+    },
+    "fonts": {
+      "en": {
+        "heading": "Inter",
+        "body": "Inter"
+      },
+      "ar": {
+        "heading": "IBM Plex Sans Arabic",
+        "body": "IBM Plex Sans Arabic"
+      }
+    },
+    "radius": "md",
+    "motion": "full"
+  },
+  "pages": ["home", "listings", "property", "projects", "project", "about", "agents", "agent", "contact"],
+  "use": [
+    "page-hero",
+    "listings-grid",
+    "property-hero",
+    "property-details",
+    "mortgage",
+    "projects-grid",
+    "project-hero",
+    "project-overview",
+    "project-gallery",
+    "unit-types",
+    "payment-plan",
+    "lead-form",
+    "contact-details",
+    "cta-banner",
+    "stats",
+    "faq",
+    "about-split",
+    "agents-grid",
+    "agent-profile",
+    "feature-cards",
+    "photo-tiles",
+    "listings-slider",
+    "review-cards",
+    "partners",
+    "broker-footer"
+  ],
+  "sections": [
+    {
+      "type": "cb-hero",
+      "label": {
+        "en": "Hero with enquiry form",
+        "ar": "واجهة مع نموذج استفسار"
+      },
+      "description": {
+        "en": "A photo with a headline and an enquiry form beside it. The property search sits on its lower edge.",
+        "ar": "صورة مع عنوان ونموذج استفسار بجانبه، وبحث العقارات على حافتها السفلية."
+      },
+      "pages": ["home"],
+      "fields": {
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 120,
+          "required": true
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "max": 300,
+          "multiline": true
+        },
+        "cta": {
+          "kind": "link",
+          "label": {
+            "en": "Button",
+            "ar": "الزر"
+          }
+        },
+        "image": {
+          "kind": "image",
+          "label": {
+            "en": "Photo",
+            "ar": "الصورة"
+          },
+          "required": true
+        },
+        "imageAlt": {
+          "kind": "text",
+          "label": {
+            "en": "Photo description (for screen readers)",
+            "ar": "وصف الصورة (لقارئات الشاشة)"
+          },
+          "max": 160
+        },
+        "form": {
+          "kind": "form",
+          "label": {
+            "en": "Form",
+            "ar": "النموذج"
+          },
+          "required": true
+        },
+        "search": {
+          "kind": "toggle",
+          "label": {
+            "en": "Show the search",
+            "ar": "إظهار البحث"
+          }
+        },
+        "searchTabs": {
+          "kind": "toggle",
+          "label": {
+            "en": "Search: buy / rent tabs",
+            "ar": "البحث: تبويبات الشراء والإيجار"
+          }
+        },
+        "searchKeyword": {
+          "kind": "toggle",
+          "label": {
+            "en": "Search: keyword",
+            "ar": "البحث: كلمة مفتاحية"
+          }
+        },
+        "searchType": {
+          "kind": "toggle",
+          "label": {
+            "en": "Search: property type",
+            "ar": "البحث: نوع العقار"
+          }
+        },
+        "searchCity": {
+          "kind": "toggle",
+          "label": {
+            "en": "Search: city",
+            "ar": "البحث: المدينة"
+          }
+        },
+        "searchBeds": {
+          "kind": "toggle",
+          "label": {
+            "en": "Search: bedrooms",
+            "ar": "البحث: غرف النوم"
+          }
+        },
+        "searchBaths": {
+          "kind": "toggle",
+          "label": {
+            "en": "Search: bathrooms",
+            "ar": "البحث: دورات المياه"
+          }
+        },
+        "searchPrice": {
+          "kind": "toggle",
+          "label": {
+            "en": "Search: maximum price",
+            "ar": "البحث: الحد الأعلى للسعر"
+          }
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "Find your next home with people who answer",
+          "ar": "اعثر على منزلك التالي مع من يرد عليك"
+        },
+        "search": true,
+        "searchTabs": true,
+        "searchKeyword": true,
+        "searchType": true,
+        "searchCity": true,
+        "searchBeds": true,
+        "searchBaths": false,
+        "searchPrice": true
+      }
+    },
+    {
+      "type": "cb-estimate",
+      "label": {
+        "en": "Home estimate form",
+        "ar": "نموذج تقدير المنزل"
+      },
+      "description": {
+        "en": "A photo band with a card that asks for a home and sends back an estimate.",
+        "ar": "شريط بصورة وبطاقة تطلب بيانات المنزل لإرسال تقدير لقيمته."
+      },
+      "pages": ["home", "about", "agents", "contact", "listings"],
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Small heading",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 120,
+          "required": true
+        },
+        "text": {
+          "kind": "text",
+          "label": {
+            "en": "Text",
+            "ar": "النص"
+          },
+          "max": 300,
+          "multiline": true
+        },
+        "points": {
+          "kind": "list",
+          "label": {
+            "en": "Points",
+            "ar": "النقاط"
+          },
+          "itemLabel": {
+            "en": "Point",
+            "ar": "نقطة"
+          },
+          "max": 5,
+          "item": {
+            "text": {
+              "kind": "text",
+              "label": {
+                "en": "Text",
+                "ar": "النص"
+              },
+              "max": 120,
+              "required": true
+            }
+          }
+        },
+        "image": {
+          "kind": "image",
+          "label": {
+            "en": "Photo",
+            "ar": "الصورة"
+          },
+          "required": true
+        },
+        "form": {
+          "kind": "form",
+          "label": {
+            "en": "Form",
+            "ar": "النموذج"
+          },
+          "required": true
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "Get your home estimation",
+          "ar": "احصل على تقدير لمنزلك"
+        }
+      }
+    }
+  ]
+}

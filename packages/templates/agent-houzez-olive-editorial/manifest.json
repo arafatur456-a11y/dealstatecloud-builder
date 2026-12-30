@@ -1,0 +1,270 @@
+{
+  "$schema": "../../schema/json-schema/template-manifest.schema.json",
+  "id": "agent-houzez-olive-editorial",
+  "version": "1.0.0",
+  "category": "agent",
+  "name": {
+    "en": "Olive Editorial",
+    "ar": "الزيتوني التحريري"
+  },
+  "description": {
+    "en": "An editorial brokerage site: serif headlines, exclusive homes, a mosaic of neighbourhoods, verified agents, a blog and a newsletter, in olive green, warm off-white and charcoal. EN/AR.",
+    "ar": "موقع وساطة بطابع تحريري: عناوين بخط كلاسيكي، وعقارات حصرية، وفسيفساء للأحياء، ووكلاء موثقون، ومدونة ونشرة بريدية، بالأخضر الزيتوني والأبيض الدافئ والفحمي. عربي وإنجليزي."
+  },
+  "tokens": {
+    "colors": {
+      "primary": "#3F6E12",
+      "surface": "#FAF9F6",
+      "text": "#1A1D20",
+      "accent": "#76B82A",
+      "cream": "#F4F1EA",
+      "olive_deep": "#62A120"
+    },
+    "fonts": {
+      "en": {
+        "heading": "Playfair Display",
+        "body": "DM Sans"
+      },
+      "ar": {
+        "heading": "Amiri",
+        "body": "Almarai"
+      }
+    },
+    "radius": "none",
+    "motion": "full"
+  },
+  "pages": [
+    "home",
+    "listings",
+    "property",
+    "projects",
+    "project",
+    "neighbourhoods",
+    "about",
+    "agents",
+    "agent",
+    "journal",
+    "insight",
+    "contact"
+  ],
+  "use": [
+    "page-hero",
+    "listings-grid",
+    "property-hero",
+    "property-details",
+    "mortgage",
+    "projects-grid",
+    "project-hero",
+    "project-overview",
+    "project-gallery",
+    "unit-types",
+    "payment-plan",
+    "lead-form",
+    "contact-details",
+    "cta-banner",
+    "stats",
+    "faq",
+    "rich-text",
+    "about-split",
+    "agents-grid",
+    "agent-profile",
+    "feature-cards",
+    "form-band",
+    "photo-tiles",
+    "review-cards",
+    "newsletter",
+    "posts-grid",
+    "post-article",
+    "broker-footer"
+  ],
+  "sections": [
+    {
+      "type": "oe-hero",
+      "label": {
+        "en": "Editorial hero",
+        "ar": "واجهة تحريرية"
+      },
+      "description": {
+        "en": "A tinted photo with a centred serif headline and a one-row search with All, Rent and Sale tabs.",
+        "ar": "صورة داكنة مع عنوان بخط كلاسيكي في الوسط وبحث في صف واحد بتبويبات الكل والإيجار والبيع."
+      },
+      "pages": ["home"],
+      "fields": {
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 120,
+          "required": true
+        },
+        "intro": {
+          "kind": "text",
+          "label": {
+            "en": "Introduction",
+            "ar": "المقدمة"
+          },
+          "max": 300,
+          "multiline": true
+        },
+        "image": {
+          "kind": "image",
+          "label": {
+            "en": "Photo",
+            "ar": "الصورة"
+          },
+          "required": true
+        },
+        "imageAlt": {
+          "kind": "text",
+          "label": {
+            "en": "Photo description (for screen readers)",
+            "ar": "وصف الصورة (لقارئات الشاشة)"
+          },
+          "max": 160
+        },
+        "search": {
+          "kind": "toggle",
+          "label": {
+            "en": "Show the search",
+            "ar": "إظهار البحث"
+          }
+        },
+        "searchTabs": {
+          "kind": "toggle",
+          "label": {
+            "en": "Search: buy / rent tabs",
+            "ar": "البحث: تبويبات الشراء والإيجار"
+          }
+        },
+        "searchKeyword": {
+          "kind": "toggle",
+          "label": {
+            "en": "Search: keyword",
+            "ar": "البحث: كلمة مفتاحية"
+          }
+        },
+        "searchType": {
+          "kind": "toggle",
+          "label": {
+            "en": "Search: property type",
+            "ar": "البحث: نوع العقار"
+          }
+        },
+        "searchCity": {
+          "kind": "toggle",
+          "label": {
+            "en": "Search: city",
+            "ar": "البحث: المدينة"
+          }
+        },
+        "searchBeds": {
+          "kind": "toggle",
+          "label": {
+            "en": "Search: bedrooms",
+            "ar": "البحث: غرف النوم"
+          }
+        },
+        "searchBaths": {
+          "kind": "toggle",
+          "label": {
+            "en": "Search: bathrooms",
+            "ar": "البحث: دورات المياه"
+          }
+        },
+        "searchPrice": {
+          "kind": "toggle",
+          "label": {
+            "en": "Search: maximum price",
+            "ar": "البحث: الحد الأعلى للسعر"
+          }
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "Homes with a story to tell",
+          "ar": "منازل لها حكاية"
+        },
+        "search": true,
+        "searchTabs": true,
+        "searchKeyword": true,
+        "searchType": true,
+        "searchCity": true,
+        "searchBeds": true,
+        "searchBaths": false,
+        "searchPrice": false
+      }
+    },
+    {
+      "type": "oe-split",
+      "label": {
+        "en": "Green panel with photo",
+        "ar": "لوحة خضراء مع صورة"
+      },
+      "description": {
+        "en": "A full-width band: words on olive green, a photo beside them.",
+        "ar": "شريط بعرض الصفحة: كلمات على خلفية زيتونية وصورة بجانبها."
+      },
+      "pages": ["home", "about", "neighbourhoods", "agents", "journal"],
+      "repeatable": true,
+      "fields": {
+        "eyebrow": {
+          "kind": "text",
+          "label": {
+            "en": "Small heading",
+            "ar": "العنوان الصغير"
+          },
+          "max": 60
+        },
+        "title": {
+          "kind": "text",
+          "label": {
+            "en": "Title",
+            "ar": "العنوان"
+          },
+          "max": 120,
+          "required": true
+        },
+        "text": {
+          "kind": "text",
+          "label": {
+            "en": "Text",
+            "ar": "النص"
+          },
+          "max": 500,
+          "multiline": true
+        },
+        "cta": {
+          "kind": "link",
+          "label": {
+            "en": "Button",
+            "ar": "الزر"
+          }
+        },
+        "image": {
+          "kind": "image",
+          "label": {
+            "en": "Photo",
+            "ar": "الصورة"
+          },
+          "required": true
+        },
+        "imageAlt": {
+          "kind": "text",
+          "label": {
+            "en": "Photo description (for screen readers)",
+            "ar": "وصف الصورة (لقارئات الشاشة)"
+          },
+          "max": 160
+        }
+      },
+      "defaults": {
+        "title": {
+          "en": "Discover our finest selection",
+          "ar": "اكتشف أرقى اختياراتنا"
+        }
+      }
+    }
+  ]
+}

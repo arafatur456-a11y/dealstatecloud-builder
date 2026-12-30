@@ -1,0 +1,110 @@
+{
+  "version": "0.4",
+  "title": "Olive Editorial - agent",
+  "type": "page",
+  "page_settings": [],
+  "content": [
+    {
+      "id": "ad4e81c",
+      "elType": "section",
+      "isInner": false,
+      "settings": {
+        "layout": "full_width",
+        "gap": "no"
+      },
+      "elements": [
+        {
+          "id": "ef3aefe",
+          "elType": "column",
+          "isInner": false,
+          "settings": {
+            "_column_size": 100
+          },
+          "elements": [
+            {
+              "id": "5464308",
+              "elType": "widget",
+              "widgetType": "dsb-agent-profile",
+              "settings": {
+                "form": "enquiry",
+                "listingsTitle__en": "Homes on the market now",
+                "listingsTitle__ar": "منازل معروضة الآن",
+                "dsb_uid": "profile",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "9d250b7",
+              "elType": "widget",
+              "widgetType": "dsb-broker-footer",
+              "settings": {
+                "text__en": "Exclusive homes and the neighbourhoods around them, written about honestly since 2008.",
+                "text__ar": "منازل حصرية والأحياء من حولها، نكتب عنها بصدق منذ 2008.",
+                "firstTitle__en": "Explore",
+                "firstTitle__ar": "تصفح",
+                "first": [
+                  {
+                    "_id": "d26f87c",
+                    "link__label__en": "Exclusive homes",
+                    "link__label__ar": "منازل حصرية",
+                    "link__href": "/properties"
+                  },
+                  {
+                    "_id": "9d5d6b9",
+                    "link__label__en": "Neighbourhoods",
+                    "link__label__ar": "الأحياء",
+                    "link__href": "/neighbourhoods"
+                  },
+                  {
+                    "_id": "43c75da",
+                    "link__label__en": "Projects",
+                    "link__label__ar": "المشاريع",
+                    "link__href": "/projects"
+                  },
+                  {
+                    "_id": "8460400",
+                    "link__label__en": "The blog",
+                    "link__label__ar": "المدونة",
+                    "link__href": "/journal"
+                  }
+                ],
+                "secondTitle__en": "Company",
+                "secondTitle__ar": "الشركة",
+                "second": [
+                  {
+                    "_id": "d998c67",
+                    "link__label__en": "About us",
+                    "link__label__ar": "من نحن",
+                    "link__href": "/about"
+                  },
+                  {
+                    "_id": "dae41ff",
+                    "link__label__en": "Our agents",
+                    "link__label__ar": "وكلاؤنا",
+                    "link__href": "/agents"
+                  },
+                  {
+                    "_id": "b540780",
+                    "link__label__en": "List your home",
+                    "link__label__ar": "اعرض منزلك",
+                    "link__href": "/contact#message"
+                  }
+                ],
+                "showContact": "yes",
+                "newsTitle__en": "",
+                "newsTitle__ar": "",
+                "newsText__en": "",
+                "newsText__ar": "",
+                "form": "",
+                "dsb_uid": "footer",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

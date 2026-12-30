@@ -1,5 +1,5 @@
 // The platform's public pages and the template → builder handoff, in Chromium:
-// / → /products (filters, product pages) → /templates (all 14, filters) → live preview (EN/AR, phone) →
+// / → /products (filters, product pages) → /templates (all 18, filters) → live preview (EN/AR, phone) →
 // "Use this template" → sign-up → wizard at the brand step with that design → builder → publish page.
 // Fails on console errors, failed requests and sideways scrolling on a phone.
 //   node scripts/qa-templates.mjs [--url http://localhost:3000] [--shots qa-shots/templates]
@@ -71,13 +71,13 @@ check(
   `the ERP page opens the ERP (${erpHref})`,
 );
 await page.goto(`${base}/products/themes`);
-check((await page.locator('[data-theme-pack]').count()) === 14, 'the themes page shows a theme pack per design');
+check((await page.locator('[data-theme-pack]').count()) === 18, 'the themes page shows a theme pack per design');
 await page.goto(`${base}/products/templates`);
 check(page.url().endsWith('/templates'), 'the templates product leads to the gallery');
 
 // Gallery
 const cards = page.locator('[data-template-id]');
-check((await cards.count()) === 14, `the gallery shows all 14 templates (${await cards.count()})`);
+check((await cards.count()) === 18, `the gallery shows all 18 templates (${await cards.count()})`);
 const broken = await page.evaluate(async () => {
   const imgs = [...document.querySelectorAll('main img')];
   for (const img of imgs) img.loading = 'eager';
@@ -92,9 +92,9 @@ check(broken.length === 0, `every template card has its picture ${broken.join(' 
 await shot(page, '02-templates');
 for (const [filter, expected] of [
   ['Developer', 7],
-  ['Broker / Agent', 7],
-  ['Bilingual EN/AR', 14],
-  ['Luxury', 8],
+  ['Broker / Agent', 11],
+  ['Bilingual EN/AR', 18],
+  ['Luxury', 10],
 ]) {
   await page
     .getByRole('navigation', { name: 'Filter templates' })

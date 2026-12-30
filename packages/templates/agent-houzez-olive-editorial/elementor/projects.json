@@ -1,0 +1,178 @@
+{
+  "version": "0.4",
+  "title": "Olive Editorial - projects",
+  "type": "page",
+  "page_settings": [],
+  "content": [
+    {
+      "id": "8bb1326",
+      "elType": "section",
+      "isInner": false,
+      "settings": {
+        "layout": "full_width",
+        "gap": "no"
+      },
+      "elements": [
+        {
+          "id": "cf0dafe",
+          "elType": "column",
+          "isInner": false,
+          "settings": {
+            "_column_size": 100
+          },
+          "elements": [
+            {
+              "id": "0021d7e",
+              "elType": "widget",
+              "widgetType": "dsb-page-hero",
+              "settings": {
+                "eyebrow__en": "Off-plan",
+                "eyebrow__ar": "على الخارطة",
+                "title__en": "Small projects, carefully drawn",
+                "title__ar": "مشاريع صغيرة مرسومة بعناية",
+                "intro__en": "",
+                "intro__ar": "",
+                "image": {
+                  "id": "",
+                  "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-olive-editorial/demo/media/villa-timber.jpg"
+                },
+                "dsb_uid": "projects-hero",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "4560342",
+              "elType": "widget",
+              "widgetType": "dsb-projects-grid",
+              "settings": {
+                "eyebrow__en": "Portfolio",
+                "eyebrow__ar": "أعمالنا",
+                "title__en": "Now selling",
+                "title__ar": "معروضة للبيع الآن",
+                "intro__en": "",
+                "intro__ar": "",
+                "source__ids": [],
+                "source__filter": "",
+                "source__sort": "",
+                "source__limit": "",
+                "layout": "grid",
+                "cta__label__en": "",
+                "cta__label__ar": "",
+                "cta__href": "",
+                "dsb_uid": "projects",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "53aab2d",
+              "elType": "widget",
+              "widgetType": "dsb-faq",
+              "settings": {
+                "eyebrow__en": "Questions",
+                "eyebrow__ar": "أسئلة",
+                "title__en": "Before you call",
+                "title__ar": "قبل أن تتصل",
+                "items": [
+                  {
+                    "_id": "02a9904",
+                    "question__en": "Are you licensed?",
+                    "question__ar": "هل أنتم مرخصون؟",
+                    "answer__en": "Yes. Our FAL licence number is shown at the foot of every page.",
+                    "answer__ar": "نعم، رقم رخصة فال ظاهر في أسفل كل صفحة."
+                  },
+                  {
+                    "_id": "ccca8ca",
+                    "question__en": "What does a valuation cost?",
+                    "question__ar": "كم تكلفة التقييم؟",
+                    "answer__en": "Nothing. We visit, compare recent sales nearby and send a written estimate.",
+                    "answer__ar": "لا شيء. نزور العقار ونقارن الصفقات القريبة ونرسل تقديراً مكتوباً."
+                  },
+                  {
+                    "_id": "c1e8633",
+                    "question__en": "Can I view in the evening?",
+                    "question__ar": "هل يمكن المعاينة مساءً؟",
+                    "answer__en": "Yes, viewings run until 10pm, weekends included.",
+                    "answer__ar": "نعم، المعاينات حتى العاشرة مساءً، بما في ذلك عطلة نهاية الأسبوع."
+                  }
+                ],
+                "dsb_uid": "projects-faq",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "3e9ecc4",
+              "elType": "widget",
+              "widgetType": "dsb-broker-footer",
+              "settings": {
+                "text__en": "Exclusive homes and the neighbourhoods around them, written about honestly since 2008.",
+                "text__ar": "منازل حصرية والأحياء من حولها، نكتب عنها بصدق منذ 2008.",
+                "firstTitle__en": "Explore",
+                "firstTitle__ar": "تصفح",
+                "first": [
+                  {
+                    "_id": "d26f87c",
+                    "link__label__en": "Exclusive homes",
+                    "link__label__ar": "منازل حصرية",
+                    "link__href": "/properties"
+                  },
+                  {
+                    "_id": "9d5d6b9",
+                    "link__label__en": "Neighbourhoods",
+                    "link__label__ar": "الأحياء",
+                    "link__href": "/neighbourhoods"
+                  },
+                  {
+                    "_id": "43c75da",
+                    "link__label__en": "Projects",
+                    "link__label__ar": "المشاريع",
+                    "link__href": "/projects"
+                  },
+                  {
+                    "_id": "8460400",
+                    "link__label__en": "The blog",
+                    "link__label__ar": "المدونة",
+                    "link__href": "/journal"
+                  }
+                ],
+                "secondTitle__en": "Company",
+                "secondTitle__ar": "الشركة",
+                "second": [
+                  {
+                    "_id": "d998c67",
+                    "link__label__en": "About us",
+                    "link__label__ar": "من نحن",
+                    "link__href": "/about"
+                  },
+                  {
+                    "_id": "dae41ff",
+                    "link__label__en": "Our agents",
+                    "link__label__ar": "وكلاؤنا",
+                    "link__href": "/agents"
+                  },
+                  {
+                    "_id": "b540780",
+                    "link__label__en": "List your home",
+                    "link__label__ar": "اعرض منزلك",
+                    "link__href": "/contact#message"
+                  }
+                ],
+                "showContact": "yes",
+                "newsTitle__en": "",
+                "newsTitle__ar": "",
+                "newsText__en": "",
+                "newsText__ar": "",
+                "form": "",
+                "dsb_uid": "footer",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,531 @@
+{
+  "version": "0.4",
+  "title": "Olive Editorial - home",
+  "type": "page",
+  "page_settings": [],
+  "content": [
+    {
+      "id": "03ac6e6",
+      "elType": "section",
+      "isInner": false,
+      "settings": {
+        "layout": "full_width",
+        "gap": "no"
+      },
+      "elements": [
+        {
+          "id": "57c6d47",
+          "elType": "column",
+          "isInner": false,
+          "settings": {
+            "_column_size": 100
+          },
+          "elements": [
+            {
+              "id": "99bfaa6",
+              "elType": "widget",
+              "widgetType": "dsb-oe-hero",
+              "settings": {
+                "title__en": "Homes with a story to tell",
+                "title__ar": "منازل لها حكاية",
+                "intro__en": "Exclusive houses and apartments in Riyadh, Diriyah and Jeddah.",
+                "intro__ar": "منازل وشقق حصرية في الرياض والدرعية وجدة.",
+                "image": {
+                  "id": "",
+                  "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-olive-editorial/demo/media/hero.jpg"
+                },
+                "imageAlt__en": "Glass-walled living room with a green chair above a hazy city",
+                "imageAlt__ar": "صالة بجدران زجاجية وكرسي أخضر تطل على مدينة ضبابية",
+                "search": "yes",
+                "searchTabs": "yes",
+                "searchKeyword": "yes",
+                "searchType": "yes",
+                "searchCity": "yes",
+                "searchBeds": "yes",
+                "searchBaths": "",
+                "searchPrice": "",
+                "dsb_uid": "hero",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "3bdcb84",
+              "elType": "widget",
+              "widgetType": "dsb-listings-grid",
+              "settings": {
+                "eyebrow__en": "",
+                "eyebrow__ar": "",
+                "title__en": "Featured exclusives",
+                "title__ar": "عقارات حصرية مختارة",
+                "intro__en": "",
+                "intro__ar": "",
+                "source__ids": [],
+                "source__filter": "",
+                "source__sort": "featured",
+                "source__limit": 6,
+                "filters": "",
+                "layout": "grid",
+                "cta__label__en": "All homes",
+                "cta__label__ar": "كل المنازل",
+                "cta__href": "/properties",
+                "dsb_uid": "featured",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "12eae8c",
+              "elType": "widget",
+              "widgetType": "dsb-oe-split",
+              "settings": {
+                "eyebrow__en": "Exclusives",
+                "eyebrow__ar": "حصرياً",
+                "title__en": "Discover our finest selection",
+                "title__ar": "اكتشف أرقى اختياراتنا",
+                "text__en": "We take on few homes and spend time in each one before we write a word. You will not find most of them anywhere else.",
+                "text__ar": "نتولى عدداً قليلاً من المنازل، ونقضي وقتاً في كل منها قبل أن نكتب عنها كلمة. ومعظمها لن تجده في مكان آخر.",
+                "cta__label__en": "See the exclusives",
+                "cta__label__ar": "شاهد العقارات الحصرية",
+                "cta__href": "/properties",
+                "image": {
+                  "id": "",
+                  "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-olive-editorial/demo/media/split.jpg"
+                },
+                "imageAlt__en": "Round dining table and pale chairs beside a sunny balcony",
+                "imageAlt__ar": "طاولة طعام دائرية وكراسٍ فاتحة بجوار شرفة مشمسة",
+                "dsb_uid": "selection",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "0272494",
+              "elType": "widget",
+              "widgetType": "dsb-photo-tiles",
+              "settings": {
+                "eyebrow__en": "",
+                "eyebrow__ar": "",
+                "title__en": "Neighbourhoods we write about",
+                "title__ar": "أحياء نكتب عنها",
+                "intro__en": "",
+                "intro__ar": "",
+                "cta__label__en": "All neighbourhoods",
+                "cta__label__ar": "كل الأحياء",
+                "cta__href": "/neighbourhoods",
+                "layout": "mosaic",
+                "items": [
+                  {
+                    "_id": "02a9904",
+                    "image": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-olive-editorial/demo/media/riyadh-air.jpg"
+                    },
+                    "title__en": "Hittin",
+                    "title__ar": "حطين",
+                    "text__en": "Quiet streets above the escarpment",
+                    "text__ar": "شوارع هادئة فوق حافة الجبل",
+                    "link__label__en": "See properties",
+                    "link__label__ar": "شاهد العقارات",
+                    "link__href": "/properties?q=Hittin"
+                  },
+                  {
+                    "_id": "ccca8ca",
+                    "image": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-olive-editorial/demo/media/house-green.jpg"
+                    },
+                    "title__en": "Al Malqa",
+                    "title__ar": "الملقا",
+                    "text__en": "Young families, new parks",
+                    "text__ar": "عائلات شابة وحدائق جديدة",
+                    "link__label__en": "See properties",
+                    "link__label__ar": "شاهد العقارات",
+                    "link__href": "/properties?q=Malqa"
+                  },
+                  {
+                    "_id": "c1e8633",
+                    "image": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-olive-editorial/demo/media/palms-street.jpg"
+                    },
+                    "title__en": "Al Nakheel",
+                    "title__ar": "النخيل",
+                    "text__en": "Large plots, old palms",
+                    "text__ar": "أراضٍ واسعة ونخيل معمّر",
+                    "link__label__en": "See properties",
+                    "link__label__ar": "شاهد العقارات",
+                    "link__href": "/properties?q=Nakheel"
+                  },
+                  {
+                    "_id": "543c212",
+                    "image": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-olive-editorial/demo/media/jeddah-shore.jpg"
+                    },
+                    "title__en": "Ash Shati",
+                    "title__ar": "الشاطئ",
+                    "text__en": "The sea at the end of the road",
+                    "text__ar": "البحر في آخر الشارع",
+                    "link__label__en": "See properties",
+                    "link__label__ar": "شاهد العقارات",
+                    "link__href": "/properties?city=Jeddah"
+                  },
+                  {
+                    "_id": "1e22ca8",
+                    "image": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-olive-editorial/demo/media/riyadh-tower.jpg"
+                    },
+                    "title__en": "Diplomatic Quarter",
+                    "title__ar": "حي السفارات",
+                    "text__en": "Gardens and wadi paths",
+                    "text__ar": "حدائق وممرات الوادي",
+                    "link__label__en": "See properties",
+                    "link__label__ar": "شاهد العقارات",
+                    "link__href": "/properties?q=Diplomatic"
+                  },
+                  {
+                    "_id": "1f130b5",
+                    "image": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-olive-editorial/demo/media/villa-screen.jpg"
+                    },
+                    "title__en": "Al Bujairi",
+                    "title__ar": "البجيري",
+                    "text__en": "Next to the old town",
+                    "text__ar": "بجوار البلدة القديمة",
+                    "link__label__en": "See properties",
+                    "link__label__ar": "شاهد العقارات",
+                    "link__href": "/properties?city=Diriyah"
+                  }
+                ],
+                "dsb_uid": "places",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "bf4c3e9",
+              "elType": "widget",
+              "widgetType": "dsb-agents-grid",
+              "settings": {
+                "eyebrow__en": "",
+                "eyebrow__ar": "",
+                "title__en": "Our agents",
+                "title__ar": "وكلاؤنا",
+                "intro__en": "Licensed, verified and easy to reach.",
+                "intro__ar": "مرخصون وموثقون ويسهل الوصول إليهم.",
+                "cta__label__en": "",
+                "cta__label__ar": "",
+                "cta__href": "",
+                "layout": "round",
+                "people": [
+                  {
+                    "_id": "675bcec",
+                    "photo": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-olive-editorial/demo/media/team-1.jpg"
+                    },
+                    "name__en": "Yousef Al Otaibi",
+                    "name__ar": "يوسف العتيبي",
+                    "role__en": "Founder",
+                    "role__ar": "المؤسس",
+                    "text__en": "",
+                    "text__ar": "",
+                    "verified": "yes",
+                    "phone__label__en": "Call",
+                    "phone__label__ar": "اتصال",
+                    "phone__href": "tel:+966500000010",
+                    "whatsapp__label__en": "WhatsApp",
+                    "whatsapp__label__ar": "واتساب",
+                    "whatsapp__href": "https://wa.me/966500000010",
+                    "email__label__en": "Email",
+                    "email__label__ar": "بريد",
+                    "email__href": "mailto:yousef@olivelane.example",
+                    "profile__label__en": "View profile",
+                    "profile__label__ar": "عرض الملف",
+                    "profile__href": "/agents/yousef-otaibi"
+                  },
+                  {
+                    "_id": "41266a9",
+                    "photo": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-olive-editorial/demo/media/team-2.jpg"
+                    },
+                    "name__en": "Lama Al Dossari",
+                    "name__ar": "لمى الدوسري",
+                    "role__en": "Gardens and villas",
+                    "role__ar": "الحدائق والفلل",
+                    "text__en": "",
+                    "text__ar": "",
+                    "verified": "yes",
+                    "phone__label__en": "Call",
+                    "phone__label__ar": "اتصال",
+                    "phone__href": "tel:+966500000011",
+                    "whatsapp__label__en": "WhatsApp",
+                    "whatsapp__label__ar": "واتساب",
+                    "whatsapp__href": "https://wa.me/966500000011",
+                    "email__label__en": "Email",
+                    "email__label__ar": "بريد",
+                    "email__href": "mailto:lama@olivelane.example",
+                    "profile__label__en": "View profile",
+                    "profile__label__ar": "عرض الملف",
+                    "profile__href": "/agents/lama-dossari"
+                  },
+                  {
+                    "_id": "f8dca59",
+                    "photo": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-olive-editorial/demo/media/team-3.jpg"
+                    },
+                    "name__en": "Sami Al Rashed",
+                    "name__ar": "سامي الراشد",
+                    "role__en": "Apartments",
+                    "role__ar": "الشقق",
+                    "text__en": "",
+                    "text__ar": "",
+                    "verified": "yes",
+                    "phone__label__en": "Call",
+                    "phone__label__ar": "اتصال",
+                    "phone__href": "tel:+966500000012",
+                    "whatsapp__label__en": "WhatsApp",
+                    "whatsapp__label__ar": "واتساب",
+                    "whatsapp__href": "https://wa.me/966500000012",
+                    "email__label__en": "Email",
+                    "email__label__ar": "بريد",
+                    "email__href": "mailto:sami@olivelane.example",
+                    "profile__label__en": "View profile",
+                    "profile__label__ar": "عرض الملف",
+                    "profile__href": "/agents/sami-rashed"
+                  },
+                  {
+                    "_id": "8f56ecc",
+                    "photo": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-olive-editorial/demo/media/team-4.jpg"
+                    },
+                    "name__en": "Huda Al Zahrani",
+                    "name__ar": "هدى الزهراني",
+                    "role__en": "Jeddah",
+                    "role__ar": "جدة",
+                    "text__en": "",
+                    "text__ar": "",
+                    "verified": "yes",
+                    "phone__label__en": "Call",
+                    "phone__label__ar": "اتصال",
+                    "phone__href": "tel:+966500000013",
+                    "whatsapp__label__en": "WhatsApp",
+                    "whatsapp__label__ar": "واتساب",
+                    "whatsapp__href": "https://wa.me/966500000013",
+                    "email__label__en": "Email",
+                    "email__label__ar": "بريد",
+                    "email__href": "mailto:huda@olivelane.example",
+                    "profile__label__en": "View profile",
+                    "profile__label__ar": "عرض الملف",
+                    "profile__href": "/agents/huda-zahrani"
+                  }
+                ],
+                "dsb_uid": "agents",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "2a7c155",
+              "elType": "widget",
+              "widgetType": "dsb-feature-cards",
+              "settings": {
+                "eyebrow__en": "",
+                "eyebrow__ar": "",
+                "title__en": "What we do",
+                "title__ar": "ماذا نقدم",
+                "intro__en": "",
+                "intro__ar": "",
+                "layout": "plain",
+                "columns": "three",
+                "cta__label__en": "",
+                "cta__label__ar": "",
+                "cta__href": "",
+                "items": [
+                  {
+                    "_id": "02a9904",
+                    "icon": "home",
+                    "title__en": "Selling your home",
+                    "title__ar": "بيع منزلك",
+                    "text__en": "Photography, words and viewings, handled by one person.",
+                    "text__ar": "التصوير والكتابة والمعاينات يتولاها شخص واحد.",
+                    "link__label__en": "",
+                    "link__label__ar": "",
+                    "link__href": ""
+                  },
+                  {
+                    "_id": "ccca8ca",
+                    "icon": "search",
+                    "title__en": "Finding a home",
+                    "title__ar": "البحث عن منزل",
+                    "text__en": "Tell us how you live and we will send you three homes.",
+                    "text__ar": "أخبرنا كيف تعيش وسنرسل لك ثلاثة منازل.",
+                    "link__label__en": "",
+                    "link__label__ar": "",
+                    "link__href": ""
+                  },
+                  {
+                    "_id": "c1e8633",
+                    "icon": "key",
+                    "title__en": "Letting and care",
+                    "title__ar": "التأجير والعناية",
+                    "text__en": "Tenants, rent and repairs while you are away.",
+                    "text__ar": "المستأجرون والإيجار والصيانة أثناء غيابك.",
+                    "link__label__en": "",
+                    "link__label__ar": "",
+                    "link__href": ""
+                  },
+                  {
+                    "_id": "543c212",
+                    "icon": "calculator",
+                    "title__en": "Valuation",
+                    "title__ar": "التقييم",
+                    "text__en": "A written figure, and the sales behind it.",
+                    "text__ar": "رقم مكتوب والصفقات التي بُني عليها.",
+                    "link__label__en": "",
+                    "link__label__ar": "",
+                    "link__href": ""
+                  },
+                  {
+                    "_id": "1e22ca8",
+                    "icon": "sofa",
+                    "title__en": "Interiors",
+                    "title__ar": "التصميم الداخلي",
+                    "text__en": "Small changes that make a home easier to sell or live in.",
+                    "text__ar": "تعديلات بسيطة تسهّل بيع المنزل أو العيش فيه.",
+                    "link__label__en": "",
+                    "link__label__ar": "",
+                    "link__href": ""
+                  },
+                  {
+                    "_id": "1f130b5",
+                    "icon": "document",
+                    "title__en": "Contracts",
+                    "title__ar": "العقود",
+                    "text__en": "Clear papers, read to you line by line.",
+                    "text__ar": "أوراق واضحة نقرؤها معك سطراً سطراً.",
+                    "link__label__en": "",
+                    "link__label__ar": "",
+                    "link__href": ""
+                  }
+                ],
+                "dsb_uid": "services",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "60a2e0e",
+              "elType": "widget",
+              "widgetType": "dsb-posts-grid",
+              "settings": {
+                "eyebrow__en": "",
+                "eyebrow__ar": "",
+                "title__en": "From the blog",
+                "title__ar": "من المدونة",
+                "intro__en": "",
+                "intro__ar": "",
+                "cta__label__en": "Read the blog",
+                "cta__label__ar": "اقرأ المدونة",
+                "cta__href": "/journal",
+                "show": "four",
+                "dsb_uid": "posts",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "c62383f",
+              "elType": "widget",
+              "widgetType": "dsb-newsletter",
+              "settings": {
+                "title__en": "Newsletter sign-up",
+                "title__ar": "اشترك في نشرتنا",
+                "text__en": "One home, one street and one opinion, every month.",
+                "text__ar": "منزل وشارع ورأي، كل شهر.",
+                "form": "newsletter",
+                "dsb_uid": "newsletter",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "db2bb6c",
+              "elType": "widget",
+              "widgetType": "dsb-broker-footer",
+              "settings": {
+                "text__en": "Exclusive homes and the neighbourhoods around them, written about honestly since 2008.",
+                "text__ar": "منازل حصرية والأحياء من حولها، نكتب عنها بصدق منذ 2008.",
+                "firstTitle__en": "Explore",
+                "firstTitle__ar": "تصفح",
+                "first": [
+                  {
+                    "_id": "d26f87c",
+                    "link__label__en": "Exclusive homes",
+                    "link__label__ar": "منازل حصرية",
+                    "link__href": "/properties"
+                  },
+                  {
+                    "_id": "9d5d6b9",
+                    "link__label__en": "Neighbourhoods",
+                    "link__label__ar": "الأحياء",
+                    "link__href": "/neighbourhoods"
+                  },
+                  {
+                    "_id": "43c75da",
+                    "link__label__en": "Projects",
+                    "link__label__ar": "المشاريع",
+                    "link__href": "/projects"
+                  },
+                  {
+                    "_id": "8460400",
+                    "link__label__en": "The blog",
+                    "link__label__ar": "المدونة",
+                    "link__href": "/journal"
+                  }
+                ],
+                "secondTitle__en": "Company",
+                "secondTitle__ar": "الشركة",
+                "second": [
+                  {
+                    "_id": "d998c67",
+                    "link__label__en": "About us",
+                    "link__label__ar": "من نحن",
+                    "link__href": "/about"
+                  },
+                  {
+                    "_id": "dae41ff",
+                    "link__label__en": "Our agents",
+                    "link__label__ar": "وكلاؤنا",
+                    "link__href": "/agents"
+                  },
+                  {
+                    "_id": "b540780",
+                    "link__label__en": "List your home",
+                    "link__label__ar": "اعرض منزلك",
+                    "link__href": "/contact#message"
+                  }
+                ],
+                "showContact": "yes",
+                "newsTitle__en": "",
+                "newsTitle__ar": "",
+                "newsText__en": "",
+                "newsText__ar": "",
+                "form": "",
+                "dsb_uid": "footer",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

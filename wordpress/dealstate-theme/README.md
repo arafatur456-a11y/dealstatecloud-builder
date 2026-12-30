@@ -1,6 +1,6 @@
 # DealState WordPress theme (Format B)
 
-The WordPress form of a DealState site: the same fourteen designs as the static sites, in English and Arabic,
+The WordPress form of a DealState site: the same eighteen designs as the static sites, in English and Arabic,
 rendered from **the same Mustache templates** (with [mustache.php](https://github.com/bobthecow/mustache.php))
 and styled by the same CSS. It needs the **livix-saas** plugin, which connects the site to the ERP: properties,
 projects and leads reach the ERP through it. The plan is in [docs/ARCHITECTURE.md §7](../../docs/ARCHITECTURE.md).
@@ -158,7 +158,7 @@ read.
 
 ## Importing a demo
 
-**Appearance → Import a demo** shows the fourteen designs. **Import** (after a confirmation) makes the site that
+**Appearance → Import a demo** shows the eighteen designs. **Import** (after a confirmation) makes the site that
 design's demo, the same site as its static demo (Format A), in English and Arabic:
 
 - **media**: every image and brochure the demo uses is copied from the theme into the media library (SVG
@@ -195,6 +195,20 @@ wp dealstate import dev-skyline
 
 On the theme's pages, the theme switches off Elementor's "optimized image loading" output buffer, which would
 add a second `loading` attribute to images the templates already mark; Elementor's own pages keep it.
+
+### With the One Click Demo Import plugin
+
+The four broker designs (`agent-houzez-crm-blue`, `-olive-editorial`, `-sky-modern`, `-amber-pro`) are also offered in
+that plugin's panel, **Appearance → Import Demo Data**, with a picture and filter categories. `demo-import.php` lists
+them; `inc/Site/DemoPackages.php` registers them with `ocdi/import_files`. The plugin reads the package's `content.xml`
+(WXR) and `customizer.dat`, then the theme's importer completes the same posts: pictures go to the media library, and
+pages, listings and brand point at them. Long imports continue over several requests. The result is the same as the
+theme's own import, a second import adds nothing twice, and the site's own listings are kept.
+
+    php wordpress/dealstate-theme/tests/demo-package.php <design> packages/templates/<design>/demo-import [--check]
+    npx tsx scripts/wp-ocdi-test.ts --password <admin password> [design...]
+
+The first writes (or checks) a package; the second imports through the plugin's panel in a browser.
 
 ## Requirements
 
@@ -378,7 +392,7 @@ node scripts/lighthouse-theme.mjs --design dev-skyline --out lighthouse
 PHP's built-in server does not hand `.xml` addresses to WordPress, so `/wp-sitemap.xml` answers 404 there (it works
 on Apache, LiteSpeed and nginx).
 
-CI runs all of this on PHP 8.0, 8.1, 8.2 and 8.3 for the fourteen designs (job `wordpress`), with Elementor 4.4.3
+CI runs all of this on PHP 8.0, 8.1, 8.2 and 8.3 for the eighteen designs (job `wordpress`), with Elementor 4.4.3
 active; the Elementor editor test runs for `dev-skyline` and `agent-noir`, and Lighthouse on PHP 8.3 for the same
 two.
 

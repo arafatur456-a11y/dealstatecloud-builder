@@ -1,0 +1,35 @@
+.bk-news {
+  padding-block: var(--space-6);
+  background: var(--bk-tint);
+}
+
+.bk-news__inner {
+  display: grid;
+  gap: var(--space-4) var(--space-7);
+  align-items: center;
+}
+
+.bk-news h2 {
+  margin: 0;
+  font-size: var(--fs-h3);
+}
+
+.bk-news p {
+  margin: 0;
+}
+
+@media (min-width: 900px) {
+  .bk-news__inner {
+    grid-template-columns: 0.8fr 1.2fr;
+  }
+
+  .bk-news .form {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+
+  .bk-news .form__status {
+    grid-column: 1 / -1;
+    min-block-size: 0;
+  }
+}

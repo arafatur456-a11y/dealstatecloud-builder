@@ -1,0 +1,232 @@
+{
+  "version": "0.4",
+  "title": "Sky Modern - contact",
+  "type": "page",
+  "page_settings": [],
+  "content": [
+    {
+      "id": "b7bcab9",
+      "elType": "section",
+      "isInner": false,
+      "settings": {
+        "layout": "full_width",
+        "gap": "no"
+      },
+      "elements": [
+        {
+          "id": "f9e0e5c",
+          "elType": "column",
+          "isInner": false,
+          "settings": {
+            "_column_size": 100
+          },
+          "elements": [
+            {
+              "id": "d43ae93",
+              "elType": "widget",
+              "widgetType": "dsb-page-hero",
+              "settings": {
+                "eyebrow__en": "Contact",
+                "eyebrow__ar": "تواصل معنا",
+                "title__en": "Say hello from anywhere",
+                "title__ar": "تواصل معنا من أي مكان",
+                "intro__en": "Our offices open onto the corniche. The door is usually open too.",
+                "intro__ar": "تطل مكاتبنا على الكورنيش، وبابنا مفتوح في الغالب.",
+                "image": {
+                  "id": "",
+                  "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-sky-modern/demo/media/jeddah.jpg"
+                },
+                "dsb_uid": "contact-hero",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "0d5ece3",
+              "elType": "widget",
+              "widgetType": "dsb-contact-details",
+              "settings": {
+                "eyebrow__en": "Visit us",
+                "eyebrow__ar": "زورونا",
+                "title__en": "Reach the team",
+                "title__ar": "تواصل مع الفريق",
+                "intro__en": "",
+                "intro__ar": "",
+                "dsb_uid": "contact-details",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "7fbb937",
+              "elType": "widget",
+              "widgetType": "dsb-lead-form",
+              "settings": {
+                "eyebrow__en": "Write to us",
+                "eyebrow__ar": "راسلنا",
+                "title__en": "How can we help?",
+                "title__ar": "كيف نساعدك؟",
+                "intro__en": "",
+                "intro__ar": "",
+                "form": "contact",
+                "image": {
+                  "id": "",
+                  "url": ""
+                },
+                "showContact": "yes",
+                "dsb_uid": "message",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "d9ee90c",
+              "elType": "widget",
+              "widgetType": "dsb-faq",
+              "settings": {
+                "eyebrow__en": "Questions",
+                "eyebrow__ar": "أسئلة",
+                "title__en": "Before you call",
+                "title__ar": "قبل أن تتصل",
+                "items": [
+                  {
+                    "_id": "02a9904",
+                    "question__en": "Are you licensed?",
+                    "question__ar": "هل أنتم مرخصون؟",
+                    "answer__en": "Yes. Our FAL licence number is shown at the foot of every page.",
+                    "answer__ar": "نعم، رقم رخصة فال ظاهر في أسفل كل صفحة."
+                  },
+                  {
+                    "_id": "ccca8ca",
+                    "question__en": "What does a valuation cost?",
+                    "question__ar": "كم تكلفة التقييم؟",
+                    "answer__en": "Nothing. We visit, compare recent sales nearby and send a written estimate.",
+                    "answer__ar": "لا شيء. نزور العقار ونقارن الصفقات القريبة ونرسل تقديراً مكتوباً."
+                  },
+                  {
+                    "_id": "c1e8633",
+                    "question__en": "Can I view in the evening?",
+                    "question__ar": "هل يمكن المعاينة مساءً؟",
+                    "answer__en": "Yes, viewings run until 10pm, weekends included.",
+                    "answer__ar": "نعم، المعاينات حتى العاشرة مساءً، بما في ذلك عطلة نهاية الأسبوع."
+                  }
+                ],
+                "dsb_uid": "contact-faq",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "6ee6c76",
+              "elType": "widget",
+              "widgetType": "dsb-form-band",
+              "settings": {
+                "eyebrow__en": "Selling or letting?",
+                "eyebrow__ar": "تبيع أو تؤجر؟",
+                "title__en": "What is your home worth?",
+                "title__ar": "كم يساوي منزلك؟",
+                "intro__en": "",
+                "intro__ar": "",
+                "points": [
+                  {
+                    "_id": "125bdbc",
+                    "text__en": "Based on registered sales nearby",
+                    "text__ar": "مبني على صفقات مسجلة قريبة"
+                  },
+                  {
+                    "_id": "99645a6",
+                    "text__en": "In writing within two working days",
+                    "text__ar": "مكتوب خلال يومي عمل"
+                  },
+                  {
+                    "_id": "c10747b",
+                    "text__en": "Free, with no obligation",
+                    "text__ar": "مجاني ودون التزام"
+                  }
+                ],
+                "form": "valuation",
+                "dsb_uid": "valuation",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "10e6172",
+              "elType": "widget",
+              "widgetType": "dsb-broker-footer",
+              "settings": {
+                "text__en": "Homes on the Red Sea and the Gulf, with agents who live beside them.",
+                "text__ar": "منازل على البحر الأحمر والخليج مع وكلاء يسكنون بجوارها.",
+                "firstTitle__en": "Homes",
+                "firstTitle__ar": "المنازل",
+                "first": [
+                  {
+                    "_id": "d26f87c",
+                    "link__label__en": "For sale",
+                    "link__label__ar": "للبيع",
+                    "link__href": "/properties?purpose=sale"
+                  },
+                  {
+                    "_id": "9d5d6b9",
+                    "link__label__en": "To rent",
+                    "link__label__ar": "للإيجار",
+                    "link__href": "/properties?purpose=rent"
+                  },
+                  {
+                    "_id": "43c75da",
+                    "link__label__en": "With a sea view",
+                    "link__label__ar": "بإطلالة بحرية",
+                    "link__href": "/properties?feature=sea_view"
+                  },
+                  {
+                    "_id": "8460400",
+                    "link__label__en": "New projects",
+                    "link__label__ar": "مشاريع جديدة",
+                    "link__href": "/projects"
+                  }
+                ],
+                "secondTitle__en": "Coast",
+                "secondTitle__ar": "الساحل",
+                "second": [
+                  {
+                    "_id": "d998c67",
+                    "link__label__en": "Jeddah",
+                    "link__label__ar": "جدة",
+                    "link__href": "/properties?city=Jeddah"
+                  },
+                  {
+                    "_id": "dae41ff",
+                    "link__label__en": "Al Khobar",
+                    "link__label__ar": "الخبر",
+                    "link__href": "/properties?city=Al%20Khobar"
+                  },
+                  {
+                    "_id": "b540780",
+                    "link__label__en": "Yanbu",
+                    "link__label__ar": "ينبع",
+                    "link__href": "/properties?city=Yanbu"
+                  },
+                  {
+                    "_id": "6a8228b",
+                    "link__label__en": "Umluj",
+                    "link__label__ar": "أملج",
+                    "link__href": "/properties?city=Umluj"
+                  }
+                ],
+                "showContact": "yes",
+                "newsTitle__en": "Coast letter",
+                "newsTitle__ar": "رسالة الساحل",
+                "newsText__en": "New homes by the water, twice a month.",
+                "newsText__ar": "منازل جديدة قرب الماء، مرتين في الشهر.",
+                "form": "newsletter",
+                "dsb_uid": "footer",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

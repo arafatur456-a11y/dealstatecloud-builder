@@ -1,0 +1,23 @@
+<section class="section bk-agents" id="{{uid}}">
+  <div class="container">
+    {{> bk-head}}
+    <ul class="bk-agents__grid bk-agents__grid--{{data.layout}}" role="list">
+      {{#data.people}}
+      <li class="bk-agent" data-reveal>
+        <div class="bk-agent__photo"><img src="{{photo}}" alt="{{name}}" loading="lazy" width="800" height="1000"></div>
+        <div class="bk-agent__body">
+          <h3>{{#profile}}<a href="{{href}}">{{name}}</a>{{/profile}}{{^profile}}{{name}}{{/profile}}{{#verified}}<span class="bk-verified" role="img" aria-label="{{t.bkVerified}}"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>{{/verified}}</h3>
+          {{#role}}<p class="bk-agent__role">{{role}}</p>{{/role}}
+          {{#text}}<p class="bk-agent__text">{{text}}</p>{{/text}}
+          <div class="bk-agent__actions">
+            {{#phone}}<a class="bk-act" href="{{href}}" aria-label="{{label}} {{name}}"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg><span>{{label}}</span></a>{{/phone}}
+            {{#whatsapp}}<a class="bk-act" href="{{href}}" target="_blank" rel="noopener" aria-label="{{label}} {{name}}"><svg class="icon bk-fill" aria-hidden="true"><use href="#i-whatsapp"></use></svg><span>{{label}}</span></a>{{/whatsapp}}
+            {{#email}}<a class="bk-act" href="{{href}}" aria-label="{{label}} {{name}}"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg><span>{{label}}</span></a>{{/email}}
+          </div>
+          {{#profile}}<a class="bk-more" href="{{href}}" aria-label="{{label}}: {{name}}">{{label}}</a>{{/profile}}
+        </div>
+      </li>
+      {{/data.people}}
+    </ul>
+  </div>
+</section>

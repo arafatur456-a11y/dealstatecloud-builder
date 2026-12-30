@@ -1,0 +1,18 @@
+<section class="cb-hero" id="{{uid}}">
+  <div class="cb-hero__media"><img src="{{data.image}}" alt="{{data.imageAlt}}" width="1920" height="1200" fetchpriority="high"></div>
+  <div class="container cb-hero__grid">
+    <div class="cb-hero__text">
+      <h1 data-intro>{{data.title}}</h1>
+      {{#data.intro}}<p data-intro style="--i: 1">{{data.intro}}</p>{{/data.intro}}
+      {{#data.cta}}<a class="btn" href="{{href}}" data-intro style="--i: 2">{{label}} <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{{/data.cta}}
+    </div>
+    {{#data.form}}
+    <div class="cb-hero__form" data-keep-clear>
+      <h2>{{title}}</h2>
+      {{#intro}}<p>{{intro}}</p>{{/intro}}
+      {{> lead-form}}
+    </div>
+    {{/data.form}}
+  </div>
+  {{#data.search}}<div class="container cb-hero__search">{{> bk-search}}</div>{{/data.search}}
+</section>

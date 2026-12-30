@@ -1,0 +1,15 @@
+{{#insight}}
+<article class="section bk-article" id="{{uid}}">
+  <header class="container bk-article__head">
+    {{#site.links.journal}}<a class="link-arrow bk-article__back" href="{{url}}"><svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg>{{data.backLabel}}</a>{{/site.links.journal}}
+    <h1>{{title}}</h1>
+    <p class="lead">{{excerpt}}</p>
+    <p class="bk-post__meta"><time datetime="{{date}}"><bdi>{{dateLabel}}</bdi></time><span>{{category}}</span><span>{{readingLabel}}</span>{{#author}}<span>{{author}}</span>{{/author}}</p>
+  </header>
+  <div class="container"><img class="bk-article__photo" src="{{image}}" alt="" width="1280" height="853" fetchpriority="high"></div>
+  <div class="container bk-article__body">
+    <div class="prose">{{{bodyHtml}}}</div>
+    {{#data.ctaTitle}}<aside class="c-panel bk-article__cta"><p>{{data.ctaTitle}}</p>{{#data.cta}}<a class="btn" href="{{href}}">{{label}}</a>{{/data.cta}}</aside>{{/data.ctaTitle}}
+  </div>
+</article>
+{{/insight}}

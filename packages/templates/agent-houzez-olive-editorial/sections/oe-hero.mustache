@@ -1,0 +1,8 @@
+<section class="oe-hero" id="{{uid}}">
+  <div class="oe-hero__media"><img src="{{data.image}}" alt="{{data.imageAlt}}" width="1920" height="1200" fetchpriority="high"></div>
+  <div class="container oe-hero__inner">
+    <h1 data-intro>{{data.title}}</h1>
+    {{#data.intro}}<p data-intro style="--i: 1">{{data.intro}}</p>{{/data.intro}}
+    {{#data.search}}{{> bk-search}}{{/data.search}}
+  </div>
+</section>

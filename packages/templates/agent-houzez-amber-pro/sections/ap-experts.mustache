@@ -1,0 +1,11 @@
+<section class="ap-experts" id="{{uid}}">
+  <div class="container ap-experts__grid">
+    <div class="ap-experts__photo"><img src="{{data.photo}}" alt="{{data.photoAlt}}" width="800" height="1000" loading="lazy">{{#data.badge}}<p><svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>{{data.badge}}</p>{{/data.badge}}</div>
+    <div class="ap-experts__text">
+      <h2 data-reveal>{{data.title}}{{#data.highlight}} <em>{{data.highlight}}</em>{{/data.highlight}}</h2>
+      {{#data.text}}<p data-reveal>{{data.text}}</p>{{/data.text}}
+      {{#data.cta}}<a class="btn btn--ghost" href="{{href}}">{{label}} <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{{/data.cta}}
+    </div>
+    <dl class="ap-kpis">{{#data.items}}<div><dt>{{label}}</dt><dd><bdi><span data-count-to="{{value}}">{{valueFmt}}</span>{{suffix}}</bdi></dd></div>{{/data.items}}</dl>
+  </div>
+</section>

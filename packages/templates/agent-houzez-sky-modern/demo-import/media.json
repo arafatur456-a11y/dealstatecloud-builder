@@ -1,0 +1,490 @@
+[
+  {
+    "file": "media/logo-light.svg",
+    "type": "image/svg+xml",
+    "filesize": 526,
+    "width": 270,
+    "height": 64
+  },
+  {
+    "file": "media/logo-dark.svg",
+    "type": "image/svg+xml",
+    "filesize": 526,
+    "width": 270,
+    "height": 64
+  },
+  {
+    "file": "media/favicon.svg",
+    "type": "image/svg+xml",
+    "filesize": 392,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "file": "media/og.jpg",
+    "type": "image/jpeg",
+    "filesize": 59997,
+    "width": 1200,
+    "height": 630,
+    "alt": {
+      "en": "Long pool and white pavilion facing a turquoise sea",
+      "ar": "مسبح طويل وجناح أبيض أمام بحر فيروزي"
+    },
+    "credit": {
+      "photographer": "Rosemary Media",
+      "source": "Unsplash",
+      "id": "OY5hB_hqOrU"
+    }
+  },
+  {
+    "file": "media/hero.jpg",
+    "type": "image/jpeg",
+    "filesize": 163921,
+    "width": 1920,
+    "height": 1200,
+    "alt": {
+      "en": "Long pool and white pavilion facing a turquoise sea",
+      "ar": "مسبح طويل وجناح أبيض أمام بحر فيروزي"
+    },
+    "credit": {
+      "photographer": "Rosemary Media",
+      "source": "Unsplash",
+      "id": "OY5hB_hqOrU"
+    }
+  },
+  {
+    "file": "media/about.jpg",
+    "type": "image/jpeg",
+    "filesize": 99903,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Covered terrace with a pool above the sea",
+      "ar": "شرفة مغطاة بمسبح فوق البحر"
+    },
+    "credit": {
+      "photographer": "Meg von Haartman",
+      "source": "Unsplash",
+      "id": "vWR0vGKFdis"
+    }
+  },
+  {
+    "file": "media/pool-sea.jpg",
+    "type": "image/jpeg",
+    "filesize": 139517,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Pool deck directly above the sea",
+      "ar": "منصة مسبح فوق البحر مباشرة"
+    },
+    "credit": {
+      "photographer": "Meg von Haartman",
+      "source": "Unsplash",
+      "id": "L6XwCOFpom4"
+    }
+  },
+  {
+    "file": "media/block-steps.jpg",
+    "type": "image/jpeg",
+    "filesize": 49246,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Stepped white apartment building under a blue sky",
+      "ar": "مبنى سكني أبيض متدرج تحت سماء زرقاء"
+    },
+    "credit": {
+      "photographer": "Burak Arslan",
+      "source": "Unsplash",
+      "id": "myCgLguuFzo"
+    }
+  },
+  {
+    "file": "media/pool-pergola.jpg",
+    "type": "image/jpeg",
+    "filesize": 63632,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Infinity pool with a dark pergola",
+      "ar": "مسبح لا متناهٍ مع عريشة داكنة"
+    },
+    "credit": {
+      "photographer": "Anine Beetge",
+      "source": "Unsplash",
+      "id": "-wxgGCU8x68"
+    }
+  },
+  {
+    "file": "media/villa-curve.jpg",
+    "type": "image/jpeg",
+    "filesize": 148595,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Round white house on a lawn with cacti",
+      "ar": "منزل أبيض دائري على مسطح أخضر مع صبار"
+    },
+    "credit": {
+      "photographer": "VJ Von Art",
+      "source": "Unsplash",
+      "id": "BP1Ze0qcp-c"
+    }
+  },
+  {
+    "file": "media/villa-sand.jpg",
+    "type": "image/jpeg",
+    "filesize": 90035,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Sand-coloured villa among palms",
+      "ar": "فيلا بلون الرمل بين النخيل"
+    },
+    "credit": {
+      "photographer": "backtest indonesia",
+      "source": "Unsplash",
+      "id": "QXWOE5BtIGg"
+    }
+  },
+  {
+    "file": "media/jeddah.jpg",
+    "type": "image/jpeg",
+    "filesize": 97236,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Jeddah waterfront walk with palms and a tower",
+      "ar": "ممشى واجهة جدة البحرية بالنخيل وبرج"
+    },
+    "credit": {
+      "photographer": "Asim Alghamdi",
+      "source": "Unsplash",
+      "id": "635VLTHmmdI"
+    }
+  },
+  {
+    "file": "media/towers-bay.jpg",
+    "type": "image/jpeg",
+    "filesize": 84938,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Apartment towers along a calm bay",
+      "ar": "أبراج سكنية على خليج هادئ"
+    },
+    "credit": {
+      "photographer": "Abenteuer Albanien",
+      "source": "Unsplash",
+      "id": "TRQzwbkimHo"
+    }
+  },
+  {
+    "file": "media/beach-road.jpg",
+    "type": "image/jpeg",
+    "filesize": 132829,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Beach road with a tall palm",
+      "ar": "طريق شاطئي بنخلة عالية"
+    },
+    "credit": {
+      "photographer": "Sim Kimhort",
+      "source": "Unsplash",
+      "id": "366pInGfeSA"
+    }
+  },
+  {
+    "file": "media/beach-hotel.jpg",
+    "type": "image/jpeg",
+    "filesize": 135249,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Low beachfront buildings and palms",
+      "ar": "مبانٍ منخفضة على الشاطئ ونخيل"
+    },
+    "credit": {
+      "photographer": "Milan Trninic",
+      "source": "Unsplash",
+      "id": "q5zU-auHnnI"
+    }
+  },
+  {
+    "file": "media/cta.jpg",
+    "type": "image/jpeg",
+    "filesize": 198608,
+    "width": 1920,
+    "height": 1200,
+    "alt": {
+      "en": "Pool beside the sea at sunset",
+      "ar": "مسبح بجوار البحر وقت الغروب"
+    },
+    "credit": {
+      "photographer": "Alix Greenman",
+      "source": "Unsplash",
+      "id": "wzQT16mnMlM"
+    }
+  },
+  {
+    "file": "media/bay.jpg",
+    "type": "image/jpeg",
+    "filesize": 107640,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Apartments above a green bay",
+      "ar": "شقق فوق خليج أخضر"
+    },
+    "credit": {
+      "photographer": "fishy fishy",
+      "source": "Unsplash",
+      "id": "KheLp4OghCk"
+    }
+  },
+  {
+    "file": "media/team-1.jpg",
+    "type": "image/jpeg",
+    "filesize": 37694,
+    "width": 800,
+    "height": 1000,
+    "alt": {
+      "en": "Portrait of a smiling man in a dark suit",
+      "ar": "صورة رجل مبتسم ببدلة داكنة"
+    },
+    "credit": {
+      "photographer": "itay verchik",
+      "source": "Unsplash",
+      "id": "YmQ8TrsieE4"
+    }
+  },
+  {
+    "file": "media/team-2.jpg",
+    "type": "image/jpeg",
+    "filesize": 55171,
+    "width": 800,
+    "height": 1000,
+    "alt": {
+      "en": "Portrait of a woman in a blue hijab",
+      "ar": "صورة امرأة بحجاب أزرق"
+    },
+    "credit": {
+      "photographer": "Raymond Owusu-Afriyie",
+      "source": "Unsplash",
+      "id": "VPvYUK2Iibo"
+    }
+  },
+  {
+    "file": "media/team-3.jpg",
+    "type": "image/jpeg",
+    "filesize": 51838,
+    "width": 800,
+    "height": 1000,
+    "alt": {
+      "en": "Portrait of a man in a blue suit",
+      "ar": "صورة رجل ببدلة زرقاء"
+    },
+    "credit": {
+      "photographer": "Raymond Owusu-Afriyie",
+      "source": "Unsplash",
+      "id": "DSK0z-RHLs0"
+    }
+  },
+  {
+    "file": "media/team-4.jpg",
+    "type": "image/jpeg",
+    "filesize": 52184,
+    "width": 800,
+    "height": 1000,
+    "alt": {
+      "en": "Portrait of a smiling woman in a black jacket",
+      "ar": "صورة امرأة مبتسمة بسترة سوداء"
+    },
+    "credit": {
+      "photographer": "Philip White",
+      "source": "Unsplash",
+      "id": "O3D-teBz0Bg"
+    }
+  },
+  {
+    "file": "media/villa-white.jpg",
+    "type": "image/jpeg",
+    "filesize": 88290,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "White cubic villa above a planted wall",
+      "ar": "فيلا بيضاء مكعبة فوق سور مزروع"
+    },
+    "credit": {
+      "photographer": "Valentin Lacoste",
+      "source": "Unsplash",
+      "id": "x1qsBPj-bII"
+    }
+  },
+  {
+    "file": "media/kitchen-yellow.jpg",
+    "type": "image/jpeg",
+    "filesize": 66631,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "White kitchen and dining room with yellow chairs",
+      "ar": "مطبخ أبيض وغرفة طعام بكراسٍ صفراء"
+    },
+    "credit": {
+      "photographer": "Point3D Commercial Imaging Ltd.",
+      "source": "Unsplash",
+      "id": "JbiLJnvj4b8"
+    }
+  },
+  {
+    "file": "media/bedroom-navy.jpg",
+    "type": "image/jpeg",
+    "filesize": 41243,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "White bedroom with navy details",
+      "ar": "غرفة نوم بيضاء بتفاصيل كحلية"
+    },
+    "credit": {
+      "photographer": "RS Architects",
+      "source": "Unsplash",
+      "id": "0alOWY4HBiA"
+    }
+  },
+  {
+    "file": "media/plans/villa.svg",
+    "type": "image/svg+xml",
+    "filesize": 902,
+    "width": 1200,
+    "height": 900
+  },
+  {
+    "file": "media/kitchen-blue.jpg",
+    "type": "image/jpeg",
+    "filesize": 63272,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Open kitchen in pale blue",
+      "ar": "مطبخ مفتوح بلون أزرق فاتح"
+    },
+    "credit": {
+      "photographer": "Louie A",
+      "source": "Unsplash",
+      "id": "e5yEXmGWjKo"
+    }
+  },
+  {
+    "file": "media/bedroom-sand.jpg",
+    "type": "image/jpeg",
+    "filesize": 45217,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "White bedroom with a ceiling fan and timber screens",
+      "ar": "غرفة نوم بيضاء بمروحة سقف وستائر خشبية"
+    },
+    "credit": {
+      "photographer": "Andreas Conrad FrontRowSociety",
+      "source": "Unsplash",
+      "id": "oZOCQGR1UM8"
+    }
+  },
+  {
+    "file": "media/studio-sea.jpg",
+    "type": "image/jpeg",
+    "filesize": 83391,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Studio with a glazed balcony",
+      "ar": "استوديو بشرفة زجاجية"
+    },
+    "credit": {
+      "photographer": "Piotr AMS",
+      "source": "Unsplash",
+      "id": "bQ254EQbbjg"
+    }
+  },
+  {
+    "file": "media/plans/3br.svg",
+    "type": "image/svg+xml",
+    "filesize": 902,
+    "width": 1200,
+    "height": 900
+  },
+  {
+    "file": "media/block-cream.jpg",
+    "type": "image/jpeg",
+    "filesize": 72831,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Cream apartment building on a corner",
+      "ar": "مبنى سكني كريمي على زاوية"
+    },
+    "credit": {
+      "photographer": "Leohoho",
+      "source": "Unsplash",
+      "id": "QL7KdXdcfWA"
+    }
+  },
+  {
+    "file": "media/plans/2br.svg",
+    "type": "image/svg+xml",
+    "filesize": 861,
+    "width": 1200,
+    "height": 900
+  },
+  {
+    "file": "media/block-marina.jpg",
+    "type": "image/jpeg",
+    "filesize": 88771,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Arched stone apartment building by the sea",
+      "ar": "مبنى شقق حجري بأقواس على البحر"
+    },
+    "credit": {
+      "photographer": "Thomas K",
+      "source": "Unsplash",
+      "id": "WuyR34c3qJA"
+    }
+  },
+  {
+    "file": "media/block-terraces.jpg",
+    "type": "image/jpeg",
+    "filesize": 66697,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "White tower with staggered terraces",
+      "ar": "برج أبيض بشرفات متعرجة"
+    },
+    "credit": {
+      "photographer": "Grant Lemons",
+      "source": "Unsplash",
+      "id": "jTCLppdwSEc"
+    }
+  },
+  {
+    "file": "media/plans/1br.svg",
+    "type": "image/svg+xml",
+    "filesize": 643,
+    "width": 1200,
+    "height": 900
+  },
+  {
+    "file": "media/plans/townhouse.svg",
+    "type": "image/svg+xml",
+    "filesize": 854,
+    "width": 1200,
+    "height": 900
+  }
+]

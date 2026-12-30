@@ -1,0 +1,142 @@
+{
+  "version": "0.4",
+  "title": "Olive Editorial - listings",
+  "type": "page",
+  "page_settings": [],
+  "content": [
+    {
+      "id": "8b1a419",
+      "elType": "section",
+      "isInner": false,
+      "settings": {
+        "layout": "full_width",
+        "gap": "no"
+      },
+      "elements": [
+        {
+          "id": "f61b249",
+          "elType": "column",
+          "isInner": false,
+          "settings": {
+            "_column_size": 100
+          },
+          "elements": [
+            {
+              "id": "fc8c6ab",
+              "elType": "widget",
+              "widgetType": "dsb-page-hero",
+              "settings": {
+                "eyebrow__en": "Properties",
+                "eyebrow__ar": "العقارات",
+                "title__en": "Every home has a story",
+                "title__ar": "لكل منزل حكاية",
+                "intro__en": "Our exclusives, for sale and to rent.",
+                "intro__ar": "عقاراتنا الحصرية للبيع والإيجار.",
+                "image": {
+                  "id": "",
+                  "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-olive-editorial/demo/media/terrace.jpg"
+                },
+                "dsb_uid": "listings-hero",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "ae6d8e2",
+              "elType": "widget",
+              "widgetType": "dsb-listings-grid",
+              "settings": {
+                "eyebrow__en": "",
+                "eyebrow__ar": "",
+                "title__en": "Search and filter",
+                "title__ar": "ابحث وصفِّ النتائج",
+                "intro__en": "",
+                "intro__ar": "",
+                "source__ids": [],
+                "source__filter": "",
+                "source__sort": "",
+                "source__limit": "",
+                "filters": "yes",
+                "layout": "grid",
+                "cta__label__en": "",
+                "cta__label__ar": "",
+                "cta__href": "",
+                "dsb_uid": "results",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "9d03af4",
+              "elType": "widget",
+              "widgetType": "dsb-broker-footer",
+              "settings": {
+                "text__en": "Exclusive homes and the neighbourhoods around them, written about honestly since 2008.",
+                "text__ar": "منازل حصرية والأحياء من حولها، نكتب عنها بصدق منذ 2008.",
+                "firstTitle__en": "Explore",
+                "firstTitle__ar": "تصفح",
+                "first": [
+                  {
+                    "_id": "d26f87c",
+                    "link__label__en": "Exclusive homes",
+                    "link__label__ar": "منازل حصرية",
+                    "link__href": "/properties"
+                  },
+                  {
+                    "_id": "9d5d6b9",
+                    "link__label__en": "Neighbourhoods",
+                    "link__label__ar": "الأحياء",
+                    "link__href": "/neighbourhoods"
+                  },
+                  {
+                    "_id": "43c75da",
+                    "link__label__en": "Projects",
+                    "link__label__ar": "المشاريع",
+                    "link__href": "/projects"
+                  },
+                  {
+                    "_id": "8460400",
+                    "link__label__en": "The blog",
+                    "link__label__ar": "المدونة",
+                    "link__href": "/journal"
+                  }
+                ],
+                "secondTitle__en": "Company",
+                "secondTitle__ar": "الشركة",
+                "second": [
+                  {
+                    "_id": "d998c67",
+                    "link__label__en": "About us",
+                    "link__label__ar": "من نحن",
+                    "link__href": "/about"
+                  },
+                  {
+                    "_id": "dae41ff",
+                    "link__label__en": "Our agents",
+                    "link__label__ar": "وكلاؤنا",
+                    "link__href": "/agents"
+                  },
+                  {
+                    "_id": "b540780",
+                    "link__label__en": "List your home",
+                    "link__label__ar": "اعرض منزلك",
+                    "link__href": "/contact#message"
+                  }
+                ],
+                "showContact": "yes",
+                "newsTitle__en": "",
+                "newsTitle__ar": "",
+                "newsText__en": "",
+                "newsText__ar": "",
+                "form": "",
+                "dsb_uid": "footer",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

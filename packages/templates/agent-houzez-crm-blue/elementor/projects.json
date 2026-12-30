@@ -1,0 +1,184 @@
+{
+  "version": "0.4",
+  "title": "CRM Blue - projects",
+  "type": "page",
+  "page_settings": [],
+  "content": [
+    {
+      "id": "2176f02",
+      "elType": "section",
+      "isInner": false,
+      "settings": {
+        "layout": "full_width",
+        "gap": "no"
+      },
+      "elements": [
+        {
+          "id": "a860e99",
+          "elType": "column",
+          "isInner": false,
+          "settings": {
+            "_column_size": 100
+          },
+          "elements": [
+            {
+              "id": "d449714",
+              "elType": "widget",
+              "widgetType": "dsb-page-hero",
+              "settings": {
+                "eyebrow__en": "Projects",
+                "eyebrow__ar": "المشاريع",
+                "title__en": "New homes from developers we know",
+                "title__ar": "منازل جديدة من مطورين نعرفهم",
+                "intro__en": "",
+                "intro__ar": "",
+                "image": {
+                  "id": "",
+                  "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-crm-blue/demo/media/villa-white.jpg"
+                },
+                "dsb_uid": "projects-hero",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "caff7f5",
+              "elType": "widget",
+              "widgetType": "dsb-projects-grid",
+              "settings": {
+                "eyebrow__en": "Portfolio",
+                "eyebrow__ar": "أعمالنا",
+                "title__en": "Now selling",
+                "title__ar": "معروضة للبيع الآن",
+                "intro__en": "",
+                "intro__ar": "",
+                "source__ids": [],
+                "source__filter": "",
+                "source__sort": "",
+                "source__limit": "",
+                "layout": "grid",
+                "cta__label__en": "",
+                "cta__label__ar": "",
+                "cta__href": "",
+                "dsb_uid": "projects",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "b0025d4",
+              "elType": "widget",
+              "widgetType": "dsb-faq",
+              "settings": {
+                "eyebrow__en": "Questions",
+                "eyebrow__ar": "أسئلة",
+                "title__en": "Before you call",
+                "title__ar": "قبل أن تتصل",
+                "items": [
+                  {
+                    "_id": "02a9904",
+                    "question__en": "Are you licensed?",
+                    "question__ar": "هل أنتم مرخصون؟",
+                    "answer__en": "Yes. Our FAL licence number is shown at the foot of every page.",
+                    "answer__ar": "نعم، رقم رخصة فال ظاهر في أسفل كل صفحة."
+                  },
+                  {
+                    "_id": "ccca8ca",
+                    "question__en": "What does a valuation cost?",
+                    "question__ar": "كم تكلفة التقييم؟",
+                    "answer__en": "Nothing. We visit, compare recent sales nearby and send a written estimate.",
+                    "answer__ar": "لا شيء. نزور العقار ونقارن الصفقات القريبة ونرسل تقديراً مكتوباً."
+                  },
+                  {
+                    "_id": "c1e8633",
+                    "question__en": "Can I view in the evening?",
+                    "question__ar": "هل يمكن المعاينة مساءً؟",
+                    "answer__en": "Yes, viewings run until 10pm, weekends included.",
+                    "answer__ar": "نعم، المعاينات حتى العاشرة مساءً، بما في ذلك عطلة نهاية الأسبوع."
+                  }
+                ],
+                "dsb_uid": "projects-faq",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "44c8085",
+              "elType": "widget",
+              "widgetType": "dsb-broker-footer",
+              "settings": {
+                "text__en": "A licensed brokerage in Riyadh, Jeddah and the Eastern Province. Every enquiry gets a call back the same day.",
+                "text__ar": "شركة وساطة مرخصة في الرياض وجدة والمنطقة الشرقية. نعاود الاتصال بكل من يستفسر في اليوم نفسه.",
+                "firstTitle__en": "Discover",
+                "firstTitle__ar": "اكتشف",
+                "first": [
+                  {
+                    "_id": "d26f87c",
+                    "link__label__en": "Homes for sale",
+                    "link__label__ar": "منازل للبيع",
+                    "link__href": "/properties?purpose=sale"
+                  },
+                  {
+                    "_id": "9d5d6b9",
+                    "link__label__en": "Homes to rent",
+                    "link__label__ar": "منازل للإيجار",
+                    "link__href": "/properties?purpose=rent"
+                  },
+                  {
+                    "_id": "43c75da",
+                    "link__label__en": "New projects",
+                    "link__label__ar": "مشاريع جديدة",
+                    "link__href": "/projects"
+                  },
+                  {
+                    "_id": "8460400",
+                    "link__label__en": "Our agents",
+                    "link__label__ar": "وكلاؤنا",
+                    "link__href": "/agents"
+                  }
+                ],
+                "secondTitle__en": "Cities",
+                "secondTitle__ar": "المدن",
+                "second": [
+                  {
+                    "_id": "d998c67",
+                    "link__label__en": "Riyadh",
+                    "link__label__ar": "الرياض",
+                    "link__href": "/properties?city=Riyadh"
+                  },
+                  {
+                    "_id": "dae41ff",
+                    "link__label__en": "Jeddah",
+                    "link__label__ar": "جدة",
+                    "link__href": "/properties?city=Jeddah"
+                  },
+                  {
+                    "_id": "b540780",
+                    "link__label__en": "Al Khobar",
+                    "link__label__ar": "الخبر",
+                    "link__href": "/properties?city=Al%20Khobar"
+                  },
+                  {
+                    "_id": "6a8228b",
+                    "link__label__en": "Dammam",
+                    "link__label__ar": "الدمام",
+                    "link__href": "/properties?city=Dammam"
+                  }
+                ],
+                "showContact": "yes",
+                "newsTitle__en": "New homes by email",
+                "newsTitle__ar": "منازل جديدة عبر البريد",
+                "newsText__en": "One email a week, only with new listings.",
+                "newsText__ar": "رسالة واحدة أسبوعياً بالعقارات الجديدة فقط.",
+                "form": "newsletter",
+                "dsb_uid": "footer",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

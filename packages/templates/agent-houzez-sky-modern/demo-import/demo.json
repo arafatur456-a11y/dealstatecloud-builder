@@ -1,0 +1,197 @@
+{
+  "design": "agent-houzez-sky-modern",
+  "version": "1.0.0",
+  "name": {
+    "en": "Sky Modern",
+    "ar": "سكاي مودرن"
+  },
+  "description": {
+    "en": "Coastal living for a modern brokerage: a seaside hero with a floating tabbed search, trust badges, a property carousel, a floating performance card and counters, in cyan, sky blue and ocean navy. EN/AR.",
+    "ar": "حياة ساحلية لشركة وساطة عصرية: واجهة بحرية مع بحث عائم بتبويبات، وشارات ثقة، وشريط عقارات، وبطاقة أداء عائمة وعدادات، بالسماوي والأزرق والكحلي البحري. عربي وإنجليزي."
+  },
+  "files": {
+    "content": "content.xml",
+    "customizer": "customizer.dat",
+    "media": "media.json",
+    "elementor": "../elementor"
+  },
+  "counts": {
+    "dsb_agent": 4,
+    "dsb_project": 2,
+    "property": 43,
+    "dsb_page": 9
+  },
+  "pages": [
+    {
+      "key": "home",
+      "title": {
+        "en": "Home",
+        "ar": "الرئيسية"
+      },
+      "widgets": [
+        "dsb-sm-hero",
+        "dsb-feature-cards",
+        "dsb-listings-slider",
+        "dsb-sm-about",
+        "dsb-stats",
+        "dsb-review-cards",
+        "dsb-photo-tiles",
+        "dsb-feature-cards",
+        "dsb-photo-tiles",
+        "dsb-cta-banner",
+        "dsb-broker-footer"
+      ]
+    },
+    {
+      "key": "listings",
+      "title": {
+        "en": "Properties",
+        "ar": "العقارات"
+      },
+      "widgets": ["dsb-page-hero", "dsb-listings-grid", "dsb-cta-banner", "dsb-broker-footer"]
+    },
+    {
+      "key": "property",
+      "title": {
+        "en": "Property page",
+        "ar": "صفحة العقار"
+      },
+      "widgets": ["dsb-property-hero", "dsb-property-details", "dsb-mortgage", "dsb-listings-grid", "dsb-broker-footer"]
+    },
+    {
+      "key": "projects",
+      "title": {
+        "en": "Projects",
+        "ar": "المشاريع"
+      },
+      "widgets": ["dsb-page-hero", "dsb-projects-grid", "dsb-faq", "dsb-broker-footer"]
+    },
+    {
+      "key": "project",
+      "title": {
+        "en": "Project page",
+        "ar": "صفحة المشروع"
+      },
+      "widgets": [
+        "dsb-project-hero",
+        "dsb-project-overview",
+        "dsb-project-gallery",
+        "dsb-unit-types",
+        "dsb-payment-plan",
+        "dsb-lead-form",
+        "dsb-broker-footer"
+      ]
+    },
+    {
+      "key": "agent",
+      "title": {
+        "en": "Agent page",
+        "ar": "صفحة المستشار"
+      },
+      "widgets": ["dsb-agent-profile", "dsb-broker-footer"]
+    },
+    {
+      "key": "contact",
+      "title": {
+        "en": "Contact",
+        "ar": "تواصل معنا"
+      },
+      "widgets": [
+        "dsb-page-hero",
+        "dsb-contact-details",
+        "dsb-lead-form",
+        "dsb-faq",
+        "dsb-form-band",
+        "dsb-broker-footer"
+      ]
+    },
+    {
+      "key": "about",
+      "title": {
+        "en": "About",
+        "ar": "من نحن"
+      },
+      "widgets": [
+        "dsb-page-hero",
+        "dsb-sm-about",
+        "dsb-stats",
+        "dsb-feature-cards",
+        "dsb-review-cards",
+        "dsb-cta-banner",
+        "dsb-broker-footer"
+      ]
+    },
+    {
+      "key": "agents",
+      "title": {
+        "en": "Agents",
+        "ar": "المستشارون"
+      },
+      "widgets": [
+        "dsb-page-hero",
+        "dsb-agents-grid",
+        "dsb-stats",
+        "dsb-form-band",
+        "dsb-review-cards",
+        "dsb-cta-banner",
+        "dsb-broker-footer"
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "key": "enquiry",
+      "purpose": "contact",
+      "title": {
+        "en": "Ask this agent",
+        "ar": "اسأل هذا الوكيل"
+      },
+      "fields": ["name", "phone", "email", "message"]
+    },
+    {
+      "key": "valuation",
+      "purpose": "valuation",
+      "title": {
+        "en": "Request a home estimate",
+        "ar": "اطلب تقديراً لمنزلك"
+      },
+      "fields": ["name", "phone", "type", "city", "district", "goal"]
+    },
+    {
+      "key": "viewing",
+      "purpose": "viewing",
+      "title": {
+        "en": "Book a viewing",
+        "ar": "احجز معاينة"
+      },
+      "fields": ["name", "phone", "date"]
+    },
+    {
+      "key": "contact",
+      "purpose": "contact",
+      "title": {
+        "en": "Send us a message",
+        "ar": "أرسل لنا رسالة"
+      },
+      "fields": ["name", "phone", "email", "topic", "message"]
+    },
+    {
+      "key": "newsletter",
+      "purpose": "contact",
+      "title": {
+        "en": "Newsletter",
+        "ar": "النشرة البريدية"
+      },
+      "fields": ["name", "email"]
+    },
+    {
+      "key": "register-interest",
+      "purpose": "register-interest",
+      "title": {
+        "en": "Register your interest",
+        "ar": "سجّل اهتمامك"
+      },
+      "fields": ["name", "phone", "unit_type"]
+    }
+  ]
+}

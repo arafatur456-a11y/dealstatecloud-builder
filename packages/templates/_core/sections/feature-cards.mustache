@@ -1,0 +1,17 @@
+<section class="section bk-features bk-features--{{data.layout}}" id="{{uid}}">
+  <div class="container bk-features__wrap">
+    {{> bk-head}}
+    <ul class="bk-features__grid bk-features__grid--{{data.columns}}" role="list">
+      {{#data.items}}
+      <li class="bk-feature" data-reveal>
+        <span class="bk-feature__icon">{{> bk-icon}}</span>
+        <div>
+          <h3>{{title}}</h3>
+          {{#text}}<p>{{text}}</p>{{/text}}
+          {{#link}}<a class="bk-more" href="{{href}}" aria-label="{{label}}: {{title}}">{{label}}</a>{{/link}}
+        </div>
+      </li>
+      {{/data.items}}
+    </ul>
+  </div>
+</section>

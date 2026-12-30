@@ -1,0 +1,28 @@
+{{#agent}}
+<section class="section bk-profile" id="{{uid}}">
+  <div class="container">
+    <nav class="c-crumbs" aria-label="{{t.bkAgents}}">{{#site.links.agents}}<a href="{{url}}">{{t.bkAgents}}</a>{{/site.links.agents}}<svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg><span>{{name}}</span></nav>
+    <div class="bk-profile__grid">
+      <img class="bk-profile__photo" src="{{photo}}" alt="{{name}}" width="800" height="1000" fetchpriority="high">
+      <div class="bk-profile__text">
+        <h1>{{name}}</h1>
+        <p class="lead">{{role}}{{#region}} · {{region}}{{/region}}</p>
+        <div class="prose">{{{bioHtml}}}</div>
+        <dl class="bk-figures">{{#stats}}<div><dt>{{label}}</dt><dd><bdi>{{value}}</bdi></dd></div>{{/stats}}</dl>
+        {{#languages}}<p>{{t.bkSpeaks}} {{languages}}</p>{{/languages}}
+        {{#falLabel}}<p><bdi>{{falLabel}}</bdi></p>{{/falLabel}}
+        <div class="btn-row">
+          {{#phoneHref}}<a class="btn" href="{{phoneHref}}"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg> {{t.bkCall}}</a>{{/phoneHref}}
+          {{#whatsappHref}}<a class="btn btn--ghost" href="{{whatsappHref}}" target="_blank" rel="noopener"><svg class="icon bk-fill" aria-hidden="true"><use href="#i-whatsapp"></use></svg> {{t.bkWhatsapp}}</a>{{/whatsappHref}}
+          {{#emailHref}}<a class="btn btn--ghost" href="{{emailHref}}"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg> {{t.bkEmail}}</a>{{/emailHref}}
+        </div>
+      </div>
+      {{#data.form}}<div class="c-panel bk-profile__form"><h2>{{title}}</h2>{{> lead-form}}</div>{{/data.form}}
+    </div>
+    {{#hasListings}}
+    <h2 class="bk-profile__homes">{{data.listingsTitle}}</h2>
+    <ul class="c-listings__grid" role="list">{{#listings}}{{> property-card}}{{/listings}}</ul>
+    {{/hasListings}}
+  </div>
+</section>
+{{/agent}}

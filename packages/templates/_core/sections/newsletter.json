@@ -1,0 +1,63 @@
+{
+  "type": "newsletter",
+  "label": {
+    "en": "Newsletter sign-up",
+    "ar": "الاشتراك في النشرة"
+  },
+  "description": {
+    "en": "A one-line sign-up form with a title.",
+    "ar": "نموذج اشتراك في سطر واحد مع عنوان."
+  },
+  "pages": [
+    "home",
+    "listings",
+    "property",
+    "projects",
+    "project",
+    "about",
+    "contact",
+    "sell",
+    "neighbourhoods",
+    "agents",
+    "agent",
+    "journal",
+    "insight",
+    "services",
+    "reviews",
+    "media"
+  ],
+  "fields": {
+    "title": {
+      "kind": "text",
+      "label": {
+        "en": "Title",
+        "ar": "العنوان"
+      },
+      "max": 120,
+      "required": true
+    },
+    "text": {
+      "kind": "text",
+      "label": {
+        "en": "Text",
+        "ar": "النص"
+      },
+      "max": 240,
+      "multiline": true
+    },
+    "form": {
+      "kind": "form",
+      "label": {
+        "en": "Form",
+        "ar": "النموذج"
+      },
+      "required": true
+    }
+  },
+  "defaults": {
+    "title": {
+      "en": "Newsletter",
+      "ar": "النشرة البريدية"
+    }
+  }
+}

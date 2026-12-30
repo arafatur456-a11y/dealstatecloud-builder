@@ -1,0 +1,288 @@
+{
+  "version": "0.4",
+  "title": "Olive Editorial - neighbourhoods",
+  "type": "page",
+  "page_settings": [],
+  "content": [
+    {
+      "id": "b41541c",
+      "elType": "section",
+      "isInner": false,
+      "settings": {
+        "layout": "full_width",
+        "gap": "no"
+      },
+      "elements": [
+        {
+          "id": "3d1909e",
+          "elType": "column",
+          "isInner": false,
+          "settings": {
+            "_column_size": 100
+          },
+          "elements": [
+            {
+              "id": "698f199",
+              "elType": "widget",
+              "widgetType": "dsb-page-hero",
+              "settings": {
+                "eyebrow__en": "Neighbourhoods",
+                "eyebrow__ar": "الأحياء",
+                "title__en": "Choose the street before the house",
+                "title__ar": "اختر الشارع قبل المنزل",
+                "intro__en": "Six places we know well, and the homes on the market in each.",
+                "intro__ar": "ستة أماكن نعرفها جيداً والمنازل المعروضة في كل منها.",
+                "image": {
+                  "id": "",
+                  "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-olive-editorial/demo/media/riyadh-air.jpg"
+                },
+                "dsb_uid": "places-hero",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "07f11b2",
+              "elType": "widget",
+              "widgetType": "dsb-photo-tiles",
+              "settings": {
+                "eyebrow__en": "",
+                "eyebrow__ar": "",
+                "title__en": "Where to live",
+                "title__ar": "أين تسكن",
+                "intro__en": "",
+                "intro__ar": "",
+                "cta__label__en": "",
+                "cta__label__ar": "",
+                "cta__href": "",
+                "layout": "mosaic",
+                "items": [
+                  {
+                    "_id": "02a9904",
+                    "image": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-olive-editorial/demo/media/riyadh-air.jpg"
+                    },
+                    "title__en": "Hittin",
+                    "title__ar": "حطين",
+                    "text__en": "Quiet streets above the escarpment",
+                    "text__ar": "شوارع هادئة فوق حافة الجبل",
+                    "link__label__en": "See properties",
+                    "link__label__ar": "شاهد العقارات",
+                    "link__href": "/properties?q=Hittin"
+                  },
+                  {
+                    "_id": "ccca8ca",
+                    "image": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-olive-editorial/demo/media/house-green.jpg"
+                    },
+                    "title__en": "Al Malqa",
+                    "title__ar": "الملقا",
+                    "text__en": "Young families, new parks",
+                    "text__ar": "عائلات شابة وحدائق جديدة",
+                    "link__label__en": "See properties",
+                    "link__label__ar": "شاهد العقارات",
+                    "link__href": "/properties?q=Malqa"
+                  },
+                  {
+                    "_id": "c1e8633",
+                    "image": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-olive-editorial/demo/media/palms-street.jpg"
+                    },
+                    "title__en": "Al Nakheel",
+                    "title__ar": "النخيل",
+                    "text__en": "Large plots, old palms",
+                    "text__ar": "أراضٍ واسعة ونخيل معمّر",
+                    "link__label__en": "See properties",
+                    "link__label__ar": "شاهد العقارات",
+                    "link__href": "/properties?q=Nakheel"
+                  },
+                  {
+                    "_id": "543c212",
+                    "image": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-olive-editorial/demo/media/jeddah-shore.jpg"
+                    },
+                    "title__en": "Ash Shati",
+                    "title__ar": "الشاطئ",
+                    "text__en": "The sea at the end of the road",
+                    "text__ar": "البحر في آخر الشارع",
+                    "link__label__en": "See properties",
+                    "link__label__ar": "شاهد العقارات",
+                    "link__href": "/properties?city=Jeddah"
+                  },
+                  {
+                    "_id": "1e22ca8",
+                    "image": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-olive-editorial/demo/media/riyadh-tower.jpg"
+                    },
+                    "title__en": "Diplomatic Quarter",
+                    "title__ar": "حي السفارات",
+                    "text__en": "Gardens and wadi paths",
+                    "text__ar": "حدائق وممرات الوادي",
+                    "link__label__en": "See properties",
+                    "link__label__ar": "شاهد العقارات",
+                    "link__href": "/properties?q=Diplomatic"
+                  },
+                  {
+                    "_id": "1f130b5",
+                    "image": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-olive-editorial/demo/media/villa-screen.jpg"
+                    },
+                    "title__en": "Al Bujairi",
+                    "title__ar": "البجيري",
+                    "text__en": "Next to the old town",
+                    "text__ar": "بجوار البلدة القديمة",
+                    "link__label__en": "See properties",
+                    "link__label__ar": "شاهد العقارات",
+                    "link__href": "/properties?city=Diriyah"
+                  }
+                ],
+                "dsb_uid": "places",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "3398c23",
+              "elType": "widget",
+              "widgetType": "dsb-about-split",
+              "settings": {
+                "eyebrow__en": "Local notes",
+                "eyebrow__ar": "ملاحظات محلية",
+                "title__en": "What the map does not show",
+                "title__ar": "ما لا تظهره الخريطة",
+                "body__en": "We walk each neighbourhood in the morning, at school time and late in the evening. Then we note the shade, the traffic and the shops people really use.\n\nAsk any agent for the notes on a street. They are free, and they are frank.",
+                "body__ar": "نمشي في كل حي صباحاً ووقت المدارس وفي آخر المساء، ثم ندوّن الظل والحركة والمحلات التي يستخدمها الناس فعلاً.\n\nاطلب من أي وكيل ملاحظاتنا عن الشارع، فهي مجانية وصريحة.",
+                "image": {
+                  "id": "",
+                  "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-olive-editorial/demo/media/palms-street.jpg"
+                },
+                "points": [],
+                "cta__label__en": "Ask about a street",
+                "cta__label__ar": "اسأل عن شارع",
+                "cta__href": "/contact",
+                "imageSide": "start",
+                "dsb_uid": "notes",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "805ce94",
+              "elType": "widget",
+              "widgetType": "dsb-listings-grid",
+              "settings": {
+                "eyebrow__en": "",
+                "eyebrow__ar": "",
+                "title__en": "On the market now",
+                "title__ar": "معروضة الآن",
+                "intro__en": "",
+                "intro__ar": "",
+                "source__ids": [],
+                "source__filter": "status=available",
+                "source__sort": "newest",
+                "source__limit": 3,
+                "filters": "",
+                "layout": "grid",
+                "cta__label__en": "All homes",
+                "cta__label__ar": "كل المنازل",
+                "cta__href": "/properties",
+                "dsb_uid": "homes",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "110b117",
+              "elType": "widget",
+              "widgetType": "dsb-newsletter",
+              "settings": {
+                "title__en": "Newsletter sign-up",
+                "title__ar": "اشترك في نشرتنا",
+                "text__en": "One home, one street and one opinion, every month.",
+                "text__ar": "منزل وشارع ورأي، كل شهر.",
+                "form": "newsletter",
+                "dsb_uid": "newsletter",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "ee73863",
+              "elType": "widget",
+              "widgetType": "dsb-broker-footer",
+              "settings": {
+                "text__en": "Exclusive homes and the neighbourhoods around them, written about honestly since 2008.",
+                "text__ar": "منازل حصرية والأحياء من حولها، نكتب عنها بصدق منذ 2008.",
+                "firstTitle__en": "Explore",
+                "firstTitle__ar": "تصفح",
+                "first": [
+                  {
+                    "_id": "d26f87c",
+                    "link__label__en": "Exclusive homes",
+                    "link__label__ar": "منازل حصرية",
+                    "link__href": "/properties"
+                  },
+                  {
+                    "_id": "9d5d6b9",
+                    "link__label__en": "Neighbourhoods",
+                    "link__label__ar": "الأحياء",
+                    "link__href": "/neighbourhoods"
+                  },
+                  {
+                    "_id": "43c75da",
+                    "link__label__en": "Projects",
+                    "link__label__ar": "المشاريع",
+                    "link__href": "/projects"
+                  },
+                  {
+                    "_id": "8460400",
+                    "link__label__en": "The blog",
+                    "link__label__ar": "المدونة",
+                    "link__href": "/journal"
+                  }
+                ],
+                "secondTitle__en": "Company",
+                "secondTitle__ar": "الشركة",
+                "second": [
+                  {
+                    "_id": "d998c67",
+                    "link__label__en": "About us",
+                    "link__label__ar": "من نحن",
+                    "link__href": "/about"
+                  },
+                  {
+                    "_id": "dae41ff",
+                    "link__label__en": "Our agents",
+                    "link__label__ar": "وكلاؤنا",
+                    "link__href": "/agents"
+                  },
+                  {
+                    "_id": "b540780",
+                    "link__label__en": "List your home",
+                    "link__label__ar": "اعرض منزلك",
+                    "link__href": "/contact#message"
+                  }
+                ],
+                "showContact": "yes",
+                "newsTitle__en": "",
+                "newsTitle__ar": "",
+                "newsText__en": "",
+                "newsText__ar": "",
+                "form": "",
+                "dsb_uid": "footer",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

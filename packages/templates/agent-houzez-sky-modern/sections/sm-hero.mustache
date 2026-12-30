@@ -1,0 +1,9 @@
+<section class="sm-hero" id="{{uid}}">
+  <div class="sm-hero__media"><img src="{{data.image}}" alt="{{data.imageAlt}}" width="1920" height="1200" fetchpriority="high"></div>
+  <div class="container sm-hero__inner">
+    {{#data.eyebrow}}<p class="sm-pill" data-intro>{{data.eyebrow}}</p>{{/data.eyebrow}}
+    <h1 data-intro style="--i: 1">{{data.title}}{{#data.highlight}} <em>{{data.highlight}}</em>{{/data.highlight}}</h1>
+    {{#data.intro}}<p class="sm-hero__intro" data-intro style="--i: 2">{{data.intro}}</p>{{/data.intro}}
+  </div>
+  {{#data.search}}<div class="container sm-hero__search">{{> bk-search}}</div>{{/data.search}}
+</section>

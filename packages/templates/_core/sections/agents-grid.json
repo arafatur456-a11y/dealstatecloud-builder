@@ -1,0 +1,185 @@
+{
+  "type": "agents-grid",
+  "label": {
+    "en": "Team cards",
+    "ar": "بطاقات الفريق"
+  },
+  "description": {
+    "en": "Your agents with photo, role, call, WhatsApp and email buttons and a link to their profile. Three layouts.",
+    "ar": "وكلاؤك بصورهم ومسمياتهم وأزرار الاتصال وواتساب والبريد ورابط لملفهم. ثلاثة تخطيطات."
+  },
+  "pages": [
+    "home",
+    "listings",
+    "property",
+    "projects",
+    "project",
+    "about",
+    "contact",
+    "sell",
+    "neighbourhoods",
+    "agents",
+    "agent",
+    "journal",
+    "insight",
+    "services",
+    "reviews",
+    "media"
+  ],
+  "fields": {
+    "eyebrow": {
+      "kind": "text",
+      "label": {
+        "en": "Small heading",
+        "ar": "العنوان الصغير"
+      },
+      "max": 60
+    },
+    "title": {
+      "kind": "text",
+      "label": {
+        "en": "Title",
+        "ar": "العنوان"
+      },
+      "max": 140
+    },
+    "intro": {
+      "kind": "text",
+      "label": {
+        "en": "Introduction",
+        "ar": "المقدمة"
+      },
+      "max": 400,
+      "multiline": true
+    },
+    "cta": {
+      "kind": "link",
+      "label": {
+        "en": "Button",
+        "ar": "الزر"
+      }
+    },
+    "layout": {
+      "kind": "select",
+      "label": {
+        "en": "Layout",
+        "ar": "التخطيط"
+      },
+      "required": true,
+      "options": [
+        {
+          "value": "portrait",
+          "label": {
+            "en": "Tall photo",
+            "ar": "صورة طولية"
+          }
+        },
+        {
+          "value": "round",
+          "label": {
+            "en": "Round photo",
+            "ar": "صورة دائرية"
+          }
+        },
+        {
+          "value": "compact",
+          "label": {
+            "en": "Compact row",
+            "ar": "صف مختصر"
+          }
+        }
+      ]
+    },
+    "people": {
+      "kind": "list",
+      "label": {
+        "en": "People",
+        "ar": "الأشخاص"
+      },
+      "itemLabel": {
+        "en": "Person",
+        "ar": "شخص"
+      },
+      "min": 1,
+      "max": 24,
+      "item": {
+        "photo": {
+          "kind": "image",
+          "label": {
+            "en": "Photo",
+            "ar": "الصورة"
+          },
+          "required": true
+        },
+        "name": {
+          "kind": "text",
+          "label": {
+            "en": "Name",
+            "ar": "الاسم"
+          },
+          "max": 80,
+          "required": true
+        },
+        "role": {
+          "kind": "text",
+          "label": {
+            "en": "Job title",
+            "ar": "المسمى الوظيفي"
+          },
+          "max": 80
+        },
+        "text": {
+          "kind": "text",
+          "label": {
+            "en": "Short text",
+            "ar": "نص قصير"
+          },
+          "max": 200,
+          "multiline": true
+        },
+        "verified": {
+          "kind": "toggle",
+          "label": {
+            "en": "Verified mark",
+            "ar": "علامة التوثيق"
+          }
+        },
+        "phone": {
+          "kind": "link",
+          "label": {
+            "en": "Phone",
+            "ar": "الهاتف"
+          }
+        },
+        "whatsapp": {
+          "kind": "link",
+          "label": {
+            "en": "WhatsApp",
+            "ar": "واتساب"
+          }
+        },
+        "email": {
+          "kind": "link",
+          "label": {
+            "en": "Email",
+            "ar": "البريد الإلكتروني"
+          }
+        },
+        "profile": {
+          "kind": "link",
+          "label": {
+            "en": "Profile link",
+            "ar": "رابط الملف"
+          }
+        }
+      }
+    }
+  },
+  "defaults": {
+    "title": {
+      "en": "Meet our agents",
+      "ar": "تعرّف على فريقنا"
+    },
+    "layout": "round"
+  }
+}

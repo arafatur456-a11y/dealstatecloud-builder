@@ -1,0 +1,29 @@
+<section class="bk-foot" id="{{uid}}">
+  <div class="container bk-foot__grid">
+    <div class="bk-foot__brand">
+      <img src="{{site.logo.dark}}" alt="{{site.name}}" height="44" width="180" loading="lazy">
+      {{#data.text}}<p>{{data.text}}</p>{{/data.text}}
+      {{#site.hasSocial}}<ul class="social">{{#site.social}}<li><a href="{{url}}" target="_blank" rel="noopener" aria-label="{{label}}"><svg class="icon" aria-hidden="true"><use href="#i-{{network}}"></use></svg></a></li>{{/site.social}}</ul>{{/site.hasSocial}}
+    </div>
+    {{#data.firstTitle}}<div><h2>{{data.firstTitle}}</h2><ul>{{#data.first}}{{#link}}<li><a href="{{href}}">{{label}}</a></li>{{/link}}{{/data.first}}</ul></div>{{/data.firstTitle}}
+    {{#data.secondTitle}}<div><h2>{{data.secondTitle}}</h2><ul>{{#data.second}}{{#link}}<li><a href="{{href}}">{{label}}</a></li>{{/link}}{{/data.second}}</ul></div>{{/data.secondTitle}}
+    {{#data.showContact}}{{#site.contact}}
+    <div>
+      <h2>{{t.contact}}</h2>
+      <ul>
+        <li><a href="{{phoneHref}}"><bdi class="num">{{phoneDisplay}}</bdi></a></li>
+        <li><a href="mailto:{{email}}"><bdi class="num">{{email}}</bdi></a></li>
+        {{#address}}<li>{{address}}</li>{{/address}}
+        {{#hours}}<li>{{hours}}</li>{{/hours}}
+      </ul>
+    </div>
+    {{/site.contact}}{{/data.showContact}}
+    {{#data.form}}
+    <div class="bk-foot__news">
+      {{#data.newsTitle}}<h2>{{data.newsTitle}}</h2>{{/data.newsTitle}}
+      {{#data.newsText}}<p>{{data.newsText}}</p>{{/data.newsText}}
+      {{> lead-form}}
+    </div>
+    {{/data.form}}
+  </div>
+</section>

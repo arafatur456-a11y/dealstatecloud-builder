@@ -1,0 +1,17 @@
+<section class="section bk-tiles bk-tiles--{{data.layout}}" id="{{uid}}"{{#data.layoutIs.carousel}} data-carousel{{/data.layoutIs.carousel}}>
+  <div class="container">
+    {{> bk-head}}
+    {{#data.layoutIs.carousel}}<div class="bk-arrows"><button class="bk-round bk-round--prev" type="button" data-carousel-prev aria-label="{{t.bkPrev}}"><svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></button><button class="bk-round" type="button" data-carousel-next aria-label="{{t.bkNext}}"><svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></button></div>{{/data.layoutIs.carousel}}
+    <ul class="bk-tiles__grid" role="list"{{#data.layoutIs.carousel}} data-carousel-track{{/data.layoutIs.carousel}}>
+      {{#data.items}}
+      <li class="bk-tile" data-slide>
+        <img src="{{image}}" alt="" loading="lazy" width="1280" height="853">
+        <div class="bk-tile__body">
+          <h3>{{#link}}<a class="card__link" href="{{href}}">{{title}}<span class="visually-hidden">: {{label}}</span></a>{{/link}}{{^link}}{{title}}{{/link}}</h3>
+          {{#text}}<p>{{text}}</p>{{/text}}
+        </div>
+      </li>
+      {{/data.items}}
+    </ul>
+  </div>
+</section>

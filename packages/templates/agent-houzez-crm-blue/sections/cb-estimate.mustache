@@ -1,0 +1,12 @@
+<section class="cb-estimate" id="{{uid}}">
+  <img class="cb-estimate__bg" src="{{data.image}}" alt="" width="1920" height="1200" loading="lazy">
+  <div class="container cb-estimate__grid">
+    <div class="c-panel cb-estimate__card" data-keep-clear>
+      {{#data.eyebrow}}<p class="eyebrow">{{data.eyebrow}}</p>{{/data.eyebrow}}
+      <h2>{{data.title}}</h2>
+      {{#data.text}}<p>{{data.text}}</p>{{/data.text}}
+      {{#data.form}}{{> lead-form}}{{/data.form}}
+    </div>
+    <ul class="cb-estimate__points" role="list">{{#data.points}}<li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>{{text}}</li>{{/data.points}}</ul>
+  </div>
+</section>

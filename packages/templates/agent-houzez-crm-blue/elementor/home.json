@@ -1,0 +1,625 @@
+{
+  "version": "0.4",
+  "title": "CRM Blue - home",
+  "type": "page",
+  "page_settings": [],
+  "content": [
+    {
+      "id": "e85b295",
+      "elType": "section",
+      "isInner": false,
+      "settings": {
+        "layout": "full_width",
+        "gap": "no"
+      },
+      "elements": [
+        {
+          "id": "42ec75a",
+          "elType": "column",
+          "isInner": false,
+          "settings": {
+            "_column_size": 100
+          },
+          "elements": [
+            {
+              "id": "743eb12",
+              "elType": "widget",
+              "widgetType": "dsb-cb-hero",
+              "settings": {
+                "title__en": "Find the right home. Talk to a person today.",
+                "title__ar": "اعثر على المنزل المناسب، وتحدث إلى شخص اليوم.",
+                "intro__en": "Homes, offices and shops across Riyadh, Jeddah and the Eastern Province.",
+                "intro__ar": "منازل ومكاتب ومحلات في الرياض وجدة والمنطقة الشرقية.",
+                "cta__label__en": "Browse properties",
+                "cta__label__ar": "تصفح العقارات",
+                "cta__href": "/properties",
+                "image": {
+                  "id": "",
+                  "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-crm-blue/demo/media/hero.jpg"
+                },
+                "imageAlt__en": "Living room with two pale sofas in front of corner windows and city towers",
+                "imageAlt__ar": "غرفة معيشة بأريكتين فاتحتين أمام نوافذ زاوية وأبراج المدينة",
+                "form": "enquiry",
+                "search": "yes",
+                "searchTabs": "yes",
+                "searchKeyword": "yes",
+                "searchType": "yes",
+                "searchCity": "yes",
+                "searchBeds": "yes",
+                "searchBaths": "yes",
+                "searchPrice": "yes",
+                "dsb_uid": "hero",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "3c6845e",
+              "elType": "widget",
+              "widgetType": "dsb-listings-grid",
+              "settings": {
+                "eyebrow__en": "",
+                "eyebrow__ar": "",
+                "title__en": "Featured listings",
+                "title__ar": "عقارات مميزة",
+                "intro__en": "",
+                "intro__ar": "",
+                "source__ids": [],
+                "source__filter": "",
+                "source__sort": "featured",
+                "source__limit": 6,
+                "filters": "",
+                "layout": "grid",
+                "cta__label__en": "All listings",
+                "cta__label__ar": "كل العقارات",
+                "cta__href": "/properties",
+                "dsb_uid": "featured",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "acea65d",
+              "elType": "widget",
+              "widgetType": "dsb-cb-estimate",
+              "settings": {
+                "eyebrow__en": "",
+                "eyebrow__ar": "",
+                "title__en": "Get your home estimation",
+                "title__ar": "احصل على تقدير لمنزلك",
+                "text__en": "Tell us about the home. We compare it with recent sales nearby and send you a written figure.",
+                "text__ar": "أخبرنا عن المنزل، ونقارنه بالصفقات الحديثة القريبة ونرسل لك رقماً مكتوباً.",
+                "points": [
+                  {
+                    "_id": "125bdbc",
+                    "text__en": "Based on real sales, not asking prices",
+                    "text__ar": "مبني على صفقات فعلية لا على أسعار الإعلانات"
+                  },
+                  {
+                    "_id": "99645a6",
+                    "text__en": "In writing within two working days",
+                    "text__ar": "مكتوب خلال يومي عمل"
+                  },
+                  {
+                    "_id": "c10747b",
+                    "text__en": "Free, with no obligation to sell",
+                    "text__ar": "مجاني ودون التزام بالبيع"
+                  }
+                ],
+                "image": {
+                  "id": "",
+                  "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-crm-blue/demo/media/estimate.jpg"
+                },
+                "form": "valuation",
+                "dsb_uid": "estimate",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "a89708a",
+              "elType": "widget",
+              "widgetType": "dsb-feature-cards",
+              "settings": {
+                "eyebrow__en": "",
+                "eyebrow__ar": "",
+                "title__en": "Why clients choose Cobalt Key",
+                "title__ar": "لماذا يختارنا العملاء",
+                "intro__en": "",
+                "intro__ar": "",
+                "layout": "plain",
+                "columns": "three",
+                "cta__label__en": "",
+                "cta__label__ar": "",
+                "cta__href": "",
+                "items": [
+                  {
+                    "_id": "02a9904",
+                    "icon": "headset",
+                    "title__en": "Same-day answers",
+                    "title__ar": "رد في اليوم نفسه",
+                    "text__en": "Every enquiry goes to a named agent, who calls you that day.",
+                    "text__ar": "يصل كل استفسار إلى وكيل محدد يتصل بك في اليوم نفسه.",
+                    "link__label__en": "Read more",
+                    "link__label__ar": "اقرأ المزيد",
+                    "link__href": "/contact"
+                  },
+                  {
+                    "_id": "ccca8ca",
+                    "icon": "chart",
+                    "title__en": "Prices from real sales",
+                    "title__ar": "أسعار من صفقات فعلية",
+                    "text__en": "We show you what similar homes sold for, street by street.",
+                    "text__ar": "نعرض لك أسعار بيع المنازل المشابهة، شارعاً بشارع.",
+                    "link__label__en": "Read more",
+                    "link__label__ar": "اقرأ المزيد",
+                    "link__href": "/about"
+                  },
+                  {
+                    "_id": "c1e8633",
+                    "icon": "shield",
+                    "title__en": "Licensed and checked",
+                    "title__ar": "مرخصون وموثقون",
+                    "text__en": "Each agent holds a FAL licence, and we check every deed.",
+                    "text__ar": "كل وكيل يحمل رخصة فال، ونتحقق من كل صك.",
+                    "link__label__en": "Read more",
+                    "link__label__ar": "اقرأ المزيد",
+                    "link__href": "/agents"
+                  },
+                  {
+                    "_id": "543c212",
+                    "icon": "money",
+                    "title__en": "Help with finance",
+                    "title__ar": "مساعدة في التمويل",
+                    "text__en": "We compare offers from the banks before you make an offer on a home.",
+                    "text__ar": "نقارن عروض البنوك قبل أن تقدم عرضك على المنزل.",
+                    "link__label__en": "Read more",
+                    "link__label__ar": "اقرأ المزيد",
+                    "link__href": "/contact"
+                  },
+                  {
+                    "_id": "1e22ca8",
+                    "icon": "document",
+                    "title__en": "Paperwork handled",
+                    "title__ar": "إنجاز المعاملات",
+                    "text__en": "Contracts, Ejar registration and transfer, with someone beside you.",
+                    "text__ar": "العقود وتوثيق إيجار والإفراغ، مع من يرافقك فيها.",
+                    "link__label__en": "Read more",
+                    "link__label__ar": "اقرأ المزيد",
+                    "link__href": "/about"
+                  },
+                  {
+                    "_id": "1f130b5",
+                    "icon": "key",
+                    "title__en": "After the keys",
+                    "title__ar": "بعد استلام المفاتيح",
+                    "text__en": "We help with movers, meters and the first month’s snags.",
+                    "text__ar": "نساعدك في النقل والعدادات وملاحظات الشهر الأول.",
+                    "link__label__en": "Read more",
+                    "link__label__ar": "اقرأ المزيد",
+                    "link__href": "/contact"
+                  }
+                ],
+                "dsb_uid": "why",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "8512191",
+              "elType": "widget",
+              "widgetType": "dsb-agents-grid",
+              "settings": {
+                "eyebrow__en": "",
+                "eyebrow__ar": "",
+                "title__en": "Meet our agents",
+                "title__ar": "تعرّف على وكلائنا",
+                "intro__en": "Call the person, not a switchboard.",
+                "intro__ar": "اتصل بالشخص مباشرة لا بمركز اتصال.",
+                "cta__label__en": "",
+                "cta__label__ar": "",
+                "cta__href": "",
+                "layout": "round",
+                "people": [
+                  {
+                    "_id": "675bcec",
+                    "photo": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-crm-blue/demo/media/team-1.jpg"
+                    },
+                    "name__en": "Faisal Al Harbi",
+                    "name__ar": "فيصل الحربي",
+                    "role__en": "Head of sales, Riyadh",
+                    "role__ar": "مدير المبيعات، الرياض",
+                    "text__en": "",
+                    "text__ar": "",
+                    "verified": "yes",
+                    "phone__label__en": "Call",
+                    "phone__label__ar": "اتصال",
+                    "phone__href": "tel:+966500000010",
+                    "whatsapp__label__en": "WhatsApp",
+                    "whatsapp__label__ar": "واتساب",
+                    "whatsapp__href": "https://wa.me/966500000010",
+                    "email__label__en": "Email",
+                    "email__label__ar": "بريد",
+                    "email__href": "mailto:faisal@cobaltkey.example",
+                    "profile__label__en": "View profile",
+                    "profile__label__ar": "عرض الملف",
+                    "profile__href": "/agents/faisal-harbi"
+                  },
+                  {
+                    "_id": "41266a9",
+                    "photo": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-crm-blue/demo/media/team-2.jpg"
+                    },
+                    "name__en": "Noura Al Qahtani",
+                    "name__ar": "نورة القحطاني",
+                    "role__en": "Apartments and rentals",
+                    "role__ar": "الشقق والإيجارات",
+                    "text__en": "",
+                    "text__ar": "",
+                    "verified": "yes",
+                    "phone__label__en": "Call",
+                    "phone__label__ar": "اتصال",
+                    "phone__href": "tel:+966500000011",
+                    "whatsapp__label__en": "WhatsApp",
+                    "whatsapp__label__ar": "واتساب",
+                    "whatsapp__href": "https://wa.me/966500000011",
+                    "email__label__en": "Email",
+                    "email__label__ar": "بريد",
+                    "email__href": "mailto:noura@cobaltkey.example",
+                    "profile__label__en": "View profile",
+                    "profile__label__ar": "عرض الملف",
+                    "profile__href": "/agents/noura-qahtani"
+                  },
+                  {
+                    "_id": "f8dca59",
+                    "photo": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-crm-blue/demo/media/team-3.jpg"
+                    },
+                    "name__en": "Omar Al Ghamdi",
+                    "name__ar": "عمر الغامدي",
+                    "role__en": "Offices and shops",
+                    "role__ar": "المكاتب والمحلات",
+                    "text__en": "",
+                    "text__ar": "",
+                    "verified": "yes",
+                    "phone__label__en": "Call",
+                    "phone__label__ar": "اتصال",
+                    "phone__href": "tel:+966500000012",
+                    "whatsapp__label__en": "WhatsApp",
+                    "whatsapp__label__ar": "واتساب",
+                    "whatsapp__href": "https://wa.me/966500000012",
+                    "email__label__en": "Email",
+                    "email__label__ar": "بريد",
+                    "email__href": "mailto:omar@cobaltkey.example",
+                    "profile__label__en": "View profile",
+                    "profile__label__ar": "عرض الملف",
+                    "profile__href": "/agents/omar-ghamdi"
+                  },
+                  {
+                    "_id": "8f56ecc",
+                    "photo": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-crm-blue/demo/media/team-4.jpg"
+                    },
+                    "name__en": "Reem Al Shehri",
+                    "name__ar": "ريم الشهري",
+                    "role__en": "Villas, Jeddah",
+                    "role__ar": "الفلل، جدة",
+                    "text__en": "",
+                    "text__ar": "",
+                    "verified": "yes",
+                    "phone__label__en": "Call",
+                    "phone__label__ar": "اتصال",
+                    "phone__href": "tel:+966500000013",
+                    "whatsapp__label__en": "WhatsApp",
+                    "whatsapp__label__ar": "واتساب",
+                    "whatsapp__href": "https://wa.me/966500000013",
+                    "email__label__en": "Email",
+                    "email__label__ar": "بريد",
+                    "email__href": "mailto:reem@cobaltkey.example",
+                    "profile__label__en": "View profile",
+                    "profile__label__ar": "عرض الملف",
+                    "profile__href": "/agents/reem-shehri"
+                  }
+                ],
+                "dsb_uid": "agents",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "9feda0e",
+              "elType": "widget",
+              "widgetType": "dsb-photo-tiles",
+              "settings": {
+                "eyebrow__en": "",
+                "eyebrow__ar": "",
+                "title__en": "Explore by lifestyle",
+                "title__ar": "اختر ما يناسب حياتك",
+                "intro__en": "",
+                "intro__ar": "",
+                "cta__label__en": "",
+                "cta__label__ar": "",
+                "cta__href": "",
+                "layout": "overlay",
+                "items": [
+                  {
+                    "_id": "02a9904",
+                    "image": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-crm-blue/demo/media/villa-white.jpg"
+                    },
+                    "title__en": "Family villas",
+                    "title__ar": "فلل عائلية",
+                    "text__en": "",
+                    "text__ar": "",
+                    "link__label__en": "See properties",
+                    "link__label__ar": "شاهد العقارات",
+                    "link__href": "/properties?type=villa"
+                  },
+                  {
+                    "_id": "ccca8ca",
+                    "image": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-crm-blue/demo/media/loft.jpg"
+                    },
+                    "title__en": "City lofts",
+                    "title__ar": "لوفت في المدينة",
+                    "text__en": "",
+                    "text__ar": "",
+                    "link__label__en": "See properties",
+                    "link__label__ar": "شاهد العقارات",
+                    "link__href": "/properties?type=apartment"
+                  },
+                  {
+                    "_id": "c1e8633",
+                    "image": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-crm-blue/demo/media/house-stone.jpg"
+                    },
+                    "title__en": "Townhouses",
+                    "title__ar": "تاون هاوس",
+                    "text__en": "",
+                    "text__ar": "",
+                    "link__label__en": "See properties",
+                    "link__label__ar": "شاهد العقارات",
+                    "link__href": "/properties?type=townhouse"
+                  },
+                  {
+                    "_id": "543c212",
+                    "image": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-crm-blue/demo/media/block-white.jpg"
+                    },
+                    "title__en": "Yearly rentals",
+                    "title__ar": "إيجار سنوي",
+                    "text__en": "",
+                    "text__ar": "",
+                    "link__label__en": "See properties",
+                    "link__label__ar": "شاهد العقارات",
+                    "link__href": "/properties?purpose=rent"
+                  },
+                  {
+                    "_id": "1e22ca8",
+                    "image": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-crm-blue/demo/media/office.jpg"
+                    },
+                    "title__en": "Offices",
+                    "title__ar": "مكاتب",
+                    "text__en": "",
+                    "text__ar": "",
+                    "link__label__en": "See properties",
+                    "link__label__ar": "شاهد العقارات",
+                    "link__href": "/properties?type=office"
+                  },
+                  {
+                    "_id": "1f130b5",
+                    "image": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-crm-blue/demo/media/shop.jpg"
+                    },
+                    "title__en": "Shops",
+                    "title__ar": "محلات",
+                    "text__en": "",
+                    "text__ar": "",
+                    "link__label__en": "See properties",
+                    "link__label__ar": "شاهد العقارات",
+                    "link__href": "/properties?type=shop"
+                  }
+                ],
+                "dsb_uid": "areas",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "eefc3af",
+              "elType": "widget",
+              "widgetType": "dsb-review-cards",
+              "settings": {
+                "eyebrow__en": "",
+                "eyebrow__ar": "",
+                "title__en": "What clients say",
+                "title__ar": "ماذا يقول عملاؤنا",
+                "intro__en": "",
+                "intro__ar": "",
+                "layout": "cards",
+                "items": [
+                  {
+                    "_id": "02a9904",
+                    "quote__en": "I filled in the form at nine in the evening and Faisal called at half past. We signed three weeks later.",
+                    "quote__ar": "عبأت النموذج في التاسعة مساءً واتصل فيصل في التاسعة والنصف. وقّعنا بعد ثلاثة أسابيع.",
+                    "name__en": "Abdulaziz M.",
+                    "name__ar": "عبدالعزيز م.",
+                    "role__en": "Bought in Al Narjis",
+                    "role__ar": "اشترى في النرجس",
+                    "rating": 5,
+                    "photo": {
+                      "id": "",
+                      "url": ""
+                    }
+                  },
+                  {
+                    "_id": "ccca8ca",
+                    "quote__en": "Their estimate was lower than I hoped, and exactly what the villa sold for.",
+                    "quote__ar": "كان تقديرهم أقل مما تمنيت، وهو بالضبط السعر الذي بيعت به الفيلا.",
+                    "name__en": "Hanan S.",
+                    "name__ar": "حنان س.",
+                    "role__en": "Sold in Al Muhammadiyah",
+                    "role__ar": "باعت في المحمدية",
+                    "rating": 4.5,
+                    "photo": {
+                      "id": "",
+                      "url": ""
+                    }
+                  }
+                ],
+                "dsb_uid": "reviews",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "1aef0ed",
+              "elType": "widget",
+              "widgetType": "dsb-partners",
+              "settings": {
+                "title__en": "Partners we work with",
+                "title__ar": "شركاء نعمل معهم",
+                "items": [
+                  {
+                    "_id": "02a9904",
+                    "logo": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-crm-blue/demo/media/partners/rawasi.svg"
+                    },
+                    "name__en": "Rawasi Bank",
+                    "name__ar": "Rawasi Bank"
+                  },
+                  {
+                    "_id": "ccca8ca",
+                    "logo": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-crm-blue/demo/media/partners/sahl.svg"
+                    },
+                    "name__en": "Sahl Finance",
+                    "name__ar": "Sahl Finance"
+                  },
+                  {
+                    "_id": "c1e8633",
+                    "logo": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-crm-blue/demo/media/partners/ittqan.svg"
+                    },
+                    "name__en": "Ittqan Survey",
+                    "name__ar": "Ittqan Survey"
+                  },
+                  {
+                    "_id": "543c212",
+                    "logo": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-crm-blue/demo/media/partners/naqla.svg"
+                    },
+                    "name__en": "Naqla Movers",
+                    "name__ar": "Naqla Movers"
+                  },
+                  {
+                    "_id": "1e22ca8",
+                    "logo": {
+                      "id": "",
+                      "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-crm-blue/demo/media/partners/dar.svg"
+                    },
+                    "name__en": "Dar Insure",
+                    "name__ar": "Dar Insure"
+                  }
+                ],
+                "dsb_uid": "partners",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "61f960e",
+              "elType": "widget",
+              "widgetType": "dsb-broker-footer",
+              "settings": {
+                "text__en": "A licensed brokerage in Riyadh, Jeddah and the Eastern Province. Every enquiry gets a call back the same day.",
+                "text__ar": "شركة وساطة مرخصة في الرياض وجدة والمنطقة الشرقية. نعاود الاتصال بكل من يستفسر في اليوم نفسه.",
+                "firstTitle__en": "Discover",
+                "firstTitle__ar": "اكتشف",
+                "first": [
+                  {
+                    "_id": "d26f87c",
+                    "link__label__en": "Homes for sale",
+                    "link__label__ar": "منازل للبيع",
+                    "link__href": "/properties?purpose=sale"
+                  },
+                  {
+                    "_id": "9d5d6b9",
+                    "link__label__en": "Homes to rent",
+                    "link__label__ar": "منازل للإيجار",
+                    "link__href": "/properties?purpose=rent"
+                  },
+                  {
+                    "_id": "43c75da",
+                    "link__label__en": "New projects",
+                    "link__label__ar": "مشاريع جديدة",
+                    "link__href": "/projects"
+                  },
+                  {
+                    "_id": "8460400",
+                    "link__label__en": "Our agents",
+                    "link__label__ar": "وكلاؤنا",
+                    "link__href": "/agents"
+                  }
+                ],
+                "secondTitle__en": "Cities",
+                "secondTitle__ar": "المدن",
+                "second": [
+                  {
+                    "_id": "d998c67",
+                    "link__label__en": "Riyadh",
+                    "link__label__ar": "الرياض",
+                    "link__href": "/properties?city=Riyadh"
+                  },
+                  {
+                    "_id": "dae41ff",
+                    "link__label__en": "Jeddah",
+                    "link__label__ar": "جدة",
+                    "link__href": "/properties?city=Jeddah"
+                  },
+                  {
+                    "_id": "b540780",
+                    "link__label__en": "Al Khobar",
+                    "link__label__ar": "الخبر",
+                    "link__href": "/properties?city=Al%20Khobar"
+                  },
+                  {
+                    "_id": "6a8228b",
+                    "link__label__en": "Dammam",
+                    "link__label__ar": "الدمام",
+                    "link__href": "/properties?city=Dammam"
+                  }
+                ],
+                "showContact": "yes",
+                "newsTitle__en": "New homes by email",
+                "newsTitle__ar": "منازل جديدة عبر البريد",
+                "newsText__en": "One email a week, only with new listings.",
+                "newsText__ar": "رسالة واحدة أسبوعياً بالعقارات الجديدة فقط.",
+                "form": "newsletter",
+                "dsb_uid": "footer",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

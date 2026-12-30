@@ -1,0 +1,348 @@
+{
+  "version": "0.4",
+  "title": "Olive Editorial - about",
+  "type": "page",
+  "page_settings": [],
+  "content": [
+    {
+      "id": "5a1c400",
+      "elType": "section",
+      "isInner": false,
+      "settings": {
+        "layout": "full_width",
+        "gap": "no"
+      },
+      "elements": [
+        {
+          "id": "c7c17f1",
+          "elType": "column",
+          "isInner": false,
+          "settings": {
+            "_column_size": 100
+          },
+          "elements": [
+            {
+              "id": "51b4719",
+              "elType": "widget",
+              "widgetType": "dsb-page-hero",
+              "settings": {
+                "eyebrow__en": "About",
+                "eyebrow__ar": "من نحن",
+                "title__en": "We write before we sell",
+                "title__ar": "نكتب قبل أن نبيع",
+                "intro__en": "",
+                "intro__ar": "",
+                "image": {
+                  "id": "",
+                  "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-olive-editorial/demo/media/office-garden.jpg"
+                },
+                "dsb_uid": "about-hero",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "c1e287c",
+              "elType": "widget",
+              "widgetType": "dsb-about-split",
+              "settings": {
+                "eyebrow__en": "Our story",
+                "eyebrow__ar": "قصتنا",
+                "title__en": "A small office with a long memory",
+                "title__ar": "مكتب صغير بذاكرة طويلة",
+                "body__en": "Olive Lane began as a column about houses. Readers kept asking whether the homes were for sale, so in 2008 the column became a brokerage.\n\nWe are still a small team. Each of us represents a dozen homes at most, and we say no more often than yes.",
+                "body__ar": "بدأنا بعمود صحفي عن المنازل. كان القراء يسألون دائماً هل هي للبيع، فتحول العمود في 2008 إلى شركة وساطة.\n\nما زلنا فريقاً صغيراً. يمثل كل منا اثني عشر منزلاً على الأكثر، ونقول لا أكثر مما نقول نعم.",
+                "image": {
+                  "id": "",
+                  "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-olive-editorial/demo/media/meeting.jpg"
+                },
+                "points": [
+                  {
+                    "_id": "125bdbc",
+                    "text__en": "Exclusive listings only",
+                    "text__ar": "عقارات حصرية فقط"
+                  },
+                  {
+                    "_id": "99645a6",
+                    "text__en": "One agent from the first call to the keys",
+                    "text__ar": "وكيل واحد من أول اتصال حتى المفاتيح"
+                  }
+                ],
+                "cta__label__en": "Meet the agents",
+                "cta__label__ar": "تعرّف على الوكلاء",
+                "cta__href": "/agents",
+                "imageSide": "end",
+                "dsb_uid": "story",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "682391b",
+              "elType": "widget",
+              "widgetType": "dsb-stats",
+              "settings": {
+                "eyebrow__en": "Track record",
+                "eyebrow__ar": "سجل الإنجازات",
+                "title__en": "",
+                "title__ar": "",
+                "items": [
+                  {
+                    "_id": "02a9904",
+                    "value": 18,
+                    "suffix": "",
+                    "label__en": "years of writing about homes",
+                    "label__ar": "عاماً من الكتابة عن المنازل"
+                  },
+                  {
+                    "_id": "ccca8ca",
+                    "value": 48,
+                    "suffix": "",
+                    "label__en": "homes a year, at most",
+                    "label__ar": "منزلاً في السنة على الأكثر"
+                  },
+                  {
+                    "_id": "c1e8633",
+                    "value": 94,
+                    "suffix": "%",
+                    "label__en": "sold to our own readers",
+                    "label__ar": "بيعت لقرائنا"
+                  },
+                  {
+                    "_id": "543c212",
+                    "value": 6,
+                    "suffix": "",
+                    "label__en": "neighbourhoods",
+                    "label__ar": "أحياء"
+                  }
+                ],
+                "dsb_uid": "numbers",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "5f490b7",
+              "elType": "widget",
+              "widgetType": "dsb-review-cards",
+              "settings": {
+                "eyebrow__en": "",
+                "eyebrow__ar": "",
+                "title__en": "Letters from clients",
+                "title__ar": "رسائل من عملائنا",
+                "intro__en": "",
+                "intro__ar": "",
+                "layout": "cards",
+                "items": [
+                  {
+                    "_id": "02a9904",
+                    "quote__en": "Lama told us not to buy the first house we loved. She was right about the garden wall.",
+                    "quote__ar": "نصحتنا لمى بعدم شراء أول منزل أحببناه، وكانت محقة بشأن سور الحديقة.",
+                    "name__en": "Maha and Bader",
+                    "name__ar": "مها وبدر",
+                    "role__en": "Bought in Al Nakheel",
+                    "role__ar": "اشتريا في النخيل",
+                    "rating": "",
+                    "photo": {
+                      "id": "",
+                      "url": ""
+                    }
+                  },
+                  {
+                    "_id": "ccca8ca",
+                    "quote__en": "The text about our house was so true that my mother asked for a copy.",
+                    "quote__ar": "كان النص المكتوب عن منزلنا صادقاً إلى حد أن والدتي طلبت نسخة منه.",
+                    "name__en": "Turki A.",
+                    "name__ar": "تركي ع.",
+                    "role__en": "Sold in Al Malqa",
+                    "role__ar": "باع في الملقا",
+                    "rating": "",
+                    "photo": {
+                      "id": "",
+                      "url": ""
+                    }
+                  }
+                ],
+                "dsb_uid": "reviews",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "0c986b1",
+              "elType": "widget",
+              "widgetType": "dsb-feature-cards",
+              "settings": {
+                "eyebrow__en": "",
+                "eyebrow__ar": "",
+                "title__en": "What we do",
+                "title__ar": "ماذا نقدم",
+                "intro__en": "",
+                "intro__ar": "",
+                "layout": "plain",
+                "columns": "three",
+                "cta__label__en": "",
+                "cta__label__ar": "",
+                "cta__href": "",
+                "items": [
+                  {
+                    "_id": "02a9904",
+                    "icon": "home",
+                    "title__en": "Selling your home",
+                    "title__ar": "بيع منزلك",
+                    "text__en": "Photography, words and viewings, handled by one person.",
+                    "text__ar": "التصوير والكتابة والمعاينات يتولاها شخص واحد.",
+                    "link__label__en": "",
+                    "link__label__ar": "",
+                    "link__href": ""
+                  },
+                  {
+                    "_id": "ccca8ca",
+                    "icon": "search",
+                    "title__en": "Finding a home",
+                    "title__ar": "البحث عن منزل",
+                    "text__en": "Tell us how you live and we will send you three homes.",
+                    "text__ar": "أخبرنا كيف تعيش وسنرسل لك ثلاثة منازل.",
+                    "link__label__en": "",
+                    "link__label__ar": "",
+                    "link__href": ""
+                  },
+                  {
+                    "_id": "c1e8633",
+                    "icon": "key",
+                    "title__en": "Letting and care",
+                    "title__ar": "التأجير والعناية",
+                    "text__en": "Tenants, rent and repairs while you are away.",
+                    "text__ar": "المستأجرون والإيجار والصيانة أثناء غيابك.",
+                    "link__label__en": "",
+                    "link__label__ar": "",
+                    "link__href": ""
+                  },
+                  {
+                    "_id": "543c212",
+                    "icon": "calculator",
+                    "title__en": "Valuation",
+                    "title__ar": "التقييم",
+                    "text__en": "A written figure, and the sales behind it.",
+                    "text__ar": "رقم مكتوب والصفقات التي بُني عليها.",
+                    "link__label__en": "",
+                    "link__label__ar": "",
+                    "link__href": ""
+                  },
+                  {
+                    "_id": "1e22ca8",
+                    "icon": "sofa",
+                    "title__en": "Interiors",
+                    "title__ar": "التصميم الداخلي",
+                    "text__en": "Small changes that make a home easier to sell or live in.",
+                    "text__ar": "تعديلات بسيطة تسهّل بيع المنزل أو العيش فيه.",
+                    "link__label__en": "",
+                    "link__label__ar": "",
+                    "link__href": ""
+                  },
+                  {
+                    "_id": "1f130b5",
+                    "icon": "document",
+                    "title__en": "Contracts",
+                    "title__ar": "العقود",
+                    "text__en": "Clear papers, read to you line by line.",
+                    "text__ar": "أوراق واضحة نقرؤها معك سطراً سطراً.",
+                    "link__label__en": "",
+                    "link__label__ar": "",
+                    "link__href": ""
+                  }
+                ],
+                "dsb_uid": "services",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "76d1016",
+              "elType": "widget",
+              "widgetType": "dsb-newsletter",
+              "settings": {
+                "title__en": "Newsletter sign-up",
+                "title__ar": "اشترك في نشرتنا",
+                "text__en": "One home, one street and one opinion, every month.",
+                "text__ar": "منزل وشارع ورأي، كل شهر.",
+                "form": "newsletter",
+                "dsb_uid": "newsletter",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "bb0953c",
+              "elType": "widget",
+              "widgetType": "dsb-broker-footer",
+              "settings": {
+                "text__en": "Exclusive homes and the neighbourhoods around them, written about honestly since 2008.",
+                "text__ar": "منازل حصرية والأحياء من حولها، نكتب عنها بصدق منذ 2008.",
+                "firstTitle__en": "Explore",
+                "firstTitle__ar": "تصفح",
+                "first": [
+                  {
+                    "_id": "d26f87c",
+                    "link__label__en": "Exclusive homes",
+                    "link__label__ar": "منازل حصرية",
+                    "link__href": "/properties"
+                  },
+                  {
+                    "_id": "9d5d6b9",
+                    "link__label__en": "Neighbourhoods",
+                    "link__label__ar": "الأحياء",
+                    "link__href": "/neighbourhoods"
+                  },
+                  {
+                    "_id": "43c75da",
+                    "link__label__en": "Projects",
+                    "link__label__ar": "المشاريع",
+                    "link__href": "/projects"
+                  },
+                  {
+                    "_id": "8460400",
+                    "link__label__en": "The blog",
+                    "link__label__ar": "المدونة",
+                    "link__href": "/journal"
+                  }
+                ],
+                "secondTitle__en": "Company",
+                "secondTitle__ar": "الشركة",
+                "second": [
+                  {
+                    "_id": "d998c67",
+                    "link__label__en": "About us",
+                    "link__label__ar": "من نحن",
+                    "link__href": "/about"
+                  },
+                  {
+                    "_id": "dae41ff",
+                    "link__label__en": "Our agents",
+                    "link__label__ar": "وكلاؤنا",
+                    "link__href": "/agents"
+                  },
+                  {
+                    "_id": "b540780",
+                    "link__label__en": "List your home",
+                    "link__label__ar": "اعرض منزلك",
+                    "link__href": "/contact#message"
+                  }
+                ],
+                "showContact": "yes",
+                "newsTitle__en": "",
+                "newsTitle__ar": "",
+                "newsText__en": "",
+                "newsText__ar": "",
+                "form": "",
+                "dsb_uid": "footer",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

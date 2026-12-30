@@ -1,0 +1,6 @@
+{{#page.switch}}
+<div class="bk-lang" role="group" aria-label="{{t.bkLanguage}}">
+  {{#t.bkIsEn}}<span class="bk-switch" lang="en" aria-current="true">EN</span><a class="bk-switch" data-lang-switch href="{{href}}" hreflang="ar" lang="ar" title="{{title}}">عربي</a>{{/t.bkIsEn}}
+  {{^t.bkIsEn}}<a class="bk-switch" data-lang-switch href="{{href}}" hreflang="en" lang="en" title="{{title}}">EN</a><span class="bk-switch" lang="ar" aria-current="true">عربي</span>{{/t.bkIsEn}}
+</div>
+{{/page.switch}}

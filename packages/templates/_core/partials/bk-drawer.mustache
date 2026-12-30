@@ -1,0 +1,9 @@
+<div class="bk-drawer">
+  <div class="bk-drawer__switches">
+      {{> bk-lang}}
+      {{> bk-currency}}
+</div>
+  {{#site.links.sell}}<a class="btn" href="{{url}}">{{t.bkCta}}</a>{{/site.links.sell}}
+  {{^site.links.sell}}{{#site.links.contact}}<a class="btn" href="{{url}}">{{t.bkCta}}</a>{{/site.links.contact}}{{/site.links.sell}}
+  <a class="btn btn--ghost" href="{{site.contact.phoneHref}}"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg><bdi class="num">{{site.contact.phoneDisplay}}</bdi></a>
+</div>

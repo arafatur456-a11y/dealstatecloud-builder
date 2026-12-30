@@ -11,6 +11,9 @@
  *   designs/<id>/site.css             the design's CSS (core, shared sections, design), compacted
  *   designs/<id>/demo/site.json       the demo site (config and content, validated, defaults filled in)
  *   designs/<id>/demo/media/…         its media
+ *   designs/<id>/preview.jpg          its picture on the import screens
+ *   designs/<id>/demo-import/…        its package for the One Click Demo Import plugin, when it has one
+ *   designs/<id>/elementor/…          and its pages as Elementor template files
  *   fonts.css, fonts/*.woff2          every font a design or customer may choose, self-hosted
  *   js/dsb.js                         the browser runtime
  *   runtime-strings.json              the runtime's own UI strings
@@ -120,6 +123,14 @@ for (const id of ids) {
   write(join(out, 'demo', 'site.json'), json(checked.value));
   leadSpecs[id] = bridgeFormsSpec(checked.value.config, checked.value.content);
   cpSync(join(demoDir, 'media'), join(out, 'demo', 'media'), { recursive: true });
+  // The gallery picture for the import screens, and the demo import package (WXR, customizer, manifests) if any.
+  const preview = join(root, 'apps/platform/public/thumbnails', `${id}.jpg`);
+  if (existsSync(preview)) cpSync(preview, join(out, 'preview.jpg'));
+  const packageDir = join(templates, id, 'demo-import');
+  if (existsSync(packageDir)) {
+    cpSync(packageDir, join(out, 'demo-import'), { recursive: true });
+    cpSync(join(templates, id, 'elementor'), join(out, 'elementor'), { recursive: true });
+  }
 
   // The fixtures are rendered with a domain, so canonical, hreflang and og:image links are checked too. One
   // developer and one agent design are also rendered with Arabic-Indic digits.

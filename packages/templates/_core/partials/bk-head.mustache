@@ -1,0 +1,8 @@
+<div class="bk-head">
+  <div class="bk-head__text">
+    {{#data.eyebrow}}<p class="eyebrow" data-reveal>{{data.eyebrow}}</p>{{/data.eyebrow}}
+    {{#data.title}}<h2 data-reveal>{{data.title}}</h2>{{/data.title}}
+    {{#data.intro}}<p class="lead" data-reveal>{{data.intro}}</p>{{/data.intro}}
+  </div>
+  {{#data.cta}}<a class="btn bk-head__cta" href="{{href}}">{{label}} <svg class="icon icon--flip" aria-hidden="true"><use href="#i-arrow"></use></svg></a>{{/data.cta}}
+</div>

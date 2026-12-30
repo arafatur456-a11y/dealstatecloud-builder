@@ -1,0 +1,506 @@
+[
+  {
+    "file": "media/logo-light.svg",
+    "type": "image/svg+xml",
+    "filesize": 638,
+    "width": 250,
+    "height": 64
+  },
+  {
+    "file": "media/logo-dark.svg",
+    "type": "image/svg+xml",
+    "filesize": 638,
+    "width": 250,
+    "height": 64
+  },
+  {
+    "file": "media/favicon.svg",
+    "type": "image/svg+xml",
+    "filesize": 523,
+    "width": 64,
+    "height": 64
+  },
+  {
+    "file": "media/og.jpg",
+    "type": "image/jpeg",
+    "filesize": 66490,
+    "width": 1200,
+    "height": 630,
+    "alt": {
+      "en": "Glass-walled living room with a green chair above a hazy city",
+      "ar": "صالة بجدران زجاجية وكرسي أخضر تطل على مدينة ضبابية"
+    },
+    "credit": {
+      "photographer": "alice kang",
+      "source": "Unsplash",
+      "id": "Bc_uN5PeErA"
+    }
+  },
+  {
+    "file": "media/hero.jpg",
+    "type": "image/jpeg",
+    "filesize": 174548,
+    "width": 1920,
+    "height": 1200,
+    "alt": {
+      "en": "Glass-walled living room with a green chair above a hazy city",
+      "ar": "صالة بجدران زجاجية وكرسي أخضر تطل على مدينة ضبابية"
+    },
+    "credit": {
+      "photographer": "alice kang",
+      "source": "Unsplash",
+      "id": "Bc_uN5PeErA"
+    }
+  },
+  {
+    "file": "media/split.jpg",
+    "type": "image/jpeg",
+    "filesize": 109865,
+    "width": 1920,
+    "height": 1200,
+    "alt": {
+      "en": "Round dining table and pale chairs beside a sunny balcony",
+      "ar": "طاولة طعام دائرية وكراسٍ فاتحة بجوار شرفة مشمسة"
+    },
+    "credit": {
+      "photographer": "Franco Debartolo",
+      "source": "Unsplash",
+      "id": "8ytgY7410-k"
+    }
+  },
+  {
+    "file": "media/riyadh-air.jpg",
+    "type": "image/jpeg",
+    "filesize": 145925,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Riyadh towers above low neighbourhoods",
+      "ar": "أبراج الرياض فوق أحياء منخفضة"
+    },
+    "credit": {
+      "photographer": "Oualid Lakhrouti",
+      "source": "Unsplash",
+      "id": "NCD37SPA2wk"
+    }
+  },
+  {
+    "file": "media/house-green.jpg",
+    "type": "image/jpeg",
+    "filesize": 79800,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Street house with hanging plants on its terrace",
+      "ar": "منزل على الشارع بنباتات متدلية من شرفته"
+    },
+    "credit": {
+      "photographer": "nad Assa",
+      "source": "Unsplash",
+      "id": "Va9wnpmSFmw"
+    }
+  },
+  {
+    "file": "media/palms-street.jpg",
+    "type": "image/jpeg",
+    "filesize": 146886,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Palms along a Riyadh street after rain",
+      "ar": "نخيل على شارع في الرياض بعد المطر"
+    },
+    "credit": {
+      "photographer": "Ameer Albahouth",
+      "source": "Unsplash",
+      "id": "AWsV20qAAtU"
+    }
+  },
+  {
+    "file": "media/jeddah-shore.jpg",
+    "type": "image/jpeg",
+    "filesize": 143421,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Jeddah waterfront seen across the sea",
+      "ar": "واجهة جدة البحرية من جهة البحر"
+    },
+    "credit": {
+      "photographer": "Suhrid",
+      "source": "Unsplash",
+      "id": "Zfk19D5hmGc"
+    }
+  },
+  {
+    "file": "media/riyadh-tower.jpg",
+    "type": "image/jpeg",
+    "filesize": 108285,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Riyadh water tower between palms",
+      "ar": "برج مياه الرياض بين النخيل"
+    },
+    "credit": {
+      "photographer": "Ayman Akil",
+      "source": "Unsplash",
+      "id": "Ek5MReMr-Mk"
+    }
+  },
+  {
+    "file": "media/villa-screen.jpg",
+    "type": "image/jpeg",
+    "filesize": 103246,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "House with a carved timber upper floor",
+      "ar": "منزل بدور علوي من الخشب المشغول"
+    },
+    "credit": {
+      "photographer": "Alef Morais",
+      "source": "Unsplash",
+      "id": "emnfe1YR6io"
+    }
+  },
+  {
+    "file": "media/team-1.jpg",
+    "type": "image/jpeg",
+    "filesize": 68525,
+    "width": 800,
+    "height": 1000,
+    "alt": {
+      "en": "Portrait of a man in a grey suit beside bamboo",
+      "ar": "صورة رجل ببدلة رمادية بجوار نبات الخيزران"
+    },
+    "credit": {
+      "photographer": "Md Ishak Rahman",
+      "source": "Unsplash",
+      "id": "gsxSEDbyzsE"
+    }
+  },
+  {
+    "file": "media/team-2.jpg",
+    "type": "image/jpeg",
+    "filesize": 68971,
+    "width": 800,
+    "height": 1000,
+    "alt": {
+      "en": "Portrait of a woman in glasses and a dark blazer",
+      "ar": "صورة امرأة بنظارة وسترة داكنة"
+    },
+    "credit": {
+      "photographer": "Md Ishak Rahman",
+      "source": "Unsplash",
+      "id": "niyAwrzx8jc"
+    }
+  },
+  {
+    "file": "media/team-3.jpg",
+    "type": "image/jpeg",
+    "filesize": 42213,
+    "width": 800,
+    "height": 1000,
+    "alt": {
+      "en": "Portrait of a man in a black shirt",
+      "ar": "صورة رجل بقميص أسود"
+    },
+    "credit": {
+      "photographer": "Vincenzo De Simone",
+      "source": "Unsplash",
+      "id": "BjnXKceifJA"
+    }
+  },
+  {
+    "file": "media/team-4.jpg",
+    "type": "image/jpeg",
+    "filesize": 70258,
+    "width": 800,
+    "height": 1000,
+    "alt": {
+      "en": "Portrait of a woman in a beige hijab among trees",
+      "ar": "صورة امرأة بحجاب بيج بين الأشجار"
+    },
+    "credit": {
+      "photographer": "Rizky Motion",
+      "source": "Unsplash",
+      "id": "R8If-1Wxl3w"
+    }
+  },
+  {
+    "file": "media/terrace.jpg",
+    "type": "image/jpeg",
+    "filesize": 161142,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Garden terrace with a dining table and steps",
+      "ar": "جلسة حديقة بطاولة طعام ودرج"
+    },
+    "credit": {
+      "photographer": "Tile Merchant Ireland",
+      "source": "Unsplash",
+      "id": "yP02OVtq-Ig"
+    }
+  },
+  {
+    "file": "media/villa-timber.jpg",
+    "type": "image/jpeg",
+    "filesize": 98514,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Timber and stone villa behind palms",
+      "ar": "فيلا من الخشب والحجر خلف النخيل"
+    },
+    "credit": {
+      "photographer": "Alef Morais",
+      "source": "Unsplash",
+      "id": "hPu2n_SfV7Q"
+    }
+  },
+  {
+    "file": "media/office-garden.jpg",
+    "type": "image/jpeg",
+    "filesize": 124815,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Office lounge with a planted wall",
+      "ar": "صالة مكتب بجدار مزروع"
+    },
+    "credit": {
+      "photographer": "Hammer Group",
+      "source": "Unsplash",
+      "id": "_ruJH-BVPbo"
+    }
+  },
+  {
+    "file": "media/meeting.jpg",
+    "type": "image/jpeg",
+    "filesize": 49676,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Three people talking at a table by a window",
+      "ar": "ثلاثة أشخاص يتحدثون حول طاولة بجوار نافذة"
+    },
+    "credit": {
+      "photographer": "Vitaly Gariev",
+      "source": "Unsplash",
+      "id": "CjP2TAGUlGY"
+    }
+  },
+  {
+    "file": "media/studio.jpg",
+    "type": "image/jpeg",
+    "filesize": 94127,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Glass meeting room in a concrete office",
+      "ar": "غرفة اجتماعات زجاجية في مكتب خرساني"
+    },
+    "credit": {
+      "photographer": "Hammer Group",
+      "source": "Unsplash",
+      "id": "fxIcYymZHJg"
+    }
+  },
+  {
+    "file": "media/living-view.jpg",
+    "type": "image/jpeg",
+    "filesize": 108315,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Living room with a leather sofa and a valley view",
+      "ar": "صالة بأريكة جلدية وإطلالة على الوادي"
+    },
+    "credit": {
+      "photographer": "Neon Wang",
+      "source": "Unsplash",
+      "id": "2DVdZhvwnuM"
+    }
+  },
+  {
+    "file": "media/dining-long.jpg",
+    "type": "image/jpeg",
+    "filesize": 96790,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "White kitchen with a long table and cane chairs",
+      "ar": "مطبخ أبيض بطاولة طويلة وكراسي خيزران"
+    },
+    "credit": {
+      "photographer": "Paintit.ai Interior Design",
+      "source": "Unsplash",
+      "id": "DqGYRl0LVQc"
+    }
+  },
+  {
+    "file": "media/bedroom-warm.jpg",
+    "type": "image/jpeg",
+    "filesize": 64289,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Warm bedroom with patterned cushions",
+      "ar": "غرفة نوم دافئة بوسائد منقوشة"
+    },
+    "credit": {
+      "photographer": "Rohit Thakur",
+      "source": "Unsplash",
+      "id": "OZZOEgwxyfQ"
+    }
+  },
+  {
+    "file": "media/plans/villa.svg",
+    "type": "image/svg+xml",
+    "filesize": 902,
+    "width": 1200,
+    "height": 900
+  },
+  {
+    "file": "media/living-family.jpg",
+    "type": "image/jpeg",
+    "filesize": 84246,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Family room open to a cream kitchen",
+      "ar": "غرفة عائلية مفتوحة على مطبخ كريمي"
+    },
+    "credit": {
+      "photographer": "Clay Banks",
+      "source": "Unsplash",
+      "id": "p_9w69xML7o"
+    }
+  },
+  {
+    "file": "media/kitchen-oak.jpg",
+    "type": "image/jpeg",
+    "filesize": 82535,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Kitchen corner with oak shelves and pampas grass",
+      "ar": "ركن مطبخ برفوف بلوط ونبات البامبا"
+    },
+    "credit": {
+      "photographer": "Dmitriy Tyukov",
+      "source": "Unsplash",
+      "id": "vOKpwgfQLmU"
+    }
+  },
+  {
+    "file": "media/bedroom-plant.jpg",
+    "type": "image/jpeg",
+    "filesize": 72455,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Low bed, round mirror and a tall plant",
+      "ar": "سرير منخفض ومرآة دائرية ونبتة طويلة"
+    },
+    "credit": {
+      "photographer": "Thufeil M",
+      "source": "Unsplash",
+      "id": "OihXclRy8n0"
+    }
+  },
+  {
+    "file": "media/villa-palms.jpg",
+    "type": "image/jpeg",
+    "filesize": 110458,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Villa corner, lawn and a row of palms",
+      "ar": "زاوية فيلا ومسطح أخضر وصف من النخيل"
+    },
+    "credit": {
+      "photographer": "Alef Morais",
+      "source": "Unsplash",
+      "id": "BnRBFRv2WZA"
+    }
+  },
+  {
+    "file": "media/bedroom-cream.jpg",
+    "type": "image/jpeg",
+    "filesize": 71576,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Cream bedroom with an armchair",
+      "ar": "غرفة نوم كريمية بمقعد مريح"
+    },
+    "credit": {
+      "photographer": "Collov Home Design",
+      "source": "Unsplash",
+      "id": "n9CzpBTNElo"
+    }
+  },
+  {
+    "file": "media/plans/townhouse.svg",
+    "type": "image/svg+xml",
+    "filesize": 854,
+    "width": 1200,
+    "height": 900
+  },
+  {
+    "file": "media/block-brick.jpg",
+    "type": "image/jpeg",
+    "filesize": 149567,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Brick apartment building with rounded balconies",
+      "ar": "مبنى شقق من الطوب بشرفات مستديرة"
+    },
+    "credit": {
+      "photographer": "Anders Holm-Jensen",
+      "source": "Unsplash",
+      "id": "urYCLa2G4Lg"
+    }
+  },
+  {
+    "file": "media/plans/3br.svg",
+    "type": "image/svg+xml",
+    "filesize": 902,
+    "width": 1200,
+    "height": 900
+  },
+  {
+    "file": "media/cabin.jpg",
+    "type": "image/jpeg",
+    "filesize": 194579,
+    "width": 1280,
+    "height": 853,
+    "alt": {
+      "en": "Timber house in a green garden",
+      "ar": "منزل خشبي وسط حديقة خضراء"
+    },
+    "credit": {
+      "photographer": "Se. Tsuchiya",
+      "source": "Unsplash",
+      "id": "h2gurxojhL0"
+    }
+  },
+  {
+    "file": "media/plans/2br.svg",
+    "type": "image/svg+xml",
+    "filesize": 861,
+    "width": 1200,
+    "height": 900
+  },
+  {
+    "file": "media/plans/1br.svg",
+    "type": "image/svg+xml",
+    "filesize": 643,
+    "width": 1200,
+    "height": 900
+  }
+]

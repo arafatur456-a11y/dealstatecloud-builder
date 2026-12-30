@@ -6,9 +6,9 @@ import { listTemplates, starterBundle } from '../lib/templates';
 describe('starter sites', () => {
   const templates = listTemplates();
 
-  it('offers five developer and seven agent designs', () => {
+  it('offers seven developer and eleven agent designs', () => {
     expect(templates.filter((t) => t.category === 'developer')).toHaveLength(7);
-    expect(templates.filter((t) => t.category === 'agent')).toHaveLength(7);
+    expect(templates.filter((t) => t.category === 'agent')).toHaveLength(11);
   });
 
   it.each(templates.map((t) => [t.id, t.category] as const))('%s builds a valid starter', (id, category) => {

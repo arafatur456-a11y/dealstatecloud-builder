@@ -1,0 +1,15 @@
+<header class="site-header bk-over" data-header>
+  <div class="bk-top"><div class="container bk-top__inner"><span>{{site.tagline}}</span><div class="bk-top__end">{{#site.hasSocial}}<ul class="social">{{#site.social}}<li><a href="{{url}}" target="_blank" rel="noopener" aria-label="{{label}}"><svg class="icon" aria-hidden="true"><use href="#i-{{network}}"></use></svg></a></li>{{/site.social}}</ul>{{/site.hasSocial}}<a href="{{site.contact.phoneHref}}"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg><bdi class="num">{{site.contact.phoneDisplay}}</bdi></a>
+      {{> bk-currency}}
+      {{> bk-lang}}
+</div></div></div>
+  <div class="bk-bar">
+    <div class="container bk-bar__inner">
+      {{> bk-brand}}
+      {{> bk-nav}}
+      
+      {{> bk-cta}}
+      {{> bk-toggle}}
+    </div>
+  </div>
+</header>

@@ -1,0 +1,351 @@
+{
+  "version": "0.4",
+  "title": "Amber Pro - about",
+  "type": "page",
+  "page_settings": [],
+  "content": [
+    {
+      "id": "095e2ca",
+      "elType": "section",
+      "isInner": false,
+      "settings": {
+        "layout": "full_width",
+        "gap": "no"
+      },
+      "elements": [
+        {
+          "id": "ca1f6d4",
+          "elType": "column",
+          "isInner": false,
+          "settings": {
+            "_column_size": 100
+          },
+          "elements": [
+            {
+              "id": "72ac35d",
+              "elType": "widget",
+              "widgetType": "dsb-page-hero",
+              "settings": {
+                "eyebrow__en": "About",
+                "eyebrow__ar": "من نحن",
+                "title__en": "We know the street before the price",
+                "title__ar": "نعرف الشارع قبل السعر",
+                "intro__en": "",
+                "intro__ar": "",
+                "image": {
+                  "id": "",
+                  "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-amber-pro/demo/media/riyadh.jpg"
+                },
+                "dsb_uid": "about-hero",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "6c18d23",
+              "elType": "widget",
+              "widgetType": "dsb-about-split",
+              "settings": {
+                "eyebrow__en": "Our story",
+                "eyebrow__ar": "قصتنا",
+                "title__en": "Valuers who learned to sell",
+                "title__ar": "مقيّمون تعلموا البيع",
+                "body__en": "Our founders spent ten years valuing homes for banks. Owners kept asking them to handle the sale as well, so in 2016 they did.\n\nValuation is still where we begin. It keeps the price honest and the viewings short.",
+                "body__ar": "أمضى مؤسسونا عشر سنوات في تقييم المنازل للبنوك، وكان الملاك يطلبون منهم إتمام البيع أيضاً، ففعلوا في 2016.\n\nوما زلنا نبدأ بالتقييم، فهو يبقي السعر صادقاً والمعاينات قصيرة.",
+                "image": {
+                  "id": "",
+                  "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-amber-pro/demo/media/viewing.jpg"
+                },
+                "points": [
+                  {
+                    "_id": "125bdbc",
+                    "text__en": "Agents who live in the districts they serve",
+                    "text__ar": "وكلاء يسكنون الأحياء التي يخدمونها"
+                  },
+                  {
+                    "_id": "99645a6",
+                    "text__en": "Every price explained in writing",
+                    "text__ar": "كل سعر مشروح كتابةً"
+                  }
+                ],
+                "cta__label__en": "Meet the agents",
+                "cta__label__ar": "تعرّف على الوكلاء",
+                "cta__href": "/agents",
+                "imageSide": "end",
+                "dsb_uid": "story",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "d5c1b0e",
+              "elType": "widget",
+              "widgetType": "dsb-ap-experts",
+              "settings": {
+                "badge__en": "Trusted by 1,500+ clients",
+                "badge__ar": "موثوقون لدى أكثر من 1,500 عميل",
+                "title__en": "Find out what your home",
+                "title__ar": "اعرف كم",
+                "highlight__en": "is worth today",
+                "highlight__ar": "يساوي منزلك اليوم",
+                "text__en": "A valuer who works in your district visits, measures and compares. You get a figure in writing and the reasons behind it.",
+                "text__ar": "يزورك مقيّم يعمل في حيك، فيقيس ويقارن، ثم تحصل على رقم مكتوب مع أسبابه.",
+                "cta__label__en": "Request a valuation",
+                "cta__label__ar": "اطلب تقييماً",
+                "cta__href": "/sell#valuation",
+                "photo": {
+                  "id": "",
+                  "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-amber-pro/demo/media/expert.jpg"
+                },
+                "photoAlt__en": "Portrait of a smiling man in a dark suit with folded arms",
+                "photoAlt__ar": "صورة رجل مبتسم ببدلة داكنة وذراعين متشابكتين",
+                "items": [
+                  {
+                    "_id": "02a9904",
+                    "value": 20,
+                    "suffix": "+",
+                    "label__en": "years of experience",
+                    "label__ar": "عاماً من الخبرة"
+                  },
+                  {
+                    "_id": "ccca8ca",
+                    "value": 100,
+                    "suffix": "+",
+                    "label__en": "homes on the market",
+                    "label__ar": "منزل معروض"
+                  },
+                  {
+                    "_id": "c1e8633",
+                    "value": 15,
+                    "suffix": "+",
+                    "label__en": "districts covered",
+                    "label__ar": "حياً نغطيه"
+                  },
+                  {
+                    "_id": "543c212",
+                    "value": 750,
+                    "suffix": "+",
+                    "label__en": "valuations a year",
+                    "label__ar": "تقييم في السنة"
+                  }
+                ],
+                "dsb_uid": "experts",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "ed9238b",
+              "elType": "widget",
+              "widgetType": "dsb-feature-cards",
+              "settings": {
+                "eyebrow__en": "",
+                "eyebrow__ar": "",
+                "title__en": "Local experts for every step",
+                "title__ar": "خبراء محليون لكل خطوة",
+                "intro__en": "",
+                "intro__ar": "",
+                "layout": "cards",
+                "columns": "four",
+                "cta__label__en": "Talk to an expert",
+                "cta__label__ar": "تحدث إلى خبير",
+                "cta__href": "/contact",
+                "items": [
+                  {
+                    "_id": "02a9904",
+                    "icon": "home",
+                    "title__en": "Buy a home",
+                    "title__ar": "شراء منزل",
+                    "text__en": "A shortlist of homes that fit, not a long one.",
+                    "text__ar": "قائمة قصيرة بمنازل مناسبة.",
+                    "link__label__en": "See homes",
+                    "link__label__ar": "شاهد المنازل",
+                    "link__href": "/properties?purpose=sale"
+                  },
+                  {
+                    "_id": "ccca8ca",
+                    "icon": "money",
+                    "title__en": "Sell a home",
+                    "title__ar": "بيع منزل",
+                    "text__en": "Priced from real sales and shown properly.",
+                    "text__ar": "سعر من صفقات فعلية وعرض يليق به.",
+                    "link__label__en": "Start here",
+                    "link__label__ar": "ابدأ هنا",
+                    "link__href": "/sell"
+                  },
+                  {
+                    "_id": "c1e8633",
+                    "icon": "key",
+                    "title__en": "Rent a home",
+                    "title__ar": "استئجار منزل",
+                    "text__en": "Yearly leases through Ejar, without surprises.",
+                    "text__ar": "عقود سنوية عبر إيجار دون مفاجآت.",
+                    "link__label__en": "See rentals",
+                    "link__label__ar": "شاهد الإيجارات",
+                    "link__href": "/properties?purpose=rent"
+                  },
+                  {
+                    "_id": "543c212",
+                    "icon": "calculator",
+                    "title__en": "Valuation",
+                    "title__ar": "التقييم",
+                    "text__en": "A written figure within two working days.",
+                    "text__ar": "رقم مكتوب خلال يومي عمل.",
+                    "link__label__en": "Request one",
+                    "link__label__ar": "اطلب تقييماً",
+                    "link__href": "/sell#valuation"
+                  },
+                  {
+                    "_id": "1e22ca8",
+                    "icon": "store",
+                    "title__en": "Shops and offices",
+                    "title__ar": "محلات ومكاتب",
+                    "text__en": "Space for work, with the permits checked.",
+                    "text__ar": "مساحات عمل مع التحقق من التراخيص.",
+                    "link__label__en": "See spaces",
+                    "link__label__ar": "شاهد المساحات",
+                    "link__href": "/properties?type=shop"
+                  },
+                  {
+                    "_id": "1f130b5",
+                    "icon": "building",
+                    "title__en": "New projects",
+                    "title__ar": "مشاريع جديدة",
+                    "text__en": "Off-plan homes from builders we have visited.",
+                    "text__ar": "وحدات على الخارطة من مطورين زرنا مواقعهم.",
+                    "link__label__en": "See projects",
+                    "link__label__ar": "شاهد المشاريع",
+                    "link__href": "/projects"
+                  },
+                  {
+                    "_id": "696f6a8",
+                    "icon": "people",
+                    "title__en": "Property care",
+                    "title__ar": "إدارة الأملاك",
+                    "text__en": "Tenants, repairs and rent, looked after.",
+                    "text__ar": "نعتني بالمستأجرين والصيانة والتحصيل.",
+                    "link__label__en": "Ask us",
+                    "link__label__ar": "اسألنا",
+                    "link__href": "/contact"
+                  },
+                  {
+                    "_id": "9c1f082",
+                    "icon": "document",
+                    "title__en": "Contracts",
+                    "title__ar": "العقود",
+                    "text__en": "Deeds and contracts read before you sign.",
+                    "text__ar": "نراجع الصكوك والعقود قبل توقيعك.",
+                    "link__label__en": "Ask us",
+                    "link__label__ar": "اسألنا",
+                    "link__href": "/contact"
+                  }
+                ],
+                "dsb_uid": "services",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "1d0aae8",
+              "elType": "widget",
+              "widgetType": "dsb-cta-banner",
+              "settings": {
+                "title__en": "Know what your home is worth today",
+                "title__ar": "اعرف كم يساوي منزلك اليوم",
+                "text__en": "Free, in writing, and yours to keep.",
+                "text__ar": "مجاناً وكتابةً، ويبقى لك.",
+                "cta__label__en": "Get a valuation",
+                "cta__label__ar": "احصل على تقييم",
+                "cta__href": "/sell#valuation",
+                "secondaryCta__label__en": "",
+                "secondaryCta__label__ar": "",
+                "secondaryCta__href": "",
+                "image": {
+                  "id": "",
+                  "url": "https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/agent-houzez-amber-pro/demo/media/worth.jpg"
+                },
+                "dsb_uid": "worth",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            },
+            {
+              "id": "63e07d4",
+              "elType": "widget",
+              "widgetType": "dsb-broker-footer",
+              "settings": {
+                "text__en": "Local experts in Riyadh, Dammam, Madinah and Abha. We value first and sell second.",
+                "text__ar": "خبراء محليون في الرياض والدمام والمدينة المنورة وأبها. نقيّم أولاً ثم نبيع.",
+                "firstTitle__en": "Properties",
+                "firstTitle__ar": "العقارات",
+                "first": [
+                  {
+                    "_id": "d26f87c",
+                    "link__label__en": "For sale",
+                    "link__label__ar": "للبيع",
+                    "link__href": "/properties?purpose=sale"
+                  },
+                  {
+                    "_id": "9d5d6b9",
+                    "link__label__en": "To rent",
+                    "link__label__ar": "للإيجار",
+                    "link__href": "/properties?purpose=rent"
+                  },
+                  {
+                    "_id": "43c75da",
+                    "link__label__en": "Projects",
+                    "link__label__ar": "المشاريع",
+                    "link__href": "/projects"
+                  },
+                  {
+                    "_id": "8460400",
+                    "link__label__en": "Offices and shops",
+                    "link__label__ar": "مكاتب ومحلات",
+                    "link__href": "/properties?city=Dammam"
+                  }
+                ],
+                "secondTitle__en": "Services",
+                "secondTitle__ar": "الخدمات",
+                "second": [
+                  {
+                    "_id": "d998c67",
+                    "link__label__en": "Home valuation",
+                    "link__label__ar": "تقييم المنازل",
+                    "link__href": "/sell"
+                  },
+                  {
+                    "_id": "dae41ff",
+                    "link__label__en": "Find an agent",
+                    "link__label__ar": "ابحث عن وكيل",
+                    "link__href": "/agents"
+                  },
+                  {
+                    "_id": "b540780",
+                    "link__label__en": "Blog",
+                    "link__label__ar": "المدونة",
+                    "link__href": "/journal"
+                  },
+                  {
+                    "_id": "6a8228b",
+                    "link__label__en": "Contact",
+                    "link__label__ar": "تواصل معنا",
+                    "link__href": "/contact"
+                  }
+                ],
+                "showContact": "yes",
+                "newsTitle__en": "Prices in your district",
+                "newsTitle__ar": "الأسعار في حيك",
+                "newsText__en": "A short monthly email with recent sales.",
+                "newsText__ar": "رسالة شهرية قصيرة بالصفقات الحديثة.",
+                "form": "newsletter",
+                "dsb_uid": "footer",
+                "dsb_enabled": "yes"
+              },
+              "elements": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

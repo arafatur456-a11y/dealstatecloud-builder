@@ -9,7 +9,7 @@ release is signed off at the end.
 | | Check | Where |
 | --- | --- | --- |
 | ✅ | Format, lint, types, unit and integration tests (schema, runtime, renderer, bridge on PHP 7.4 and 8.3, publisher, platform on MariaDB 10.11), `php -l` | `check`, `bridge-php-current` |
-| ✅ | All 14 designs: EN/AR pages at 390 and 1440 px, widgets driven in Chromium | `site-qa` (one run per design) |
+| ✅ | All 18 designs: EN/AR pages at 390 and 1440 px, widgets driven in Chromium | `site-qa` (one run per design) |
 | ✅ | Platform journey: sign-up → wizard → builder (every field) → content (every part) → publish by FTP → Connected ✓ with the mock ERP | `platform-e2e` |
 | ✅ | Platform accessibility: 28 screens (EN and AR), WCAG 2.1 A/AA with axe-core, no violations | `platform-e2e` → `qa-a11y.mjs` |
 | ✅ | Exported site on Apache + PHP 7.4 (cPanel), nginx + PHP-FPM 7.4, OpenLiteSpeed: pages, headers, CSP without violations, nothing private served, lead reaches the ERP | `cross-host` |
@@ -75,8 +75,8 @@ W8's "done when". The same marks: ✅ verified (where), ⏳ needs the live setup
 | | Item | Where |
 | --- | --- | --- |
 | ✅ | Same HTML as the static sites: 1,186 template views, 264 pages and 528 formatted values byte for byte | `wordpress` → `tests/parity.php` |
-| ✅ | Every page type of all 14 designs in EN/AR at phone and desktop width: design applied, runtime started, SEO tags, no PHP warnings, console errors or broken images | `wordpress` → `qa-theme.mjs` |
-| ✅ | Accessibility: axe WCAG 2.1 A/AA, no violations, on every page type of all 14 designs (EN/AR) and the theme's admin screens (EN/AR admin) | `qa-theme.mjs`, `qa-wp-admin.mjs` |
+| ✅ | Every page type of all 18 designs in EN/AR at phone and desktop width: design applied, runtime started, SEO tags, no PHP warnings, console errors or broken images | `wordpress` → `qa-theme.mjs` |
+| ✅ | Accessibility: axe WCAG 2.1 A/AA, no violations, on every page type of all 18 designs (EN/AR) and the theme's admin screens (EN/AR admin) | `qa-theme.mjs`, `qa-wp-admin.mjs` |
 | ✅ | Lighthouse mobile ≥ 90 in all four categories (dev-skyline, agent-noir; EN/AR) | `wordpress` (PHP 8.3) |
 | ✅ | PHP 8.0, 8.1, 8.2 and 8.3: `php -l`, parity, lead checks and every browser test | `wordpress` matrix |
 | ✅ | Content round trip of every demo; ERP records equal to the platform's; units and leads reach the mock ERP through the plugin contract | `wordpress` |
@@ -93,7 +93,7 @@ W8's "done when". The same marks: ✅ verified (where), ⏳ needs the live setup
 | ✅ | PHPCS (WordPress security, database, i18n; PHP 8.0+ compatibility): 0 errors, 0 warnings (`theme-standards`) |
 | ✅ | Every entry point reviewed: lead REST route (public, rate-limited), importer AJAX, demo removal, site pages, editors, profile fields, Elementor language, Customizer, redirects |
 | ✅ | No ERP key or password stored by the theme |
-| ✅ | Accepted on purpose, written down: own content types, taxonomies and roles (not for the WordPress.org directory); `ini_set( 'serialize_precision' )` around one `json_encode`; the reference to unsplash.com in Copper's photo credits (its demo photos are under the Unsplash License, declared in `readme.txt`); the ZIP's folder (`dealstate-theme`) differs from the text domain (`dealstate`) |
+| ✅ | Accepted on purpose, written down: own content types, taxonomies and roles (not for the WordPress.org directory); `ini_set( 'serialize_precision' )` around one `json_encode`; the reference to unsplash.com in the demo photo credits (those photos are under the Unsplash License, declared in `readme.txt`); `content.xml` and `customizer.dat` of the One Click Demo Import packages, only in `dist/designs/*/demo-import/` (approved by the project owner, 2026-12-30); the ZIP's folder (`dealstate-theme`) differs from the text domain (`dealstate`) |
 
 ## T3. Package
 
@@ -102,7 +102,7 @@ W8's "done when". The same marks: ✅ verified (where), ⏳ needs the live setup
 | ✅ | Version 1.0.0 in `style.css`, `functions.php` and `readme.txt`; changelog |
 | ✅ | Licence GPLv2 or later with copyright notice; credits: mustache.php (MIT), 15 fonts (OFL 1.1, via Fontsource), demo art original |
 | ✅ | `screenshot.jpg` 1200 × 900 |
-| ✅ | ZIP: `npm run build:theme -- --zip`, about 8.1 MB (Copper's demo photos are about 4.8 MB of it), nothing downloaded at run time |
+| ✅ | ZIP: `npm run build:theme -- --zip`, about 30 MB (nearly all of it demo photos), nothing downloaded at run time |
 
 ## T4. Live (needs the real plugin, the ERP and the client's hosting)
 
