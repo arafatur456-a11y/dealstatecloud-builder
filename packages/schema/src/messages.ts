@@ -69,6 +69,11 @@ const catalog: Record<string, (p: Params) => LocalizedText> = {
       'Use a lowercase English letter followed by letters, digits or "-".',
       'ابدأ بحرف إنجليزي صغير ثم أحرف أو أرقام أو "-".',
     ),
+  'dsb.className': () =>
+    t(
+      'Use English letters, digits, "-" and "_", with one space between classes.',
+      'استخدم أحرفاً إنجليزية وأرقاماً و"-" و"_"، مع مسافة واحدة بين الأسماء.',
+    ),
   'dsb.duplicate': (p) => t(`"${p.value}" is used more than once.`, `القيمة "${p.value}" مكررة.`),
   'dsb.defaultLanguageNotEnabled': () =>
     t('The default language must be one of the enabled languages.', 'يجب أن تكون اللغة الافتراضية من اللغات المفعّلة.'),

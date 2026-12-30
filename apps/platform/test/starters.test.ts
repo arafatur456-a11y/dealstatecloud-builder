@@ -35,4 +35,19 @@ describe('starter sites', () => {
     expect(text).not.toMatch(/\p{L}منازل التجربة|منازل التجربة\p{L}/u);
     if (id === 'agent-atelier') expect(text).toContain('على مدار الساعة');
   });
+
+  it.each(templates.map((t) => [t.id, t.category] as const))('%s fits a long company name', (id, category) => {
+    const input = onboardingSchema.parse({
+      category,
+      templateId: id,
+      nameEn: 'Al Rajhi & Partners Real Estate Developments',
+      nameAr: 'شركة الراجحي وشركاه للتطوير والاستثمار العقاري',
+      phone: '0500000001',
+      email: 'owner@test.example',
+      fal: category === 'agent' ? '1200000001' : undefined,
+    });
+    const built = buildStarterSite(input, 'site-test');
+    if (!built.ok) throw new Error(JSON.stringify(built.problems, null, 2));
+    expect(built.site.config.seo.title.en).toMatch(/^Al Rajhi & Partners.*[\p{L}\p{N}.]$/u);
+  });
 });

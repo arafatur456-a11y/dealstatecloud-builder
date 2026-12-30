@@ -83,6 +83,18 @@ export const siteMedia = mysqlTable(
   (table) => [primaryKey({ columns: [table.siteId, table.path] })],
 );
 
+/** A site's config as it was in another design, so that switching designs can be undone (lib/template-switch.ts). */
+export const siteDesigns = mysqlTable(
+  'site_designs',
+  {
+    siteId: varchar('site_id', { length: 24 }).notNull(),
+    templateId: varchar('template_id', { length: 64 }).notNull(),
+    config: jsonText<unknown>()('config').notNull(),
+    updatedAt: datetime('updated_at', { fsp: 3 }).notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.siteId, table.templateId] })],
+);
+
 /** connected: the bridge answers and the ERP has connected it; the others say what is wrong. */
 export type ConnectionState = 'connected' | 'not-connected' | 'unreachable' | 'no-bridge' | 'no-erp' | 'exposed';
 

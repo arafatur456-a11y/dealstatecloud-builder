@@ -18,6 +18,7 @@ const appDir = join(import.meta.dirname, '..');
 const migrationsDir = join(appDir, 'migrations');
 const schemaSql = readFileSync(join(appDir, 'schema.sql'), 'utf8');
 const tables = [
+  'site_designs',
   'publish_jobs',
   'site_deploy',
   'erp_outbox',
@@ -87,7 +88,11 @@ describe('schema.sql and the migrations', () => {
     await b.pool.query('ALTER TABLE sites ADD COLUMN erp_state VARCHAR(16) NULL AFTER revision');
     await b.pool.query(statements(schemaSql).find((s) => s.includes('TABLE IF NOT EXISTS schema_migrations'))!);
     await b.pool.query("INSERT INTO schema_migrations (name) VALUES ('0001_init.sql'), ('0002_builder.sql')");
-    expect(await migrate(b.pool, migrationsDir)).toEqual(['0003_erp_sync.sql', '0004_publish.sql']);
+    expect(await migrate(b.pool, migrationsDir)).toEqual([
+      '0003_erp_sync.sql',
+      '0004_publish.sql',
+      '0005_template_backup.sql',
+    ]);
     expect(await shape(b.pool)).toEqual(await shape(a.pool));
   });
 

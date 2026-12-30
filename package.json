@@ -27,6 +27,7 @@
     "platform": "npm run dev -w @dsb/platform",
     "qa:platform": "node scripts/qa-platform.mjs",
     "qa:builder": "node scripts/qa-builder.mjs",
+    "qa:visual-builder": "node scripts/qa-visual-builder.mjs",
     "qa:content": "node scripts/qa-content.mjs",
     "qa:publish": "node scripts/qa-publish.mjs",
     "build:theme": "npm run build:theme -w @dsb/publisher --",

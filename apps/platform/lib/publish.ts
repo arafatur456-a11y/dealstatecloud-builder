@@ -35,8 +35,8 @@ import {
   type SftpSettings,
   type VercelSettings,
 } from '@dsb/publisher';
-import { loadTemplate } from '@dsb/renderer';
 import { originSchema, type Problem, type SiteConfig } from '@dsb/schema';
+import { siteTemplate } from './builder';
 import { decryptSecret, encryptSecret, randomId } from './crypto';
 import type { Db } from './db/index';
 import {
@@ -421,7 +421,7 @@ export async function exportSite(
   const media = await siteMediaFiles(db, site.id);
   const result = await buildExport({
     bundle: { config: withDomain(site.config, options.domain), content: site.content },
-    template: loadTemplate(site.templateId),
+    template: siteTemplate(site.templateId),
     mediaRoot: starterMediaRoot(site.templateId),
     readMedia: (ref) => media.get(ref),
     host: options.host,

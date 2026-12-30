@@ -40,7 +40,7 @@ npm run check
 
 `check` runs, in order: `format:check`, `lint`, `typecheck` (`tsc -b`, then the platform), `test` (Vitest, one
 project per package) and `lint:php`. The platform tests need a database they may wipe, by default
-`mysql://dsb:dsb@127.0.0.1:3306/dsb_test`, and the builder and ERP sync tests their own, with `_builder` and `_erp`
+`mysql://dsb:dsb@127.0.0.1:3306/dsb_test`, and the builder and ERP sync tests their own, with `_builder`, `_visual` and `_erp`
 added to its name (set `DSB_TEST_DATABASE_URL` to change all three). Each can also be run on its own, for example `npm test`.
 
 Workspace packages are consumed as TypeScript source (`"exports": "./src/index.ts"`). The only build output is
@@ -102,7 +102,9 @@ encryption key; setup and deployment are in
 [`apps/platform/README.md`](apps/platform/README.md).
 
 With the platform running, `npm run qa:platform` walks a new user from sign-up to a previewed site in Chromium, and
-`npm run qa:builder` opens every section of every page in the builder, edits each field and checks that the live
+`npm run qa:visual-builder` edits a site in each of the 18 designs the way a person does: clicking and typing on the
+page, dragging widgets and sections, look settings, undo and redo, Arabic and phone size (it needs `DATABASE_URL`;
+`--design dev-skyline` runs one). `npm run qa:builder` opens every section of every page in the builder, edits each field and checks that the live
 preview shows the change in English and Arabic, and `npm run qa:content` edits every part of a project and a
 listing and checks each change in the preview and in the mock ERP's property store (start the mock ERP with
 `npm run start -w @dsb/mock-erp`, run the platform with `DSB_ERP_URL=http://127.0.0.1:4180`, and give the script

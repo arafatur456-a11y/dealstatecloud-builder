@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { basename, dirname, join } from 'node:path';
+import type { BuilderBlocks } from './builder-blocks';
 import { templateManifestSchema, type TemplateManifest } from '@dsb/schema';
 
 /**
@@ -19,6 +20,8 @@ export interface LoadedTemplate {
   css: string[];
   /** UI strings: core strings with the design's merged over them */
   strings: Record<'en' | 'ar', Record<string, string>>;
+  /** The visual builder's extra widgets, when loaded with loadBuilderTemplate (builder-blocks.ts). */
+  blocks?: BuilderBlocks;
 }
 
 const require = createRequire(import.meta.url);

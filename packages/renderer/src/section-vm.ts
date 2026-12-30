@@ -1,5 +1,6 @@
 import type { FieldDef, SectionDef, SiteConfig, SiteContent } from '@dsb/schema';
 import { projectVM, propertyVM, type ProjectVM } from './content-vm';
+import type { Marker } from './edit-markers';
 import { formVM } from './forms-vm';
 import { richText } from './html';
 import type { MediaRegistry } from './media';
@@ -35,6 +36,8 @@ export interface SectionContext {
   property?: string | null;
   /** Slug of the agent on an agent profile page */
   agent?: string | null;
+  /** Set for the builder and for sections with look settings: notes on each value which field it came from. */
+  mark?: Marker;
 }
 
 /** Site paths get the page language and a trailing slash; a query or anchor stays after it (/properties/?type=villa). */
@@ -93,23 +96,26 @@ function fieldValue(
   ctx: SectionContext,
   out: Record<string, unknown>,
   path: string,
+  /** The field's place in the section's data: "title", "items.0.title". */
+  at: string,
 ): void {
+  const mark: Marker = ctx.mark ?? ((_, text) => text);
   const lang = ctx.locale.lang;
   const localized = (v: unknown) =>
     v && typeof v === 'object' ? ((v as Record<string, string>)[lang] ?? '') : String(v ?? '');
   switch (field.kind) {
     case 'text':
-      out[key] = field.localized ? localized(value) : String(value ?? '');
+      out[key] = mark(at, field.localized ? localized(value) : String(value ?? ''));
       return;
     case 'richtext':
-      out[key] = richText(field.localized ? localized(value) : String(value ?? ''));
+      out[key] = mark(at, richText(field.localized ? localized(value) : String(value ?? '')));
       return;
     case 'image':
-      out[key] = ctx.media.url(value as string);
+      out[key] = mark(at, ctx.media.url(value as string));
       return;
     case 'images':
       out[key] = ((value as string[] | undefined) ?? []).map((ref, index) => ({
-        src: ctx.media.url(ref),
+        src: mark(`${at}.${index}`, ctx.media.url(ref)),
         index: index + 1,
       }));
       return;
@@ -117,8 +123,8 @@ function fieldValue(
       const link = value as { label: unknown; href: string } | undefined;
       out[key] = link
         ? {
-            label: field.localized ? localized(link.label) : String(link.label),
-            href: linkHref(link.href, ctx),
+            label: mark(`${at}~label`, field.localized ? localized(link.label) : String(link.label)),
+            href: mark(at, linkHref(link.href, ctx)),
             external: /^https:/.test(link.href),
           }
         : null;
@@ -126,7 +132,7 @@ function fieldValue(
     }
     case 'number':
       out[key] = value;
-      out[`${key}Fmt`] = typeof value === 'number' ? ctx.locale.number(value, 2) : '';
+      out[`${key}Fmt`] = typeof value === 'number' ? mark(at, ctx.locale.number(value, 2)) : '';
       return;
     case 'select':
       out[key] = value;
@@ -152,6 +158,7 @@ function fieldValue(
               content: ctx.content,
             },
             ctx.locale,
+            ctx.mark,
           )
         : null;
       return;
@@ -166,7 +173,15 @@ function fieldValue(
         };
         for (const [itemKey, itemField] of Object.entries(field.item)) {
           if (item[itemKey] !== undefined)
-            fieldValue(itemKey, itemField as FieldDef, item[itemKey], ctx, itemOut, `${path}-${index + 1}`);
+            fieldValue(
+              itemKey,
+              itemField as FieldDef,
+              item[itemKey],
+              ctx,
+              itemOut,
+              `${path}-${index + 1}`,
+              `${at}.${index}.${itemKey}`,
+            );
         }
         return itemOut;
       });
@@ -185,7 +200,7 @@ export function sectionVM(
   const merged = { ...def.defaults, ...data };
   const out: Record<string, unknown> = {};
   for (const [key, field] of Object.entries(def.fields)) {
-    if (merged[key] !== undefined) fieldValue(key, field, merged[key], ctx, out, ctx.uid);
+    if (merged[key] !== undefined) fieldValue(key, field, merged[key], ctx, out, ctx.uid, key);
   }
   return out;
 }

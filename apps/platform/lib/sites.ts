@@ -6,7 +6,7 @@ import { validateSite, type Problem, type SiteConfig, type SiteContent } from '@
 import { encryptSecret, randomId } from './crypto';
 import type { Db } from './db/index';
 import { siteMedia, sites } from './db/schema';
-import { faviconSvg, wordmarkSvg } from './logo';
+import { drawnLogos } from './logo';
 import { normalizePhone } from './phone';
 import { templateManifest } from './builder';
 import { assignUnitIds, erpRecords } from './erp-records';
@@ -108,7 +108,7 @@ export function newErpSecret(): string {
  * Replaces the demo brand's name everywhere in the starter text with the customer's. Whole words only:
  * the Arabic demo name "دار …" must not rewrite "مدار" inside another word.
  */
-function rename(value: unknown, pairs: [string, string][]): unknown {
+export function rename(value: unknown, pairs: [string, string][]): unknown {
   const patterns = pairs
     .filter(([from]) => from.trim())
     .map(([from, to]) => {
@@ -123,6 +123,24 @@ function rename(value: unknown, pairs: [string, string][]): unknown {
     return item;
   };
   return walk(value);
+}
+
+/** Characters a page title may have (packages/schema seo). */
+const SEO_TITLE = 70;
+
+/** Page titles a long company name made longer than allowed end after their last whole word that fits. */
+export function fitTitles<T extends { seo?: unknown; pages?: unknown }>(config: T): T {
+  type Seo = { title?: Record<string, string> } | undefined;
+  const pages = Object.values((config.pages ?? {}) as Record<string, { seo?: Seo } | undefined>);
+  for (const seo of [config.seo as Seo, ...pages.map((page) => page?.seo)])
+    for (const [lang, title] of Object.entries(seo?.title ?? {}))
+      if (title.length > SEO_TITLE)
+        seo!.title![lang] = title
+          .slice(0, SEO_TITLE + 1)
+          .replace(/\s+\S*$/, '')
+          .slice(0, SEO_TITLE)
+          .replace(/[\s|·,–—-]+$/, '');
+  return config;
 }
 
 export interface BuiltSite {
@@ -192,35 +210,18 @@ export function buildStarterSite(
       ar: tagline?.ar ? `${input.nameAr} | ${tagline.ar}` : input.nameAr,
     },
   };
+  fitTitles(config);
 
   const checked = validateSite({ config, content }, null, 'draft');
   if (!checked.ok) return { ok: false, problems: checked.problems };
   const logoName = input.defaultLang === 'ar' ? input.nameAr : input.nameEn;
-  const svg = (text: string) => Buffer.from(text, 'utf8');
-  const primary = colors.primary ?? '#C8A24A';
   return {
     ok: true,
     site: {
       config: checked.value.config,
       // Units get their ERP ids now, so the starter's listings can be sent as they are.
       content: assignUnitIds(checked.value.content),
-      media: [
-        {
-          path: 'media/brand/logo-light.svg',
-          mime: 'image/svg+xml',
-          bytes: svg(wordmarkSvg(logoName, colors.text ?? '#F4F1EA', primary)),
-        },
-        {
-          path: 'media/brand/logo-dark.svg',
-          mime: 'image/svg+xml',
-          bytes: svg(wordmarkSvg(logoName, '#111318', primary)),
-        },
-        {
-          path: 'media/brand/favicon.svg',
-          mime: 'image/svg+xml',
-          bytes: svg(faviconSvg(logoName, colors.surface ?? '#0E1116', primary)),
-        },
-      ],
+      media: drawnLogos(logoName, colors),
     },
   };
 }

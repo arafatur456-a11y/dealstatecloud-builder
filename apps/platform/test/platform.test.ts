@@ -141,6 +141,7 @@ describe('with the database', () => {
       '0002_builder.sql',
       '0003_erp_sync.sql',
       '0004_publish.sql',
+      '0005_template_backup.sql',
     ]);
     expect(await migrate(pool, join(import.meta.dirname, '..', 'migrations'))).toEqual([]);
   });

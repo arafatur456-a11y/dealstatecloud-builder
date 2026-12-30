@@ -1,4 +1,5 @@
 import type { LeadForm, SiteContent } from '@dsb/schema';
+import type { Marker } from './edit-markers';
 import type { Locale } from './strings';
 
 /** Where published forms send leads: the PHP bridge on the customer's own host (M3). */
@@ -51,14 +52,16 @@ function optionsFrom(source: string | undefined, ctx: FormContext, locale: Local
   }
 }
 
-export function formVM(key: string, form: LeadForm, ctx: FormContext, locale: Locale) {
+export function formVM(key: string, form: LeadForm, ctx: FormContext, locale: Locale, marker?: Marker) {
   const lang = locale.lang;
-  const fields = form.fields.map((field) => {
+  // The form's own texts are fields of the site, not of the section: "@forms.contact.title".
+  const mark = (path: string, text: string) => (marker ? marker(`@forms.${key}.${path}`, text) : text);
+  const fields = form.fields.map((field, index) => {
     const id = `${ctx.idPrefix}-${field.name}`;
     const base = {
       id,
       name: field.name,
-      label: field.label[lang],
+      label: mark(`fields.${index}.label`, field.label[lang]),
       required: field.required,
       placeholder: field.placeholder?.[lang] ?? '',
     };
@@ -91,7 +94,7 @@ export function formVM(key: string, form: LeadForm, ctx: FormContext, locale: Lo
     fields.push({
       id: `${ctx.idPrefix}-consent`,
       name: 'consent',
-      label: form.consent[lang],
+      label: mark('consent', form.consent[lang]),
       required: true,
       placeholder: '',
       isCheckbox: true,
@@ -106,9 +109,9 @@ export function formVM(key: string, form: LeadForm, ctx: FormContext, locale: Lo
     key,
     endpoint: LEAD_ENDPOINT,
     purpose: form.purpose,
-    title: form.title[lang],
-    intro: form.intro?.[lang] ?? '',
-    submitLabel: form.submitLabel[lang],
+    title: mark('title', form.title[lang]),
+    intro: mark('intro', form.intro?.[lang] ?? ''),
+    submitLabel: mark('submitLabel', form.submitLabel[lang]),
     success: form.success[lang],
     downloadLabel: locale.t('download'),
     download: ctx.download ?? '',

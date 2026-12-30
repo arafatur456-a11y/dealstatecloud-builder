@@ -41,7 +41,7 @@ jobs:
           tools: none
       - run: npm ci
       # The builder tests use a database of their own, next to the one the service creates.
-      - run: mysql -h 127.0.0.1 -uroot -proot -e "CREATE DATABASE dsb_test_builder; CREATE DATABASE dsb_test_erp; CREATE DATABASE dsb_test_publish; CREATE DATABASE dsb_test_schema_a; CREATE DATABASE dsb_test_schema_b; GRANT ALL ON dsb_test_schema_a.* TO 'dsb'@'%'; GRANT ALL ON dsb_test_schema_b.* TO 'dsb'@'%'; GRANT ALL ON dsb_test_builder.* TO 'dsb'@'%'; GRANT ALL ON dsb_test_erp.* TO 'dsb'@'%'; GRANT ALL ON dsb_test_publish.* TO 'dsb'@'%';"
+      - run: mysql -h 127.0.0.1 -uroot -proot -e "CREATE DATABASE dsb_test_builder; CREATE DATABASE dsb_test_visual; CREATE DATABASE dsb_test_erp; CREATE DATABASE dsb_test_publish; CREATE DATABASE dsb_test_schema_a; CREATE DATABASE dsb_test_schema_b; GRANT ALL ON dsb_test_schema_a.* TO 'dsb'@'%'; GRANT ALL ON dsb_test_schema_b.* TO 'dsb'@'%'; GRANT ALL ON dsb_test_builder.* TO 'dsb'@'%'; GRANT ALL ON dsb_test_visual.* TO 'dsb'@'%'; GRANT ALL ON dsb_test_erp.* TO 'dsb'@'%'; GRANT ALL ON dsb_test_publish.* TO 'dsb'@'%';"
       - run: npm run format:check
       - run: npm run lint
       - run: npm run typecheck
@@ -371,6 +371,8 @@ jobs:
       - run: node scripts/qa-platform.mjs --shots qa-shots/platform
       - run: node scripts/qa-a11y.mjs --shots qa-shots/a11y
       - run: node scripts/qa-builder.mjs --shots qa-shots/builder
+      # Clicks, typing on the page, dragging, undo, Arabic and phone size, in every design.
+      - run: node scripts/qa-visual-builder.mjs --shots qa-shots/visual-builder
       - run: node scripts/qa-content.mjs --shots qa-shots/content
       - run: node scripts/qa-publish.mjs --shots qa-shots/publish
       - run: node scripts/qa-templates.mjs --shots qa-shots/templates
