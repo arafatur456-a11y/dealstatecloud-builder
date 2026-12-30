@@ -53,8 +53,14 @@ const DESIGNS = {
   },
   'oe-hero': {
     name: 'Olive',
-    home: { '.oe-split': 1, '.bk-tiles--mosaic .bk-tile': 6, '.bk-agent': 4, '.bk-feature': 6, '.bk-posts li': 4 },
-    forms: ['.bk-newsletter'],
+    home: {
+      '.oe-split': 1,
+      '.bk-tiles--mosaic .bk-tile': 6,
+      '.bk-agent': 4,
+      '.bk-feature': 6,
+      '.bk-posts li:visible': 4,
+    },
+    forms: ['.bk-news'],
     pages: ['about/', 'agents/', 'neighbourhoods/', 'journal/'],
   },
   'sm-hero': {
@@ -66,7 +72,7 @@ const DESIGNS = {
       '.bk-review': 3,
       '.bk-tiles--card .bk-tile': 4,
     },
-    forms: ['.bk-footer'],
+    forms: ['.bk-foot'],
     pages: ['about/', 'agents/'],
   },
   'ap-hero': {
@@ -77,9 +83,9 @@ const DESIGNS = {
       '.ap-kpis > div': 4,
       '.bk-tiles .bk-tile': 5,
       '.bk-agent': 4,
-      '.bk-posts li': 4,
+      '.bk-posts li:visible': 4,
     },
-    forms: ['.bk-footer'],
+    forms: ['.bk-foot'],
     pages: ['about/', 'agents/', 'journal/', 'sell/'],
   },
 };

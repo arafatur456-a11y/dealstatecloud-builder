@@ -30,14 +30,23 @@
   {
     "file": "media/hero.jpg",
     "type": "image/jpeg",
-    "filesize": 92186,
+    "filesize": 156941,
     "width": 1920,
-    "height": 1200
+    "height": 1200,
+    "alt": {
+      "en": "Modern house lit from inside on a rainy evening",
+      "ar": "منزل عصري مضاء من الداخل في مساء ممطر"
+    },
+    "credit": {
+      "photographer": "islam allam",
+      "source": "Unsplash",
+      "id": "ePC_72F8kGU"
+    }
   },
   {
     "file": "media/expert.jpg",
     "type": "image/jpeg",
-    "filesize": 27286,
+    "filesize": 30828,
     "width": 800,
     "height": 1000
   },
@@ -107,9 +116,18 @@
   {
     "file": "media/worth.jpg",
     "type": "image/jpeg",
-    "filesize": 93800,
+    "filesize": 191416,
     "width": 1920,
-    "height": 1200
+    "height": 1200,
+    "alt": {
+      "en": "Single-storey house with a lit porch under a violet sky",
+      "ar": "منزل من دور واحد بمدخل مضاء تحت سماء بنفسجية"
+    },
+    "credit": {
+      "photographer": "Patrick Bohn",
+      "source": "Unsplash",
+      "id": "Ry_dKc5mLuQ"
+    }
   },
   {
     "file": "media/house-dusk.jpg",

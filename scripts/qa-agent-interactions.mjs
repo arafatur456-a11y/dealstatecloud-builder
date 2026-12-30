@@ -77,7 +77,11 @@ await step('listing filters narrow the results, update the count and the URL', a
   assert.equal(await page.locator('[data-empty]').isVisible(), true, 'the empty message shows');
 });
 
+const property = await page.locator('[data-listings] a[href*="/en/properties/"]').first().getAttribute('href');
+
 await step('mortgage calculator recomputes when the inputs change', async () => {
+  // On the listings page, or on each property's own.
+  if (!(await page.locator('[data-mortgage]').count())) await page.goto(base + property, { waitUntil: 'networkidle' });
   const calc = page.locator('[data-mortgage]').first();
   await calc.scrollIntoViewIfNeeded();
   const monthly = calc.locator('[data-out="monthly"]');
@@ -91,8 +95,7 @@ await step('mortgage calculator recomputes when the inputs change', async () => 
 });
 
 await step('property page: the map loads only on request', async () => {
-  const href = await page.locator('[data-listings] a[href*="/en/properties/"]').first().getAttribute('href');
-  await page.goto(base + href, { waitUntil: 'networkidle' });
+  await page.goto(base + property, { waitUntil: 'networkidle' });
   const map = page.locator('[data-map]').first();
   assert.equal(await map.locator('iframe').count(), 0, 'no third-party frame before the click');
   await map.locator('[data-map-load]').click();
