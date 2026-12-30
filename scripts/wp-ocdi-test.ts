@@ -47,6 +47,14 @@ wp(
   'foreach ( get_posts( array( "post_type" => "property", "name" => "ocdi-own-villa", "post_status" => "any" ) ) as $p ) { wp_delete_post( $p->ID, true ); } DealState\\Content\\Store::save_property( array( "slug" => "ocdi-own-villa", "title" => array( "en" => "My own villa", "ar" => "فيلتي" ), "type" => "villa", "price_sar" => 2500000 ) );',
 );
 
+/** The site's own listings: this one, and any that were there before. */
+const own = Number(
+  wp(
+    'eval',
+    'echo count( get_posts( array( "post_type" => "property", "post_status" => "any", "posts_per_page" => -1, "fields" => "ids", "meta_key" => "_dsb_demo", "meta_compare" => "NOT EXISTS" ) ) );',
+  ),
+);
+
 /** What the site holds, by post type, and whether anything still points at the theme's demo files. */
 const state = (design: string) =>
   JSON.parse(
@@ -100,7 +108,7 @@ try {
     const demo = JSON.parse(readFileSync(join(root, 'packages/templates', design, 'demo/site.json'), 'utf8'));
     const units = demo.content.projects.map((p: { units: unknown[] }) => p.units.length);
     const want = {
-      property: demo.content.properties.length + units.reduce((a: number, b: number) => a + b, 0) + 1,
+      property: demo.content.properties.length + units.reduce((a: number, b: number) => a + b, 0) + own,
       dsb_project: units.length,
       dsb_agent: demo.content.agents.length,
       dsb_insight: (demo.content.insights ?? []).length,

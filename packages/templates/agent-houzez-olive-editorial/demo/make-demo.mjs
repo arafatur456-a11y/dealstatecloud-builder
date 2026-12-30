@@ -15,7 +15,6 @@ import {
   peopleOf,
   section,
   siteConfig,
-  to,
 } from '../../scripts/broker-kit.mjs';
 
 const INK = '#1a1d20';
