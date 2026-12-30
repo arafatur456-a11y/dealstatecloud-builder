@@ -16,11 +16,12 @@ const jobs = Number(arg('jobs', '3'));
 if (shots) mkdirSync(shots, { recursive: true });
 
 const templates = new URL('../packages/templates/', import.meta.url);
+const once = !args.includes('--design');
 const designs = readdirSync(templates)
   .filter((id) => !id.startsWith('_') && existsSync(new URL(`${id}/manifest.json`, templates)))
   .map((id) => JSON.parse(readFileSync(new URL(`${id}/manifest.json`, templates), 'utf8')))
   .filter((m) => !args.includes('--design') || arg('design').split(',').includes(m.id));
-if (!designs.length) throw new Error('no such design');
+if (!designs.length && !arg('design', '').includes('once')) throw new Error('no such design');
 
 const problems = [];
 let passed = 0;
@@ -394,6 +395,7 @@ async function run(manifest) {
       (await frame().locator(`[data-dsb-section="${block}"] [data-dsb-item]`).count()) === 2,
       'a button dropped on the heading joins its block',
     );
+    check(!(await page.locator('[data-toast]').count()), 'the message about deleting is gone after other changes');
     await page.locator('[data-back]').click();
     if (await page.locator('[data-inspector]').count()) await page.locator('[data-back]').click();
     const before = await order();
@@ -562,10 +564,135 @@ async function run(manifest) {
   console.log(`${lines.some((l) => l.includes('✗')) ? '✗' : '✓'} ${id}${lines.length ? `\n${lines.join('\n')}` : ''}`);
 }
 
-const queue = [...designs];
+/** Once, not per design: changing the design, the photo search, unsaved work, the panel on a phone, Arabic. */
+async function runOnce() {
+  const name = 'builder';
+  const lines = [];
+  const check = (ok, message) => {
+    if (ok) passed += 1;
+    else {
+      problems.push(`${name}: ${message}`);
+      lines.push(`  ✗ ${message}`);
+    }
+  };
+  const context = await browser.newContext({ storageState, locale: 'en-US', viewport: { width: 1440, height: 900 } });
+  const page = await context.newPage();
+  page.setDefaultTimeout(10_000);
+  page.on('pageerror', (e) => check(false, `page error: ${e.message}`));
+  const shot = async (title) => shots && (await page.screenshot({ path: `${shots}/${name}-${title}.png` }));
+  const saved = () => page.locator('[data-save-state=saved]').waitFor();
+  const shown = () =>
+    page.waitForFunction(
+      () =>
+        document.querySelector('[data-save-state]')?.getAttribute('data-save-state') === 'saved' &&
+        document.querySelector('[data-builder]')?.getAttribute('data-version') ===
+          document.querySelector('[data-preview]')?.getAttribute('data-version'),
+    );
+  try {
+    await page.goto(`${base}/onboarding?template=agent-noir`);
+    await page.getByLabel('Name in English').fill('Layla Once');
+    await page.getByLabel('Name in Arabic').fill('ليلى');
+    await page.getByRole('button', { name: 'Next', exact: true }).click();
+    await page.getByLabel('Mobile number').fill('0551234567');
+    await page.getByRole('button', { name: 'Create my website' }).click();
+    await page.waitForURL('**/sites/*/edit');
+    const siteId = page.url().split('/sites/')[1].split('/')[0];
+    await shown();
+    await page.locator('[data-first-hint] button').click();
+    const frame = () => page.frameLocator('[data-preview-frame]');
+
+    /* unsaved work comes back after the browser was closed */
+    await frame().locator('h1').first().click();
+    const input = page.locator('[data-element-editor] [data-lang=en]').first();
+    await page.route('**/api/sites/*/config', (route) => route.abort());
+    await input.fill('Written while offline');
+    await page.locator('[data-save-state=error]').waitFor();
+    check(true, 'a failed save says so');
+    page.once('dialog', (d) => d.accept());
+    await page.reload();
+    await page.unroute('**/api/sites/*/config');
+    await page.locator('[data-backup]').waitFor();
+    check(!(await page.locator('[data-first-hint]').count()), 'the hint shows on the first visit only');
+    await page.locator('[data-backup] .btn').click();
+    await saved();
+    await shown();
+    check(
+      (await frame().locator('main').textContent()).includes('Written while offline'),
+      'work from before is found and brought back',
+    );
+
+    /* another design and back */
+    await page.locator('[data-design-switcher]').click();
+    const dialog = page.locator('[data-design-dialog]');
+    check((await dialog.locator('[data-design]').count()) === 11, 'an agent chooses among the 11 agent designs');
+    await dialog.locator('[data-design=agent-metro]').click();
+    await shot('1-designs');
+    await Promise.all([page.waitForEvent('load'), dialog.locator('[data-apply-design]').click()]);
+    await shown();
+    check(
+      (await page.locator('[data-design-switcher]').textContent()).includes('Metro'),
+      'the site has the new design',
+    );
+    check((await frame().locator('header').first().innerHTML()).includes('Layla Once'), 'the brand moves along');
+    await shot('2-new-design');
+    await page.locator('[data-design-switcher]').click();
+    await dialog.locator('[data-design=agent-noir]').click();
+    await Promise.all([page.waitForEvent('load'), dialog.locator('[data-apply-design]').click()]);
+    await shown();
+    check(
+      (await frame().locator('main').textContent()).includes('Written while offline'),
+      'returning to the first design brings its pages back',
+    );
+
+    /* photo search: hidden without a key, never a key in the page */
+    const html = await (await page.request.get(`${base}/sites/${siteId}/edit`)).text();
+    check(!/UNSPLASH|client_id/i.test(html), 'nothing about a photo key reaches the browser');
+
+    /* saved on request; publish */
+    await page.locator('[data-panel-toggle]').click();
+    check((await page.locator('[data-panel]').getAttribute('aria-hidden')) === 'true', 'the panel folds away');
+    await page.locator('[data-panel-toggle]').click();
+    await page.locator('[data-publish]').click();
+    await page.waitForURL(`**/sites/${siteId}/publish`);
+    check(true, 'Publish leads to publishing');
+
+    /* the short address */
+    await page.goto(`${base}/builder`);
+    check(/\/sites\/[^/]+\/edit$/.test(page.url()), `/builder opens the last site (${page.url()})`);
+
+    /* the builder itself in Arabic, and on a phone */
+    await context.addCookies([{ name: 'dsb_lang', value: 'ar', url: base }]);
+    await page.goto(`${base}/sites/${siteId}/edit`);
+    await shown();
+    await frame().locator('h1').first().click();
+    check((await page.evaluate(() => document.documentElement.dir)) === 'rtl', 'the builder reads right to left');
+    check((await page.locator('[data-inspector-tab=style]').textContent()).trim() === 'المظهر', 'and speaks Arabic');
+    await page.locator('[data-inspector-tab=style]').click();
+    await page.locator('[data-style-group=space] summary').click();
+    await shot('3-arabic');
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForTimeout(500);
+    const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    check(over <= 1, `the builder fits a phone (${over} px too wide)`);
+    await shot('4-phone');
+  } catch (error) {
+    check(
+      false,
+      `stopped: ${error.message.split('\n').slice(0, 3).join(' ')} ${/qa-visual[^)]*/.exec(error.stack)?.[0]}`,
+    );
+    await shot('error');
+  }
+  await context.close();
+  console.log(`${lines.length ? '✗' : '✓'} ${name}${lines.length ? `\n${lines.join('\n')}` : ''}`);
+}
+
+const queue = [
+  ...designs.map((design) => () => run(design)),
+  ...(once || arg('design').includes('once') ? [runOnce] : []),
+];
 await Promise.all(
   Array.from({ length: jobs }, async () => {
-    for (let next = queue.shift(); next; next = queue.shift()) await run(next);
+    for (let next = queue.shift(); next; next = queue.shift()) await next();
   }),
 );
 await browser.close();

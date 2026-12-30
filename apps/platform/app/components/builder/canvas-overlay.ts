@@ -187,7 +187,9 @@ export class CanvasOverlay {
     const el = this.element(selection) ?? this.section(selection.uid);
     if (!el) return false;
     const rect = el.getBoundingClientRect();
-    if (rect.bottom < 40 || rect.top > this.win.innerHeight - 40)
+    // Enough of it below the design's own header, which may stay at the top.
+    const seen = Math.min(rect.bottom, this.win.innerHeight) - Math.max(rect.top, 90);
+    if (seen < Math.min(rect.height, 120))
       this.win.scrollTo({ top: rect.top + this.win.scrollY - 90, behavior: 'smooth' });
     return true;
   }

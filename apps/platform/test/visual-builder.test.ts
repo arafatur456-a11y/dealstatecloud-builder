@@ -126,10 +126,16 @@ describe('switching designs of a stored site', () => {
     expect(await keptDesigns(db, siteId)).toEqual(['agent-noir']);
     for (const ref of mediaRefs([metro.content, metro.config]))
       expect(await readMediaFile(db, siteId, 'agent-metro', ref), ref).not.toBeNull();
+    // The drawn logo takes the new design's colours: Metro's header is light, Noir's dark.
+    const logo = async (id: string) =>
+      String((await readMediaFile(db, siteId, id, 'media/brand/logo-light.svg'))!.bytes);
+    const colorOf = (id: string) => listTemplates().find((t) => t.id === id)!.colors.text!;
+    expect(await logo('agent-metro')).toContain(`fill="${colorOf('agent-metro')}"`);
 
     expect(await switchTemplate(db, metro, metro.revision, 'agent-noir')).toMatchObject({ ok: true });
     const back = (await siteForOwner(db, siteId, ownerId))!;
     expect((back.config as SiteConfig).pages).toEqual((site.config as SiteConfig).pages);
+    expect(await logo('agent-noir')).toContain(`fill="${colorOf('agent-noir')}"`);
   }, 30_000);
 });
 

@@ -20,3 +20,14 @@ export function faviconSvg(name: string, background: string, color: string): str
   const family = isArabic(letter) ? 'Tahoma, sans-serif' : 'Georgia, serif';
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="${background}"/><text x="32" y="44" text-anchor="middle" font-family="${family}" font-size="34" font-weight="700" fill="${color}">${escapeXml(isArabic(letter) ? letter : letter.toUpperCase())}</text></svg>`;
 }
+
+/** The logo files a site has until its owner uploads a logo, in the colours of its design. */
+export function drawnLogos(name: string, colors: Record<string, string>) {
+  const primary = colors.primary ?? '#C8A24A';
+  const file = (path: string, text: string) => ({ path, mime: 'image/svg+xml', bytes: Buffer.from(text, 'utf8') });
+  return [
+    file('media/brand/logo-light.svg', wordmarkSvg(name, colors.text ?? '#F4F1EA', primary)),
+    file('media/brand/logo-dark.svg', wordmarkSvg(name, '#111318', primary)),
+    file('media/brand/favicon.svg', faviconSvg(name, colors.surface ?? '#0E1116', primary)),
+  ];
+}

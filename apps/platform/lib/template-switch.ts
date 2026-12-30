@@ -21,6 +21,7 @@ import { siteDesigns, siteMedia, sites } from './db/schema';
 import { erpChanges, erpRecords } from './erp-records';
 import { enqueue } from './erp-sync';
 import { MEDIA_MIME } from './media';
+import { drawnLogos } from './logo';
 import { fitTitles, rename, type SiteRow } from './sites';
 import { listTemplates, starterBundle, starterMediaRoot } from './templates';
 
@@ -171,6 +172,14 @@ export async function switchTemplate(
         createdAt: now,
       });
     }
+    // A logo drawn for the old design (not one the owner uploaded: those have other names) could be unreadable here.
+    const { brand, site: about } = next.config;
+    const logos = drawnLogos(brand.name[about.languages.default], { ...template.colors, ...brand.colors });
+    for (const { path, bytes } of logos)
+      await tx
+        .update(siteMedia)
+        .set({ bytes })
+        .where(and(eq(siteMedia.siteId, site.id), eq(siteMedia.path, path)));
     await tx
       .insert(siteDesigns)
       .values({ siteId: site.id, templateId: site.templateId, config: site.config, updatedAt: now })

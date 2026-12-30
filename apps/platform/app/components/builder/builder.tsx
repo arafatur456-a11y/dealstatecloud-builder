@@ -105,7 +105,7 @@ export function Builder({
   const [publishing, setPublishing] = useState(false);
   /** Set by "add above / below": where the next widget from the panel goes. */
   const [addAt, setAddAt] = useState<number | null>(null);
-  const [toast, setToast] = useState<string | null>(null);
+  const [toast, setToast] = useState<{ text: string; undo: boolean } | null>(null);
   const canvas = useRef<CanvasHandle>(null);
   const dragging = useRef<Payload | null>(null);
   const lastSection = useRef<string | null>(null);
@@ -173,7 +173,17 @@ export function Builder({
     [change, page],
   );
 
-  const say = useCallback((text: string) => setToast(text), []);
+  /** A short message; `undo` when it is about the change just made. */
+  const said = useRef(false);
+  const say = useCallback((text: string, undo = false) => {
+    said.current = undo;
+    setToast({ text, undo });
+  }, []);
+  useEffect(() => {
+    // Its "undo" is for that change only: gone with the next one.
+    if (said.current) said.current = false;
+    else setToast((shown) => (shown?.undo ? null : shown));
+  }, [config]);
   useEffect(() => {
     if (!toast) return;
     const timer = setTimeout(() => setToast(null), 6000);
@@ -211,7 +221,7 @@ export function Builder({
       case 'delete':
         setSections(sections.filter((s) => s.uid !== uid));
         setSelection((s) => (s?.uid === uid ? null : s));
-        return say(t('section.deleted'));
+        return say(t('section.deleted'), true);
     }
   };
 
@@ -226,7 +236,7 @@ export function Builder({
         ? { uid: section.uid }
         : { uid: section.uid, key: [list, result.index, field].filter((p) => p !== undefined).join('.') },
     );
-    if (action === 'delete') say(t('item.deleted'));
+    if (action === 'delete') say(t('item.deleted'), true);
   };
 
   const findWidget = (id: string): Widget | null => {
@@ -613,8 +623,8 @@ export function Builder({
                 data-toast
                 className="absolute inset-x-3 bottom-4 z-30 mx-auto flex w-fit max-w-full items-center gap-4 rounded-xl border border-line bg-raised px-4 py-2.5 text-sm shadow-2xl"
               >
-                {toast}
-                {editor.canUndo ? (
+                {toast.text}
+                {toast.undo ? (
                   <button
                     type="button"
                     className="font-semibold text-gold"

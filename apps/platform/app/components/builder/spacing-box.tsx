@@ -27,9 +27,13 @@ function Sides({
   onChange: (value: Box | undefined) => void;
   children?: React.ReactNode;
 }) {
-  const { t } = useBuilder();
+  const { t, narrow } = useBuilder();
+  const mirrored = narrow === 'ar';
+  const sideName = (side: (typeof SIDES)[number]) =>
+    t(`side.${side === 'start' || side === 'end' ? ((side === 'start') === mirrored ? 'right' : 'left') : side}`);
   return (
     <div
+      dir={mirrored ? 'rtl' : 'ltr'}
       className={`grid grid-cols-[3rem_minmax(0,1fr)_3rem] items-center gap-1 rounded-lg border border-dashed p-1 ${name === 'margin' ? 'border-muted/60 bg-ink/40' : 'border-gold/70 bg-gold/10'}`}
       role="group"
       aria-label={label}
@@ -44,8 +48,8 @@ function Sides({
           min={min}
           max={400}
           data-space={`${name}-${side}`}
-          aria-label={`${label}: ${t(`side.${side}`)}`}
-          title={t(`side.${side}`)}
+          aria-label={`${label}: ${sideName(side)}`}
+          title={sideName(side)}
           placeholder="–"
           value={value[side] ?? ''}
           className={`${PLACE[side]} mx-auto w-12 rounded border border-line bg-raised px-1 py-1 text-center text-xs text-fg outline-none focus:border-gold`}

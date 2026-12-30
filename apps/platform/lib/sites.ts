@@ -6,7 +6,7 @@ import { validateSite, type Problem, type SiteConfig, type SiteContent } from '@
 import { encryptSecret, randomId } from './crypto';
 import type { Db } from './db/index';
 import { siteMedia, sites } from './db/schema';
-import { faviconSvg, wordmarkSvg } from './logo';
+import { drawnLogos } from './logo';
 import { normalizePhone } from './phone';
 import { templateManifest } from './builder';
 import { assignUnitIds, erpRecords } from './erp-records';
@@ -215,31 +215,13 @@ export function buildStarterSite(
   const checked = validateSite({ config, content }, null, 'draft');
   if (!checked.ok) return { ok: false, problems: checked.problems };
   const logoName = input.defaultLang === 'ar' ? input.nameAr : input.nameEn;
-  const svg = (text: string) => Buffer.from(text, 'utf8');
-  const primary = colors.primary ?? '#C8A24A';
   return {
     ok: true,
     site: {
       config: checked.value.config,
       // Units get their ERP ids now, so the starter's listings can be sent as they are.
       content: assignUnitIds(checked.value.content),
-      media: [
-        {
-          path: 'media/brand/logo-light.svg',
-          mime: 'image/svg+xml',
-          bytes: svg(wordmarkSvg(logoName, colors.text ?? '#F4F1EA', primary)),
-        },
-        {
-          path: 'media/brand/logo-dark.svg',
-          mime: 'image/svg+xml',
-          bytes: svg(wordmarkSvg(logoName, '#111318', primary)),
-        },
-        {
-          path: 'media/brand/favicon.svg',
-          mime: 'image/svg+xml',
-          bytes: svg(faviconSvg(logoName, colors.surface ?? '#0E1116', primary)),
-        },
-      ],
+      media: drawnLogos(logoName, colors),
     },
   };
 }

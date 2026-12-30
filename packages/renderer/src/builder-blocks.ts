@@ -73,6 +73,7 @@ const HEAD = `{{#data.hasHead}}<div class="dsb-b__head">
 const CSS = {
   shared: `
 .dsb-b{padding-block:clamp(2.5rem,6vw,5rem)}
+main>.dsb-b:first-child{padding-block-start:calc(var(--header-h,76px) + clamp(3rem,6vw,5rem))}
 .dsb-b__head{max-inline-size:60ch;margin-block-end:2rem}
 .dsb-b__card{padding:clamp(1.25rem,2.5vw,2rem);border:1px solid var(--c-line);border-radius:var(--radius);background:var(--c-surface);color:var(--c-text)}
 .dsb-b__icon{inline-size:2.5rem;block-size:2.5rem;color:var(--c-primary);margin-block-end:.75rem}`,
@@ -400,14 +401,17 @@ ${HEAD}
     def: {
       type: 'dsb-posts',
       label: t('Latest articles', 'أحدث المقالات'),
-      description: t('Shows your newest articles.', 'تعرض أحدث مقالاتك.'),
+      description: t(
+        'Shows your newest articles. Appears on the site once there is one.',
+        'تعرض أحدث مقالاتك. يظهر في الموقع عند وجود مقال.',
+      ),
       fields: { ...head },
       defaults: { title: t('From the blog', 'من المدونة') },
     },
-    markup: `<section class="dsb-b" id="{{uid}}"><div class="container">
+    markup: `{{#data.hasPosts}}<section class="dsb-b" id="{{uid}}"><div class="container">
 ${HEAD}
 <ul class="dsb-posts" role="list">{{#data.posts}}<li class="dsb-b__card dsb-post">{{#image}}<img src="{{image}}" alt="" loading="lazy" width="900" height="600">{{/image}}<div><h3>{{#url}}<a href="{{url}}">{{title}}</a>{{/url}}{{^url}}{{title}}{{/url}}</h3>{{#excerpt}}<p>{{excerpt}}</p>{{/excerpt}}</div></li>{{/data.posts}}</ul>
-</div></section>`,
+</div></section>{{/data.hasPosts}}`,
     css: ['posts'],
   },
   {
@@ -621,8 +625,10 @@ export function blockData(
         .filter((item) => Math.min(count, Math.max(1, Number(item.column ?? 1))) === index + 1),
     }));
   }
-  if (def.type === 'dsb-posts')
+  if (def.type === 'dsb-posts') {
     out.posts = ctx.insights.slice(0, 3).map((post) => (ctx.pages.includes('insight') ? post : { ...post, url: '' }));
+    out.hasPosts = ctx.insights.length > 0;
+  }
   if (def.type === 'dsb-property-hero' || def.type === 'dsb-listings-row')
     out.homes = ((data.source as Record<string, unknown>[] | undefined) ?? []).map((home) => {
       const isProject = 'unitTypes' in home;

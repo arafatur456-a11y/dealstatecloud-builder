@@ -171,23 +171,27 @@ function Slider({
 }
 
 export function AlignButtons({ style, onChange }: Pick<StyleProps, 'style' | 'onChange'>) {
-  const { t } = useBuilder();
+  const { t, narrow } = useBuilder();
+  // As on the page being edited: its texts begin on the right in Arabic, whatever the builder's own language.
+  const mirrored = narrow === 'ar';
+  const name = (align: 'start' | 'center' | 'end') =>
+    t(`style.align.${align === 'center' ? align : (align === 'start') === mirrored ? 'right' : 'left'}`);
   return (
-    <div className="flex gap-1" role="group" aria-label={t('style.align')}>
+    <div className="flex gap-1" dir={mirrored ? 'rtl' : 'ltr'} role="group" aria-label={t('style.align')}>
       {(['start', 'center', 'end'] as const).map((align) => (
         <button
           key={align}
           type="button"
           data-align={align}
           aria-pressed={style.align === align}
-          title={t(`style.align.${align}`)}
-          aria-label={t(`style.align.${align}`)}
+          title={name(align)}
+          aria-label={name(align)}
           className="grid h-9 flex-1 place-items-center rounded-lg border border-line hover:border-gold aria-pressed:border-gold aria-pressed:bg-gold/15 aria-pressed:text-gold"
           onClick={() => onChange({ align: style.align === align ? undefined : align }, 'align')}
         >
           <Icon
             name={align === 'start' ? 'alignStart' : align === 'end' ? 'alignEnd' : 'alignCenter'}
-            className="size-5 rtl:-scale-x-100"
+            className={`size-5 ${mirrored ? '-scale-x-100' : ''}`}
           />
         </button>
       ))}
