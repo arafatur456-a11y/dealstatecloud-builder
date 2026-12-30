@@ -34,10 +34,24 @@ export interface FontFile {
   content: Buffer;
 }
 
+const fontFiles = new Map<string, FontFile>();
+
+/** A font file with its fingerprinted name; read once per process (fonts change only with a deployment). */
+function fontFile(source: string, name: string): FontFile {
+  const hit = fontFiles.get(source);
+  if (hit) return hit;
+  const content = readFileSync(source);
+  const file = { path: `assets/fonts/${name.replace('.woff2', '')}.${hash(content)}.woff2`, content };
+  fontFiles.set(source, file);
+  return file;
+}
+
 /** @font-face rules and the woff2 files they need, for the fonts this site uses. */
 export function fonts(
   tokens: DesignTokens,
   config: SiteConfig,
+  /** More families to include: those chosen for single elements, or "all" in the builder's page. */
+  extra: string[] | 'all' = [],
 ): { css: string; files: FontFile[]; preload: Record<'en' | 'ar', string[]> } {
   const registry = JSON.parse(readFileSync(join(templatesRoot(), '_core/fonts.json'), 'utf8')) as FontRegistry;
   const chosen = {
@@ -54,6 +68,12 @@ export function fonts(
       wanted.set(name, subsets);
     }
   }
+  for (const name of extra === 'all' ? Object.keys(registry.families) : extra) {
+    const subsets = wanted.get(name) ?? new Set<string>();
+    subsets.add('latin');
+    if (languages.includes('ar')) subsets.add('arabic');
+    wanted.set(name, subsets);
+  }
   const rules: string[] = [];
   const files = new Map<string, FontFile>();
   for (const [name, subsets] of wanted) {
@@ -66,8 +86,7 @@ export function fonts(
       const weights = family.weights ? family.weights.map(String) : [family.weight ?? '400'];
       for (const weight of weights) {
         const file = pattern.replace('{weight}', weight);
-        const content = readFileSync(join(dir, file));
-        const path = `assets/fonts/${file.replace('.woff2', '')}.${hash(content)}.woff2`;
+        const { path, content } = fontFile(join(dir, file), file);
         files.set(path, { path, content });
         rules.push(
           `@font-face{font-family:'${name}';font-style:normal;font-display:swap;font-weight:${weight};src:url(/${path}) format('woff2');unicode-range:${registry.unicodeRanges[subset]}}`,
@@ -125,4 +144,10 @@ export async function runtimeBundle(): Promise<string> {
     runtimeCache = readFileSync(prebuilt, 'utf8');
   }
   return runtimeCache;
+}
+
+/** Names of the self-hosted font families a person can choose from. */
+export function fontFamilies(): string[] {
+  const registry = JSON.parse(readFileSync(join(templatesRoot(), '_core/fonts.json'), 'utf8')) as FontRegistry;
+  return Object.keys(registry.families);
 }

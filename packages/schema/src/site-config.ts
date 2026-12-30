@@ -15,6 +15,7 @@ import {
   siteIdSchema,
   slugSchema,
 } from './primitives';
+import { elementStyleSchema, sectionElementsSchema } from './style';
 import { pageKeySchema, siteCategorySchema } from './template-manifest';
 
 export const SCHEMA_VERSION = 1 as const;
@@ -153,6 +154,9 @@ export const sectionInstanceSchema = z.strictObject({
   enabled: z.boolean().default(true),
   /** Checked against the template's field definitions by validateSite(). */
   data: z.record(z.string(), z.unknown()).default({}),
+  /** Look settings from the visual builder: of the section, and of elements in it by field ("title"). */
+  style: elementStyleSchema.optional(),
+  elements: sectionElementsSchema.optional(),
 });
 export type SectionInstance = z.infer<typeof sectionInstanceSchema>;
 

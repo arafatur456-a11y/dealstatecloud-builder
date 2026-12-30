@@ -7,6 +7,7 @@ export * from './messages';
 export * from './template-manifest';
 export * from './section-data';
 export * from './content';
+export * from './style';
 export * from './site-config';
 export * from './validate';
 export * from './publish';

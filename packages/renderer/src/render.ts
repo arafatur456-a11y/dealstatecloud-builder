@@ -2,8 +2,17 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync, existsSync } from 'node
 import { dirname, join } from 'node:path';
 import Mustache from 'mustache';
 import { RUNTIME_STRINGS } from '@dsb/runtime';
-import { directionOf, type Language, type PageKey, type SiteConfig, type SiteContent } from '@dsb/schema';
+import {
+  directionOf,
+  sectionStylesCss,
+  styleFonts,
+  type Language,
+  type PageKey,
+  type SiteConfig,
+  type SiteContent,
+} from '@dsb/schema';
 import { compactCss, fonts, hash, runtimeBundle, tokensCss } from './assets';
+import { blockData, blocksCss } from './builder-blocks';
 import {
   agentVM,
   countryVM,
@@ -20,6 +29,7 @@ import {
   type ProjectVM,
   type PropertyVM,
 } from './content-vm';
+import { mark, resolveMarkers } from './edit-markers';
 import { escapeHtml, inlineJson } from './html';
 import { MediaRegistry } from './media';
 import { sectionVM } from './section-vm';
@@ -44,6 +54,10 @@ export interface RenderOptions {
    * to check that mustache.php renders the same templates the same way.
    */
   onRender?: (entry: RenderedView) => void;
+  /** The builder's page: notes which field each text, photo and button comes from (edit-markers.ts). */
+  edit?: boolean;
+  /** Render this page only, e.g. { lang: 'en', path: 'about' }. */
+  only?: { lang: Language; path: string };
 }
 
 export interface RenderedView {
@@ -266,8 +280,12 @@ export async function renderSite(options: RenderOptions): Promise<RenderResult> 
   const files: RenderedFile[] = [];
   const year = options.year ?? new Date().getFullYear();
 
-  const fontSet = fonts(manifest.tokens, config);
-  const css = compactCss([fontSet.css, ...template.css].join('\n'));
+  const styledSections = Object.values(config.pages).flatMap((page) => page?.sections ?? []);
+  const fontSet = fonts(manifest.tokens, config, options.edit ? 'all' : styleFonts(styledSections));
+  // The builder's widgets come before the design's own rules, like the shared sections a design uses.
+  const extraCss = blocksCss(template, config);
+  const designCss = extraCss ? [...template.css.slice(0, -1), extraCss, ...template.css.slice(-1)] : template.css;
+  const css = compactCss([fontSet.css, ...designCss].join('\n'));
   const cssPath = `assets/css/site.${hash(css)}.css`;
   const js = await runtimeBundle();
   const jsPath = `assets/js/dsb.${hash(js)}.js`;
@@ -280,7 +298,11 @@ export async function renderSite(options: RenderOptions): Promise<RenderResult> 
   const sectionDefs = new Map(manifest.sections.map((s) => [s.type, s]));
   const pages = plan(config, content);
   const motionClass =
-    manifest.tokens.motion === 'none' ? 'motion-none' : manifest.tokens.motion === 'reduced' ? 'motion-reduced' : '';
+    options.edit || manifest.tokens.motion === 'none'
+      ? 'motion-none'
+      : manifest.tokens.motion === 'reduced'
+        ? 'motion-reduced'
+        : '';
 
   for (const lang of languages) {
     const digits = lang === 'ar' ? config.site.languages.digits : 'latn';
@@ -336,7 +358,9 @@ export async function renderSite(options: RenderOptions): Promise<RenderResult> 
             .map((section) => {
               const def = sectionDefs.get(section.type);
               if (!def) return '';
-              const data = sectionVM(def, section.data, {
+              // Values carry their field only where someone needs it: in the builder, and on styled sections.
+              const marked = Boolean(options.edit || section.style || section.elements);
+              const base = sectionVM(def, section.data, {
                 locale,
                 media,
                 config,
@@ -345,6 +369,12 @@ export async function renderSite(options: RenderOptions): Promise<RenderResult> 
                 project,
                 property: property?.slug ?? null,
                 agent: agent?.slug ?? null,
+                ...(marked ? { mark } : {}),
+              });
+              const data = blockData(def, { ...def.defaults, ...section.data }, base, {
+                lang,
+                number: locale.number,
+                insights,
               });
               const view = {
                 uid: section.uid,
@@ -369,7 +399,14 @@ export async function renderSite(options: RenderOptions): Promise<RenderResult> 
                 lang,
                 page: { key: page.key, lang, dir: directionOf(lang) },
               };
-              const html = Mustache.render(template.sections[section.type]!, view, template.partials);
+              const drawn = Mustache.render(template.sections[section.type]!, view, template.partials);
+              const resolved = marked ? resolveMarkers(drawn, { edit: options.edit ?? false, section }) : drawn;
+              // A section with nothing to show yet still has its place on the builder's page.
+              const plain =
+                options.edit && !resolved.includes(`data-dsb-section="${section.uid}"`)
+                  ? `<div data-dsb-section="${section.uid}" data-dsb-s="${section.uid}" data-dsb-empty></div>`
+                  : resolved;
+              const html = template.blocks?.wrap.has(section.type) ? `<div class="dsb-borrowed">${plain}</div>` : plain;
               options.onRender?.({ lang, path: notFound ? '404' : page.path, template: section.type, view, html });
               return html;
             })
@@ -428,7 +465,14 @@ export async function renderSite(options: RenderOptions): Promise<RenderResult> 
           ogLocale: lang === 'ar' ? 'ar_SA' : 'en_US',
           ogImage: ogImage ? absolute(config, ogImage) : '',
           themeColor: manifest.tokens.colors.surface,
-          tokensCss: tokenCss,
+          tokensCss:
+            notFound || options.edit
+              ? tokenCss
+              : tokenCss +
+                sectionStylesCss(
+                  pageConfig.sections.filter((section) => section.enabled),
+                  (ref) => media.url(ref),
+                ),
           preload: fontSet.preload[lang].map((href) => ({ href, as: 'font', type: 'font/woff2', crossorigin: true })),
           switch: other
             ? {
@@ -457,10 +501,13 @@ export async function renderSite(options: RenderOptions): Promise<RenderResult> 
       return html;
     };
 
+    if (options.only && options.only.lang !== lang) continue;
     for (const page of pages) {
+      if (options.only && options.only.path !== page.path) continue;
       files.push({ path: `${lang}/${page.path ? `${page.path}/` : ''}index.html`, content: renderPage(page) });
       if (config.site.domain) sitemap.push({ lang, path: page.path });
     }
+    if (options.only) continue;
     // Uses the home page's header and footer; hosts send unknown addresses under /<lang>/ to this page.
     const notFoundPage = renderPage({ key: 'home', path: '', project: null, property: null }, true);
     files.push({ path: `${lang}/404.html`, content: notFoundPage });
