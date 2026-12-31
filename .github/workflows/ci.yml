@@ -45,6 +45,8 @@ jobs:
       - run: npm run format:check
       - run: npm run lint
       - run: npm run typecheck
+      # The WordPress export is compared with the theme's own files, which are generated.
+      - run: npm run build:theme
       - run: npm test
       - run: npm run lint:php
 
@@ -362,6 +364,8 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run db:migrate -w @dsb/platform
       - run: npm run build -w @dsb/platform
+      # qa-dashboard.mjs imports one of the theme's Elementor templates.
+      - run: npm run build:theme
       - name: Start mock ERP and platform
         run: |
           echo "DSB_ENCRYPTION_KEY=$(node -e "console.log(require('crypto').randomBytes(32).toString('base64'))")" >> "$GITHUB_ENV"

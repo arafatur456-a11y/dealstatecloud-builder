@@ -193,6 +193,22 @@ describe('with the database', () => {
     expect(await hit(db, 'test:key', 3, 60_000)).toBe(true);
   });
 
+  it('two people signing up or naming a site alike at the same moment both get a proper answer', async () => {
+    const same = await Promise.all(
+      [1, 2, 3].map(() =>
+        registerUser(db, { name: 'Twin', email: 'twin@example.com', password: 'correct horse battery', lang: 'en' }),
+      ),
+    );
+    expect(same.filter((r) => r.ok)).toHaveLength(1);
+    const owner = await signUp('at-once@example.com');
+    const named = { ...answers(), nameEn: 'Same Moment' };
+    const made = await Promise.all([1, 2, 3, 4].map(() => createSite(db, owner.id, named)));
+    expect(made.every((r) => r.ok)).toBe(true);
+    const ids = (await listSites(db, owner.id)).map((s) => s.erpSiteId).sort();
+    expect(ids).toEqual(['same-moment', 'same-moment-2', 'same-moment-3', 'same-moment-4']);
+    for (const site of made) if (site.ok) await deleteSite(db, site.id, owner.id);
+  });
+
   it('creates sites with unique ERP ids, an encrypted key, and only their owner can read them', async () => {
     const owner = await signUp('owner@example.com');
     const other = await signUp('other@example.com');
