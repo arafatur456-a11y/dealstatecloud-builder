@@ -33,6 +33,15 @@ import { mark, resolveMarkers } from './edit-markers';
 import { escapeHtml, inlineJson } from './html';
 import { MediaRegistry } from './media';
 import { sectionVM } from './section-vm';
+import {
+  applyPermalinks,
+  currencyCss,
+  currencySwitcher,
+  dressPrices,
+  pricedLocale,
+  propertyExtras,
+  siteStrings,
+} from './site-extras';
 import { createLocale, type Locale } from './strings';
 import type { LoadedTemplate } from './template';
 
@@ -196,7 +205,7 @@ function siteVM(
 function listingFacets(content: SiteContent, locale: Locale) {
   const lang = locale.lang;
   const properties = content.properties;
-  const types = [...new Set(properties.map((p) => p.type))];
+  const types = [...new Set(properties.map((p) => locale.extras?.typeKey(p) ?? p.type))];
   const cities = [...new Map(properties.map((p) => [p.city.en, p.city[lang]])).entries()];
   const purposes = [...new Set(properties.map((p) => p.purpose))];
   const prices = properties.filter((p) => p.purpose === 'sale').map((p) => p.price_sar);
@@ -285,7 +294,8 @@ export async function renderSite(options: RenderOptions): Promise<RenderResult> 
   // The builder's widgets come before the design's own rules, like the shared sections a design uses.
   const extraCss = blocksCss(template, config);
   const designCss = extraCss ? [...template.css.slice(0, -1), extraCss, ...template.css.slice(-1)] : template.css;
-  const css = compactCss([fontSet.css, ...designCss].join('\n'));
+  const switcherCss = currencyCss(config);
+  const css = compactCss([fontSet.css, ...designCss, ...(switcherCss ? [switcherCss] : [])].join('\n'));
   const cssPath = `assets/css/site.${hash(css)}.css`;
   const js = await runtimeBundle();
   const jsPath = `assets/js/dsb.${hash(js)}.js`;
@@ -306,7 +316,11 @@ export async function renderSite(options: RenderOptions): Promise<RenderResult> 
 
   for (const lang of languages) {
     const digits = lang === 'ar' ? config.site.languages.digits : 'latn';
-    const locale = createLocale(lang, digits, template.strings[lang]);
+    const locale: Locale = pricedLocale(
+      createLocale(lang, digits, siteStrings(template.strings[lang], content, lang)),
+      config,
+    );
+    if (content.taxonomies || content.agencies) locale.extras = propertyExtras(content);
     const other = languages.find((l) => l !== lang) as Language | undefined;
     const runtimeStrings = {
       ...RUNTIME_STRINGS[lang],
@@ -512,7 +526,8 @@ export async function renderSite(options: RenderOptions): Promise<RenderResult> 
         sectionsHtml,
         runtimeStringsJson: inlineJson(runtimeStrings),
       };
-      const html = Mustache.render(template.partials.layout!, view, template.partials);
+      const drawn = Mustache.render(template.partials.layout!, view, template.partials);
+      const html = config.currencies ? currencySwitcher(dressPrices(drawn), config, lang) : drawn;
       options.onRender?.({ lang, path: notFound ? '404' : page.path, template: 'layout', view, html });
       return html;
     };
@@ -537,14 +552,15 @@ export async function renderSite(options: RenderOptions): Promise<RenderResult> 
   const missingMedia: string[] = [];
   // One page for the builder: its photos are served one by one, not copied along with every change.
   if (options.only) return { files, missingMedia };
+  const addressed = applyPermalinks(files, config);
   for (const ref of [...media.used].sort()) {
     const supplied = options.readMedia?.(ref);
     const source = options.mediaRoot ? join(options.mediaRoot, ref) : '';
-    if (supplied) files.push({ path: ref, content: supplied });
-    else if (source && existsSync(source)) files.push({ path: ref, content: readFileSync(source) });
+    if (supplied) addressed.push({ path: ref, content: supplied });
+    else if (source && existsSync(source)) addressed.push({ path: ref, content: readFileSync(source) });
     else missingMedia.push(ref);
   }
-  return { files, missingMedia };
+  return { files: addressed, missingMedia };
 }
 
 function notFoundHtml(locale: Locale, homeUrl: string): string {

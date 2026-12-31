@@ -62,6 +62,8 @@ export interface BridgeConfig {
   url: string;
   /** The ERP's origin; empty keeps leads queued until it is set. */
   erpUrl: string;
+  /** The platform's origin: the owner's dashboard gets a copy of each enquiry. */
+  platformUrl?: string;
   storage?: 'auto' | 'sqlite' | 'json';
   storageDir?: string;
   clientIpHeader?: string;
@@ -122,6 +124,8 @@ function check(config: BridgeConfig): void {
   if (config.secretEnv !== undefined && !/^[A-Z][A-Z0-9_]{0,63}$/.test(config.secretEnv))
     problems.push('secretEnv must be an environment variable name such as DSB_BRIDGE_SECRET');
   if (config.erpUrl && !/^https?:\/\/[^\s]+$/.test(config.erpUrl)) problems.push('erpUrl must start with https://');
+  if (config.platformUrl && !/^https?:\/\/[^\s/]+\/?$/.test(config.platformUrl))
+    problems.push('platformUrl must be an origin such as https://example.com');
   if (problems.length) throw new BridgeConfigError(problems.join('; '));
 }
 
@@ -149,6 +153,7 @@ export function bridgeConfigPhp(config: BridgeConfig): string {
     ['url', config.url],
     ['erp_url', config.erpUrl.replace(/\/+$/, '')],
   ];
+  if (config.platformUrl) entries.push(['platform_url', config.platformUrl.replace(/\/+$/, '')]);
   if (config.storage) entries.push(['storage', config.storage]);
   if (config.storageDir) entries.push(['storage_dir', config.storageDir]);
   if (config.clientIpHeader) entries.push(['client_ip_header', config.clientIpHeader]);

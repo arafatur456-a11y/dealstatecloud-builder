@@ -3,6 +3,7 @@ import type { Lang } from './i18n';
 
 const en = {
   back: 'My sites',
+  'back.dashboard': 'Site dashboard',
   page: 'Page',
   'page.home': 'Home',
   'page.projects': 'Projects',
@@ -247,6 +248,7 @@ export type BuilderKey = keyof typeof en;
 
 const ar: Record<BuilderKey, string> = {
   back: 'مواقعي',
+  'back.dashboard': 'لوحة الموقع',
   page: 'الصفحة',
   'page.home': 'الرئيسية',
   'page.projects': 'المشاريع',

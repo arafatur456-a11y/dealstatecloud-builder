@@ -439,6 +439,7 @@ export function Builder({
           navigatorOpen={navigatorOpen}
           onNavigator={() => setNavigatorOpen((v) => !v)}
           previewUrl={`/preview/${site.id}/${pageLang}/${path ?? ''}`}
+          dashboard={`/sites/${site.id}/dashboard`}
           onPublish={publish}
           publishing={publishing}
         />

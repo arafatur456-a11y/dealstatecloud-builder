@@ -1,4 +1,5 @@
 import type { Language } from '@dsb/schema';
+import type { PropertyExtras } from './site-extras';
 import { formatCurrency, formatNumber, type Digits } from '@dsb/runtime';
 
 /**
@@ -10,6 +11,8 @@ export interface Locale {
   lang: Language;
   digits: Digits;
   strings: Record<string, string>;
+  /** The site's own names, labels and custom fields (site-extras.ts), when it has any. */
+  extras?: PropertyExtras;
   t(key: string, params?: Record<string, string | number>): string;
   plural(key: string, count: number, params?: Record<string, string | number>): string;
   number(value: number, fractionDigits?: number): string;

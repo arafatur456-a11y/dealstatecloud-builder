@@ -86,6 +86,33 @@
     },
     "agent": {
       "$ref": "#/$defs/__schema30"
+    },
+    "subtype": {
+      "$ref": "#/$defs/__schema31"
+    },
+    "substatus": {
+      "$ref": "#/$defs/__schema32"
+    },
+    "labels": {
+      "$ref": "#/$defs/__schema33"
+    },
+    "country": {
+      "$ref": "#/$defs/__schema34"
+    },
+    "state": {
+      "$ref": "#/$defs/__schema35"
+    },
+    "agency": {
+      "$ref": "#/$defs/__schema36"
+    },
+    "custom": {
+      "$ref": "#/$defs/__schema37"
+    },
+    "created_at": {
+      "$ref": "#/$defs/__schema38"
+    },
+    "updated_at": {
+      "$ref": "#/$defs/__schema39"
     }
   },
   "required": [
@@ -332,6 +359,82 @@
     },
     "__schema30": {
       "$ref": "#/$defs/__schema1"
+    },
+    "__schema31": {
+      "$ref": "#/$defs/__schema21"
+    },
+    "__schema32": {
+      "$ref": "#/$defs/__schema21"
+    },
+    "__schema33": {
+      "maxItems": 8,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema21"
+      }
+    },
+    "__schema34": {
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "ar": {
+          "type": "string",
+          "maxLength": 80
+        }
+      },
+      "required": ["en", "ar"],
+      "additionalProperties": false
+    },
+    "__schema35": {
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "ar": {
+          "type": "string",
+          "maxLength": 80
+        }
+      },
+      "required": ["en", "ar"],
+      "additionalProperties": false
+    },
+    "__schema36": {
+      "$ref": "#/$defs/__schema1"
+    },
+    "__schema37": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/__schema21"
+      },
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "string",
+            "maxLength": 300
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          }
+        ]
+      }
+    },
+    "__schema38": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+    },
+    "__schema39": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
     }
   }
 }

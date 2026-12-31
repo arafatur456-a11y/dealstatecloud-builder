@@ -2,7 +2,7 @@
  * @dsb/publisher: builds a site's export (pages + ERP bridge + host settings) as files or a ZIP (M4), and
  * deploys it by FTP/FTPS, SFTP or the Vercel API, uploading only what changed (M8).
  */
-export { buildExport, connectToErp, erpConnectLink, ExportError } from './export';
+export { buildExport, connectToErp, erpConnectLink, ExportError, viewSignature } from './export';
 export type { ConnectDetails, ExportFile, ExportOptions, ExportResult, SiteIdentity } from './export';
 export {
   contentSecurityPolicy,

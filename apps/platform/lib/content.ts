@@ -18,6 +18,7 @@ import {
   propertySchema,
   siteContentSchema,
   validateSite,
+  type Agency,
   type Agent,
   type Country,
   type Destination,
@@ -28,6 +29,7 @@ import {
   type Property,
   type SiteConfig,
   type SiteContent,
+  type Taxonomies,
   type TemplateManifest,
 } from '@dsb/schema';
 import { templateManifest } from './builder';
@@ -50,7 +52,7 @@ export type ContentResult =
       key: string;
       etag: string | null;
       /** The item as stored (with the ids the platform gave), null after a delete. */
-      item: Project | Property | Agent | Country | Destination | Insight | null;
+      item: Project | Property | Agent | Country | Destination | Insight | Agency | Taxonomies | null;
       revision: number;
       updatedAt: string;
       erpChanges: number;
@@ -122,7 +124,7 @@ function parseItem<T>(
   };
 }
 
-interface Change {
+export interface Change {
   content: SiteContent;
   config: SiteConfig | null;
   key: string;
@@ -130,7 +132,7 @@ interface Change {
 }
 
 /** Locks the site, applies the change, checks the result, stores it and queues the ERP changes. */
-async function apply(
+export async function apply(
   db: Db,
   site: SiteRow,
   change: (content: SiteContent, config: SiteConfig, manifest: TemplateManifest) => Change | ContentResult,
@@ -191,7 +193,11 @@ async function apply(
                 ? content.data.destinations.find((d) => d.slug === result.key)
                 : result.prefix.startsWith('insights.')
                   ? content.data.insights.find((i) => i.slug === result.key)
-                  : content.data.properties.find((p) => String(p.property_id) === result.key);
+                  : result.prefix.startsWith('agencies.')
+                    ? content.data.agencies?.find((a) => a.slug === result.key)
+                    : result.prefix === 'taxonomies'
+                      ? (content.data.taxonomies ?? {})
+                      : content.data.properties.find((p) => String(p.property_id) === result.key);
     return {
       ok: true,
       key: result.key,
@@ -265,6 +271,13 @@ export function deleteProject(db: Db, site: SiteRow, slug: string): Promise<Cont
   });
 }
 
+/** When a listing was added (unknown for those from before dates were kept) and last saved. */
+const stamps = (old: Property | null) => {
+  const now = new Date().toISOString();
+  const created = old ? old.created_at : now;
+  return { created_at: created, updated_at: now };
+};
+
 /** Creates (id null) or replaces a listing. Its property_id is the ERP's key, so it never changes. */
 export function saveProperty(
   db: Db,
@@ -288,6 +301,7 @@ export function saveProperty(
     const parsed = parseItem<Property>(propertySchema, {
       ...(input && typeof input === 'object' ? input : {}),
       property_id: nextId,
+      ...stamps(old),
     });
     if (!parsed.ok) return { ok: false, reason: 'invalid', problems: parsed.problems };
     const properties = [...content.properties];

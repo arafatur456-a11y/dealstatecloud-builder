@@ -4,7 +4,9 @@ import {
   boolean,
   char,
   customType,
+  date,
   datetime,
+  decimal,
   int,
   mysqlTable,
   primaryKey,
@@ -162,6 +164,102 @@ export const erpOutbox = mysqlTable(
   },
   (table) => [primaryKey({ columns: [table.siteId, table.kind, table.erpId] })],
 );
+
+export type LeadStatus = 'new' | 'contacted' | 'qualified' | 'won' | 'lost';
+export type LeadSource = 'website' | 'manual' | 'import' | 'sample';
+export interface LeadDetails {
+  /** What the visitor answered, with the form's labels. */
+  answers?: { label: { en: string; ar: string }; value: string | boolean }[];
+  /** What the form was about: project, unit, property, agent, brochure. */
+  context?: Record<string, string>;
+  utm?: Record<string, string>;
+}
+
+/** Enquiries: copies the published sites send (app/api/public/leads), and those the owner adds. */
+export const siteLeads = mysqlTable('site_leads', {
+  id: varchar('id', { length: 24 }).primaryKey(),
+  siteId: varchar('site_id', { length: 24 }).notNull(),
+  sourceKey: varchar('source_key', { length: 48 }).notNull(),
+  source: varchar('source', { length: 12 }).$type<LeadSource>().notNull(),
+  form: varchar('form', { length: 80 }).notNull(),
+  purpose: varchar('purpose', { length: 32 }).notNull(),
+  name: varchar('name', { length: 160 }).notNull(),
+  phone: varchar('phone', { length: 32 }).notNull(),
+  email: varchar('email', { length: 254 }).notNull(),
+  message: text('message'),
+  details: jsonText<LeadDetails>()('details').notNull(),
+  propertyId: int('property_id', { unsigned: true }),
+  agent: varchar('agent', { length: 80 }).notNull(),
+  lang: char('lang', { length: 2 }).$type<'en' | 'ar'>().notNull(),
+  page: varchar('page', { length: 400 }).notNull(),
+  status: varchar('status', { length: 12 }).$type<LeadStatus>().notNull(),
+  note: text('note'),
+  receivedAt: datetime('received_at', { fsp: 3 }).notNull(),
+  updatedAt: datetime('updated_at', { fsp: 3 }).notNull(),
+});
+
+/** Page views per page and day; nothing about the visitor. */
+export const siteViews = mysqlTable(
+  'site_views',
+  {
+    siteId: varchar('site_id', { length: 24 }).notNull(),
+    day: date('day', { mode: 'string' }).notNull(),
+    path: varchar('path', { length: 190 }).notNull(),
+    views: int('views', { unsigned: true }).notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.siteId, table.day, table.path] })],
+);
+
+export type PackagePeriod = 'once' | 'monthly' | 'quarterly' | 'yearly';
+export const sitePackages = mysqlTable('site_packages', {
+  id: varchar('id', { length: 24 }).primaryKey(),
+  siteId: varchar('site_id', { length: 24 }).notNull(),
+  nameEn: varchar('name_en', { length: 120 }).notNull(),
+  nameAr: varchar('name_ar', { length: 120 }).notNull(),
+  aboutEn: varchar('about_en', { length: 500 }).notNull(),
+  aboutAr: varchar('about_ar', { length: 500 }).notNull(),
+  priceSar: decimal('price_sar', { precision: 12, scale: 2, mode: 'number' }).notNull(),
+  period: varchar('period', { length: 12 }).$type<PackagePeriod>().notNull(),
+  listings: int('listings', { unsigned: true }),
+  featured: int('featured', { unsigned: true }),
+  active: boolean('active').notNull(),
+  createdAt: datetime('created_at', { fsp: 3 }).notNull(),
+  updatedAt: datetime('updated_at', { fsp: 3 }).notNull(),
+});
+
+export type InvoiceStatus = 'draft' | 'sent' | 'paid' | 'cancelled';
+export const siteInvoices = mysqlTable('site_invoices', {
+  id: varchar('id', { length: 24 }).primaryKey(),
+  siteId: varchar('site_id', { length: 24 }).notNull(),
+  number: varchar('number', { length: 32 }).notNull(),
+  customer: varchar('customer', { length: 160 }).notNull(),
+  email: varchar('email', { length: 254 }).notNull(),
+  phone: varchar('phone', { length: 32 }).notNull(),
+  packageId: varchar('package_id', { length: 24 }),
+  description: varchar('description', { length: 500 }).notNull(),
+  amountSar: decimal('amount_sar', { precision: 12, scale: 2, mode: 'number' }).notNull(),
+  vatPercent: decimal('vat_percent', { precision: 5, scale: 2, mode: 'number' }).notNull(),
+  status: varchar('status', { length: 12 }).$type<InvoiceStatus>().notNull(),
+  issuedOn: date('issued_on', { mode: 'string' }).notNull(),
+  dueOn: date('due_on', { mode: 'string' }),
+  paidOn: date('paid_on', { mode: 'string' }),
+  createdAt: datetime('created_at', { fsp: 3 }).notNull(),
+  updatedAt: datetime('updated_at', { fsp: 3 }).notNull(),
+});
+
+export const siteWebhooks = mysqlTable('site_webhooks', {
+  id: varchar('id', { length: 24 }).primaryKey(),
+  siteId: varchar('site_id', { length: 24 }).notNull(),
+  url: varchar('url', { length: 500 }).notNull(),
+  /** Comma-separated event names (lib/dashboard/webhooks.ts). */
+  events: varchar('events', { length: 255 }).notNull(),
+  secretEnc: varchar('secret_enc', { length: 255 }).notNull(),
+  active: boolean('active').notNull(),
+  lastStatus: int('last_status'),
+  lastError: varchar('last_error', { length: 255 }),
+  lastAt: datetime('last_at', { fsp: 3 }),
+  createdAt: datetime('created_at', { fsp: 3 }).notNull(),
+});
 
 export const rateLimits = mysqlTable('rate_limits', {
   k: varchar('k', { length: 191 }).primaryKey(),

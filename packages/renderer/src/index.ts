@@ -20,3 +20,4 @@ export { rebaseFiles } from './rebase';
 export { runtimeBundle, fonts, fontByPath, compactCss, fontFamilies, tokensCss } from './assets';
 export { COLUMN_WIDGETS, COLUMNS_TYPE, loadBuilderTemplate, type ColumnWidget } from './builder-blocks';
 export { mark, resolveMarkers } from './edit-markers';
+export { permalinkRedirects, publicPath } from './site-extras';

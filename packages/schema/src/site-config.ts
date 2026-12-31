@@ -15,6 +15,7 @@ import {
   siteIdSchema,
   slugSchema,
 } from './primitives';
+import { currenciesSchema, permalinksSchema } from './site-extras';
 import { elementStyleSchema, sectionElementsSchema } from './style';
 import { pageKeySchema, siteCategorySchema } from './template-manifest';
 
@@ -166,6 +167,31 @@ export const pageSchema = z.strictObject({
   seo: seoSchema.partial().optional(),
 });
 
+/** Every folder a design's pages can have under /<lang>/ (renderer PAGE_PATH). */
+const PAGE_FOLDERS = [
+  'projects',
+  'properties',
+  'about',
+  'contact',
+  'agents',
+  'sell',
+  'neighbourhoods',
+  'journal',
+  'off-market',
+  'services',
+  'countries',
+  'knowledge-base',
+  'reviews',
+  'account',
+  'corporate',
+  'upcoming-projects',
+  'careers',
+  'media',
+  'enquire',
+  'destinations',
+  'insights',
+];
+
 export const siteConfigSchema = z
   .strictObject({
     $schema: z.string().optional(),
@@ -188,6 +214,10 @@ export const siteConfigSchema = z
     seo: seoSchema,
     pages: z.partialRecord(pageKeySchema, pageSchema),
     forms: z.record(slugSchema, leadFormSchema).default({}),
+    /** Currencies visitors can switch to; left out, the design decides. */
+    currencies: currenciesSchema.optional(),
+    /** Other names for page folders in addresses. */
+    permalinks: permalinksSchema.optional(),
     /** Connection status mirrored from the platform. The secret is never stored in the config. */
     erp: z
       .strictObject({ connected: z.boolean(), verifiedAt: isoDateTimeSchema.nullable() })
@@ -209,6 +239,19 @@ export const siteConfigSchema = z
         path: ['site', 'languages', 'enabled'],
         params: { value: languages.enabled.join(', ') },
       });
+    }
+    // Two folders with one name would overwrite each other's pages.
+    const renamed = Object.entries(config.permalinks ?? {}) as [string, string][];
+    const taken = new Set([...PAGE_FOLDERS].filter((folder) => !renamed.some(([base]) => base === folder)));
+    for (const [base, slug] of renamed) {
+      if (taken.has(slug))
+        ctx.addIssue({
+          code: 'custom',
+          message: 'dsb.duplicate',
+          path: ['permalinks', base],
+          params: { value: slug },
+        });
+      taken.add(slug);
     }
     // Section ids are the page's HTML anchors (#register), so they are unique within a page;
     // the same anchor on several pages is intended.

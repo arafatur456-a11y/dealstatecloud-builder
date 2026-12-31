@@ -23,6 +23,7 @@ require __DIR__ . '/lib/http.php';
 require __DIR__ . '/lib/store.php';
 require __DIR__ . '/lib/lead.php';
 require __DIR__ . '/lib/push.php';
+require __DIR__ . '/lib/platform.php';
 
 const DSB_NAMESPACE = 'livix-saas/v1';
 
@@ -182,14 +183,17 @@ function dsb_route_lead(array $config, DsbStore $store): void
         return;
     }
     $store->enqueue($id, $result['lead'], $now);
+    dsb_platform_add($config, $store, $id, $result['lead']);
     if (dsb_deliver_first($config)) {
         // The lead is queued either way, so the visitor's answer does not depend on the ERP.
+        dsb_platform_flush($config, $store);
         dsb_flush($config, $spec, $store, DSB_INLINE_BUDGET);
         dsb_ok(['received' => true]);
         return;
     }
     dsb_ok(['received' => true]);
     dsb_finish_response();
+    dsb_platform_flush($config, $store);
     dsb_flush($config, $spec, $store);
 }
 
@@ -219,6 +223,10 @@ function dsb_route_health(array $config, ?DsbStore $store): void
     if (!$inline && $configured && $store && ($data['queue']['pending'] ?? 0) > 0 && !dsb_deliver_first($config)) {
         dsb_finish_response();
         dsb_flush($config, dsb_load_forms(), $store, 10.0);
+    }
+    if ($configured && $store && !empty($store->meta('platform')['items'])) {
+        dsb_finish_response();
+        dsb_platform_flush($config, $store);
     }
 }
 
@@ -273,6 +281,7 @@ function dsb_main(): void
                 dsb_error('rate_limited', 'Too many requests.', 429);
                 return;
             }
+            dsb_platform_flush($config, $store);
             dsb_ok(['flush' => dsb_flush($config, dsb_load_forms(), $store), 'queue' => $store->counts()]);
             return;
     }

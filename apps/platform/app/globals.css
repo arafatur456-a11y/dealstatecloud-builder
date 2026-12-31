@@ -31,6 +31,11 @@ body {
   min-height: 100dvh;
 }
 
+/* The site dashboard has a menu beside its page and needs the width. */
+main:has(> [data-dash]) {
+  max-width: 90rem;
+}
+
 @layer components {
   .card {
     @apply rounded-2xl border border-line bg-panel/90 p-6 shadow-[0_24px_60px_rgb(0_0_0/0.35)] backdrop-blur sm:p-8;

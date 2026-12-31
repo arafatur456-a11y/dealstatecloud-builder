@@ -3,6 +3,7 @@
  * of livix-crm-frontend lib/property-store.ts (propertyFromPush). The store keeps one text per field, so texts
  * carry both languages ("Riyadh · الرياض"): the ERP matches client requests by words in either language.
  */
+import { publicPath } from '@dsb/renderer';
 import type { LocalizedText, PageKey, SiteConfig, SiteContent } from '@dsb/schema';
 
 /** The livix-saas version whose push contract this follows; the same value the bridge reports. */
@@ -59,7 +60,7 @@ const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 function pageUrl(config: SiteConfig, path: string): string {
   const domain = config.site.domain;
-  return domain ? `${domain}/${config.site.languages.default}/${path}` : '';
+  return domain ? `${domain}/${config.site.languages.default}/${publicPath(config, path)}` : '';
 }
 
 /** Every record the ERP should hold for this site, by property_id. Units without an id are left out. */

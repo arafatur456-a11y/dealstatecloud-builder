@@ -168,6 +168,14 @@ export const WIDGETS: Widget[] = [
     words: 'reviews clients',
   },
   {
+    id: 'partners',
+    group: 'layout',
+    label: t('Partner logos', 'شعارات الشركاء'),
+    icon: 'image',
+    types: ['partners'],
+    words: 'partners logos clients',
+  },
+  {
     id: 'services',
     group: 'layout',
     label: t('Services', 'الخدمات'),

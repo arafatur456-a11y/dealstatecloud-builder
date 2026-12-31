@@ -26,6 +26,8 @@ interface Props {
   navigatorOpen: boolean;
   onNavigator: () => void;
   previewUrl: string;
+  /** The site's dashboard. */
+  dashboard: string;
   onPublish: () => void;
   publishing: boolean;
 }
@@ -60,7 +62,13 @@ export function TopBar(props: Props) {
     <header className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 border-b border-line bg-panel px-2.5 py-1.5 text-sm">
       {/* start: where you are, and going back */}
       <div className="flex min-w-0 flex-wrap items-center gap-1">
-        <Link href="/dashboard" className={tool} title={t('back')} aria-label={t('back')}>
+        <Link
+          href={props.dashboard}
+          className={tool}
+          title={t('back.dashboard')}
+          aria-label={t('back.dashboard')}
+          data-to-dashboard
+        >
           <Icon name="back" className="size-5 rtl:-scale-x-100" />
         </Link>
         <Tool

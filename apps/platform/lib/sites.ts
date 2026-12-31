@@ -1,6 +1,6 @@
 /** Sites: creation from the onboarding answers, owner-scoped reads, media. */
 import { randomBytes } from 'node:crypto';
-import { and, desc, eq, like } from 'drizzle-orm';
+import { and, desc, eq, like, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import { validateSite, type Problem, type SiteConfig, type SiteContent } from '@dsb/schema';
 import { encryptSecret, randomId } from './crypto';
@@ -267,6 +267,7 @@ export async function createSite(
 
 export type SiteRow = typeof sites.$inferSelect;
 
+/** The owner's sites for "My sites", without their pages and content (often a few hundred KB each). */
 export async function listSites(db: Db, ownerId: number) {
   return db
     .select({
@@ -279,7 +280,9 @@ export async function listSites(db: Db, ownerId: number) {
       domain: sites.domain,
       connection: sites.connection,
       publishedAt: sites.publishedAt,
-      config: sites.config,
+      nameEn: sql<string>`JSON_UNQUOTE(JSON_EXTRACT(${sites.config}, '$.brand.name.en'))`,
+      nameAr: sql<string>`JSON_UNQUOTE(JSON_EXTRACT(${sites.config}, '$.brand.name.ar'))`,
+      listings: sql<number>`COALESCE(JSON_LENGTH(${sites.content}, '$.properties'), 0)`.mapWith(Number),
       updatedAt: sites.updatedAt,
     })
     .from(sites)

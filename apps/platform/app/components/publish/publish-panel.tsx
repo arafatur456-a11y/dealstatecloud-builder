@@ -331,8 +331,8 @@ export function PublishPanel({
     <section className="mx-auto grid max-w-4xl gap-6 py-6" data-publish-page>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <Link href="/dashboard" className="text-sm text-muted hover:text-gold">
-            ← {t('back')}
+          <Link href={`/sites/${site.id}/dashboard`} className="text-sm text-muted hover:text-gold" data-to-dashboard>
+            <span className="inline-block rtl:rotate-180">←</span> {t('back')}
           </Link>
           <h1 className="mt-1 text-3xl font-semibold">
             {t('title')} · {site.name}
@@ -652,7 +652,10 @@ export function PublishPanel({
               {t(connection === 'no-erp' ? 'result.doneNoErp' : 'result.done')}{' '}
               <span className="font-normal text-muted">
                 {t('result.uploaded', { n: job.uploaded, m: job.removed })}
-              </span>
+              </span>{' '}
+              <Link href={`/sites/${site.id}/dashboard`} className="text-gold hover:underline" data-manage-site>
+                {t('result.manage')}
+              </Link>
             </p>
           ) : null}
           {job.status === 'failed' && job.errorCode !== 'replaced' ? (

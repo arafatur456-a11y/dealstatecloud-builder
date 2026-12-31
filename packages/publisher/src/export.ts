@@ -2,8 +2,9 @@
  * One site → every file to upload: the rendered pages in all languages, the ERP bridge, and the host's
  * server settings. The same files go into the ZIP download and, later, the FTP/SFTP/Vercel deploys.
  */
+import { createHmac } from 'node:crypto';
 import { bridgeFiles, VERCEL_SECRET_ENV, type BridgeConfig } from '@dsb/bridge';
-import { renderSite, type LoadedTemplate } from '@dsb/renderer';
+import { permalinkRedirects, renderSite, type LoadedTemplate } from '@dsb/renderer';
 import { checkPublishReadiness, validateSite, type Problem, type SiteConfig, type SiteContent } from '@dsb/schema';
 import { contentSecurityPolicy, hostFiles, inlineScriptHashes, type Host } from './hosts';
 
@@ -31,6 +32,8 @@ export interface ExportOptions {
    * http://127.0.0.1:<port>. The ERP connects to (and the bridge reports) this address; the pages keep the domain.
    */
   siteUrl?: string;
+  /** The platform that made the site: gets a copy of each enquiry and counts page views, for the owner's dashboard. */
+  platform?: { url: string; siteId: string };
   year?: number;
 }
 
@@ -78,6 +81,10 @@ export async function buildExport(options: ExportOptions): Promise<ExportResult>
     readMedia: options.readMedia,
     year: options.year,
   });
+  const pages = options.platform
+    ? countViews(rendered.files, { ...options.platform, secret: identity.secret })
+    : rendered.files;
+  const imageOrigins = options.platform?.url.startsWith('http:') ? [new URL(options.platform.url).origin] : [];
   const defaultLang = config.site.languages.default;
   const bridge: BridgeConfig = {
     siteId: identity.siteId ?? config.site.id,
@@ -87,11 +94,17 @@ export async function buildExport(options: ExportOptions): Promise<ExportResult>
     name: config.brand.name[defaultLang].slice(0, 60),
     url,
     erpUrl: options.erpUrl,
+    ...(options.platform ? { platformUrl: options.platform.url } : {}),
   };
   const files: ExportFile[] = [
-    ...rendered.files,
+    ...pages,
     ...bridgeFiles({ config: bridge, site: config, content, host }),
-    ...hostFiles(host, config.site.languages.enabled, contentSecurityPolicy(inlineScriptHashes(rendered.files))),
+    ...hostFiles(
+      host,
+      config.site.languages.enabled,
+      contentSecurityPolicy(inlineScriptHashes(rendered.files), imageOrigins),
+      permalinkRedirects(config),
+    ),
   ];
   assertSecretContained(files, bridge.secret);
   const seen = new Set<string>();
@@ -106,6 +119,25 @@ export async function buildExport(options: ExportOptions): Promise<ExportResult>
     connect: { id: bridge.siteId, name: bridge.name, url, secret: bridge.secret },
     env: host === 'vercel' ? { [VERCEL_SECRET_ENV]: bridge.secret } : {},
   };
+}
+
+/** Proof that a view address was made for this site by the platform; only pages that exist can be counted. */
+export const viewSignature = (secret: string, path: string) =>
+  createHmac('sha256', secret).update(`view\n${path}`).digest('hex').slice(0, 24);
+
+/** An invisible picture on each page, from the platform: a count per page and day, no cookie, nothing about who. */
+function countViews<T extends { path: string; content: string | Buffer }>(
+  files: T[],
+  platform: { url: string; siteId: string; secret: string },
+): T[] {
+  return files.map((file) => {
+    const page = /^((?:en|ar)\/(?:.*\/)?)index\.html$/.exec(file.path)?.[1];
+    if (!page) return file;
+    const path = `/${page}`;
+    const query = `p=${encodeURIComponent(path)}&amp;s=${viewSignature(platform.secret, path)}`;
+    const image = `<img src="${platform.url.replace(/\/+$/, '')}/api/public/views/${platform.siteId}?${query}" alt="" width="1" height="1" hidden referrerpolicy="no-referrer">`;
+    return { ...file, content: String(file.content).replace('</body>', `${image}</body>`) };
+  });
 }
 
 /** The only file that may hold the site's secret: the bridge's config, which is never served. */
