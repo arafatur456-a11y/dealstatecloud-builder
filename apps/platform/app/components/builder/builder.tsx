@@ -4,6 +4,7 @@
  * double-click a text to type on the page, drag widgets and sections where they belong. Everything here changes
  * one JSON config (pages → sections → elements); the canvas, the panel and the sections drawer all show it.
  */
+import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { PageKey, SectionInstance, SiteConfig, SiteContent, TemplateManifest } from '@dsb/schema';
 import { builderT } from '../../../lib/builder-i18n';
@@ -33,17 +34,21 @@ import type { SectionStarters } from '../../../lib/section-starters';
 import { COLUMNS, WIDGETS, type Widget } from '../../../lib/widget-catalog';
 import { Canvas, type CanvasHandle, type Device } from './canvas';
 import type { Hit, OverlayText, Payload, SectionAction } from './canvas-overlay';
+import { Boundary } from './boundary';
 import { BuilderContext, type BuilderEnv, type MediaKind } from './context';
 import { Field } from './fields';
 import { FirstHint } from './first-hint';
 import { Icon } from './icons';
 import { Inspector, type ItemAction } from './inspector';
-import { MediaLibrary } from './media-library';
-import { Navigator } from './navigator';
-import { TemplateSwitcher, type DesignChoice } from './template-switcher';
+import type { DesignChoice } from './template-switcher';
 import { TopBar } from './top-bar';
 import { useEditor } from './use-editor';
 import { ownWidget, WidgetLibrary } from './widget-library';
+
+// Loaded when they are first opened, so that the page to edit comes first.
+const MediaLibrary = dynamic(() => import('./media-library').then((m) => m.MediaLibrary));
+const Navigator = dynamic(() => import('./navigator').then((m) => m.Navigator));
+const TemplateSwitcher = dynamic(() => import('./template-switcher').then((m) => m.TemplateSwitcher));
 
 interface Props {
   site: { id: string; revision: number; templateId: string };
@@ -102,6 +107,8 @@ export function Builder({
   const [panelOpen, setPanelOpen] = useState(true);
   const [navigatorOpen, setNavigatorOpen] = useState(false);
   const [designOpen, setDesignOpen] = useState(false);
+  /** Dialogs that were opened once stay in the page, so that closing them is smooth. */
+  const [used, setUsed] = useState({ media: false, design: false });
   const [publishing, setPublishing] = useState(false);
   /** Set by "add above / below": where the next widget from the panel goes. */
   const [addAt, setAddAt] = useState<number | null>(null);
@@ -146,10 +153,10 @@ export function Builder({
 
   /* --- media library --- */
   const [picking, setPicking] = useState<Picking | null>(null);
-  const pickMedia = useCallback(
-    (onPick: (path: string) => void, kind: MediaKind = 'image') => setPicking({ onPick, kind }),
-    [],
-  );
+  const pickMedia = useCallback((onPick: (path: string) => void, kind: MediaKind = 'image') => {
+    setUsed((u) => ({ ...u, media: true }));
+    setPicking({ onPick, kind });
+  }, []);
 
   /* --- edits --- */
   const setSections = useCallback(
@@ -366,6 +373,11 @@ export function Builder({
     else setPublishing(false);
   };
 
+  const openDesigns = () => {
+    setUsed((u) => ({ ...u, design: true }));
+    setDesignOpen(true);
+  };
+
   const env: BuilderEnv = {
     siteId: site.id,
     lang,
@@ -413,7 +425,7 @@ export function Builder({
           editor={editor}
           brand={config.brand.name[lang] || config.brand.name.en}
           design={design?.name[lang] ?? site.templateId}
-          onDesign={() => setDesignOpen(true)}
+          onDesign={openDesigns}
           page={page}
           pages={pages}
           onPage={choosePage}
@@ -443,27 +455,33 @@ export function Builder({
             <div className="flex min-h-0 w-full flex-1 flex-col lg:w-[19.5rem]">
               {active && section && def ? (
                 <div className="min-h-0 flex-1 overflow-y-auto p-4">
-                  <Inspector
-                    // A new element opens on its content.
-                    key={`${active.uid}/${active.key ?? ''}`}
-                    section={section}
-                    sectionPath={[...sectionsPath, index]}
-                    def={def}
-                    selection={active}
-                    fonts={fonts}
-                    swatches={swatches}
-                    taken={sections.filter((s) => s !== section).map((s) => s.uid)}
-                    onSelect={select}
-                    onSection={(next, key) =>
-                      setSections(
-                        sections.map((s) => (s === section ? next : s)),
-                        key,
-                      )
-                    }
-                    onConfig={(at, value) => set(at, value)}
-                    onAction={(action) => onAction(action, section.uid)}
-                    onItem={onItem}
-                  />
+                  <Boundary
+                    message={t('part.failed')}
+                    retry={t('canvas.retry')}
+                    resetKey={`${active.uid}/${active.key ?? ''}`}
+                  >
+                    <Inspector
+                      // A new element opens on its content.
+                      key={`${active.uid}/${active.key ?? ''}`}
+                      section={section}
+                      sectionPath={[...sectionsPath, index]}
+                      def={def}
+                      selection={active}
+                      fonts={fonts}
+                      swatches={swatches}
+                      taken={sections.filter((s) => s !== section).map((s) => s.uid)}
+                      onSelect={select}
+                      onSection={(next, key) =>
+                        setSections(
+                          sections.map((s) => (s === section ? next : s)),
+                          key,
+                        )
+                      }
+                      onConfig={(at, value) => set(at, value)}
+                      onAction={(action) => onAction(action, section.uid)}
+                      onItem={onItem}
+                    />
+                  </Boundary>
                 </div>
               ) : (
                 <>
@@ -548,11 +566,7 @@ export function Builder({
                           </li>
                         ))}
                         <li className="md:hidden">
-                          <button
-                            type="button"
-                            className="btn-ghost w-full text-sm"
-                            onClick={() => setDesignOpen(true)}
-                          >
+                          <button type="button" className="btn-ghost w-full text-sm" onClick={openDesigns}>
                             {t('design.title')}
                           </button>
                         </li>
@@ -584,37 +598,46 @@ export function Builder({
             {path === null ? (
               <p className="grid h-full place-items-center text-sm text-muted">{t('ref.empty')}</p>
             ) : (
-              <Canvas
-                ref={canvas}
-                siteId={site.id}
-                lang={pageLang}
-                path={path}
-                device={device}
-                title={t('preview.title')}
-                config={config}
-                valid={editor.valid}
-                saved={{ config: editor.savedConfig, version: editor.version }}
-                sections={sections}
-                selection={active}
-                text={overlayText}
-                dragging={dragging}
-                onDrag={(payload) => {
-                  dragging.current = payload;
-                }}
-                onSelect={(hit) => select(hit.key === undefined ? { uid: hit.uid } : { uid: hit.uid, key: hit.key })}
-                onFrame={(part) => {
-                  setSelection(null);
-                  setPanelOpen(true);
-                  setTab('site');
-                  setSiteGroup(part === 'header' ? 'brand' : 'contact');
-                }}
-                onInline={typeOnPage}
-                onPhoto={changePhoto}
-                onAction={onAction}
-                onDrop={onDrop}
-                onKey={onKey}
-                loadingText={t('canvas.loading')}
-              />
+              <Boundary message={t('part.failed')} retry={t('canvas.retry')} resetKey={`${pageLang}/${path}`}>
+                <Canvas
+                  ref={canvas}
+                  siteId={site.id}
+                  lang={pageLang}
+                  path={path}
+                  device={device}
+                  title={t('preview.title')}
+                  config={config}
+                  valid={editor.valid}
+                  saved={{ config: editor.savedConfig, version: editor.version }}
+                  sections={sections}
+                  selection={active}
+                  text={overlayText}
+                  dragging={dragging}
+                  onDrag={(payload) => {
+                    dragging.current = payload;
+                  }}
+                  onSelect={(hit) => select(hit.key === undefined ? { uid: hit.uid } : { uid: hit.uid, key: hit.key })}
+                  onFrame={(part) => {
+                    setSelection(null);
+                    setPanelOpen(true);
+                    setTab('site');
+                    setSiteGroup(part === 'header' ? 'brand' : 'contact');
+                  }}
+                  onInline={typeOnPage}
+                  onPhoto={changePhoto}
+                  onAction={onAction}
+                  onDrop={onDrop}
+                  onKey={onKey}
+                  revision={editor.revision}
+                  words={{
+                    loading: t('canvas.loading'),
+                    slow: t('canvas.slow'),
+                    failed: t('canvas.failed'),
+                    retry: t('canvas.retry'),
+                    sectionFailed: t('canvas.sectionFailed'),
+                  }}
+                />
+              </Boundary>
             )}
             <FirstHint t={t} />
             {toast ? (
@@ -659,25 +682,29 @@ export function Builder({
           ) : null}
         </div>
       </div>
-      <MediaLibrary
-        siteId={site.id}
-        t={t}
-        open={picking !== null}
-        kind={picking?.kind}
-        photoSearch={photoSearch}
-        onPick={(file) => picking?.onPick(file)}
-        onClose={() => setPicking(null)}
-      />
-      <TemplateSwitcher
-        siteId={site.id}
-        current={site.templateId}
-        designs={designs}
-        lang={lang}
-        t={t}
-        open={designOpen}
-        onClose={() => setDesignOpen(false)}
-        prepare={async () => ((await editor.flush()) ? editor.revision() : null)}
-      />
+      {used.media ? (
+        <MediaLibrary
+          siteId={site.id}
+          t={t}
+          open={picking !== null}
+          kind={picking?.kind}
+          photoSearch={photoSearch}
+          onPick={(file) => picking?.onPick(file)}
+          onClose={() => setPicking(null)}
+        />
+      ) : null}
+      {used.design ? (
+        <TemplateSwitcher
+          siteId={site.id}
+          current={site.templateId}
+          designs={designs}
+          lang={lang}
+          t={t}
+          open={designOpen}
+          onClose={() => setDesignOpen(false)}
+          prepare={async () => ((await editor.flush()) ? editor.revision() : null)}
+        />
+      ) : null}
     </BuilderContext.Provider>
   );
 }

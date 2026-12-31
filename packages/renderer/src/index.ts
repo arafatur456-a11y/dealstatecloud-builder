@@ -17,6 +17,6 @@ export { formVM, LEAD_ENDPOINT } from './forms-vm';
 export { sectionVM } from './section-vm';
 export { escapeHtml, richText, inlineJson } from './html';
 export { rebaseFiles } from './rebase';
-export { runtimeBundle, fonts, compactCss, fontFamilies, tokensCss } from './assets';
+export { runtimeBundle, fonts, fontByPath, compactCss, fontFamilies, tokensCss } from './assets';
 export { COLUMN_WIDGETS, COLUMNS_TYPE, loadBuilderTemplate, type ColumnWidget } from './builder-blocks';
 export { mark, resolveMarkers } from './edit-markers';

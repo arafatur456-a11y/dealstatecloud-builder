@@ -7,7 +7,7 @@ import { validateSite, type SiteConfig } from '@dsb/schema';
 import { json, ownedSite, readJson } from '../../../../../lib/api';
 import { templateManifest } from '../../../../../lib/builder';
 import { keepLockedParts } from '../../../../../lib/builder-model';
-import { renderCanvas } from '../../../../../lib/preview';
+import { renderCanvas, sharedAssets } from '../../../../../lib/preview';
 
 export const runtime = 'nodejs';
 
@@ -32,5 +32,9 @@ export async function POST(request: NextRequest, context: { params: Promise<{ si
     { lang, path: path.replace(/^\/+|\/+$/g, '') },
   );
   if (page.html === null) return json({ error: 'not-found' }, 404);
-  return json({ html: page.html, cssPath: page.cssPath, ...(css === page.cssPath ? {} : { css: page.css }) });
+  return json({
+    html: sharedAssets(page.html, site.id),
+    cssPath: page.cssPath,
+    ...(css === page.cssPath ? {} : { css: sharedAssets(page.css, site.id) }),
+  });
 }

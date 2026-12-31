@@ -19,11 +19,14 @@ export const metadata: Metadata = { title: 'Builder' };
 export default async function EditPage({ params }: { params: Promise<{ siteId: string }> }) {
   const user = await requireUser();
   const { siteId } = await params;
-  const site = await siteForOwner(getDb(), siteId, user.id);
+  const [site, { lang }, keptIds] = await Promise.all([
+    siteForOwner(getDb(), siteId, user.id),
+    getT(),
+    keptDesigns(getDb(), siteId),
+  ]);
   if (!site) notFound();
-  const { lang } = await getT();
   const config = site.config as SiteConfig;
-  const kept = new Set(await keptDesigns(getDb(), site.id));
+  const kept = new Set(keptIds);
   return (
     <Builder
       // Another design is another editor: nothing of the old one's state stays.

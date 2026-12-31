@@ -356,61 +356,75 @@ export async function renderSite(options: RenderOptions): Promise<RenderResult> 
         : pageConfig.sections
             .filter((section) => section.enabled)
             .map((section) => {
-              const def = sectionDefs.get(section.type);
-              if (!def) return '';
-              // Values carry their field only where someone needs it: in the builder, and on styled sections.
-              const marked = Boolean(options.edit || section.style || section.elements);
-              const base = sectionVM(def, section.data, {
-                locale,
-                media,
-                config,
-                content,
-                uid: section.uid,
-                project,
-                property: property?.slug ?? null,
-                agent: agent?.slug ?? null,
-                ...(marked ? { mark } : {}),
-              });
-              const data = blockData(def, { ...def.defaults, ...section.data }, base, {
-                lang,
-                number: locale.number,
-                insights,
-                pages: manifest.pages,
-              });
-              const view = {
-                uid: section.uid,
-                data,
-                site,
-                project,
-                property,
-                agent,
-                country,
-                countries,
-                hasCountries: countries.length > 0,
-                destination,
-                destinations,
-                hasDestinations: destinations.length > 0,
-                insight,
-                insights,
-                hasInsights: insights.length > 0,
-                // On an insight's page, the other insights (newest first) for "more to read".
-                otherInsights: insight ? insights.filter((i) => i.slug !== insight.slug) : insights,
-                facets,
-                t,
-                lang,
-                page: { key: page.key, lang, dir: directionOf(lang) },
+              const draw = () => {
+                const def = sectionDefs.get(section.type);
+                if (!def) return '';
+                // Values carry their field only where someone needs it: in the builder, and on styled sections.
+                const marked = Boolean(options.edit || section.style || section.elements);
+                const base = sectionVM(def, section.data, {
+                  locale,
+                  media,
+                  config,
+                  content,
+                  uid: section.uid,
+                  project,
+                  property: property?.slug ?? null,
+                  agent: agent?.slug ?? null,
+                  ...(marked ? { mark } : {}),
+                });
+                const data = blockData(def, { ...def.defaults, ...section.data }, base, {
+                  lang,
+                  number: locale.number,
+                  insights,
+                  pages: manifest.pages,
+                });
+                const view = {
+                  uid: section.uid,
+                  data,
+                  site,
+                  project,
+                  property,
+                  agent,
+                  country,
+                  countries,
+                  hasCountries: countries.length > 0,
+                  destination,
+                  destinations,
+                  hasDestinations: destinations.length > 0,
+                  insight,
+                  insights,
+                  hasInsights: insights.length > 0,
+                  // On an insight's page, the other insights (newest first) for "more to read".
+                  otherInsights: insight ? insights.filter((i) => i.slug !== insight.slug) : insights,
+                  facets,
+                  t,
+                  lang,
+                  page: { key: page.key, lang, dir: directionOf(lang) },
+                };
+                const drawn = Mustache.render(template.sections[section.type]!, view, template.partials);
+                const resolved = marked ? resolveMarkers(drawn, { edit: options.edit ?? false, section }) : drawn;
+                // A section with nothing to show yet still has its place on the builder's page.
+                const plain =
+                  options.edit && !resolved.includes(`data-dsb-section="${section.uid}"`)
+                    ? `<div data-dsb-section="${section.uid}" data-dsb-s="${section.uid}" data-dsb-empty></div>`
+                    : resolved;
+                const html = template.blocks?.wrap.has(section.type)
+                  ? `<div class="dsb-borrowed">${plain}</div>`
+                  : plain;
+                options.onRender?.({ lang, path: notFound ? '404' : page.path, template: section.type, view, html });
+                return html;
               };
-              const drawn = Mustache.render(template.sections[section.type]!, view, template.partials);
-              const resolved = marked ? resolveMarkers(drawn, { edit: options.edit ?? false, section }) : drawn;
-              // A section with nothing to show yet still has its place on the builder's page.
-              const plain =
-                options.edit && !resolved.includes(`data-dsb-section="${section.uid}"`)
-                  ? `<div data-dsb-section="${section.uid}" data-dsb-s="${section.uid}" data-dsb-empty></div>`
-                  : resolved;
-              const html = template.blocks?.wrap.has(section.type) ? `<div class="dsb-borrowed">${plain}</div>` : plain;
-              options.onRender?.({ lang, path: notFound ? '404' : page.path, template: section.type, view, html });
+              if (!options.edit) return draw();
+              // In the builder one section that cannot be drawn must not take the page with it.
+              let html: string;
+              try {
+                html = draw();
+              } catch (error) {
+                console.error(`[render] section ${section.type} (${section.uid}):`, error);
+                html = `<div data-dsb-section="${section.uid}" data-dsb-s="${section.uid}" data-dsb-empty data-dsb-failed></div>`;
+              }
               // The builder replaces a section between these when it changes (apps/platform canvas-patch.ts).
-              return options.edit ? `<!--dsb-start:${section.uid}-->${html}<!--dsb-end:${section.uid}-->` : html;
+              return `<!--dsb-start:${section.uid}-->${html}<!--dsb-end:${section.uid}-->`;
             })
             .join('\n');
 

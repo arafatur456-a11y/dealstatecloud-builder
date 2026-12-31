@@ -7,7 +7,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { getDb } from '../../../../lib/db/index';
 import { contentType } from '../../../../lib/content-type';
 import { readMediaFile } from '../../../../lib/builder';
-import { EDIT, renderCanvas, renderPreview } from '../../../../lib/preview';
+import { EDIT, openCanvas, renderCanvas, renderPreview } from '../../../../lib/preview';
 import type { SiteRow } from '../../../../lib/sites';
 import { currentUser } from '../../../../lib/session';
 import { siteForOwner, siteMediaFiles } from '../../../../lib/sites';
@@ -52,11 +52,14 @@ async function editPage(request: Request, site: SiteRow, path: string[]) {
     });
   }
   const isPage = path[0] === 'en' || path[0] === 'ar';
-  const canvas = await renderCanvas(site, {
-    lang: isPage ? (path[0] as 'en' | 'ar') : 'en',
-    path: isPage ? path.slice(1).join('/') : '',
-  });
-  if (isPage) return canvas.html ? serve(canvas.html, 'index.html') : new NextResponse('Not found', { status: 404 });
+  if (isPage) {
+    const html = await openCanvas(site, {
+      lang: path[0] as 'en' | 'ar',
+      path: path.slice(1).filter(Boolean).join('/'),
+    });
+    return html ? serve(html, 'index.html') : new NextResponse('Not found', { status: 404 });
+  }
+  const canvas = await renderCanvas(site, { lang: 'en', path: '' });
   // The stylesheet's name changes with the site; a page drawn just before a save still gets one.
   if (/^assets\/css\/[\w.-]+\.css$/.test(file)) return serve(canvas.css, 'site.css');
   const asset = canvas.files.get(file);
