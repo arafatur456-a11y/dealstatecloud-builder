@@ -13,6 +13,7 @@ import {
   phoneSchema,
   slugSchema,
 } from './primitives';
+import { agencySchema, PROPERTY_TYPES, propertyExtras, taxonomiesSchema } from './site-extras';
 
 /**
  * Listings and projects. They live in their own platform tables and are referenced from sections
@@ -22,22 +23,6 @@ import {
  * property_id, price_sar, bedrooms, bathrooms, rooms, master_bedrooms, garage, driver_room, area_sqm,
  * land_area_sqm, near_park. City and district are bilingual here; the ERP push (M7) sends one language.
  */
-
-export const PROPERTY_TYPES = [
-  'apartment',
-  'villa',
-  'townhouse',
-  'duplex',
-  'penthouse',
-  'floor',
-  'land',
-  'building',
-  'office',
-  'shop',
-  'warehouse',
-  'chalet',
-  'farm',
-] as const;
 
 export const geoSchema = z.strictObject({
   lat: z.number().min(-90).max(90),
@@ -78,6 +63,7 @@ export const propertySchema = z
     project: slugSchema.optional(),
     /** The agent who markets the listing (one of the site's agents), shown on their profile page. */
     agent: slugSchema.optional(),
+    ...propertyExtras,
   })
   .superRefine((property, ctx) => {
     if ((property.purpose === 'rent') !== (property.rent_period !== null)) {
@@ -234,6 +220,8 @@ export const agentSchema = z.strictObject({
   region: localizedText(80).optional(),
   bio: localizedText(3000),
   photo: mediaRefSchema,
+  /** The agency they work for (content.agencies). */
+  agency: slugSchema.optional(),
   /** REGA FAL licence: 10 digits (same rule as the brand's and the ERP's). */
   fal: z
     .string()
@@ -326,6 +314,9 @@ export type Insight = z.infer<typeof insightSchema>;
 
 export const siteContentSchema = z
   .strictObject({
+    /** The site's own names, labels, places and custom fields, and the agencies its agents work for. */
+    taxonomies: taxonomiesSchema.optional(),
+    agencies: z.array(agencySchema).max(200).optional(),
     properties: z.array(propertySchema).max(5000).default([]),
     projects: z.array(projectSchema).max(200).default([]),
     agents: z.array(agentSchema).max(200).default([]),
@@ -350,6 +341,18 @@ export const siteContentSchema = z
     unique(content.countries, (c) => c.slug, 'countries', 'slug');
     unique(content.destinations, (d) => d.slug, 'destinations', 'slug');
     unique(content.insights, (i) => i.slug, 'insights', 'slug');
+    unique(content.agencies ?? [], (a) => a.slug, 'agencies', 'slug');
+    const agencies = new Set(content.agencies?.map((agency) => agency.slug));
+    for (const name of ['properties', 'agents'] as const)
+      content[name].forEach((item, index) => {
+        if (item.agency && !agencies.has(item.agency))
+          ctx.addIssue({
+            code: 'custom',
+            message: 'dsb.unknownRef',
+            path: [name, index, 'agency'],
+            params: { id: item.agency, collection: 'agencies' },
+          });
+      });
     const agents = new Set(content.agents.map((agent) => agent.slug));
     content.properties.forEach((property, index) => {
       if (property.agent && !agents.has(property.agent))

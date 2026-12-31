@@ -115,6 +115,31 @@ export function compactCss(css: string): string {
     .trim();
 }
 
+let fontSources: Map<string, string> | null = null;
+
+/** One font file by its fingerprinted path, without rendering a site; undefined when there is none. */
+export function fontByPath(path: string): FontFile | undefined {
+  const [, name] = /^assets\/fonts\/([\w-]+)\.[0-9a-f]{10}\.woff2$/.exec(path) ?? [];
+  if (!name) return undefined;
+  if (!fontSources) {
+    const registry = JSON.parse(readFileSync(join(templatesRoot(), '_core/fonts.json'), 'utf8')) as FontRegistry;
+    fontSources = new Map();
+    for (const family of Object.values(registry.families)) {
+      const dir = join(packageDirFrom(templatesRoot(), family.package), 'files');
+      const weights = family.weights ? family.weights.map(String) : [family.weight ?? '400'];
+      for (const pattern of Object.values(family.files))
+        for (const weight of weights) {
+          const file = pattern.replace('{weight}', weight);
+          fontSources.set(file.replace('.woff2', ''), join(dir, file));
+        }
+    }
+  }
+  const source = fontSources.get(name);
+  if (!source || !existsSync(source)) return undefined;
+  const file = fontFile(source, `${name}.woff2`);
+  return file.path === path ? file : undefined;
+}
+
 let runtimeCache: string | null = null;
 
 /**

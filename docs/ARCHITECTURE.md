@@ -343,6 +343,21 @@ the designs' own files, the WordPress theme and its Elementor exports do not kno
 button…) live in a section with one to three columns. Changing the design keeps brand, contacts and listings; the pages of the old
 design are kept in `site_designs` and come back with it (`apps/platform/lib/template-switch.ts`).
 
+**The site dashboard (since 2026-12-31).** `/sites/<id>/dashboard` (screens in `app/components/dashboard`, server code in
+`lib/dashboard`) edits the same `config` and `content` as the builder, so a saved change shows in the builder and the
+preview at once and on the live site after "Update live site". Listings keep the ERP's fixed `type` and `status`; the owner's own
+names live next to them (`subtype`, `substatus`, `labels`, `custom`, and `content.taxonomies`). Currencies and renamed page
+folders are in the config and drawn by `packages/renderer/src/site-extras.ts`; a site without them renders byte for byte as before.
+Enquiries, daily page views, packages, invoices and webhooks have their own tables (`migrations/0006_dashboard.sql`).
+Published sites send enquiries (signed, a copy of what the ERP gets) and views to the platform's public address: `DSB_PUBLIC_URL`,
+or the production address on Vercel. Views are page views, not unique visitors; robots are left out. Packages and invoices are
+records: no payment is taken. `scripts/qa-dashboard.mjs` drives all of it, from the builder's loading to the published site.
+
+**How the builder opens.** The editor's HTML already holds the canvas frame, so the page shows before the editor's code
+arrives; an outline covers it until it can be edited, and a page that fails to load offers "Try again". Drawn pages are kept until the
+site changes (`openCanvas` in `lib/preview.ts`); fonts and the runtime have one address for all sites (`/builder-assets`). An error in
+one panel stays in that panel (`boundary.tsx`).
+
 Phase 2 (after M10): `wordpress/dealstate-theme` with the property post type matching `livix-saas`, Elementor widgets that render the same `.mustache` sections, a demo importer for the 10 designs, and the theme's search, agent and developer profiles. The plan is in §7.
 
 ---

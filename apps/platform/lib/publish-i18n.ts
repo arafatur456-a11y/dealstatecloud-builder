@@ -3,7 +3,7 @@ import type { Lang } from './i18n';
 
 const en = {
   title: 'Publish',
-  back: 'My sites',
+  back: 'Site dashboard',
   intro: 'Put the site online and connect it to your ERP. Leads and listings then flow between them.',
   'status.title': 'Live site',
   'status.never': 'Not published yet',
@@ -99,6 +99,7 @@ const en = {
   'result.done': 'Published and connected ✓',
   'result.doneNoErp': 'Published ✓ (the ERP address is not set yet)',
   'result.uploaded': '{n} files uploaded, {m} removed.',
+  'result.manage': 'Manage your site',
   'result.failed': 'Publishing stopped',
   'error.auth': 'The server refused the user name and password (or the token).',
   'error.unreachable': 'Could not reach the server. Check its name and port.',
@@ -130,7 +131,7 @@ export type PublishKey = keyof typeof en;
 
 const ar: Record<PublishKey, string> = {
   title: 'النشر',
-  back: 'مواقعي',
+  back: 'لوحة الموقع',
   intro: 'انشر الموقع على الإنترنت واربطه بنظام ERP، فتنتقل الطلبات والعقارات بينهما.',
   'status.title': 'الموقع المنشور',
   'status.never': 'لم يُنشر بعد',
@@ -226,6 +227,7 @@ const ar: Record<PublishKey, string> = {
   'result.done': 'تم النشر والربط ✓',
   'result.doneNoErp': 'تم النشر ✓ (لم يُحدد عنوان نظام ERP بعد)',
   'result.uploaded': 'رُفع {n} ملفاً وحُذف {m}.',
+  'result.manage': 'إدارة موقعك',
   'result.failed': 'توقف النشر',
   'error.auth': 'رفض الخادم اسم المستخدم وكلمة المرور (أو الرمز).',
   'error.unreachable': 'تعذّر الوصول إلى الخادم. تحقق من اسمه ومنفذه.',

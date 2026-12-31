@@ -38,8 +38,10 @@ import {
 import { originSchema, type Problem, type SiteConfig } from '@dsb/schema';
 import { siteTemplate } from './builder';
 import { decryptSecret, encryptSecret, randomId } from './crypto';
+import { notify } from './dashboard/webhooks';
 import type { Db } from './db/index';
 import {
+  SAME_AGE,
   publishJobs,
   siteDeploy,
   sites,
@@ -398,6 +400,17 @@ export async function testDeploy(db: Db, siteId: string): Promise<TestResult> {
  */
 const localSiteUrl = () => process.env.DSB_TEST_SITE_URL?.trim() || undefined;
 
+/**
+ * Where published sites reach this platform: DSB_PUBLIC_URL, else the project's production address on Vercel.
+ * Without it they send no copy of enquiries and no view counts, and the dashboard says so.
+ */
+export function platformUrl(): string | null {
+  const own = process.env.DSB_PUBLIC_URL?.trim();
+  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  const url = own || (vercel ? `https://${vercel}` : '');
+  return /^https?:\/\/[^\s/]+\/?$/.test(url) ? url.replace(/\/$/, '') : null;
+}
+
 const withDomain = (config: unknown, domain: string) => {
   const copy = structuredClone(config) as SiteConfig;
   copy.site.domain = domain;
@@ -432,6 +445,7 @@ export async function exportSite(
     },
     erpUrl: (options.erpUrl === undefined ? erpBaseUrl() : options.erpUrl) ?? '',
     siteUrl: localSiteUrl(),
+    ...(platformUrl() ? { platform: { url: platformUrl()!, siteId: site.id } } : {}),
   });
   return result.ok ? { ok: true, files: result.files, connect: result.connect, env: result.env } : result;
 }
@@ -457,7 +471,7 @@ async function setDomain(db: Db, siteId: string, domain: string): Promise<boolea
     if (config.site.domain === domain) return false;
     await tx
       .update(sites)
-      .set({ config: withDomain(config, domain), domain })
+      .set({ ...SAME_AGE, config: withDomain(config, domain), domain })
       .where(eq(sites.id, siteId));
     return true;
   });
@@ -512,6 +526,7 @@ export async function checkSiteHealth(
   await db
     .update(sites)
     .set({
+      ...SAME_AGE,
       connection,
       health: stored(health),
       healthCheckedAt: new Date(),
@@ -573,7 +588,10 @@ export async function connectSite(
   }
   // The ERP has this key now: a rotated key becomes the site's key.
   if (options.secretEnc && options.secretEnc !== site.secretEnc)
-    await db.update(sites).set({ secretEnc: options.secretEnc }).where(eq(sites.id, siteId));
+    await db
+      .update(sites)
+      .set({ ...SAME_AGE, secretEnc: options.secretEnc })
+      .where(eq(sites.id, siteId));
   const after = await checkSiteHealth(db, siteId, { erpUrl });
   const connection = after?.connection ?? 'unreachable';
   if (connection === 'connected') await flushOutbox(db, siteId, { erpUrl, force: true });
@@ -797,7 +815,7 @@ export async function runPublish(db: Db, jobId: string, options: RunOptions = {}
     const domainChanged = await setDomain(db, site.id, domain);
     await db
       .update(sites)
-      .set({ status: 'published', publishedAt: new Date(), publishedRevision: job.revision })
+      .set({ ...SAME_AGE, status: 'published', publishedAt: new Date(), publishedRevision: job.revision })
       .where(eq(sites.id, site.id));
     // Listings carry their page address; send them again with the new one.
     if (domainChanged) await resyncAll(db, site.id);
@@ -807,6 +825,7 @@ export async function runPublish(db: Db, jobId: string, options: RunOptions = {}
     const connected = await connectSite(db, site.id, { erpUrl, secretEnc: job.newSecretEnc, settleMs: 12_000 });
     if (!connected.ok) return await fail(connected.code, connected.detail);
     await update({ step: 'done', status: 'done', finishedAt: new Date(), done: job.total });
+    await notify(db, site.id, 'site.published', { url: domain });
     return job;
   } catch (error) {
     const f = failure(error);

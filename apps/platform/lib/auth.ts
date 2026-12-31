@@ -2,6 +2,7 @@
 import { and, eq, gt, lt } from 'drizzle-orm';
 import { z } from 'zod';
 import { hashPassword, newToken, tokenId, verifyPassword } from './crypto';
+import { isDuplicate } from './db/errors';
 import type { Db } from './db/index';
 import { sessions, users } from './db/schema';
 
@@ -46,8 +47,7 @@ export async function registerUser(
     return { ok: true, user: { id: result!.id, email: input.email, name: input.name, lang: input.lang } };
   } catch (error) {
     // Two sign-ups with the same address at once: the unique key decides.
-    if ((error as { code?: string }).code === 'ER_DUP_ENTRY' || String((error as Error).message).includes('Duplicate'))
-      return { ok: false, error: 'email_taken' };
+    if (isDuplicate(error)) return { ok: false, error: 'email_taken' };
     throw error;
   }
 }

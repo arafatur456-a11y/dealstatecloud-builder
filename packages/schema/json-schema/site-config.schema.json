@@ -24,8 +24,14 @@
     "forms": {
       "$ref": "#/$defs/__schema21"
     },
-    "erp": {
+    "currencies": {
       "$ref": "#/$defs/__schema38"
+    },
+    "permalinks": {
+      "$ref": "#/$defs/__schema39"
+    },
+    "erp": {
+      "$ref": "#/$defs/__schema40"
     }
   },
   "required": ["schemaVersion", "site", "brand", "seo", "pages"],
@@ -979,6 +985,49 @@
       "additionalProperties": false
     },
     "__schema38": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "rates": {
+          "default": {},
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "enum": ["USD", "AED", "EUR", "GBP", "KWD", "QAR", "BHD", "OMR", "EGP", "MUR"]
+          },
+          "additionalProperties": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 100000
+          }
+        }
+      },
+      "required": ["enabled"],
+      "additionalProperties": false
+    },
+    "__schema39": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "enum": [
+          "properties",
+          "projects",
+          "agents",
+          "countries",
+          "destinations",
+          "insights",
+          "about",
+          "contact",
+          "services"
+        ]
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/__schema3"
+      }
+    },
+    "__schema40": {
       "default": {
         "connected": false,
         "verifiedAt": null

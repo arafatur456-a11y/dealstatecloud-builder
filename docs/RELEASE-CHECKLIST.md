@@ -23,6 +23,7 @@ release is signed off at the end.
 | ✅ | Accepted risks written down: preview origin, no password reset / 2FA yet, public health answer |
 | ⏳ | `DSB_ENCRYPTION_KEY` of production kept in a password manager, not on the server only |
 | ⏳ | Production `DSB_ERP_URL` is `https://` |
+| ⏳ | `DSB_PUBLIC_URL` is the platform's public `https://` address (not needed on Vercel production), so that published sites report enquiries and views |
 | ⏳ | Before public sign-up: password reset, e-mail verification, separate preview domain (not Phase 1) |
 
 ## 3. Live ERP (decision 5: needs the ERP's base address)

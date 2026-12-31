@@ -45,6 +45,8 @@ jobs:
       - run: npm run format:check
       - run: npm run lint
       - run: npm run typecheck
+      # The WordPress export is compared with the theme's own files, which are generated.
+      - run: npm run build:theme
       - run: npm test
       - run: npm run lint:php
 
@@ -344,6 +346,8 @@ jobs:
       CRON_SECRET: ci-cron-secret-not-for-production
       # Test-only: where the published site answers (qa-publish.mjs serves it there), instead of its domain.
       DSB_TEST_SITE_URL: http://127.0.0.1:4280
+      # Where published sites report enquiries and views: this platform.
+      DSB_PUBLIC_URL: http://127.0.0.1:3000
       # Test-only: the local FTP server is on 127.0.0.1, which production refuses.
       DSB_ALLOW_PRIVATE_HOSTS: '1'
     steps:
@@ -360,6 +364,8 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run db:migrate -w @dsb/platform
       - run: npm run build -w @dsb/platform
+      # qa-dashboard.mjs imports one of the theme's Elementor templates.
+      - run: npm run build:theme
       - name: Start mock ERP and platform
         run: |
           echo "DSB_ENCRYPTION_KEY=$(node -e "console.log(require('crypto').randomBytes(32).toString('base64'))")" >> "$GITHUB_ENV"
@@ -375,6 +381,8 @@ jobs:
       - run: node scripts/qa-visual-builder.mjs --shots qa-shots/visual-builder
       - run: node scripts/qa-content.mjs --shots qa-shots/content
       - run: node scripts/qa-publish.mjs --shots qa-shots/publish
+      # Loading, listings, filters, people, settings, publish-to-dashboard sync, every screen in Arabic and on a phone.
+      - run: node scripts/qa-dashboard.mjs --shots qa-shots/dashboard
       - run: node scripts/qa-templates.mjs --shots qa-shots/templates
       - if: failure()
         run: cat platform.log mock-erp.log

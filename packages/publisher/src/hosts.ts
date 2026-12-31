@@ -28,13 +28,14 @@ export const SECURITY_HEADERS: Record<string, string> = {
  * scripts the pages carry (by hash, collected from the export); the only third party is the OpenStreetMap
  * frame a visitor asks for. style-src keeps 'unsafe-inline' for style attributes (animation delays, bar widths).
  */
-export function contentSecurityPolicy(inlineScriptHashes: string[]): string {
+export function contentSecurityPolicy(inlineScriptHashes: string[], imageOrigins: string[] = []): string {
   const hashes = [...new Set(inlineScriptHashes)].sort().map((hash) => `'sha256-${hash}'`);
   return [
     "default-src 'self'",
     `script-src 'self'${hashes.length ? ` ${hashes.join(' ')}` : ''}`,
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob: https:",
+    // https: covers the photos and the view counter; an origin on http is a local run's.
+    ["img-src 'self' data: blob: https:", ...imageOrigins].join(' '),
     "font-src 'self' data:",
     "connect-src 'self'",
     'frame-src https://www.openstreetmap.org',
@@ -73,7 +74,13 @@ function securityHeaders(csp: string): Record<string, string> {
   return { ...SECURITY_HEADERS, 'Content-Security-Policy': csp };
 }
 
-function htaccess(languages: Language[], csp: string): HostFile[] {
+/** A page folder renamed in the dashboard: its old addresses lead to the new ones. */
+export interface FolderRedirect {
+  from: string;
+  to: string;
+}
+
+function htaccess(languages: Language[], csp: string, redirects: FolderRedirect[]): HostFile[] {
   const headers = Object.entries(securityHeaders(csp))
     .map(([name, value]) => `  Header always set ${name} "${value}"`)
     .join('\n');
@@ -91,6 +98,7 @@ function htaccess(languages: Language[], csp: string): HostFile[] {
     "  # Only erp-bridge/index.php may be requested. The folder's own .htaccess says the same with Require; this",
     '  # rewrite also holds on servers that read only the rewrite rules of .htaccess files (OpenLiteSpeed).',
     '  RewriteRule ^erp-bridge/(?!index\\.php$) - [F]',
+    ...redirects.map(({ from, to }) => `  RewriteRule ^(${languages.join('|')})/${from}(/.*)?$ /$1/${to}$2 [R=301,L]`),
     '</IfModule>',
     '',
     '<IfModule mod_headers.c>',
@@ -131,7 +139,11 @@ export interface VercelConfig {
   routes: VercelRoute[];
 }
 
-export function vercelConfig(languages: Language[], csp = contentSecurityPolicy([])): VercelConfig {
+export function vercelConfig(
+  languages: Language[],
+  csp = contentSecurityPolicy([]),
+  redirects: FolderRedirect[] = [],
+): VercelConfig {
   const langs = languages.join('|');
   return {
     $schema: 'https://openapi.vercel.sh/vercel.json',
@@ -151,6 +163,11 @@ export function vercelConfig(languages: Language[], csp = contentSecurityPolicy(
       { src: '^/erp-bridge/index\\.php$', dest: '/api/erp-bridge.php' },
       // The bridge's code, config.php, forms.json and the function source are never served as files.
       { src: '^/(erp-bridge|api)(/.*)?$', status: 404, dest: '/404.html' },
+      ...redirects.map(({ from, to }) => ({
+        src: `^/(${langs})/${from}(/.*)?$`,
+        status: 301,
+        headers: { Location: `/$1/${to}$2` },
+      })),
       { src: `^/((?:${langs})(?:/[^.]*[^/.])?)$`, status: 308, headers: { Location: '/$1/' } },
       { src: '^/assets/(.*)$', headers: { 'Cache-Control': ASSET_CACHE }, continue: true },
       { src: '^/media/(.*)$', headers: { 'Cache-Control': MEDIA_CACHE }, continue: true },
@@ -163,7 +180,12 @@ export function vercelConfig(languages: Language[], csp = contentSecurityPolicy(
 }
 
 /** csp: contentSecurityPolicy(inlineScriptHashes(pages)) for the pages being exported. */
-export function hostFiles(host: Host, languages: Language[], csp = contentSecurityPolicy([])): HostFile[] {
-  if (host === 'apache') return htaccess(languages, csp);
-  return [{ path: 'vercel.json', content: `${JSON.stringify(vercelConfig(languages, csp), null, 2)}\n` }];
+export function hostFiles(
+  host: Host,
+  languages: Language[],
+  csp = contentSecurityPolicy([]),
+  redirects: FolderRedirect[] = [],
+): HostFile[] {
+  if (host === 'apache') return htaccess(languages, csp, redirects);
+  return [{ path: 'vercel.json', content: `${JSON.stringify(vercelConfig(languages, csp, redirects), null, 2)}\n` }];
 }

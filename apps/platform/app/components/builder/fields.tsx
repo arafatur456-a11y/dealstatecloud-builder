@@ -605,12 +605,15 @@ export function Field({ def, value, path, onChange, tokenDefault, nested }: Fiel
             <input
               type="checkbox"
               role="switch"
+              aria-label={def.label[lang]}
               className="peer sr-only"
               checked={value === true}
               onChange={(e) => onChange(e.target.checked)}
             />
             <span className="relative h-6 w-11 rounded-full bg-line transition peer-checked:bg-gold peer-focus-visible:ring-2 peer-focus-visible:ring-gold/50 after:absolute after:top-0.5 after:size-5 after:rounded-full after:bg-fg after:transition-all after:start-0.5 peer-checked:after:start-[1.375rem]" />
-            <span className="text-muted">{t('field.on')}</span>
+            <span aria-hidden className="text-muted">
+              {t(value === true ? 'field.on' : 'field.off')}
+            </span>
           </label>
         </FieldShell>
       );

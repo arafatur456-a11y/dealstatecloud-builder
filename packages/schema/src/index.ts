@@ -6,6 +6,7 @@ export * from './primitives';
 export * from './messages';
 export * from './template-manifest';
 export * from './section-data';
+export * from './site-extras';
 export * from './content';
 export * from './style';
 export * from './site-config';

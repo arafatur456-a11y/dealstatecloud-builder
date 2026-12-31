@@ -1,8 +1,9 @@
 /** POST { property }: adds a listing; the platform gives it its ERP id (property_id). */
-import type { NextRequest } from 'next/server';
+import { after, type NextRequest } from 'next/server';
 import { json, ownedSite, readJson } from '../../../../../lib/api';
 import { saveProperty } from '../../../../../lib/content';
 import { contentResponse, SAVE_LIMIT } from '../../../../../lib/content-api';
+import { notify } from '../../../../../lib/dashboard/webhooks';
 import { getDb } from '../../../../../lib/db/index';
 
 export const runtime = 'nodejs';
@@ -16,5 +17,7 @@ export async function POST(request: NextRequest, context: { params: Promise<{ si
   const read = await readJson(request, MAX_BODY);
   if (read.error) return read.error;
   if (!read.body.property) return json({ error: 'property' }, 400);
-  return contentResponse(siteId, await saveProperty(getDb(), owned.site, null, null, read.body.property), true);
+  const result = await saveProperty(getDb(), owned.site, null, null, read.body.property);
+  if (result.ok) after(() => notify(getDb(), siteId, 'property.created', result.item));
+  return contentResponse(siteId, result, true);
 }

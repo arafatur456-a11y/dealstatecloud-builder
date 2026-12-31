@@ -18,6 +18,11 @@ const appDir = join(import.meta.dirname, '..');
 const migrationsDir = join(appDir, 'migrations');
 const schemaSql = readFileSync(join(appDir, 'schema.sql'), 'utf8');
 const tables = [
+  'site_webhooks',
+  'site_invoices',
+  'site_packages',
+  'site_views',
+  'site_leads',
   'site_designs',
   'publish_jobs',
   'site_deploy',
@@ -92,6 +97,7 @@ describe('schema.sql and the migrations', () => {
       '0003_erp_sync.sql',
       '0004_publish.sql',
       '0005_template_backup.sql',
+      '0006_dashboard.sql',
     ]);
     expect(await shape(b.pool)).toEqual(await shape(a.pool));
   });

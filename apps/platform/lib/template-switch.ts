@@ -112,6 +112,9 @@ export function redesign(
     seo: remap(old.seo, paths),
     // The site's own forms win; sections of the new design may use others too.
     forms: { ...source.forms, ...old.forms },
+    // Set in the dashboard for the whole site, whatever its design.
+    currencies: old.currencies,
+    permalinks: old.permalinks,
     erp: old.erp,
   };
   const checked = validateSite(

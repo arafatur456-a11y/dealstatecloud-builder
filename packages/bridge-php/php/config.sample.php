@@ -19,6 +19,7 @@ return [
     // The ERP's address; leads are queued until it is set.
     'erp_url' => 'https://erp.example',
     // Optional:
+    // 'platform_url' => 'https://platform.example',   // sends the owner's dashboard a copy of each enquiry
     // 'storage' => 'auto',              // auto | sqlite | json
     // 'storage_dir' => '/home/user/private/erp-bridge-storage',   // outside public_html when possible
     // 'client_ip_header' => 'CF-Connecting-IP',                   // only behind that CDN

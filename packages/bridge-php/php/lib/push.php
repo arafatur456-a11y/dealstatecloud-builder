@@ -21,8 +21,8 @@ function dsb_push_url(array $config): string
     return preg_match('#^https?://[^\s/]+#i', $base) ? $base . '/api/sync/wordpress' : '';
 }
 
-/** Sends one signed body; returns [http status (0 = no answer), decoded answer]. */
-function dsb_push_send(array $config, string $body): array
+/** Sends one signed body (to the ERP unless $url says otherwise); returns [http status (0 = no answer), decoded answer]. */
+function dsb_push_send(array $config, string $body, string $url = '', int $timeout = 15): array
 {
     $timestamp = (string) time();
     $headers = [
@@ -33,7 +33,7 @@ function dsb_push_send(array $config, string $body): array
         'X-Livix-Timestamp: ' . $timestamp,
         'X-Livix-Signature: sha256=' . hash_hmac('sha256', $timestamp . '.' . $body, (string) $config['secret']),
     ];
-    $url = dsb_push_url($config);
+    $url = $url !== '' ? $url : dsb_push_url($config);
     if (function_exists('curl_init')) {
         $curl = curl_init($url);
         curl_setopt_array($curl, [
@@ -43,7 +43,7 @@ function dsb_push_send(array $config, string $body): array
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_FOLLOWLOCATION => false,
             CURLOPT_CONNECTTIMEOUT => 5,
-            CURLOPT_TIMEOUT => 15,
+            CURLOPT_TIMEOUT => $timeout,
         ]);
         $answer = curl_exec($curl);
         $status = $answer === false ? 0 : (int) curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
@@ -54,7 +54,7 @@ function dsb_push_send(array $config, string $body): array
             'method' => 'POST',
             'header' => implode("\r\n", $headers),
             'content' => $body,
-            'timeout' => 15,
+            'timeout' => $timeout,
             'follow_location' => 0,
             'ignore_errors' => true,
         ]]);

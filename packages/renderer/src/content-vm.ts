@@ -211,6 +211,9 @@ const NO_ROOMS = new Set(['land', 'farm', 'warehouse', 'shop', 'building']);
 export function propertyVM(property: Property, locale: Locale, media: MediaRegistry) {
   const lang = locale.lang;
   const cover = property.gallery[0];
+  const { extras } = locale;
+  const typeKey = extras?.typeKey(property) ?? property.type;
+  const statusLabel = locale.t(extras?.statusLabelKey(property) ?? `unit.${property.status}`);
   return {
     id: property.property_id,
     slug: property.slug,
@@ -221,10 +224,10 @@ export function propertyVM(property: Property, locale: Locale, media: MediaRegis
     purposeLabel: locale.t(`purpose.${property.purpose}`),
     price: locale.price(property.price_sar),
     priceSuffix: property.rent_period ? locale.t(`rent.${property.rent_period}`) : '',
-    type: property.type,
-    typeLabel: locale.t(`type.${property.type}`),
+    type: typeKey as string,
+    typeLabel: locale.t(`type.${typeKey}`),
     status: property.status,
-    statusLabel: locale.t(`unit.${property.status}`),
+    statusLabel,
     location: [property.district[lang], property.city[lang]].filter(Boolean).join(lang === 'ar' ? '، ' : ', '),
     bedrooms: property.bedrooms,
     bedroomsLabel: property.bedrooms === 0 ? locale.t('studio') : locale.plural('bedrooms', property.bedrooms),
@@ -255,7 +258,7 @@ export function propertyVM(property: Property, locale: Locale, media: MediaRegis
     bathroomsLabel: locale.plural('bathrooms', property.bathrooms),
     landArea: property.land_area_sqm ? `${locale.number(property.land_area_sqm)} ${locale.t('sqm')}` : '',
     facts: [
-      { label: locale.t('fact.type'), value: locale.t(`type.${property.type}`) },
+      { label: locale.t('fact.type'), value: locale.t(`type.${typeKey}`) },
       { label: locale.t('fact.purpose'), value: locale.t(`purpose.${property.purpose}`) },
       ...(NO_ROOMS.has(property.type)
         ? []
@@ -268,7 +271,8 @@ export function propertyVM(property: Property, locale: Locale, media: MediaRegis
         ? [{ label: locale.t('fact.land'), value: `${locale.number(property.land_area_sqm)} ${locale.t('sqm')}` }]
         : []),
       ...(property.garage ? [{ label: locale.t('fact.garage'), value: locale.number(property.garage) }] : []),
-      { label: locale.t('fact.status'), value: locale.t(`unit.${property.status}`) },
+      { label: locale.t('fact.status'), value: statusLabel },
+      ...(extras?.facts(property, locale) ?? []),
     ],
     features: property.features.map((key) => ({ key, label: locale.strings[`feature.${key}`] ?? humanize(key) })),
     hasFeatures: property.features.length > 0,

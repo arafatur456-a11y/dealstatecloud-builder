@@ -63,6 +63,7 @@ const nextConfig: NextConfig = {
     // The gallery's live preview renders each design's demo site.
     '/templates/**': renderFiles,
     '/preview/**': renderFiles,
+    '/builder-assets/**': renderFiles,
     '/onboarding': ['../../packages/templates/**/*'],
     // The builder reads the design's manifest and sample media.
     '/sites/**': ['../../packages/templates/**/*'],
