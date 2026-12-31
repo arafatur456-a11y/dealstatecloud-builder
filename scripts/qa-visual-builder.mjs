@@ -459,6 +459,7 @@ async function run(manifest) {
 
     /* ---------- the sections drawer ---------- */
     await page.locator('[data-navigator-toggle]').click();
+    await page.locator('[data-section]').first().waitFor();
     const listed = await page.locator('[data-section]').evaluateAll((els) => els.map((el) => el.dataset.section));
     check(listed.join() === (await order()).join(), 'the sections drawer lists the page in order');
     await edit(() => page.locator(`[data-toggle-section="${copy}"]`).click());
@@ -641,6 +642,7 @@ async function runOnce() {
     /* another design and back */
     await page.locator('[data-design-switcher]').click();
     const dialog = page.locator('[data-design-dialog]');
+    await dialog.locator('[data-design]').first().waitFor();
     check((await dialog.locator('[data-design]').count()) === 11, 'an agent chooses among the 11 agent designs');
     await dialog.locator('[data-design=agent-metro]').click();
     await shot('1-designs');

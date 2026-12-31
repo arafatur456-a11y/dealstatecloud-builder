@@ -437,7 +437,12 @@ export function ContentManager({ site, pages, config, content: initial, sync: in
     <BuilderContext.Provider value={env}>
       <div className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-ink lg:overflow-hidden" data-manager>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line bg-panel px-4 py-2.5">
-          <Link href={`/sites/${site.id}/dashboard`} className="text-sm text-muted hover:text-gold" data-to-dashboard>
+          <Link
+            prefetch={false}
+            href={`/sites/${site.id}/dashboard`}
+            className="text-sm text-muted hover:text-gold"
+            data-to-dashboard
+          >
             <span className="inline-block rtl:rotate-180">←</span> {t('back.dashboard')}
           </Link>
           <h1 className="text-lg font-semibold">

@@ -148,7 +148,7 @@ export function currencySwitcher(html: string, config: SiteConfig, lang: Languag
       if (!list.length) return '';
       const className = /<button[^>]*(\sclass="[^"]*")/.exec(inner)?.[1] ?? '';
       const buttons = ['SAR', ...list.map(([code]) => code)].map((code) => button(code, className)).join('\n  ');
-      return `${start.replace(/data-rates="[^"]*"/, `data-rates="${rates}"`)}\n  ${buttons}\n${end}`;
+      return `${start.replace(/data-rates=("[^"]*"|'[^']*')/, `data-rates="${rates}"`)}\n  ${buttons}\n${end}`;
     },
   );
   if (found || !list.length) return out;

@@ -1,4 +1,5 @@
 /** Drizzle view of migrations/*.sql (the SQL files are the source of truth for the tables). */
+import { sql } from 'drizzle-orm';
 import {
   bigint,
   boolean,
@@ -72,6 +73,9 @@ export const sites = mysqlTable('sites', {
   createdAt: datetime('created_at', { fsp: 3 }).notNull(),
   updatedAt: datetime('updated_at', { fsp: 3 }).notNull(),
 });
+
+/** For changes to a site that its pages do not show (its connection, its last publish): it stays as old as it is. */
+export const SAME_AGE = { updatedAt: sql`${sites.updatedAt}` };
 
 export const siteMedia = mysqlTable(
   'site_media',

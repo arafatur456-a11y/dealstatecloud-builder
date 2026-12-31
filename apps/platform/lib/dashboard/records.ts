@@ -20,7 +20,17 @@ const day = z
   .regex(/^\d{4}-\d{2}-\d{2}$/, 'date')
   .refine((v) => !Number.isNaN(Date.parse(v)), 'date');
 const optionalDay = z.preprocess((v) => (v === '' || v === undefined ? null : v), day.nullable());
-const money = z.coerce.number('number').min(0, 'number').max(9_999_999_999, 'number');
+/** An amount left empty is missing, not zero. */
+const money = z.preprocess(
+  (v) => (typeof v === 'string' && !v.trim() ? undefined : v),
+  z
+    .union([z.undefined(), z.coerce.number('number').min(0, 'number').max(9_999_999_999, 'number')])
+    .transform((v, ctx) => {
+      if (v !== undefined) return v;
+      ctx.addIssue({ code: 'custom', message: 'required' });
+      return z.NEVER;
+    }),
+);
 const optionalCount = z.preprocess(
   (v) => (v === '' || v === undefined ? null : v),
   z.coerce.number('number').int('number').min(0, 'number').max(100_000, 'number').nullable(),

@@ -64,6 +64,7 @@ export function TopBar(props: Props) {
       <div className="flex min-w-0 flex-wrap items-center gap-1">
         <Link
           href={props.dashboard}
+          prefetch={false} // as it is when opened: changes are saved here meanwhile
           className={tool}
           title={t('back.dashboard')}
           aria-label={t('back.dashboard')}

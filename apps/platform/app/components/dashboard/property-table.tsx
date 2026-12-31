@@ -2,7 +2,7 @@
 /** The listings table: filters kept in the address, actions on one listing, and changes to many at once. */
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { useState, useTransition } from 'react';
+import { useEffect, useRef, useState, useTransition } from 'react';
 import type { Property } from '@dsb/schema';
 import { uniqueSlug } from '../../../lib/content-model';
 import type { DashKey } from '../../../lib/dashboard/i18n';
@@ -75,13 +75,19 @@ export function PropertyTable({
   const [text, setText] = useState({ q: filter.q ?? '', id: filter.id ?? '' });
   const filtered = FILTER_KEYS.some((key) => key !== 'sort' && filter[key]);
 
+  // The filters last asked for: a second choice made while the first still loads adds to it.
+  const asked = useRef(filter);
+  useEffect(() => {
+    if (!loading) asked.current = filter;
+  }, [filter, loading]);
   const go = (next: PropertyFilter, toPage = 1) => {
+    asked.current = next;
     const query = new URLSearchParams();
     for (const key of FILTER_KEYS) if (next[key]) query.set(key, next[key]);
     if (toPage > 1) query.set('page', String(toPage));
     startLoading(() => router.replace(query.size ? `${path}?${query}` : path, { scroll: false }));
   };
-  const set = (key: keyof PropertyFilter, value: string) => go({ ...filter, ...text, [key]: value });
+  const set = (key: keyof PropertyFilter, value: string) => go({ ...asked.current, ...text, [key]: value });
 
   const run = async (ids: number[], change: { action: string; value?: string | boolean }) => {
     setBusy(true);
@@ -200,7 +206,7 @@ export function PropertyTable({
         className="mb-4 grid grid-cols-2 gap-3 rounded-xl border border-line bg-panel/90 p-4 md:grid-cols-4 2xl:grid-cols-6"
         onSubmit={(e) => {
           e.preventDefault();
-          go({ ...filter, ...text });
+          go({ ...asked.current, ...text });
         }}
       >
         <Labelled label={d('search')} className="col-span-2">
@@ -209,11 +215,12 @@ export function PropertyTable({
               id={id}
               type="search"
               name="q"
+              data-filter="q"
               className={control}
               placeholder={d('props.q')}
               value={text.q}
               onChange={(e) => setText({ ...text, q: e.target.value })}
-              onBlur={() => text.q !== (filter.q ?? '') && go({ ...filter, ...text })}
+              onBlur={() => text.q !== (filter.q ?? '') && go({ ...asked.current, ...text })}
             />
           )}
         </Labelled>
@@ -222,12 +229,13 @@ export function PropertyTable({
             <input
               id={id}
               name="id"
+              data-filter="id"
               dir="ltr"
               inputMode="numeric"
               className={control}
               value={text.id}
               onChange={(e) => setText({ ...text, id: e.target.value })}
-              onBlur={() => text.id !== (filter.id ?? '') && go({ ...filter, ...text })}
+              onBlur={() => text.id !== (filter.id ?? '') && go({ ...asked.current, ...text })}
             />
           )}
         </Labelled>
@@ -295,7 +303,7 @@ export function PropertyTable({
               className="h-10 text-sm text-muted hover:text-gold"
               onClick={() => {
                 setText({ q: '', id: '' });
-                go({ sort: filter.sort });
+                go({ sort: asked.current.sort });
               }}
             >
               {d('props.clear')}

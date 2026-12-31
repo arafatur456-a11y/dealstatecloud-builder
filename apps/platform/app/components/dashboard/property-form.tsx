@@ -383,7 +383,7 @@ export function PropertyForm({
           </div>
         </div>
         <SaveBar dirty={dirty} saving={saving} onSave={() => void save()}>
-          <p className="max-w-xl text-xs text-muted">{d('prop.saveHint')}</p>
+          <p className="max-w-xl text-xs text-muted max-md:hidden">{d('prop.saveHint')}</p>
           {etag !== null ? (
             <button type="button" className={`${danger} ms-auto`} disabled={saving} onClick={() => void remove()}>
               {d('delete')}

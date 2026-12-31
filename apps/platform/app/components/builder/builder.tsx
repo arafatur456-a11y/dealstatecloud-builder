@@ -46,9 +46,15 @@ import { useEditor } from './use-editor';
 import { ownWidget, WidgetLibrary } from './widget-library';
 
 // Loaded when they are first opened, so that the page to edit comes first.
-const MediaLibrary = dynamic(() => import('./media-library').then((m) => m.MediaLibrary));
-const Navigator = dynamic(() => import('./navigator').then((m) => m.Navigator));
-const TemplateSwitcher = dynamic(() => import('./template-switcher').then((m) => m.TemplateSwitcher));
+// Loaded after the page itself, then fetched quietly, so that they open at once.
+const parts = {
+  media: () => import('./media-library'),
+  navigator: () => import('./navigator'),
+  designs: () => import('./template-switcher'),
+};
+const MediaLibrary = dynamic(() => parts.media().then((m) => m.MediaLibrary));
+const Navigator = dynamic(() => parts.navigator().then((m) => m.Navigator));
+const TemplateSwitcher = dynamic(() => parts.designs().then((m) => m.TemplateSwitcher));
 
 interface Props {
   site: { id: string; revision: number; templateId: string };
@@ -100,6 +106,11 @@ export function Builder({
   const pages = manifest.pages.filter((p) => config.pages[p]);
   const [page, setPage] = useState<PageKey>(pages[0] ?? 'home');
   const [pageLang, setPageLang] = useState<'en' | 'ar'>(config.site.languages.default);
+  useEffect(() => {
+    // Without a network they are fetched when opened.
+    const timer = setTimeout(() => Object.values(parts).forEach((load) => void load().catch(() => undefined)), 800);
+    return () => clearTimeout(timer);
+  }, []);
   const [device, setDevice] = useState<Device>('desktop');
   const [tab, setTab] = useState<'widgets' | 'site'>('widgets');
   const [siteGroup, setSiteGroup] = useState<string | null>(null);

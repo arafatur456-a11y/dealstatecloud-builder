@@ -3,6 +3,8 @@
  * Forms answer like the bridge does, without sending anything to the ERP.
  */
 import { createHash } from 'node:crypto';
+import { publicPath } from '@dsb/renderer';
+import type { SiteConfig } from '@dsb/schema';
 import { NextResponse, type NextRequest } from 'next/server';
 import { getDb } from '../../../../lib/db/index';
 import { contentType } from '../../../../lib/content-type';
@@ -86,6 +88,13 @@ export async function GET(request: NextRequest, context: Context) {
 
   let status = 200;
   let body = files.get(file);
+  const [lang, ...rest] = path;
+  if (!body && (lang === 'en' || lang === 'ar')) {
+    // A page folder the owner renamed: the old address leads to the new one, as on the live site.
+    const page = publicPath(site.config as SiteConfig, rest.map(decodeURIComponent).filter(Boolean).join('/'));
+    if (page && files.has(`${lang}/${page}/index.html`))
+      return NextResponse.redirect(new URL(`/preview/${site.id}/${lang}/${encodeURI(page)}/`, request.url), 307);
+  }
   if (!body) {
     status = 404;
     const lang = file.split('/')[0];

@@ -6,6 +6,7 @@
  * Passwords, keys and tokens are sent once when saved and never come back: "Saved" stands in for them.
  */
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Lang } from '../../../lib/i18n';
 import type { DeployView, PublishStatus } from '../../../lib/publish';
@@ -141,6 +142,16 @@ export function PublishPanel({
     const timer = setTimeout(() => void refresh(), 1000);
     return () => clearTimeout(timer);
   }, [api, job, running, refresh]);
+
+  // The dashboard's pages the browser already fetched still say "not published": fetched again.
+  const router = useRouter();
+  const finished = job?.status === 'done' ? job.id : null;
+  const seen = useRef(finished);
+  useEffect(() => {
+    if (finished === seen.current) return;
+    seen.current = finished;
+    router.refresh();
+  }, [finished, router]);
 
   const save = async (): Promise<boolean> => {
     const r = await call(`${api}/deploy`, { method: 'PUT', body: JSON.stringify({ method, ...form }) }).catch(
@@ -331,7 +342,12 @@ export function PublishPanel({
     <section className="mx-auto grid max-w-4xl gap-6 py-6" data-publish-page>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <Link href={`/sites/${site.id}/dashboard`} className="text-sm text-muted hover:text-gold" data-to-dashboard>
+          <Link
+            prefetch={false}
+            href={`/sites/${site.id}/dashboard`}
+            className="text-sm text-muted hover:text-gold"
+            data-to-dashboard
+          >
             <span className="inline-block rtl:rotate-180">←</span> {t('back')}
           </Link>
           <h1 className="mt-1 text-3xl font-semibold">
@@ -653,7 +669,12 @@ export function PublishPanel({
               <span className="font-normal text-muted">
                 {t('result.uploaded', { n: job.uploaded, m: job.removed })}
               </span>{' '}
-              <Link href={`/sites/${site.id}/dashboard`} className="text-gold hover:underline" data-manage-site>
+              <Link
+                prefetch={false}
+                href={`/sites/${site.id}/dashboard`}
+                className="text-gold hover:underline"
+                data-manage-site
+              >
                 {t('result.manage')}
               </Link>
             </p>

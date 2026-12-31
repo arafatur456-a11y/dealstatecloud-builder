@@ -6,6 +6,9 @@
 import { createHash } from 'node:crypto';
 import type { FieldDef, LocalizedText, SiteConfig, SiteContent, TemplateManifest } from '@dsb/schema';
 
+import { builderT, type BuilderKey } from '../builder-i18n';
+
+const pageName = (page: string) => builderT('en')(`page.${page}` as BuilderKey);
 type Json = Record<string, unknown>;
 const md5 = (text: string) => createHash('md5').update(text).digest('hex');
 
@@ -237,12 +240,15 @@ export interface WpSite {
   config: SiteConfig;
   content: SiteContent;
   manifest: TemplateManifest;
+  /** Images of listings, agents and page sections. */
   media: MediaOut;
+  /** Images inside Elementor's own data, which must be full addresses. */
+  elementorMedia: MediaOut;
   /** Address the export names as its source. */
   url: string;
 }
 
-export function wxr({ config, content: source, manifest, media, url }: WpSite): string {
+export function wxr({ config, content: source, manifest, media, elementorMedia, url }: WpSite): string {
   const content = mapMedia(source, media);
   const lang = config.site.languages.default;
   const terms = new Map<string, Term>();
@@ -351,7 +357,7 @@ export function wxr({ config, content: source, manifest, media, url }: WpSite): 
     );
   for (const [key, page] of Object.entries(config.pages)) {
     if (!page) continue;
-    const p = post('dsb_page', `${key} · ${manifest.name[lang]}`, `${manifest.id}-${key}`, 0);
+    const p = post('dsb_page', `${pageName(key)} · ${manifest.name.en}`, `${manifest.id}-${key}`, 0);
     set(p, '_dsb_design', manifest.id);
     set(p, '_dsb_page', key);
     const known = new Set(manifest.sections.map((s) => s.type));
@@ -372,7 +378,7 @@ export function wxr({ config, content: source, manifest, media, url }: WpSite): 
         layout(
           id('s', manifest.id),
           id('c', manifest.id),
-          widgets(page, manifest, (uid, i) => id('w', `${uid}:${i}`), media),
+          widgets(page, manifest, (uid, i) => id('w', `${uid}:${i}`), elementorMedia),
         ),
       ),
     );

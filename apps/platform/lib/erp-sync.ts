@@ -15,7 +15,7 @@ import { and, asc, eq, lte, sql } from 'drizzle-orm';
 import type { SiteConfig, SiteContent } from '@dsb/schema';
 import { decryptSecret } from './crypto';
 import type { Db } from './db/index';
-import { erpOutbox, sites, type ErpState } from './db/schema';
+import { SAME_AGE, erpOutbox, sites, type ErpState } from './db/schema';
 import { ERP_CLIENT, ERP_PLUGIN_VERSION, erpRecords, type ErpEvent } from './erp-records';
 import { templateManifest } from './builder';
 
@@ -77,7 +77,12 @@ export interface FlushResult {
 async function setState(db: Db, siteId: string, state: ErpState, error: string | null, synced = false) {
   await db
     .update(sites)
-    .set({ erpState: state, erpError: error?.slice(0, 255) ?? null, ...(synced ? { erpSyncedAt: new Date() } : {}) })
+    .set({
+      ...SAME_AGE,
+      erpState: state,
+      erpError: error?.slice(0, 255) ?? null,
+      ...(synced ? { erpSyncedAt: new Date() } : {}),
+    })
     .where(eq(sites.id, siteId));
 }
 

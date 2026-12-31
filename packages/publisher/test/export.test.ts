@@ -14,6 +14,8 @@ import {
   connectToErp,
   inlineScriptHashes,
   zipFiles,
+  viewSignature,
+  type ExportOptions,
   type ExportResult,
   type Host,
 } from '../src/index';
@@ -24,10 +26,19 @@ const demo = () => JSON.parse(readFileSync(join(demoDir, 'site.json'), 'utf8')) 
 const identity = { secret: newSecret(), siteUid: newSiteUid() };
 let template: LoadedTemplate;
 
-async function exportFor(host: Host, erpUrl = '', domain = 'https://aurum.example') {
-  const bundle = demo();
+async function exportFor(host: Host, erpUrl = '', domain = 'https://aurum.example', more: Partial<ExportOptions> = {}) {
+  const bundle = (more.bundle as ReturnType<typeof demo>) ?? demo();
   bundle.config.site.domain = domain;
-  const result = await buildExport({ bundle, template, mediaRoot: demoDir, host, identity, erpUrl, year: 2026 });
+  const result = await buildExport({
+    template,
+    mediaRoot: demoDir,
+    host,
+    identity,
+    erpUrl,
+    year: 2026,
+    ...more,
+    bundle,
+  });
   if (!result.ok) throw new Error(JSON.stringify(result.problems));
   return result;
 }
@@ -37,6 +48,43 @@ const fileText = (result: Extract<ExportResult, { ok: true }>, path: string) =>
 
 beforeAll(() => {
   template = loadTemplate('dev-skyline');
+});
+
+describe('what the owner’s dashboard needs', () => {
+  const platform = { url: 'https://build.example/', siteId: 'site-1' };
+
+  it('counts views with a signed picture on every page, and only when the platform is known', async () => {
+    const without = await exportFor('apache');
+    expect(without.files.some((f) => /\.html$/.test(f.path) && String(f.content).includes('/api/public/'))).toBe(false);
+    expect(fileText(without, 'erp-bridge/config.php')).not.toContain('platform_url');
+
+    const result = await exportFor('apache', '', undefined, { platform });
+    const pages = result.files.filter((f) => /^(en|ar)\/.*index\.html$/.test(f.path));
+    expect(pages.length).toBeGreaterThan(10);
+    for (const { path, content } of pages) {
+      const address = `/${path.replace(/index\.html$/, '')}`;
+      expect(String(content), path).toContain(
+        `https://build.example/api/public/views/site-1?p=${encodeURIComponent(address)}&amp;s=${viewSignature(identity.secret, address)}`,
+      );
+      expect(String(content)).not.toContain(identity.secret);
+    }
+    expect(fileText(result, 'erp-bridge/config.php')).toContain("'platform_url' => 'https://build.example'");
+  }, 30_000);
+
+  it.each(['apache', 'vercel'] as const)(
+    '%s leads renamed folders from their old addresses',
+    async (host) => {
+      const bundle = demo();
+      bundle.config.permalinks = { projects: 'communities' };
+      const result = await exportFor(host, '', undefined, { bundle });
+      expect(result.files.some((f) => f.path.startsWith('en/communities/'))).toBe(true);
+      expect(result.files.some((f) => f.path.startsWith('en/projects/'))).toBe(false);
+      const rules = fileText(result, host === 'apache' ? '.htaccess' : 'vercel.json');
+      expect(rules).toContain('communities');
+      expect(rules).toContain('projects');
+    },
+    30_000,
+  );
 });
 
 describe('buildExport', () => {

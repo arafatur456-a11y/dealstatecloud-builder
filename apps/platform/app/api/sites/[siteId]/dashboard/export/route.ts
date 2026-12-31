@@ -61,19 +61,15 @@ async function wordpress(site: SiteRow) {
   const design = `https://your-site.example/wp-content/themes/dealstate-theme/dist/designs/${site.templateId}/demo/`;
   const uploaded = (ref: string) => ref.startsWith('media/') && (own.has(ref) || !shipped.has(ref));
   const media = (ref: string) => (uploaded(ref) && live ? `${url}/${ref}` : ref);
+  const elementorMedia = (ref: string) =>
+    ref.startsWith('media/') ? (uploaded(ref) && live ? `${url}/${ref}` : `${design}${ref}`) : ref;
   const files: { path: string; content: string | Buffer }[] = [
-    { path: 'content.xml', content: wxr({ config, content, manifest, media, url }) },
+    { path: 'content.xml', content: wxr({ config, content, manifest, media, elementorMedia, url }) },
     { path: 'customizer.dat', content: customizerDat(config, site.templateId) },
     { path: 'README.txt', content: README(site.templateId, live) },
     ...Object.keys(config.pages).map((page) => ({
       path: `elementor/${page}.json`,
-      content: JSON.stringify(
-        elementorTemplate(config, manifest, page, (ref) =>
-          ref.startsWith('media/') ? (uploaded(ref) && live ? `${url}/${ref}` : `${design}${ref}`) : ref,
-        ),
-        null,
-        2,
-      ),
+      content: JSON.stringify(elementorTemplate(config, manifest, page, elementorMedia), null, 2),
     })),
   ];
   if (!live)

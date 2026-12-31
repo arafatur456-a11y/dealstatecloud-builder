@@ -244,13 +244,17 @@ export function Canvas(props: Props) {
     setTrouble(null);
     const started = Date.now();
     const look = () => {
+      let at: string | undefined;
       try {
         setUpRef.current();
+        at = frame.current?.contentWindow?.location.pathname.replace(/\/$/, '');
       } catch (error) {
+        // The browser's own error page (no connection) may not even be looked at. Stays until "try again".
+        clearInterval(timer);
         console.error('[canvas]', error);
         setTrouble({ address, kind: 'failed' });
+        return;
       }
-      const at = frame.current?.contentWindow?.location.pathname.replace(/\/$/, '');
       if (
         setUpDoc.current &&
         setUpDoc.current === frame.current?.contentDocument &&
@@ -259,13 +263,18 @@ export function Canvas(props: Props) {
         clearInterval(timer);
       else if (Date.now() - started > SLOW_AFTER) setTrouble((now) => now ?? { address, kind: 'slow' });
     };
-    const timer = setInterval(look, LOOK_EVERY);
+    const timer: ReturnType<typeof setInterval> = setInterval(look, LOOK_EVERY);
     look();
     return () => clearInterval(timer);
   }, [address, src, attempt]);
 
   const onLoad = () => {
-    setUp();
+    try {
+      setUp();
+    } catch {
+      setTrouble({ address, kind: 'failed' });
+      return;
+    }
     const doc = frame.current?.contentDocument;
     if (doc && doc === setUpDoc.current) {
       holdStill(doc);

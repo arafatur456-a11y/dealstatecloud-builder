@@ -1,7 +1,7 @@
 /** The site dashboard's texts, English and Arabic side by side. */
 import type { Lang } from '../i18n';
 
-const TEXTS = {
+export const TEXTS = {
   'nav.label': ['Site dashboard', 'لوحة الموقع'],
   'nav.overview': ['Overview', 'نظرة عامة'],
   'nav.listings': ['Listings', 'العقارات'],
@@ -277,7 +277,7 @@ const TEXTS = {
   'agency.phone': ['Phone', 'الهاتف'],
   'agency.whatsapp': ['WhatsApp', 'واتساب'],
   'agency.email': ['Email', 'البريد الإلكتروني'],
-  'agency.website': ['Website (https://…)', 'الموقع الإلكتروني (https://…)'],
+  'agency.website': ['Website (https://…)', 'الموقع الإلكتروني (\u2066https://…\u2069)'],
   'agency.address': ['Address', 'العنوان'],
   'agency.fal': ['FAL licence (10 digits)', 'رخصة فال (10 أرقام)'],
   'agency.counts': ['Agents: {agents} · Listings: {listings}', 'الوكلاء: {agents} · العقارات: {listings}'],
@@ -409,7 +409,7 @@ const TEXTS = {
     'Tell another system when something happens on this site. Each message is sent once and signed with the key shown when you add it.',
     'أبلغ نظاماً آخر عند حدوث شيء في الموقع. تُرسل كل رسالة مرة واحدة موقّعة بالمفتاح الذي يظهر عند الإضافة.',
   ],
-  'hook.url': ['Address (https://…)', 'العنوان (https://…)'],
+  'hook.url': ['Address (https://…)', 'العنوان (\u2066https://…\u2069)'],
   'hook.events': ['When', 'عند'],
   'hook.add': ['Add webhook', 'إضافة Webhook'],
   'hook.empty': ['No webhooks yet.', 'لا توجد Webhooks بعد.'],
